@@ -1,7 +1,8 @@
-import { defineConfig } from 'vite'
+import { defineConfig, loadEnv } from 'vite'
 import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
 import { fileURLToPath, URL } from 'url'
+import { BIG_FIVE_PATH, getBigFiveMetadata } from './src/data/bigFiveMetadata'
 
 // Slugs des articles — doit rester synchronisé avec src/data/blog-articles.ts
 const ARTICLE_SLUGS = [
@@ -44,7 +45,23 @@ const ARTICLE_SLUGS = [
   'guide-communication-interpersonnelle',
 ]
 
-export default defineConfig(({ isSsrBuild }) => ({
+function renderBigFiveHead(html: string, siteUrl?: string) {
+  const { title, canonical, meta } = getBigFiveMetadata(siteUrl)
+  const escape = (value: string) => value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;')
+  // data-rh permet à Helmet de prendre en charge les balises déjà dans le head.
+  const tags = [
+    `<link data-rh="true" rel="canonical" href="${escape(canonical)}">`,
+    ...meta.map(({ name, property, content }) =>
+      `<meta data-rh="true" ${name ? `name="${name}"` : `property="${property}"`} content="${escape(content)}">`
+    ),
+  ].join('')
+  return html
+    .replace(/<title>[^<]*<\/title>/, () => `<title>${escape(title)}</title>`)
+    .replace(/<meta name="description" content="[^"]*"\s*\/?>/, '')
+    .replace('</head>', () => `${tags}</head>`)
+}
+
+export default defineConfig(({ isSsrBuild, mode }) => ({
   ssgOptions: {
     mock: true,
     dirStyle: 'nested',
@@ -94,6 +111,11 @@ export default defineConfig(({ isSsrBuild }) => ({
     // sans pénaliser les autres pages. Polices self-hostées (same-origin), donc
     // le preload matche toujours le fichier réellement chargé (cf. src/index.css).
     onPageRendered(route: string, html: string) {
+      if (`/${route.replace(/^\/+|\/+$/g, '')}/` === BIG_FIVE_PATH) {
+        const { VITE_SITE_URL } = loadEnv(mode, process.cwd(), 'VITE_')
+        return renderBigFiveHead(html, VITE_SITE_URL || undefined)
+      }
+
       // react-helmet-async ne sérialise ni <title> ni meta description pendant le build
       // SSG (cf. SEO.tsx — toutes les balises critiques sont rendues hors Helmet). Sans
       // ce swap, TOUTES les pages servent le title + description génériques du template

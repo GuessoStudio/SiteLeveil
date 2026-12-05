@@ -4,6 +4,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { Download, BookOpen, Video, Smartphone, Filter, Search, Star, Clock, Users, Brain } from 'lucide-react'
 import EmailCaptureModal from '../components/EmailCaptureModal'
 import SEO from '../components/SEO'
+import { BIG_FIVE_DESCRIPTION, BIG_FIVE_PATH } from '../data/bigFiveMetadata'
 
 const Resources = () => {
   const navigate = useNavigate()
@@ -18,18 +19,15 @@ const Resources = () => {
 
   const resources = [
     {
-      id: 0, // Nouveau ID
+      id: 0,
       title: "Test de Personnalité Big Five (OCEAN)",
-      description: "Découvrez votre profil psychologique complet avec ce test scientifique interactif. 30 questions pour mieux vous connaître.",
+      description: BIG_FIVE_DESCRIPTION,
       category: "Outils",
       type: "Test Interactif",
-      users: "Nouveau",
-      rating: 5.0,
       image: "/images/resources/big-five-cover.webp",
       free: true,
       isWebApp: true,
-      webAppUrl: "/test-personnalite-big-five/",
-      featured: true
+      webAppUrl: BIG_FIVE_PATH,
     },
     {
       id: 101, // ID Special
@@ -555,24 +553,28 @@ const Resources = () => {
                     {resource.description}
                   </p>
 
-                  <div className="flex items-center justify-between mb-4 text-sm text-neutral-500 dark:text-neutral-400">
-                    {resource.pages && (
-                      <div className="flex items-center gap-1">
-                        <BookOpen className="w-4 h-4" />
-                        <span>{resource.pages} pages</span>
-                      </div>
-                    )}
-                    {resource.users && (
-                      <div className="flex items-center gap-1">
-                        <Users className="w-4 h-4" />
-                        <span>{resource.users}</span>
-                      </div>
-                    )}
-                    <div className="flex items-center gap-1">
-                      <Star className="w-4 h-4 text-yellow-400 fill-current" />
-                      <span>{resource.rating}</span>
+                  {(resource.pages || resource.users || resource.rating != null) && (
+                    <div className="flex items-center justify-between mb-4 text-sm text-neutral-500 dark:text-neutral-400">
+                      {resource.pages && (
+                        <div className="flex items-center gap-1">
+                          <BookOpen className="w-4 h-4" />
+                          <span>{resource.pages} pages</span>
+                        </div>
+                      )}
+                      {resource.users && (
+                        <div className="flex items-center gap-1">
+                          <Users className="w-4 h-4" />
+                          <span>{resource.users}</span>
+                        </div>
+                      )}
+                      {resource.rating != null && (
+                        <div className="flex items-center gap-1">
+                          <Star className="w-4 h-4 text-yellow-400 fill-current" />
+                          <span>{resource.rating}</span>
+                        </div>
+                      )}
                     </div>
-                  </div>
+                  )}
 
                   {resource.isWebApp && resource.webAppUrl ? (
                     /* Vrai <a href> : un <button onClick={navigate}> n'existe pas dans le

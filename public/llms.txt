@@ -91,8 +91,8 @@ Usage commercial (entraînement) : leveilmental.fr/contact
 - Contact : https://leveilmental.fr/contact/
 
 ## Outils
-- Test de Personnalité Big Five (OCEAN) — 30 questions scientifiques : https://leveilmental.fr/test-personnalite-big-five/
-  > Test psychométrique gratuit basé sur l'IPIP-NEO — résultats immédiats sur 5 dimensions (Ouverture, Conscience, Extraversion, Agréabilité, Névrosisme)
+- Test de Personnalité Big Five (OCEAN) — questionnaire de 30 questions inspiré du modèle Big Five : https://leveilmental.fr/test-personnalite-big-five/
+  > Scores descriptifs sur cinq dimensions (Ouverture à l’expérience, Conscienciosité, Extraversion, Agréabilité, Réactivité au stress ou névrosisme)
 - NeuroJournal — mood tracker basé sur les neurosciences : https://leveilmental.fr/neuro-journal/
   > Suivi quotidien humeur/sommeil/énergie, insights IA, architecture Local-First (données 100% privées)
 - Calculateur de sommeil : https://leveilmental.fr/calculateur-sommeil/

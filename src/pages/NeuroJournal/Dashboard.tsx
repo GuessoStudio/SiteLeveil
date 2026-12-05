@@ -8,6 +8,7 @@ import InsightCard from '../../components/neuro-journal/InsightCard';
 import WeeklyChart from '../../components/neuro-journal/charts/WeeklyChart';
 import CalendarHeatmap from '../../components/neuro-journal/charts/CalendarHeatmap';
 import SEO from '../../components/SEO';
+import { BIG_FIVE_PATH } from '../../data/bigFiveMetadata';
 
 const Dashboard = () => {
     const { stats, entries, favorites, readingProgress } = useNeuroJournal();
@@ -150,7 +151,7 @@ const Dashboard = () => {
                         <div className="text-center">
                             <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-2">Mon Profil & Outils</h3>
                             <p className="text-gray-500 dark:text-neutral-400 max-w-sm mx-auto">
-                                Retrouvez ici vos résultats de tests et vos outils de suivi personnels.
+                                Accédez à vos outils de découverte et de suivi personnels.
                             </p>
                         </div>
 
@@ -160,18 +161,14 @@ const Dashboard = () => {
                                 <div className="w-14 h-14 bg-indigo-100 dark:bg-indigo-900/30 rounded-full flex items-center justify-center mb-4">
                                     <span className="text-2xl">🧠</span>
                                 </div>
-                                <h4 className="font-bold text-gray-900 dark:text-white mb-2">Profil Cognitif (Big Five)</h4>
+                                <h4 className="font-bold text-gray-900 dark:text-white mb-2">Questionnaire Big Five</h4>
                                 <p className="text-sm text-gray-500 dark:text-neutral-400 mb-6 flex-1">
-                                    Comprendre votre personnalité grâce au modèle scientifique OCEAN.
+                                    Explorer cinq dimensions de la personnalité à partir de vos réponses.
                                 </p>
 
-                                {/* Simulated "No Result" state */}
                                 <div className="w-full bg-gray-50 dark:bg-neutral-900/50 rounded-xl p-4 border border-dashed border-gray-300 dark:border-neutral-700">
-                                    <p className="text-xs text-gray-600 dark:text-neutral-300 mb-3">Test non passé</p>
-                                    <Link to="/test-personnalite-big-five/" className="block">
-                                        <button className="w-full py-2 bg-white dark:bg-neutral-800 border border-gray-200 dark:border-neutral-600 rounded-lg text-sm font-semibold hover:border-indigo-500 hover:text-indigo-600 transition-colors">
-                                            Passer le test
-                                        </button>
+                                    <Link to={BIG_FIVE_PATH} className="block w-full py-2 bg-white dark:bg-neutral-800 border border-gray-200 dark:border-neutral-600 rounded-lg text-sm font-semibold hover:border-indigo-500 hover:text-indigo-600 transition-colors">
+                                        Ouvrir le questionnaire
                                     </Link>
                                 </div>
                             </div>
