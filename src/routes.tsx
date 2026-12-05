@@ -47,7 +47,12 @@ export const routes: RouteRecord[] = [
       { path: 'calculateur-sommeil', lazy: lazyPage(() => import('./pages/SleepCalculator')) },
       { path: 'hydromind/privacy-policy', lazy: lazyPage(() => import('./pages/HydroMindPrivacy')) },
       { path: 'hydromind/delete-account', lazy: lazyPage(() => import('./pages/HydroMindDeleteAccount')) },
-      { path: 'test-personnalite-big-five', lazy: lazyPage(() => import('./pages/BigFiveTest')) },
+      {
+        path: 'test-personnalite-big-five',
+        lazy: lazyPage(() => import.meta.env.VITE_BFAS40_LOCAL_PREVIEW === 'true'
+          ? import('./pages/Bfas40Test')
+          : import('./pages/BigFiveTest')),
+      },
       { path: 'habit-tracker', lazy: lazyPage(() => import('./pages/HabitTracker')) },
       { path: 'merci-inscription', lazy: lazyPage(() => import('./pages/MerciInscription')) },
 

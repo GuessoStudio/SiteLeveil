@@ -412,6 +412,12 @@ export default function PenseeCritique() {
             ))}
           </div>
 
+          {import.meta.env.VITE_BFAS40_LOCAL_PREVIEW === 'true' && (
+            <p>
+              Pour explorer votre intérêt pour les idées et l’imagination, découvrez le <Link to="/test-personnalite-big-five/" className="text-violet-600 dark:text-violet-400 underline underline-offset-2">questionnaire Big Five de L’Éveil</Link>.
+            </p>
+          )}
+
           {/* CTA Lead Magnet */}
           <div className="not-prose my-10 bg-violet-50 dark:bg-violet-950/30 p-6 rounded-xl border border-violet-200 dark:border-violet-800 text-center">
             <p className="text-xs font-bold text-violet-600 dark:text-violet-400 uppercase tracking-wide mb-2">Ressource gratuite</p>

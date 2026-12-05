@@ -2,9 +2,8 @@ import { useEffect } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { getBigFiveMetadata } from '../data/bigFiveMetadata';
 
-const metadata = getBigFiveMetadata(import.meta.env.VITE_SITE_URL || undefined);
-
-export default function BigFiveSEO() {
+export default function BigFiveSEO({ version = 'v1' }: { version?: 'v1' | 'bfas40' }) {
+    const metadata = getBigFiveMetadata(import.meta.env.VITE_SITE_URL || undefined, version);
     useEffect(() => {
         // En navigation interne, le document d’origine garde sa description statique.
         // La restituer à la sortie pour préserver le comportement des autres routes.

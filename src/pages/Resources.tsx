@@ -4,7 +4,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { Download, BookOpen, Video, Smartphone, Filter, Search, Star, Clock, Users, Brain } from 'lucide-react'
 import EmailCaptureModal from '../components/EmailCaptureModal'
 import SEO from '../components/SEO'
-import { BIG_FIVE_DESCRIPTION, BIG_FIVE_PATH } from '../data/bigFiveMetadata'
+import { BFAS40_DESCRIPTION, BIG_FIVE_DESCRIPTION, BIG_FIVE_PATH } from '../data/bigFiveMetadata'
 
 const Resources = () => {
   const navigate = useNavigate()
@@ -21,7 +21,7 @@ const Resources = () => {
     {
       id: 0,
       title: "Test de Personnalité Big Five (OCEAN)",
-      description: BIG_FIVE_DESCRIPTION,
+      description: import.meta.env.VITE_BFAS40_LOCAL_PREVIEW === 'true' ? BFAS40_DESCRIPTION : BIG_FIVE_DESCRIPTION,
       category: "Outils",
       type: "Test Interactif",
       image: "/images/resources/big-five-cover.webp",

@@ -61,4 +61,16 @@ for (const filePath of htmlFiles) {
 }
 
 console.log(`✅ Optimized ${totalOptimized}/${htmlFiles.length} HTML file(s).`);
+if (process.env.VITE_BFAS40_LOCAL_PREVIEW === 'true') {
+  const llmsPath = path.join(distDir, 'llms.txt');
+  const current = fs.readFileSync(llmsPath, 'utf8');
+  const next = current.replace(
+    /^- Test de Personnalité Big Five \(OCEAN\)[^\r\n]*\r?\n  > Scores descriptifs[^\r\n]*/m,
+    '- Test de personnalité Big Five (BFAS-40) — 40 questions : https://leveilmental.fr/test-personnalite-big-five/\n' +
+    '  > Scores descriptifs sur cinq dimensions et dix aspects, sans comparaison avec la population.'
+  );
+  if (next === current) throw new Error('Entrée Big Five introuvable dans dist/llms.txt');
+  fs.writeFileSync(llmsPath, next);
+}
+
 console.log('🚀 HTML Optimization complete.');

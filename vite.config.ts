@@ -45,8 +45,12 @@ const ARTICLE_SLUGS = [
   'guide-communication-interpersonnelle',
 ]
 
-function renderBigFiveHead(html: string, siteUrl?: string) {
-  const { title, canonical, meta } = getBigFiveMetadata(siteUrl)
+function stripAnalyticsForPrivatePreview(html: string) {
+  return html.replace(/<!-- Google tag \(gtag\.js\)[\s\S]*?<\/script>\s*(?=<!-- SEO Meta Tags de base -->)/, '')
+}
+
+function renderBigFiveHead(html: string, siteUrl?: string, version: 'v1' | 'bfas40' = 'v1') {
+  const { title, canonical, meta } = getBigFiveMetadata(siteUrl, version)
   const escape = (value: string) => value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;')
   // data-rh permet à Helmet de prendre en charge les balises déjà dans le head.
   const tags = [
@@ -111,9 +115,11 @@ export default defineConfig(({ isSsrBuild, mode }) => ({
     // sans pénaliser les autres pages. Polices self-hostées (same-origin), donc
     // le preload matche toujours le fichier réellement chargé (cf. src/index.css).
     onPageRendered(route: string, html: string) {
+      const { VITE_SITE_URL, VITE_BFAS40_LOCAL_PREVIEW } = loadEnv(mode, process.cwd(), 'VITE_')
+      const privatePreview = VITE_BFAS40_LOCAL_PREVIEW === 'true'
+      if (privatePreview) html = stripAnalyticsForPrivatePreview(html)
       if (`/${route.replace(/^\/+|\/+$/g, '')}/` === BIG_FIVE_PATH) {
-        const { VITE_SITE_URL } = loadEnv(mode, process.cwd(), 'VITE_')
-        return renderBigFiveHead(html, VITE_SITE_URL || undefined)
+        return renderBigFiveHead(html, VITE_SITE_URL || undefined, privatePreview ? 'bfas40' : 'v1')
       }
 
       // react-helmet-async ne sérialise ni <title> ni meta description pendant le build
@@ -189,6 +195,14 @@ export default defineConfig(({ isSsrBuild, mode }) => ({
     chunkSizeWarningLimit: 600
   },
   plugins: [
+    {
+      name: 'bfas40-private-preview',
+      transformIndexHtml(html) {
+        return loadEnv(mode, process.cwd(), 'VITE_').VITE_BFAS40_LOCAL_PREVIEW === 'true'
+          ? stripAnalyticsForPrivatePreview(html)
+          : html
+      },
+    },
     react(),
     VitePWA({
       registerType: 'autoUpdate',
