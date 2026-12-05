@@ -85,7 +85,10 @@ export function buildProfileCard(scores: DomainScores | null): Promise<Blob> {
   ctx.font = '23px sans-serif'
   ctx.fillText(scores ? 'Scores de mes réponses, sans comparaison avec la population.' : 'Carte sans résultats personnels.', 540, 1196)
   ctx.fillStyle = gold
-  ctx.fillText(PUBLIC_TEST_URL.replace('https://', ''), 540, 1255)
+  ctx.font = '32px Georgia'
+  ctx.fillText('Et vous, quel est votre profil ?', 540, 1249)
+  ctx.font = '22px sans-serif'
+  ctx.fillText(PUBLIC_TEST_URL.replace('https://', ''), 540, 1298)
 
   return new Promise((resolve, reject) => {
     canvas.toBlob(blob => blob ? resolve(blob) : reject(new Error('Impossible de créer le PNG.')), 'image/png')

@@ -191,3 +191,35 @@ test('Mesure désactivée par défaut ; charge utile minimale sans rétroactivit
     ['bigfive_share_click', { version: BFAS_VERSION, method: 'copy' }],
   ])
 })
+
+test('Métadonnées, GA historique et en-tête de recette suivent les deux réglages', async () => {
+  const { readFile } = await import('node:fs/promises')
+  const { loadConfigFromFile } = await import('vite')
+  const html = await readFile(new URL('../index.html', import.meta.url), 'utf8')
+  const keys = ['VITE_BIG_FIVE_VERSION', 'VITE_BFAS40_LOCAL_PREVIEW']
+  const prior = keys.map(key => process.env[key])
+  try {
+    for (const [version, preview] of [['', ''], ['', 'true'], ['bfas40', ''], ['bfas40', 'true']]) {
+      // Des valeurs vides isolent le test des éventuels fichiers d’environnement locaux.
+      process.env.VITE_BIG_FIVE_VERSION = version
+      process.env.VITE_BFAS40_LOCAL_PREVIEW = preview
+      const { config } = await loadConfigFromFile({ command: 'build', mode: 'production' })
+      const plugin = config.plugins.find(plugin => plugin.name === 'big-five-legacy-analytics')
+      const expectedRobots = preview ? 'noindex,follow' : 'index,follow'
+      assert.equal(config.preview.headers?.['X-Robots-Tag'], preview ? 'noindex, follow' : undefined)
+      const route = '/test-personnalite-big-five/'
+      const rendered = config.ssgOptions.onPageRendered(route, html)
+      assert.match(rendered, new RegExp('name="robots" content="' + expectedRobots + '"'))
+      assert.match(rendered, /rel="canonical" href="[^"]+\/test-personnalite-big-five\/"/)
+      assert.equal(rendered.includes('Test de personnalité Big Five gratuit (BFAS-40)'), Boolean(version))
+      for (const page of [rendered, config.ssgOptions.onPageRendered('/ressources/', html), plugin.transformIndexHtml(html)]) {
+        assert.equal(page.includes('www.googletagmanager.com/gtag'), !version && !preview)
+      }
+    }
+  } finally {
+    keys.forEach((key, index) => {
+      if (prior[index] === undefined) delete process.env[key]
+      else process.env[key] = prior[index]
+    })
+  }
+})

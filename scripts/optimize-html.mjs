@@ -61,7 +61,7 @@ for (const filePath of htmlFiles) {
 }
 
 console.log(`✅ Optimized ${totalOptimized}/${htmlFiles.length} HTML file(s).`);
-if (process.env.VITE_BFAS40_LOCAL_PREVIEW === 'true') {
+if (process.env.VITE_BIG_FIVE_VERSION === 'bfas40') {
   const llmsPath = path.join(distDir, 'llms.txt');
   const current = fs.readFileSync(llmsPath, 'utf8');
   const next = current.replace(

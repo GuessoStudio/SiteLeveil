@@ -45,12 +45,12 @@ const ARTICLE_SLUGS = [
   'guide-communication-interpersonnelle',
 ]
 
-function stripAnalyticsForPrivatePreview(html: string) {
+function stripLegacyAnalytics(html: string) {
   return html.replace(/<!-- Google tag \(gtag\.js\)[\s\S]*?<\/script>\s*(?=<!-- SEO Meta Tags de base -->)/, '')
 }
 
-function renderBigFiveHead(html: string, siteUrl?: string, version: 'v1' | 'bfas40' = 'v1') {
-  const { title, canonical, meta } = getBigFiveMetadata(siteUrl, version)
+function renderBigFiveHead(html: string, siteUrl?: string, version: 'v1' | 'bfas40', privatePreview: boolean) {
+  const { title, canonical, meta } = getBigFiveMetadata(siteUrl, version, privatePreview)
   const escape = (value: string) => value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;')
   // data-rh permet à Helmet de prendre en charge les balises déjà dans le head.
   const tags = [
@@ -66,6 +66,11 @@ function renderBigFiveHead(html: string, siteUrl?: string, version: 'v1' | 'bfas
 }
 
 export default defineConfig(({ isSsrBuild, mode }) => ({
+  preview: {
+    headers: loadEnv(mode, process.cwd(), 'VITE_').VITE_BFAS40_LOCAL_PREVIEW === 'true'
+      ? { 'X-Robots-Tag': 'noindex, follow' }
+      : undefined,
+  },
   ssgOptions: {
     mock: true,
     dirStyle: 'nested',
@@ -115,11 +120,12 @@ export default defineConfig(({ isSsrBuild, mode }) => ({
     // sans pénaliser les autres pages. Polices self-hostées (same-origin), donc
     // le preload matche toujours le fichier réellement chargé (cf. src/index.css).
     onPageRendered(route: string, html: string) {
-      const { VITE_SITE_URL, VITE_BFAS40_LOCAL_PREVIEW } = loadEnv(mode, process.cwd(), 'VITE_')
+      const { VITE_SITE_URL, VITE_BIG_FIVE_VERSION, VITE_BFAS40_LOCAL_PREVIEW } = loadEnv(mode, process.cwd(), 'VITE_')
       const privatePreview = VITE_BFAS40_LOCAL_PREVIEW === 'true'
-      if (privatePreview) html = stripAnalyticsForPrivatePreview(html)
+      const version = VITE_BIG_FIVE_VERSION === 'bfas40' ? 'bfas40' : 'v1'
+      if (privatePreview || version === 'bfas40') html = stripLegacyAnalytics(html)
       if (`/${route.replace(/^\/+|\/+$/g, '')}/` === BIG_FIVE_PATH) {
-        return renderBigFiveHead(html, VITE_SITE_URL || undefined, privatePreview ? 'bfas40' : 'v1')
+        return renderBigFiveHead(html, VITE_SITE_URL || undefined, version, privatePreview)
       }
 
       // react-helmet-async ne sérialise ni <title> ni meta description pendant le build
@@ -196,10 +202,12 @@ export default defineConfig(({ isSsrBuild, mode }) => ({
   },
   plugins: [
     {
-      name: 'bfas40-private-preview',
+      name: 'big-five-legacy-analytics',
       transformIndexHtml(html) {
-        return loadEnv(mode, process.cwd(), 'VITE_').VITE_BFAS40_LOCAL_PREVIEW === 'true'
-          ? stripAnalyticsForPrivatePreview(html)
+        const env = loadEnv(mode, process.cwd(), 'VITE_')
+        // Un script tiers exécuté sur une autre page de cette origine peut lire le brouillon.
+        return env.VITE_BFAS40_LOCAL_PREVIEW === 'true' || env.VITE_BIG_FIVE_VERSION === 'bfas40'
+          ? stripLegacyAnalytics(html)
           : html
       },
     },

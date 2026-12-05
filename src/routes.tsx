@@ -49,7 +49,7 @@ export const routes: RouteRecord[] = [
       { path: 'hydromind/delete-account', lazy: lazyPage(() => import('./pages/HydroMindDeleteAccount')) },
       {
         path: 'test-personnalite-big-five',
-        lazy: lazyPage(() => import.meta.env.VITE_BFAS40_LOCAL_PREVIEW === 'true'
+        lazy: lazyPage(() => import.meta.env.VITE_BIG_FIVE_VERSION === 'bfas40'
           ? import('./pages/Bfas40Test')
           : import('./pages/BigFiveTest')),
       },

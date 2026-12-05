@@ -412,7 +412,7 @@ export default function PenseeCritique() {
             ))}
           </div>
 
-          {import.meta.env.VITE_BFAS40_LOCAL_PREVIEW === 'true' && (
+          {import.meta.env.VITE_BIG_FIVE_VERSION === 'bfas40' && (
             <p>
               Pour explorer votre intérêt pour les idées et l’imagination, découvrez le <Link to="/test-personnalite-big-five/" className="text-violet-600 dark:text-violet-400 underline underline-offset-2">questionnaire Big Five de L’Éveil</Link>.
             </p>

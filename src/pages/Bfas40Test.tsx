@@ -29,7 +29,6 @@ const THEMES = {
   A: 'Coopération et attention aux autres',
   N: 'Réactions émotionnelles au quotidien',
 }
-const SOURCE = 'https://doi.org/10.1177/27000710251391609'
 type Screen =
   | { kind: 'intro' }
   | { kind: 'question'; index: number; answers: BfasAnswers }
@@ -42,7 +41,12 @@ function Method() {
       <p>Le BFAS de DeYoung, Quilty et Peterson (2007) distingue cinq dimensions et dix aspects. La forme courte de 40 items a été développée par Gallagher et ses collègues (2023). Haehner, Krämer, Bleidorn et Hopwood ont étudié la traduction française auprès d’adultes résidant en Suisse. L’échantillon initial comptait 774 francophones. La forme courte a été administrée aux troisième et quatrième vagues de l’étude.</p>
       <p>Les réponses vont de 1 à 5. Après inversion des items concernés, on calcule une moyenne par échelle et on la convertit de 0 à 100. L’ordre suit les items retenus dans l’annexe. Les libellés de réponse et l’ordre de passation de cette interface sont des choix de présentation.</p>
       <p>Les aspects de quatre items demandent davantage de prudence, particulièrement l’ouverture. L’étude repose sur des auto-évaluations et ne fournit pas de norme de comparaison pour ce test. Les trois bandes et les pistes d’introspection sont des conventions éditoriales de L’Éveil.</p>
-      <p><a href={SOURCE}>Haehner et al., Personality Science, vol. 6, publié en ligne en 2025</a> · <a href="https://osf.io/8sv9k/">Matériel scientifique du projet</a></p>
+      <p>Les formulations françaises sont celles de l’annexe de Haehner et al. La traduction a été fournie par DeYoung et ses collègues et vérifiée par rétrotraduction indépendante.</p>
+      <ul className="bfas-citations">
+        <li>DeYoung, C. G., Quilty, L. C. et Peterson, J. B. (2007). <a href="https://doi.org/10.1037/0022-3514.93.5.880"><cite lang="en">Between Facets and Domains: 10 Aspects of the Big Five</cite></a>. Journal of Personality and Social Psychology, 93(5), 880–896.</li>
+        <li>Gallagher, C. M., Stevenor, B. A., Samo, A. et McAbee, S. T. (2023). <a href="https://doi.org/10.1080/00223891.2022.2153690"><cite lang="en">A Short Measure of the Big Five Aspects: Development and Validation of the BFAS-40</cite></a>. Journal of Personality Assessment, 105(6), 719–732.</li>
+        <li>Haehner, P., Krämer, M. D., Bleidorn, W. et Hopwood, C. J. (2025). <a href="https://doi.org/10.1177/27000710251391609"><cite lang="en">Validating the Big Five Aspect Scales (BFAS) and the Short Form (BFAS-40) in German, French, and Italian</cite></a>. Personality Science, 6. <a href="https://osf.io/8sv9k/">Matériel scientifique du projet</a>.</li>
+      </ul>
     </details>
   )
 }
@@ -90,7 +94,9 @@ export default function Bfas40Test() {
     analytics.emit({ name: 'bigfive_complete' })
     try {
       if (localStorage.getItem(BFAS_DRAFT_KEY) === screen.draft) localStorage.removeItem(BFAS_DRAFT_KEY)
-    } catch { /* Le résultat reste disponible en mémoire. */ }
+    } catch {
+      setMessage('Le navigateur n’a pas permis de supprimer la sauvegarde. Vous pouvez effacer les données de ce site dans ses paramètres.')
+    }
   }, [analytics, screen])
 
   function persist(answers: BfasAnswers) {
@@ -107,6 +113,7 @@ export default function Bfas40Test() {
 
   function finish(answers: BfasAnswers, scores: BfasScores) {
     moved.current = true
+    setMessage('')
     setDraft(null)
     setScreen({ kind: 'results', scores, draft: persist(answers) })
   }
@@ -130,7 +137,12 @@ export default function Bfas40Test() {
 
   function eraseDraft() {
     if (!window.confirm('Effacer les réponses enregistrées sur cet appareil ?')) return
-    try { localStorage.removeItem(BFAS_DRAFT_KEY) } catch { /* Effacement de l’état en mémoire. */ }
+    try {
+      localStorage.removeItem(BFAS_DRAFT_KEY)
+    } catch {
+      setMessage('Le navigateur n’a pas permis de supprimer la sauvegarde. Vous pouvez effacer les données de ce site dans ses paramètres.')
+      return
+    }
     setDraft(null)
     setMessage('Sauvegarde effacée.')
   }
@@ -222,7 +234,7 @@ export default function Bfas40Test() {
                 <details><summary>Combien de temps faut-il prévoir ?</summary><p>Le questionnaire comporte 40 énoncés. Répondez à votre rythme et reprenez plus tard sur le même navigateur si son stockage local est disponible.</p></details>
                 <details><summary>Que signifie un score sur 100 ?</summary><p>Il situe vos réponses sur une échelle de 0 à 100. Il ne vous compare pas aux autres personnes. À 50, vos réponses se situent au milieu de l’échelle.</p></details>
                 <details><summary>Quelles sont les limites du test ?</summary><p>Vos réponses décrivent votre perception de vous-même. Les aspects courts sont exploratoires. Cet outil ne constitue pas un diagnostic.</p></details>
-                <details><summary>Où sont conservées mes réponses ?</summary><p>Le brouillon reste dans ce navigateur et peut être effacé à tout moment. Il est effacé après la restitution. Les réponses et les scores ne sont pas transmis aux outils statistiques.</p></details>
+                <details><summary>Où sont conservées mes réponses ?</summary><p>Le brouillon reste dans ce navigateur. Revenez à l’introduction pour l’effacer. Le questionnaire efface aussi le brouillon de la tentative terminée après la restitution. Les réponses et les scores ne sont pas transmis aux outils statistiques.</p></details>
               </div>
             </section>
             <Method />
@@ -268,6 +280,7 @@ export default function Bfas40Test() {
             <h1 ref={heading} tabIndex={-1}>Votre profil de personnalité.</h1>
             <p className="bfas-lead">Voici ce que vos réponses suggèrent. Explorez-les à votre rythme. Il n’existe pas de profil idéal.</p>
             {screen.draft === null && <p className="bfas-prompt">Profil fictif à titre d’illustration.</p>}
+            {message && screen.draft !== null && <p className="bfas-status" role="status">{message}</p>}
             <Bfas40Results scores={screen.scores} analytics={analytics} demo={screen.draft === null} onRestart={() => {
               moved.current = true
               setScreen({ kind: 'intro' })

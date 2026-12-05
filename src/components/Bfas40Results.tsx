@@ -50,12 +50,12 @@ export default function Bfas40Results({ scores, analytics, demo, onRestart }: {
   return (
     <>
       <div className="bfas-result-top">
+        <Bfas40Radar scores={scores.domains} animate />
         <section className="bfas-paper bfas-summary">
           <h2>Votre profil en quelques mots</h2>
           {summarizeBfas40(scores.domains).map(sentence => <p key={sentence}>{sentence}</p>)}
           <a className="bfas-secondary" href="#bfas-details">Explorer mes dimensions <span aria-hidden="true">↓</span></a>
         </section>
-        <Bfas40Radar scores={scores.domains} animate />
       </div>
       <p className="bfas-small bfas-score-note">Ce score situe vos réponses sur une échelle de 0 à 100. Il ne vous compare pas aux autres personnes. Un score de réactivité émotionnelle plus élevé correspond à davantage de réactions désagréables rapportées.</p>
       <section id="bfas-details" className="bfas-section">

@@ -21,7 +21,7 @@ const Resources = () => {
     {
       id: 0,
       title: "Test de Personnalité Big Five (OCEAN)",
-      description: import.meta.env.VITE_BFAS40_LOCAL_PREVIEW === 'true' ? BFAS40_DESCRIPTION : BIG_FIVE_DESCRIPTION,
+      description: import.meta.env.VITE_BIG_FIVE_VERSION === 'bfas40' ? BFAS40_DESCRIPTION : BIG_FIVE_DESCRIPTION,
       category: "Outils",
       type: "Test Interactif",
       image: "/images/resources/big-five-cover.webp",

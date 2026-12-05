@@ -18,45 +18,70 @@ function polygon(points: ReturnType<typeof point>[]) {
 }
 
 export default function Bfas40Radar({ scores, animate = false }: { scores: DomainScores; animate?: boolean }) {
-  const [revealing, setRevealing] = useState(animate)
-  const [skipFocused, setSkipFocused] = useState(false)
-  const heading = useRef<HTMLHeadingElement>(null)
+  const [state, setState] = useState<'waiting' | 'playing' | 'complete'>(animate ? 'waiting' : 'complete')
+  const [reducedMotion, setReducedMotion] = useState(false)
+  const plot = useRef<SVGSVGElement>(null)
+  const panel = useRef<HTMLElement>(null)
+  const revealing = state === 'playing'
   const points = DOMAINS.map((key, index) => point(index, scores[key]))
   const shape = polygon(points)
 
   useEffect(() => {
     if (!animate) return
     const media = window.matchMedia(MOTION)
-    if (media.matches) {
-      setRevealing(false)
-      return
+    function updateMotion() {
+      setReducedMotion(media.matches)
+      if (media.matches) setState('complete')
     }
-    const finish = (event: MediaQueryListEvent) => { if (event.matches) setRevealing(false) }
-    media.addEventListener('change', finish)
-    const timer = window.setTimeout(() => setRevealing(false), REVEAL_DURATION_MS)
-    return () => {
-      media.removeEventListener('change', finish)
-      window.clearTimeout(timer)
-    }
+    updateMotion()
+    media.addEventListener('change', updateMotion)
+    return () => media.removeEventListener('change', updateMotion)
   }, [animate])
 
-  function skip() {
-    setRevealing(false)
-    heading.current?.focus({ preventScroll: true })
+  useEffect(() => {
+    if (state !== 'waiting' || window.matchMedia(MOTION).matches) return
+    if (!plot.current || !('IntersectionObserver' in window)) {
+      setState('complete')
+      return
+    }
+
+    const visibilityThreshold = 0.65
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.intersectionRatio < visibilityThreshold) return
+      observer.disconnect()
+      setState(current => current === 'waiting' ? 'playing' : current)
+    }, { threshold: visibilityThreshold })
+    observer.observe(plot.current)
+    return () => observer.disconnect()
+  }, [state])
+
+  useEffect(() => {
+    if (!revealing) return
+    const timer = window.setTimeout(() => setState('complete'), REVEAL_DURATION_MS)
+    return () => window.clearTimeout(timer)
+  }, [revealing])
+
+  function toggleAnimation() {
+    if (state === 'complete') {
+      setState('waiting')
+      panel.current?.scrollIntoView({ block: 'nearest', behavior: 'instant' })
+    } else {
+      setState('complete')
+    }
   }
 
   return (
-    <section className={'bfas-paper bfas-radar' + (revealing ? ' bfas-revealing' : '')} data-revealing={revealing}>
+    <section ref={panel} className={'bfas-paper bfas-radar' + (revealing ? ' bfas-revealing' : '')}
+      data-radar-state={state} data-revealing={revealing}>
       <div className="bfas-radar-head">
-        <h2 ref={heading} tabIndex={-1}>Les cinq dimensions</h2>
-        {(revealing || skipFocused) && (
-          <button type="button" className="bfas-text-button bfas-skip" onClick={skip}
-            onFocus={() => setSkipFocused(true)} onBlur={() => setSkipFocused(false)}>
-            Passer l’animation
+        <h2>Les cinq dimensions</h2>
+        {animate && !reducedMotion && (
+          <button type="button" className="bfas-text-button bfas-radar-control" onClick={toggleAnimation}>
+            {state === 'complete' ? 'Revoir l’animation' : 'Passer l’animation'}
           </button>
         )}
       </div>
-      <svg className="bfas-plot" viewBox="0 0 300 255" aria-hidden="true" focusable="false">
+      <svg ref={plot} className="bfas-plot" viewBox="0 0 300 255" aria-hidden="true" focusable="false">
         {[25, 50, 75, 100].map(level => (
           <polygon key={level} className="bfas-gridline" points={polygon(DOMAINS.map((_, i) => point(i, level)))} />
         ))}
