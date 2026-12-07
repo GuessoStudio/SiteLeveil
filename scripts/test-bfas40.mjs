@@ -13,9 +13,10 @@ const { ITEMS, ASPECTS, ASPECTS_BY_DOMAIN, DOMAINS } = await vite.ssrLoadModule(
 const { EDITORIAL, DIRECTIONAL_SUMMARIES, MIDDLE_SUMMARY, SOME_MIDDLE_SUMMARY } =
   await vite.ssrLoadModule('/src/data/bfas40Editorial.ts')
 const {
-  BFAS_DRAFT_KEY, BFAS_VERSION, calculateBfas40, firstIncomplete, answeredCount, parseBfasDraft,
-  serializeBfasDraft, bandFor, scoreLabel, interpretation, summarizeBfas40, oppositeAspects, radarPoint,
+  BFAS_VERSION, calculateBfas40, firstIncomplete, answeredCount,
+  bandFor, scoreLabel, interpretation, summarizeBfas40, oppositeAspects, radarPoint,
 } = await vite.ssrLoadModule('/src/lib/bfas40.ts')
+const { LEGACY_BFAS_DRAFT_KEY, removeLegacyBfasDraft } = await vite.ssrLoadModule('/src/lib/bfas40LegacyStorage.ts')
 const { createBfasAnalytics } = await vite.ssrLoadModule('/src/lib/bfas40Analytics.ts')
 
 const reversedIds = 'BF03 BF05 BF07 BF08 BF09 BF10 BF11 BF12 BF15 BF18 BF19 BF21 BF22 BF24 BF26 BF29 BF31 BF34 BF36 BF38 BF39'.split(' ')
@@ -118,16 +119,28 @@ test('La dernière réponse est obligatoire et aucune valeur invalide n’est im
   assert.equal(calculateBfas40(Object.create(neutral)), null)
 })
 
-test('Une sauvegarde V2 restaure seulement les réponses valides, isolée de la V1', () => {
-  assert.notEqual(BFAS_DRAFT_KEY, 'bigfive-progress')
-  assert.deepEqual(parseBfasDraft(serializeBfasDraft(neutral)), neutral)
-  const restored = parseBfasDraft(JSON.stringify({
-    version: BFAS_VERSION, index: 39, answers: { BF01: 2, BF02: '3', BF03: 5, BF04: 2.5, BF05: 0, BF41: 5, '1': 3 },
-  }))
-  assert.deepEqual(restored, { BF01: 2, BF03: 5 })
-  assert.equal(firstIncomplete(restored), 1)
-  for (const raw of ['{', 'null', '[]', '{}', '{"step":"test","answers":{"1":3}}', '{"version":"v1","answers":{}}',
-    JSON.stringify({ version: BFAS_VERSION, answers: [] })]) assert.equal(parseBfasDraft(raw), null)
+test('La migration efface uniquement le brouillon BFAS historique sans lire son contenu', () => {
+  const values = new Map([
+    [LEGACY_BFAS_DRAFT_KEY, 'ancien brouillon'],
+    ['bigfive-progress', 'brouillon V1'],
+    ['theme', 'dark'],
+    ['leveil-bigfive:bfas40:autre', 'clé inconnue'],
+  ])
+  const previous = Object.getOwnPropertyDescriptor(globalThis, 'window')
+  try {
+    Object.defineProperty(globalThis, 'window', { configurable: true, value: {
+      localStorage: { removeItem: key => values.delete(key) },
+    } })
+    removeLegacyBfasDraft()
+    assert.deepEqual([...values.keys()], ['bigfive-progress', 'theme', 'leveil-bigfive:bfas40:autre'])
+    Object.defineProperty(globalThis.window, 'localStorage', {
+      get() { throw new Error('Stockage refusé') },
+    })
+    assert.doesNotThrow(removeLegacyBfasDraft)
+  } finally {
+    if (previous) Object.defineProperty(globalThis, 'window', previous)
+    else delete globalThis.window
+  }
 })
 
 test('Les 45 branches utilisent les scores non arrondis et les bornes inclusives', () => {
@@ -192,17 +205,19 @@ test('Mesure désactivée par défaut ; charge utile minimale sans rétroactivit
   ])
 })
 
-test('Métadonnées, GA historique et en-tête de recette suivent les deux réglages', async () => {
+test('Métadonnées, GA historique et en-tête de recette suivent les trois réglages', async () => {
   const { readFile } = await import('node:fs/promises')
   const { loadConfigFromFile } = await import('vite')
   const html = await readFile(new URL('../index.html', import.meta.url), 'utf8')
-  const keys = ['VITE_BIG_FIVE_VERSION', 'VITE_BFAS40_LOCAL_PREVIEW']
+  const keys = ['VITE_BIG_FIVE_VERSION', 'VITE_BFAS40_LOCAL_PREVIEW', 'VITE_LEGACY_GA_DISABLED']
   const prior = keys.map(key => process.env[key])
   try {
-    for (const [version, preview] of [['', ''], ['', 'true'], ['bfas40', ''], ['bfas40', 'true']]) {
+    for (const [version, preview, gaDisabled] of ['', 'bfas40'].flatMap(version =>
+      ['', 'true'].flatMap(preview => ['', 'true'].map(flag => [version, preview, flag])))) {
       // Des valeurs vides isolent le test des éventuels fichiers d’environnement locaux.
       process.env.VITE_BIG_FIVE_VERSION = version
       process.env.VITE_BFAS40_LOCAL_PREVIEW = preview
+      process.env.VITE_LEGACY_GA_DISABLED = gaDisabled
       const { config } = await loadConfigFromFile({ command: 'build', mode: 'production' })
       const plugin = config.plugins.find(plugin => plugin.name === 'big-five-legacy-analytics')
       const expectedRobots = preview ? 'noindex,follow' : 'index,follow'
@@ -213,7 +228,7 @@ test('Métadonnées, GA historique et en-tête de recette suivent les deux régl
       assert.match(rendered, /rel="canonical" href="[^"]+\/test-personnalite-big-five\/"/)
       assert.equal(rendered.includes('Test de personnalité Big Five gratuit (BFAS-40)'), Boolean(version))
       for (const page of [rendered, config.ssgOptions.onPageRendered('/ressources/', html), plugin.transformIndexHtml(html)]) {
-        assert.equal(page.includes('www.googletagmanager.com/gtag'), !version && !preview)
+        assert.equal(page.includes('www.googletagmanager.com/gtag'), !version && !preview && !gaDisabled)
       }
     }
   } finally {

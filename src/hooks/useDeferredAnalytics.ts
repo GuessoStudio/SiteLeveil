@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { legacyAnalyticsDisabled } from '../lib/legacyAnalyticsMode';
 
 /**
  * Hook pour charger Google Analytics de manière différée
@@ -6,6 +7,7 @@ import { useEffect } from 'react';
  */
 export const useDeferredAnalytics = (measurementId: string) => {
     useEffect(() => {
+        if (legacyAnalyticsDisabled) return;
         let loaded = false;
 
         const loadGoogleAnalytics = () => {

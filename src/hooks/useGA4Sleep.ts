@@ -6,6 +6,7 @@
  */
 
 import { useEffect } from 'react';
+import { legacyAnalyticsDisabled } from '../lib/legacyAnalyticsMode';
 
 declare global {
     interface Window {
@@ -19,6 +20,7 @@ const GA4_MEASUREMENT_ID = 'G-X04TK20VY6';
 export const useGA4Sleep = () => {
 
     useEffect(() => {
+        if (legacyAnalyticsDisabled) return;
         // Load GA4 if not already present
         if (!window.gtag) {
             const script = document.createElement('script');
@@ -38,6 +40,7 @@ export const useGA4Sleep = () => {
     }, []);
 
     const trackEvent = (eventName: string, params?: Record<string, any>) => {
+        if (legacyAnalyticsDisabled) return;
         if (window.gtag) {
             window.gtag('event', eventName, params);
             console.log(`[GA4] ${eventName}`, params);
@@ -51,6 +54,7 @@ export const useGA4Sleep = () => {
          * Track page view - Call on component mount
          */
         trackPageView: () => {
+            if (legacyAnalyticsDisabled) return;
             if (window.gtag) {
                 window.gtag('event', 'page_view', {
                     page_title: 'Calculateur de Sommeil',

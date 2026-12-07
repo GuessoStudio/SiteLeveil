@@ -2,7 +2,6 @@ import { ASPECTS, ASPECTS_BY_DOMAIN, DOMAINS, ITEMS, type Answer, type Aspect, t
 import { DIRECTIONAL_SUMMARIES, EDITORIAL, MIDDLE_SUMMARY, SOME_MIDDLE_SUMMARY, type Band } from '../data/bfas40Editorial'
 
 export const BFAS_VERSION = 'bfas40_v2'
-export const BFAS_DRAFT_KEY = 'leveil-bigfive:bfas40:v2'
 
 export type BfasAnswers = Partial<Record<ItemId, Answer>>
 export type DomainScores = Record<Domain, number>
@@ -37,30 +36,6 @@ export function calculateBfas40(answers: BfasAnswers): BfasScores | null {
     return [domain, ((totals[left] + totals[right]) / 8 - 1) * 25]
   })) as DomainScores
   return { domains, aspects }
-}
-
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === 'object' && value !== null && !Array.isArray(value)
-}
-
-export function parseBfasDraft(raw: string): BfasAnswers | null {
-  try {
-    const draft: unknown = JSON.parse(raw)
-    if (!isRecord(draft) || draft.version !== BFAS_VERSION || !isRecord(draft.answers)) return null
-    const saved = draft.answers
-    const valid: BfasAnswers = {}
-    for (const { id } of ITEMS) {
-      const value = saved[id]
-      if (isAnswer(value)) valid[id] = value
-    }
-    return valid
-  } catch {
-    return null
-  }
-}
-
-export function serializeBfasDraft(answers: BfasAnswers) {
-  return JSON.stringify({ version: BFAS_VERSION, answers })
 }
 
 export function bandFor(score: number): Band {

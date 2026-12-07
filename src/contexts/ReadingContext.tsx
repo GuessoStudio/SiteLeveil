@@ -26,6 +26,14 @@ export const useReading = () => {
   return context
 }
 
+function getReadingStorage() {
+  try {
+    return window.localStorage
+  } catch {
+    return null
+  }
+}
+
 export const ReadingProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [currentReading, setCurrentReading] = useState<ReadingProgress | null>(null)
 
@@ -38,7 +46,9 @@ export const ReadingProvider: React.FC<{ children: React.ReactNode }> = ({ child
       title
     }
     
-    localStorage.setItem(`reading_${articleId}`, JSON.stringify(progressData))
+    const storage = getReadingStorage()
+    if (!storage) return
+    try { storage.setItem(`reading_${articleId}`, JSON.stringify(progressData)) } catch { return }
     
     // Mettre à jour la lecture courante si c'est la plus récente
     const allProgress = getAllProgress()
@@ -49,12 +59,12 @@ export const ReadingProvider: React.FC<{ children: React.ReactNode }> = ({ child
   }
 
   const getProgress = (articleId: string): ReadingProgress | null => {
-    const saved = localStorage.getItem(`reading_${articleId}`)
+    const saved = getReadingStorage()?.getItem(`reading_${articleId}`)
     return saved ? JSON.parse(saved) : null
   }
 
   const clearProgress = (articleId: string) => {
-    localStorage.removeItem(`reading_${articleId}`)
+    try { getReadingStorage()?.removeItem(`reading_${articleId}`) } catch { /* Progression indisponible. */ }
     if (currentReading?.articleId === articleId) {
       setCurrentReading(null)
     }
@@ -62,10 +72,14 @@ export const ReadingProvider: React.FC<{ children: React.ReactNode }> = ({ child
 
   const getAllProgress = (): ReadingProgress[] => {
     const progress: ReadingProgress[] = []
-    for (let i = 0; i < localStorage.length; i++) {
-      const key = localStorage.key(i)
+    const storage = getReadingStorage()
+    if (!storage) return progress
+    let count = 0
+    try { count = storage.length } catch { return progress }
+    for (let i = 0; i < count; i++) {
+      const key = storage.key(i)
       if (key?.startsWith('reading_')) {
-        const data = localStorage.getItem(key)
+        const data = storage.getItem(key)
         if (data) {
           try {
             progress.push(JSON.parse(data))

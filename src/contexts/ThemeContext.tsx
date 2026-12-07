@@ -32,7 +32,8 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   // Au montage uniquement : détecte la préférence réelle et synchronise le state React.
   useEffect(() => {
     let detected: Theme = 'light'
-    const saved = localStorage.getItem('theme') as Theme | null
+    let saved: string | null = null
+    try { saved = window.localStorage.getItem('theme') } catch { /* Préférence système. */ }
     if (saved === 'light' || saved === 'dark') {
       detected = saved
     } else if (typeof window.matchMedia === 'function' && window.matchMedia('(prefers-color-scheme: dark)').matches) {
@@ -55,7 +56,7 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     root.classList.remove('light', 'dark')
     root.classList.add(theme)
     root.setAttribute('data-theme', theme)
-    localStorage.setItem('theme', theme)
+    try { window.localStorage.setItem('theme', theme) } catch { /* Le thème reste appliqué dans la page. */ }
   }, [theme])
 
   const toggleTheme = () => {

@@ -2,6 +2,8 @@ import { defineConfig, loadEnv } from 'vite'
 import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
 import { fileURLToPath, URL } from 'url'
+import { existsSync, readFileSync, writeFileSync } from 'node:fs'
+import { resolve } from 'node:path'
 import { BIG_FIVE_PATH, getBigFiveMetadata } from './src/data/bigFiveMetadata'
 
 // Slugs des articles — doit rester synchronisé avec src/data/blog-articles.ts
@@ -44,6 +46,11 @@ const ARTICLE_SLUGS = [
   'pensee-critique-developper',
   'guide-communication-interpersonnelle',
 ]
+
+function disablesLegacyAnalytics(env: Record<string, string>) {
+  return env.VITE_LEGACY_GA_DISABLED === 'true' || env.VITE_BFAS40_LOCAL_PREVIEW === 'true' ||
+    env.VITE_BIG_FIVE_VERSION === 'bfas40'
+}
 
 function stripLegacyAnalytics(html: string) {
   return html.replace(/<!-- Google tag \(gtag\.js\)[\s\S]*?<\/script>\s*(?=<!-- SEO Meta Tags de base -->)/, '')
@@ -120,10 +127,11 @@ export default defineConfig(({ isSsrBuild, mode }) => ({
     // sans pénaliser les autres pages. Polices self-hostées (same-origin), donc
     // le preload matche toujours le fichier réellement chargé (cf. src/index.css).
     onPageRendered(route: string, html: string) {
-      const { VITE_SITE_URL, VITE_BIG_FIVE_VERSION, VITE_BFAS40_LOCAL_PREVIEW } = loadEnv(mode, process.cwd(), 'VITE_')
+      const env = loadEnv(mode, process.cwd(), 'VITE_')
+      const { VITE_SITE_URL, VITE_BIG_FIVE_VERSION, VITE_BFAS40_LOCAL_PREVIEW } = env
       const privatePreview = VITE_BFAS40_LOCAL_PREVIEW === 'true'
       const version = VITE_BIG_FIVE_VERSION === 'bfas40' ? 'bfas40' : 'v1'
-      if (privatePreview || version === 'bfas40') html = stripLegacyAnalytics(html)
+      if (disablesLegacyAnalytics(env)) html = stripLegacyAnalytics(html)
       if (`/${route.replace(/^\/+|\/+$/g, '')}/` === BIG_FIVE_PATH) {
         return renderBigFiveHead(html, VITE_SITE_URL || undefined, version, privatePreview)
       }
@@ -206,9 +214,19 @@ export default defineConfig(({ isSsrBuild, mode }) => ({
       transformIndexHtml(html) {
         const env = loadEnv(mode, process.cwd(), 'VITE_')
         // Un script tiers exécuté sur une autre page de cette origine peut lire le brouillon.
-        return env.VITE_BFAS40_LOCAL_PREVIEW === 'true' || env.VITE_BIG_FIVE_VERSION === 'bfas40'
+        return disablesLegacyAnalytics(env)
           ? stripLegacyAnalytics(html)
           : html
+      },
+      writeBundle({ dir }) {
+        if (!dir || isSsrBuild || !disablesLegacyAnalytics(loadEnv(mode, process.cwd(), 'VITE_'))) return
+        // Ce document de public/ échappe à transformIndexHtml. Le modifier avant le précache.
+        const file = resolve(dir, 'stress-zero/index.html')
+        if (!existsSync(file)) return
+        const html = readFileSync(file, 'utf8')
+        const updated = html.replace(/<!-- Google Analytics \(Deferred\) -->\s*<script>[\s\S]*?<\/script>\s*/, '')
+        if (updated.includes('www.googletagmanager.com/gtag')) throw new Error('Tag Google encore présent dans Stress Zéro')
+        if (updated !== html) writeFileSync(file, updated)
       },
     },
     react(),
@@ -249,6 +267,8 @@ export default defineConfig(({ isSsrBuild, mode }) => ({
           /\.[^/]+$/,
         ],
 
+        // Le bloc d’enregistrement script-defer ne déclenche pas l’activation automatique.
+        skipWaiting: disablesLegacyAnalytics(loadEnv(mode, process.cwd(), 'VITE_')),
         cleanupOutdatedCaches: true,
         clientsClaim: true,
 

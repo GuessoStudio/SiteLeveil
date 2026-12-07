@@ -17,6 +17,11 @@ function = "og"
 
 # Headers
 [[headers]]
+  for = "/sw.js"
+  [headers.values]
+  Cache-Control = "no-cache, max-age=0, must-revalidate"
+
+[[headers]]
   for = "/robots.txt"
   [headers.values]
   Cache-Control = "public, max-age=0, s-maxage=600"

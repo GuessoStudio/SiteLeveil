@@ -19,9 +19,10 @@ const radarSelector = '.bfas-results .bfas-radar'
 async function open(t, media = ['light']) {
   const session = 'bfas40-' + randomUUID()
   async function command(...args) {
+    const timeout = args[0] === 'close' ? 60000 : 25000
     const { stdout } = await execute(binary, ['--session', session, '--json',
       '--allowed-domains', '127.0.0.1', '--args',
-      '--proxy-server=http://127.0.0.1:1,--disable-background-networking,--disable-quic', ...args], { timeout: 25000 })
+      '--proxy-server=http://127.0.0.1:1,--disable-background-networking,--disable-quic', ...args], { timeout })
     const response = JSON.parse(stdout)
     assert.equal(response.success, true, response.error)
     return response.data
@@ -114,20 +115,30 @@ test('Mouvement réduit sur mobile, valeurs immédiates et contrôle absent', as
   })()`), [0, 5, '1'])
 })
 
-test('Le navigateur confirme la suppression ciblée du brouillon V2 et signale son échec', async t => {
+test('Ancien brouillon ciblé et progression perdue au rechargement', async t => {
   const { command, evaluate, wait } = await open(t)
-  await evaluate(`localStorage.setItem('${draftKey}', JSON.stringify({version:'bfas40_v2',answers:{BF01:3}}));
-    localStorage.setItem('bigfive-progress','exemple V1');`)
+  const migrated = await evaluate(`new Promise(resolve => {
+    const other = document.createElement('iframe');
+    other.hidden = true;
+    document.body.append(other);
+    localStorage.setItem('bigfive-progress', 'exemple V1');
+    localStorage.setItem('leveil-bigfive:bfas40:autre', 'autre clé');
+    other.contentWindow.localStorage.setItem('${draftKey}', 'ancien brouillon fictif');
+    setTimeout(() => {
+      other.remove();
+      resolve([localStorage.getItem('${draftKey}'),localStorage.getItem('bigfive-progress'),
+        localStorage.getItem('leveil-bigfive:bfas40:autre')]);
+    }, 350);
+  })`)
+  assert.deepEqual(migrated, [null, 'exemple V1', 'autre clé'])
+  assert.match(await evaluate("document.querySelector('#bfas-session-note').textContent"), /actualisez ou fermez/)
+  await command('click', '.bfas-hero .bfas-primary')
+  await wait("!!document.querySelector('.bfas-quiz')")
+  await command('click', '.bfas-option:has(input[value="3"])')
+  await wait("document.querySelector('progress')?.value === 1")
+  assert.equal(await evaluate(`localStorage.getItem('${draftKey}')`), null)
   await command('reload')
-  await wait("!!document.querySelector('.bfas-hero .bfas-text-button')")
-  await evaluate(`window.confirm = () => true;
-    const remove = Storage.prototype.removeItem;
-    Storage.prototype.removeItem = () => { throw Error('suppression indisponible') };
-    document.querySelector('.bfas-hero .bfas-text-button').click();
-    Storage.prototype.removeItem = remove;`)
-  await wait("document.querySelector('.bfas-hero [role=status]')?.textContent.includes('n’a pas permis')")
-  assert.ok(await evaluate(`localStorage.getItem('${draftKey}')`))
-  await command('click', '.bfas-hero .bfas-text-button')
-  await wait("document.querySelector('.bfas-hero [role=status]')?.textContent === 'Sauvegarde effacée.'")
-  assert.deepEqual(await evaluate(`[localStorage.getItem('${draftKey}'),localStorage.getItem('bigfive-progress')]`), [null,'exemple V1'])
+  await wait("document.querySelector('.bfas-hero .bfas-primary')?.disabled === false")
+  await command('click', '.bfas-hero .bfas-primary')
+  await wait("document.querySelector('progress')?.value === 0")
 })
