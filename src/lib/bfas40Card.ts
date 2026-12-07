@@ -5,7 +5,6 @@ import { radarPoint, type DomainScores } from './bfas40'
 const WIDTH = 1080
 const HEIGHT = 1350
 export const PUBLIC_TEST_URL = 'https://leveilmental.fr/test-personnalite-big-five/'
-export const SHARE_TEXT = 'J’ai exploré les cinq dimensions de ma personnalité avec L’Éveil. Découvrez votre profil gratuitement.'
 
 export function buildProfileCard(scores: DomainScores | null): Promise<Blob> {
   const canvas = document.createElement('canvas')

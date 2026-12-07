@@ -140,7 +140,7 @@ export default function Bfas40Test() {
                 <p className="bfas-eyebrow">Test de personnalité Big Five (BFAS-40)</p>
                 <h1 ref={heading} tabIndex={-1}>Découvrez votre <span>profil de personnalité.</span></h1>
                 <p className="bfas-lead">Explorez cinq dimensions et dix aspects de votre manière de penser, de ressentir et d’interagir.</p>
-                <div className="bfas-actions">
+                <div className="bfas-actions bfas-hero-actions">
                   {startButton}
                   <button className="bfas-secondary" type="button" disabled={!interactive} onClick={() => {
                     moved.current = true
@@ -193,7 +193,7 @@ export default function Bfas40Test() {
               </div>
               <progress max={ITEMS.length} value={count} aria-label="Questions auxquelles vous avez répondu" />
               <h1 id="bfas-question" ref={heading} tabIndex={-1} aria-describedby="bfas-position">{item.text}</h1>
-              <p>Choisissez la réponse qui vous correspond le mieux.</p>
+              <p>Choisissez une réponse.</p>
               <fieldset key={item.id} aria-labelledby="bfas-question" className="bfas-options">
                 {OPTIONS.map(({ value, label }) => (
                   <label key={value} className="bfas-option">
