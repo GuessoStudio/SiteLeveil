@@ -1,0 +1,34 @@
+.privacy-panel {
+  position: fixed;
+  z-index: 60;
+  inset: auto 1.25rem 1.25rem auto;
+  width: min(31.5rem, calc(100vw - 2.5rem));
+  max-height: 85dvh;
+  overflow: auto;
+  border-radius: 1.25rem;
+  padding: 1.35rem;
+  background: #fff;
+  color: #242044;
+  border: 1px solid #e4dff4;
+  box-shadow: 0 16px 54px #22164534;
+}
+.dark .privacy-panel { background: #232034; color: #f3efff; border-color: #494163; }
+.privacy-heading { display: flex; gap: .75rem; align-items: flex-start; }
+.privacy-icon { display: grid; place-items: center; flex: 0 0 2.35rem; height: 2.35rem; color: #5034b2; background: #ede6ff; border-radius: .7rem; }
+.privacy-panel h2 { font-size: 1.1rem; line-height: 1.25; font-weight: 750; margin: 0 0 .25rem; }
+.privacy-panel p, .privacy-panel small { font-size: .83rem; line-height: 1.4; }
+.privacy-choices { padding: .8rem 0; display: grid; gap: .4rem; }
+.privacy-choices label { display: flex; gap: .65rem; cursor: pointer; min-height: 2.75rem; align-items: center; padding: .35rem .5rem; border-radius: .55rem; background: #f3effb; }
+.dark .privacy-choices label { background: #342d49; }
+.privacy-choices input { accent-color: #6042b8; width: 1.05rem; height: 1.05rem; flex-shrink: 0; }
+.privacy-choices strong, .privacy-choices small { display: block; }
+.privacy-choices strong { font-size: .87rem; color: inherit; }
+.privacy-actions { display: grid; grid-template-columns: repeat(2, 1fr); gap: .45rem; }
+.privacy-actions button { padding: .58rem .2rem; min-height: 2.65rem; border: 1px solid #8874cb; border-radius: .55rem; font-size: .84rem; font-weight: 650; }
+.privacy-actions .privacy-save { grid-column: 1 / -1; color: white; background: #5034a4; }
+.privacy-actions button:hover { box-shadow: inset 0 0 0 2px #a18cdc; }
+.privacy-notice { display: inline-block; margin-top: .65rem; font-size: .78rem; text-decoration: underline; text-underline-offset: .15em; }
+.privacy-panel :focus-visible { outline: 2px solid #9269ee; outline-offset: 3px; }
+@media (max-width: 550px) {
+  .privacy-panel { inset: auto .65rem .65rem; width: auto; padding: .9rem; }
+}

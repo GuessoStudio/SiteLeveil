@@ -1,9 +1,11 @@
-import React, { useState } from 'react'
+import { analyticsLocal, analyticsProduction } from '../lib/siteAnalytics/client'
+import { Link, useLocation } from 'react-router-dom'
 import SEO from '../components/SEO'
 import { Shield, Eye, Cookie, FileText } from 'lucide-react'
 
 const Legal = () => {
-  const [activeSection, setActiveSection] = useState('mentions')
+  const { hash } = useLocation()
+  const activeSection = hash === '#privacy' || hash === '#cookies' ? hash.slice(1) : 'mentions'
 
   const sections = [
     { id: 'mentions', title: 'Mentions légales', icon: FileText },
@@ -38,9 +40,10 @@ const Legal = () => {
           {/* Navigation */}
           <div className="grid md:grid-cols-3 gap-4 mb-12">
             {sections.map((section) => (
-              <button
+              <Link
                 key={section.id}
-                onClick={() => setActiveSection(section.id)}
+                to={'#' + section.id}
+                aria-current={activeSection === section.id ? 'location' : undefined}
                 className={`p-4 rounded-lg text-left transition-all duration-300 ${
                   activeSection === section.id
                     ? 'bg-indigo-600 text-white shadow-lg'
@@ -49,7 +52,7 @@ const Legal = () => {
               >
                 <section.icon className="w-6 h-6 mb-2" />
                 <h3 className="font-semibold text-sm">{section.title}</h3>
-              </button>
+              </Link>
             ))}
           </div>
 
@@ -161,7 +164,7 @@ const Legal = () => {
                           Collectées uniquement quand vous téléchargez une ressource gratuite (guide PDF) ou vous inscrivez à la newsletter.
                         </p>
                         <p className="text-sm text-neutral-500 dark:text-neutral-400 mt-2">
-                          <strong>Stockage :</strong> localStorage de votre navigateur (vos données restent chez vous).
+                          Votre prénom et votre adresse e-mail sont transmis à Brevo pour gérer l’inscription lorsque le formulaire est envoyé. Certains formulaires mémorisent également des informations dans votre navigateur.
                         </p>
                       </div>
 
@@ -179,17 +182,31 @@ const Legal = () => {
 
                       <div className="border-l-4 border-amber-600 pl-4">
                         <h4 className="font-semibold text-neutral-900 dark:text-white mb-2">
-                          3. Statistiques anonymes (Netlify)
+                          3. Hébergement et statistiques
                         </h4>
                         <p>
-                          L'hébergeur collecte des stats de visite anonymes (pages vues, pays, navigateur).
+                          Netlify héberge le site et traite les informations techniques nécessaires à la livraison et à la sécurité des pages. Netlify Web Analytics et Google Analytics sont désactivés.
                         </p>
                         <p className="text-sm text-neutral-500 dark:text-neutral-400 mt-2">
-                          <strong>Utilisation :</strong> Améliorer les performances du site. Aucune donnée personnelle identifiable.
+                          Le BFAS-40 calcule vos réponses, vos résultats et votre carte dans l’onglet. Vous choisissez si vous souhaitez télécharger ou partager cette carte.
                         </p>
                       </div>
                     </div>
                   </div>
+
+                  {(analyticsLocal || analyticsProduction) && (
+                    <section className="rounded-xl border border-indigo-200 p-4 dark:border-indigo-800" aria-labelledby="local-analytics-notice">
+                      <h3 id="local-analytics-notice" className="font-semibold">{analyticsLocal ? 'Statistiques facultatives en simulation locale' : 'Statistiques facultatives de L’Éveil'}</h3>
+                      <p>Vous pouvez accepter séparément la mesure des pages et actions du questionnaire et l’attribution des campagnes. Celle-ci associe des actions à des codes prédéfinis de source, de campagne et de contenu pendant 30 minutes dans le même document. Le questionnaire fonctionne quel que soit votre choix.</p>
+                      <p>Le navigateur mémorise vos choix, leur date et la version de l’interface pendant 180 jours au plus. Vous pouvez retirer chaque accord depuis les préférences du pied de page. Le retrait arrête les futures mesures. Les compteurs ne contiennent aucun lien permettant de retirer des actions déjà comptabilisées.</p>
+                      {analyticsLocal ? <p>Les compteurs de simulation restent en mémoire du serveur local.</p> : <>
+                        <p>Après accord, un cookie signé, valable au plus dix minutes, confirme au serveur les finalités autorisées. Le collecteur reçoit des codes de page et d’action (par exemple début ou fin du test). Pour la mesure des campagnes, il reçoit aussi des codes prédéfinis d’attribution. Les réponses, scores, adresses de pages et référents complets ne lui sont jamais transmis. Aucun identifiant de visiteur n’est créé.</p>
+                        <p>Le consentement est la base de ces deux mesures facultatives. Netlify reçoit les requêtes. Les compteurs sont stockés à Francfort chez Supabase, selon une durée de 210 jours avec purge quotidienne. Le tableau de bord privé et ses exports présentent des volumes arrondis, regroupés par période, avec masquage des faibles volumes.</p>
+                        <p>Pour protéger le service et limiter les abus, Netlify traite l’adresse IP. Notre traitement de sécurité repose sur notre intérêt légitime à protéger le site. Notre serveur en dérive une empreinte temporaire à clé, conservée séparément jusqu’à la purge qui suit l’expiration de la fenêtre de dix minutes. Les hébergeurs traitent aussi des journaux techniques et d’authentification. Certains traitements d’exploitation ou de support peuvent donner lieu à des transferts hors de l’Espace économique européen encadrés par les clauses contractuelles types. Vous pouvez demander une copie des garanties via les coordonnées de contact figurant sur cette page.</p>
+                      </>}
+                      <button type="button" className="mt-2 underline underline-offset-4" onClick={() => window.dispatchEvent(new Event('leveil:open-privacy'))}>Ouvrir les préférences de confidentialité</button>
+                    </section>
+                  )}
 
                   {/* Utilisation */}
                   <div>
@@ -199,7 +216,7 @@ const Legal = () => {
                     <ul className="space-y-2">
                       <li className="flex items-start gap-2">
                         <span className="text-green-600 dark:text-green-400 mt-1">✓</span>
-                        <span><strong>Emails :</strong> Uniquement pour vous envoyer le guide PDF demandé. Pas de spam, pas de vente à des tiers.</span>
+                        <span><strong>Emails :</strong> Envoyer le guide demandé et gérer votre inscription à la newsletter lorsqu’elle est demandée.</span>
                       </li>
                       <li className="flex items-start gap-2">
                         <span className="text-green-600 dark:text-green-400 mt-1">✓</span>
@@ -207,7 +224,7 @@ const Legal = () => {
                       </li>
                       <li className="flex items-start gap-2">
                         <span className="text-green-600 dark:text-green-400 mt-1">✓</span>
-                        <span><strong>Stats :</strong> Comprendre quels articles intéressent le plus.</span>
+                        <span><strong>Hébergement :</strong> Assurer la disponibilité et la sécurité du site.</span>
                       </li>
                     </ul>
                   </div>
@@ -236,8 +253,8 @@ const Legal = () => {
                     </div>
                     <p className="mt-4">
                       <strong>Pour exercer ces droits :</strong> Envoyez un email à{' '}
-                      <a href="mailto:contact@leveil.fr" className="text-indigo-600 dark:text-indigo-400 hover:underline">
-                        contact@leveil.fr
+                      <a href="mailto:contact@leveilmental.fr" className="text-indigo-600 dark:text-indigo-400 hover:underline">
+                        contact@leveilmental.fr
                       </a>{' '}
                       avec l'objet "RGPD". Je réponds sous 48h.
                     </p>
@@ -268,10 +285,10 @@ const Legal = () => {
                   {/* Explication simple */}
                   <div className="bg-blue-50 dark:bg-blue-900/20 rounded-xl p-6">
                     <h3 className="font-semibold text-blue-900 dark:text-blue-300 mb-2">
-                      🍪 Pas de cookies tiers, juste du localStorage
+                      Stockage dans le navigateur
                     </h3>
                     <p className="text-blue-800 dark:text-blue-200">
-                      Ce site n'utilise PAS de cookies de tracking. Toutes vos préférences sont stockées localement dans votre navigateur via le localStorage (une technologie similaire mais plus respectueuse).
+                      Le site utilise le stockage local pour certaines fonctions et préférences, dont le thème. Le pilote de statistiques est disponible uniquement dans la simulation locale.
                     </p>
                   </div>
 
@@ -287,7 +304,7 @@ const Legal = () => {
                           📧 Emails capturés
                         </h4>
                         <p className="text-sm">
-                          Quand vous téléchargez une ressource, votre email est stocké localement pour éviter de vous redemander. Visible uniquement dans votre navigateur.
+                          Certains formulaires mémorisent votre adresse dans le navigateur pour éviter de la redemander. Quand vous envoyez une inscription, Brevo la reçoit pour la traiter.
                         </p>
                       </div>
 
@@ -329,10 +346,10 @@ const Legal = () => {
                   {/* Netlify Analytics */}
                   <div>
                     <h3 className="text-lg font-semibold text-neutral-900 dark:text-white mb-3">
-                      Statistiques de visite (Netlify)
+                      Statistiques et préférences
                     </h3>
                     <p>
-                      L'hébergeur Netlify collecte des statistiques anonymes de visite (nombre de visiteurs, pages vues, pays). Ces données sont agrégées et ne permettent pas de vous identifier personnellement.
+                      Netlify Web Analytics est désactivé. Les préférences de confidentialité contrôlent séparément la mesure de l’audience et des campagnes lorsqu’elles sont proposées.
                     </p>
                   </div>
                 </div>

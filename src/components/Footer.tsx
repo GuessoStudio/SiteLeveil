@@ -1,3 +1,4 @@
+import { analyticsEnabled } from '../lib/siteAnalytics/client'
 import { Link } from 'react-router-dom'
 import { Mail, Instagram, Facebook, Heart, ArrowUp } from 'lucide-react'
 import { SocialTooltip } from '@/components/ui/SocialTooltip'
@@ -153,6 +154,10 @@ const Footer = () => {
                   </Link>
                 </li>
               ))}
+              {analyticsEnabled && (
+                <li><button type="button" className="text-sm text-sand-700 dark:text-gray-400 underline underline-offset-4 py-1.5"
+                  onClick={() => window.dispatchEvent(new Event('leveil:open-privacy'))}>Préférences de confidentialité</button></li>
+              )}
             </ul>
           </div>
         </div>

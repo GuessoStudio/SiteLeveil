@@ -1,7 +1,7 @@
 import { BFAS_VERSION } from './bfas40'
 
 type Milestone = 10 | 20 | 30
-type Method = 'native' | 'copy'
+type Method = 'native' | 'copy' | 'shortcut' | 'file'
 type Event =
   | { name: 'bigfive_view' | 'bigfive_start' | 'bigfive_resume' | 'bigfive_complete' | 'bigfive_link_copied' | 'bigfive_card_download' | 'bigfive_resource_click' }
   | { name: 'bigfive_progress'; milestone: Milestone }

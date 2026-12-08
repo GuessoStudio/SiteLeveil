@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Copy, Download, Facebook, ImagePlus, Mail, MessageCircle, Share2 } from 'lucide-react'
 import type { BfasAnalytics } from '../lib/bfas40Analytics'
+import { currentConsent } from '../lib/siteAnalytics/client'
 import { buildProfileCard, PUBLIC_TEST_URL } from '../lib/bfas40Card'
 import type { DomainScores } from '../lib/bfas40'
 
@@ -60,6 +61,7 @@ export default function Bfas40Sharing({ scores, analytics }: { scores: DomainSco
   }
 
   async function copyLink() {
+    const consentAtClick = currentConsent()
     analytics.emit({ name: 'bigfive_share_click', method: 'copy' })
     if (!window.isSecureContext || typeof navigator.clipboard?.writeText !== 'function') {
       showCopyField()
@@ -67,7 +69,7 @@ export default function Bfas40Sharing({ scores, analytics }: { scores: DomainSco
     }
     try {
       await navigator.clipboard.writeText(PUBLIC_TEST_URL)
-      analytics.emit({ name: 'bigfive_link_copied' })
+      if (currentConsent() === consentAtClick) analytics.emit({ name: 'bigfive_link_copied' })
       setLinkStatus('Lien copié.')
     } catch { showCopyField() }
   }
@@ -90,6 +92,7 @@ export default function Bfas40Sharing({ scores, analytics }: { scores: DomainSco
 
   async function shareCard() {
     if (!currentCard || !canShareCard) return
+    analytics.emit({ name: 'bigfive_share_click', method: 'file' })
     setCardStatus('')
     try {
       await navigator.share({ files: [currentCard.file] })
@@ -112,6 +115,7 @@ export default function Bfas40Sharing({ scores, analytics }: { scores: DomainSco
           </button>}
           {shortcuts.map(({ label, Icon, href, newTab }) => (
             <a key={label} className="bfas-secondary" href={href}
+              onClick={() => analytics.emit({ name: 'bigfive_share_click', method: 'shortcut' })}
               target={newTab ? '_blank' : undefined} rel={newTab ? 'noopener noreferrer' : undefined}>
               <Icon aria-hidden="true" size={17} /> {label}
             </a>

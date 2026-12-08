@@ -8,6 +8,7 @@
     "images": "node scripts/generate-image-variants.mjs",
     "prebuild": "npm run validate:links && npm run validate:llms && npm run validate:assets && npm run validate:inbound && npm run sitemap && npm run images",
     "dev": "vite",
+    "analytics:local": "node scripts/analytics-local.mjs",
     "build": "tsc && vite-react-ssg build && node scripts/optimize-html.mjs",
     "preview": "vite preview",
     "new-post": "node scripts/new-post.js",

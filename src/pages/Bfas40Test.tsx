@@ -9,6 +9,7 @@ import {
   type BfasAnswers, type BfasScores, type DomainScores,
 } from '../lib/bfas40'
 import { createBfasAnalytics } from '../lib/bfas40Analytics'
+import { analyticsEnabled, currentConsent, sendAction } from '../lib/siteAnalytics/client'
 import './bfas40.css'
 
 const EXAMPLE_SCORES: DomainScores = { O: 75, C: 56.25, E: 31.25, A: 81.25, N: 37.5 }
@@ -53,11 +54,27 @@ function Method() {
 }
 
 export default function Bfas40Test() {
-  const [analytics] = useState(createBfasAnalytics)
+  const [analytics] = useState(() => createBfasAnalytics({
+    enabled: analyticsEnabled,
+    hasConsent: () => {
+      const choices = currentConsent()
+      return !!(choices?.audience || choices?.marketing)
+    },
+    send(name, fields) {
+      switch (name) {
+        case 'bigfive_start': sendAction('bfas40', 'start'); break
+        case 'bigfive_complete': sendAction('bfas40', 'finish'); break
+        case 'bigfive_card_download': sendAction('bfas40', 'png'); break
+        case 'bigfive_link_copied': sendAction('bfas40', 'copy'); break
+        case 'bigfive_share_click': if (fields.method !== 'copy') sendAction('bfas40', 'share'); break
+      }
+    },
+  }))
   const [screen, setScreen] = useState<Screen>({ kind: 'intro' })
   const [interactive, setInteractive] = useState(false)
   const heading = useRef<HTMLHeadingElement>(null)
   const moved = useRef(false)
+  const attemptStarted = useRef(false)
   const locked = useRef(true)
   const questionIndex = screen.kind === 'question' ? screen.index : -1
 
@@ -82,6 +99,8 @@ export default function Bfas40Test() {
   }
 
   function start() {
+    if (attemptStarted.current) return
+    attemptStarted.current = true
     analytics.newAttempt()
     analytics.emit({ name: 'bigfive_start' })
     showQuestion(0, {})
@@ -219,6 +238,7 @@ export default function Bfas40Test() {
             {screen.demo && <p className="bfas-prompt">Profil fictif à titre d’illustration.</p>}
             <p className="bfas-small bfas-score-note">Les aspects reposent sur quatre réponses chacun. Lisez-les comme des pistes, surtout l’aspect ouverture. Les seuils de lecture sont des repères éditoriaux. Ce profil ne constitue ni un diagnostic ni une comparaison avec la population. <a href="#bfas-method">Sources et limites</a></p>
             <Bfas40Results scores={screen.scores} analytics={analytics} demo={screen.demo} onRestart={() => {
+              attemptStarted.current = false
               moved.current = true
               setScreen({ kind: 'intro' })
             }} />

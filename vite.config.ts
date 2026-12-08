@@ -5,6 +5,7 @@ import { fileURLToPath, URL } from 'url'
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { BIG_FIVE_PATH, getBigFiveMetadata } from './src/data/bigFiveMetadata'
+import { localAnalyticsPlugin } from './server/analytics-local'
 
 // Slugs des articles — doit rester synchronisé avec src/data/blog-articles.ts
 const ARTICLE_SLUGS = [
@@ -73,6 +74,7 @@ function renderBigFiveHead(html: string, siteUrl?: string, version: 'v1' | 'bfas
 }
 
 export default defineConfig(({ isSsrBuild, mode }) => ({
+  ...(mode === 'analytics' ? { cacheDir: 'node_modules/.vite-leveil-analytics' } : {}),
   preview: {
     headers: loadEnv(mode, process.cwd(), 'VITE_').VITE_BFAS40_LOCAL_PREVIEW === 'true'
       ? { 'X-Robots-Tag': 'noindex, follow' }
@@ -114,7 +116,8 @@ export default defineConfig(({ isSsrBuild, mode }) => ({
         )
         .filter(
           p =>
-            !EXCLUDE.includes(p) &&
+            p.replace(/^\//, '') !== 'admin/analytics' &&
+          !EXCLUDE.includes(p) &&
             !EXCLUDE_PREFIX.some(x => p.startsWith(x)) &&
             !p.includes(':') &&
             !p.includes('*')
@@ -209,6 +212,7 @@ export default defineConfig(({ isSsrBuild, mode }) => ({
     chunkSizeWarningLimit: 600
   },
   plugins: [
+    ...(mode === 'analytics' ? [localAnalyticsPlugin()] : []),
     {
       name: 'big-five-legacy-analytics',
       transformIndexHtml(html) {
