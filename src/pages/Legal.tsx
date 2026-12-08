@@ -273,6 +273,9 @@ const Legal = () => {
                       </a>{' '}
                       avec l'objet "RGPD". Je réponds sous 48h.
                     </p>
+                    <p className="mt-2">
+                      Vous pouvez demander la limitation du traitement et, lorsque les conditions sont réunies, la portabilité de vos données. Si un traitement repose sur votre accord, vous pouvez le retirer à tout moment. Vous pouvez aussi <a href="https://www.cnil.fr/fr/adresser-une-plainte" className="text-indigo-600 underline dark:text-indigo-400">adresser une réclamation à la CNIL</a>.
+                    </p>
                   </div>
 
                   {/* Disclaimer médical */}
