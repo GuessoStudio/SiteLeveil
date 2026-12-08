@@ -116,6 +116,7 @@ export default function AnalyticsDashboard() {
         <h1>L’Éveil Analytics</h1>
         {auth === 'guest' ? <>
           <p className="analytics-muted">{analyticsLocal ? 'Accès privé au tableau de bord de simulation.' : 'Accès réservé à l’administration.'}</p>
+          {!analyticsLocal && <p className="analytics-muted"><a href="/legal/#privacy" className="underline">Confidentialité et journaux de connexion</a></p>}
           <form onSubmit={login} key={mfa ? 'mfa' : 'login'}>
             {mfa ? <>
               <label htmlFor="analytics-code">Code de l’application d’authentification</label>

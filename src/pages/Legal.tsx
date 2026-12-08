@@ -185,7 +185,16 @@ const Legal = () => {
                           3. Hébergement et statistiques
                         </h4>
                         <p>
-                          Netlify héberge le site et traite les informations techniques nécessaires à la livraison et à la sécurité des pages. Netlify Web Analytics et Google Analytics sont désactivés.
+                          Netlify héberge le site. Pour notre compte, il traite l’adresse IP et des métadonnées de requête, comme le chemin demandé, l’horodatage et les informations du navigateur, pour livrer les pages, diagnostiquer les erreurs et protéger le site. Ces traitements techniques reposent sur notre intérêt légitime et ont lieu quel que soit votre choix concernant les statistiques. Netlify Web Analytics et Google Analytics sont désactivés.
+                        </p>
+                        <p>
+                          Selon son accord de traitement, Netlify conserve les journaux CDN et d’accès 30 jours en ligne et jusqu’à 13 mois en archive, et les journaux généraux de plateforme 90 jours en ligne et un an hors ligne. La catégorie des journaux de sécurité et d’abus est conservée 365 jours en ligne et jusqu’à six ans en archive.
+                        </p>
+                        <p>
+                          Netlify agit aussi comme responsable de traitement indépendant pour ses propres données de service, notamment lorsqu’il les utilise pour sécuriser sa plateforme, prévenir la fraude et lutter contre les abus. Sa <a href="https://www.netlify.com/privacy/" className="text-indigo-600 underline dark:text-indigo-400">politique de confidentialité</a> décrit ses finalités, ses critères de conservation et l’exercice de vos droits. Les journaux CDN, d’accès et de fonctions qui enregistrent les requêtes des visiteurs relèvent de l’accord de sous-traitance. Les données personnelles de notre contenu qui se retrouvent dans les données de service restent couvertes par cet accord.
+                        </p>
+                        <p>
+                          Les fonctions Netlify s’exécutent en Ohio, aux États-Unis. Les transferts couverts vers Netlify, Inc. reposent sur le <a href="https://www.dataprivacyframework.gov/participant/6208" className="text-indigo-600 underline dark:text-indigo-400">cadre UE–États-Unis de protection des données</a>. Les clauses contractuelles types s’appliquent aux transferts hors de l’Espace économique européen qu’elles encadrent, notamment pour certains traitements d’exploitation ou de support chez Supabase. Vous pouvez obtenir une copie des garanties auprès de nous, aux coordonnées ci-dessous.
                         </p>
                         <p className="text-sm text-neutral-500 dark:text-neutral-400 mt-2">
                           Le BFAS-40 calcule vos réponses, vos résultats et votre carte dans l’onglet. Vous choisissez si vous souhaitez télécharger ou partager cette carte.
@@ -194,13 +203,19 @@ const Legal = () => {
                     </div>
                   </div>
 
+                      <section id="confidentialite-administration" className="rounded-xl border border-slate-200 p-4 dark:border-slate-700" aria-labelledby="titre-confidentialite-administration">
+                        <h3 id="titre-confidentialite-administration" className="font-semibold">Accès au tableau de bord privé</h3>
+                        <p>L’adresse e-mail du compte et les traces de connexion, de déconnexion et de vérification à deux facteurs servent à contrôler et sécuriser l’accès au tableau de bord, au titre de notre intérêt légitime. Le compte est authentifié par Supabase à Francfort. Supabase consigne des événements d’authentification avec leur date et l’identifiant du compte, et peut ajouter l’adresse IP à certains événements de sécurité.</p>
+                        <p>Les journaux techniques de Supabase sont soumis à ses cycles internes d’exploitation et de sécurité. La durée interne des traces d’authentification de ce projet demeure non publiée. En cas de suppression du projet ou de fermeture du compte client, l’accord Supabase prévoit la suppression générale des données sous 30 jours et permet de conserver certains journaux système jusqu’à 365 jours à compter de cet événement, sous réserve d’une obligation légale.</p>
+                      </section>
+
                   {(analyticsLocal || analyticsProduction) && (
                     <section className="rounded-xl border border-indigo-200 p-4 dark:border-indigo-800" aria-labelledby="local-analytics-notice">
                       <h3 id="local-analytics-notice" className="font-semibold">{analyticsLocal ? 'Statistiques facultatives en simulation locale' : 'Statistiques facultatives de L’Éveil'}</h3>
                       <p>Vous pouvez accepter séparément la mesure des pages et actions du questionnaire et l’attribution des campagnes. Celle-ci associe des actions à des codes prédéfinis de source, de campagne et de contenu pendant 30 minutes dans le même document. Le questionnaire fonctionne quel que soit votre choix.</p>
                       <p>Le navigateur mémorise vos choix, leur date et la version de l’interface pendant 180 jours au plus. Vous pouvez retirer chaque accord depuis les préférences du pied de page. Le retrait arrête les futures mesures. Les compteurs ne contiennent aucun lien permettant de retirer des actions déjà comptabilisées.</p>
                       {analyticsLocal ? <p>Les compteurs de simulation restent en mémoire du serveur local.</p> : <>
-                        <p>Après accord, un cookie signé, valable au plus dix minutes, confirme au serveur les finalités autorisées. Le collecteur reçoit des codes de page et d’action (par exemple début ou fin du test). Pour la mesure des campagnes, il reçoit aussi des codes prédéfinis d’attribution. Les réponses, scores, adresses de pages et référents complets ne lui sont jamais transmis. Aucun identifiant de visiteur n’est créé.</p>
+                        <p>Après accord, un cookie signé, valable au plus dix minutes, confirme au serveur les finalités autorisées. Le collecteur reçoit des codes de page et d’action (par exemple début ou fin du test). Pour la mesure des campagnes, il reçoit aussi des codes prédéfinis d’attribution. Les réponses, scores, adresses de pages et référents complets ne lui sont jamais transmis. est’est créé.</p>
                         <p>Le consentement est la base de ces deux mesures facultatives. Netlify reçoit les requêtes. Les compteurs sont stockés à Francfort chez Supabase, selon une durée de 210 jours avec purge quotidienne. Le tableau de bord privé et ses exports présentent des volumes arrondis, regroupés par période, avec masquage des faibles volumes.</p>
                         <p>Pour protéger le service et limiter les abus, Netlify traite l’adresse IP. Notre traitement de sécurité repose sur notre intérêt légitime à protéger le site. Notre serveur en dérive une empreinte temporaire à clé, conservée séparément jusqu’à la purge qui suit l’expiration de la fenêtre de dix minutes. Les hébergeurs traitent aussi des journaux techniques et d’authentification. Certains traitements d’exploitation ou de support peuvent donner lieu à des transferts hors de l’Espace économique européen encadrés par les clauses contractuelles types. Vous pouvez demander une copie des garanties via les coordonnées de contact figurant sur cette page.</p>
                       </>}
@@ -359,7 +374,7 @@ const Legal = () => {
 
           {/* Last updated */}
           <div className="text-center mt-8 text-sm text-neutral-500 dark:text-neutral-400">
-            Dernière mise à jour : {new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}
+            Dernière mise à jour le 8 décembre 2026
           </div>
         </div>
       </div>
