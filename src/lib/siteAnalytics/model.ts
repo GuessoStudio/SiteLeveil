@@ -94,7 +94,7 @@ export function periodFor(day: string, grain: Grain): string {
 }
 
 export type Filters = {
-  days: 7 | 28 | 90
+  days: 'today' | 'week' | 7 | 28 | 90
   grain: Grain
   page?: Page
   test?: 'bfas40'
@@ -115,6 +115,7 @@ export type Report = {
   campaigns: ReportRow[]
   contents: ReportRow[]
   totals: Counts
+  totalsExact: boolean
   coverage: { known: number; total: number }
   completion: { starts: number; finishes: number }
   synthetic: boolean

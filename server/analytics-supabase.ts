@@ -35,7 +35,7 @@ export function supabase(config: SupabaseConfig, fetcher: typeof fetch = fetch) 
     return { user: user.id, session: claims.session_id, aal2: claims.aal === 'aal2' && totp, expires: claims.exp }
   }
 
-  const rpc = (name: 'leveil_admin' | 'leveil_collect' | 'leveil_report', args: unknown) =>
+  const rpc = (name: 'leveil_admin' | 'leveil_collect' | 'leveil_campaign_report', args: unknown) =>
     send('/rest/v1/rpc/' + name, config.serverKey, 'POST', args,
       config.serverKey.startsWith('sb_secret_') ? undefined : config.serverKey)
 

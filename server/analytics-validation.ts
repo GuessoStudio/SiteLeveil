@@ -33,11 +33,14 @@ export function parseEvent(body: unknown, policy: EventInput["policy"] = POLICY_
   return { page: body.page, action: body.action, policy, audience: body.audience, marketing }
 }
 
+const periods = { today: 'today', week: 'week', 7: 7, 28: 28, 90: 90 } as const
+
 export function parseFilters(query: URLSearchParams): Filters | undefined {
   if ([...query.keys()].some(key => !['days', 'grain', 'stream', 'page', 'test', 'source', 'campaign', 'content'].includes(key)
     || query.getAll(key).length !== 1)) return
 
-  const days = Number(query.get('days') ?? 28)
+  const range = query.get('days') ?? '28'
+  if (!hasKey(periods, range)) return
   const grain = query.get('grain') ?? 'day'
   const stream = query.get('stream') ?? 'audience'
   const page = query.get('page')
@@ -45,14 +48,14 @@ export function parseFilters(query: URLSearchParams): Filters | undefined {
   const source = query.get('source')
   const campaign = query.get('campaign')
   const content = query.get('content')
-  if ((days !== 7 && days !== 28 && days !== 90) || (grain !== 'day' && grain !== 'week' && grain !== 'month')
+  if ((grain !== 'day' && grain !== 'week' && grain !== 'month')
     || (stream !== 'audience' && stream !== 'marketing')
     || (page !== null && !hasKey(pages, page)) || (test !== null && test !== 'bfas40')
     || (source !== null && !hasKey(sources, source)) || (campaign !== null && !hasKey(campaigns, campaign))
     || (content !== null && (!campaign || !hasKey(campaigns[campaign].contents, content)))
     || (stream === 'audience' && (source !== null || campaign !== null || content !== null))) return
   return {
-    days, grain, stream, page: page ?? undefined, test: test ?? undefined,
+    days: periods[range], grain, stream, page: page ?? undefined, test: test ?? undefined,
     source: source ?? undefined, campaign: campaign ?? undefined, content: content ?? undefined,
   }
 }

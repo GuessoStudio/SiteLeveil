@@ -47,17 +47,22 @@ export function createLocalStore() {
       if (event.marketing) increment(day, event.page, 'marketing', event.action, event.marketing)
     },
     report(now: Date, filters: Filters, collecting: boolean): Report {
-      const end = shiftDay(dayKey(now), -1)
-      const start = shiftDay(end, 1 - filters.days)
+      const today = dayKey(now)
+      const end = typeof filters.days === 'number' ? shiftDay(today, -1) : today
+      const start = filters.days === 'today' ? today : filters.days === 'week'
+        ? periodFor(today, 'week') : shiftDay(end, 1 - filters.days)
       const samples = new Map<string, ReportRow>()
       const pageRows = new Map<string, ReportRow>()
       const sourceRows = new Map<string, ReportRow>()
       const campaignRows = new Map<string, ReportRow>()
       const contentRows = new Map<string, ReportRow>()
       const totals = emptyCounts()
+      const global = emptyCounts()
+      const totalsExact = !(filters.page || filters.test || filters.source || filters.campaign || filters.content)
       const coverage = { known: 0, total: 0 }
       const completion = { starts: 0, finishes: 0 }
       for (let day = start; day <= end; day = shiftDay(day, 1)) {
+        if (day === today) break
         const period = periodFor(day, filters.grain)
         if (!samples.has(period)) group(samples, period, period, emptyCounts())
       }
@@ -66,6 +71,8 @@ export function createLocalStore() {
         const { day, page, attribution, stream } = cell
         if (stream !== filters.stream || day < start || day > end
           || (filters.page && page !== filters.page) || (filters.test && page !== filters.test)) continue
+        if (totalsExact) add(global, cell.counts)
+        if (day === today) continue
 
         const counts = releasedCounts(cell.counts)
         if (!metricKeys.some(action => counts[action])) continue
@@ -97,7 +104,7 @@ export function createLocalStore() {
       return {
         stream: filters.stream, start, end, samples: [...samples.values()], pages: orderedRows(pageRows),
         sources: orderedRows(sourceRows), campaigns: orderedRows(campaignRows), contents: orderedRows(contentRows),
-        totals, coverage, completion, synthetic: true, collecting,
+        totals: totalsExact ? global : totals, totalsExact, coverage, completion, synthetic: true, collecting,
       }
     },
   }
@@ -151,14 +158,16 @@ export function reportCsv(report: Report) {
   const context = [report.stream === 'marketing' ? 'Marketing consenti' : 'Audience consentie',
     report.start, report.end, 'Europe/Paris']
   const ratio = (count: number, total: number) => total ? (100 * count / total).toFixed(1).replace('.', ',') : ''
-  rows.push(['Synthèse', (report.synthetic ? 'Données fictives' : 'Volumes publiables'), ...context, ...metricKeys.map(action => String(report.totals[action])),
+  const summary = report.totalsExact ? 'Totaux globaux exacts' : 'Volumes filtrés publiables'
+  rows.push(['Synthèse', report.synthetic ? 'Données fictives · ' + summary : summary, ...context,
+    ...metricKeys.map(action => report.totalsExact || report.totals[action] ? String(report.totals[action]) : ''),
     ratio(report.completion.finishes, report.completion.starts), ratio(report.coverage.known, report.coverage.total)])
   for (const [label, items] of Object.entries({
     Période: report.samples, Page: report.pages, Source: report.sources,
     Campagne: report.campaigns, Contenu: report.contents,
   })) {
     for (const row of items) {
-      rows.push([label, row.label, ...context, ...metricKeys.map(action => String(row.counts[action])), '', ''])
+      rows.push([label, row.label, ...context, ...metricKeys.map(action => row.counts[action] ? String(row.counts[action]) : ''), '', ''])
     }
   }
   return '\uFEFF' + rows.map(row => row.map(value => '"' + value.replaceAll('"', '""') + '"').join(';')).join('\r\n') + '\r\n'

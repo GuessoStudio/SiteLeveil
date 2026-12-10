@@ -1,11 +1,11 @@
 import {
-  campaigns, emptyCounts, pages, periodFor, shiftDay, sources,
-  type Action, type Filters, type Page, type Report, type ReportRow, type Source,
+  campaigns, emptyCounts, pages, periodFor, sources,
+  type Action, type Counts, type Filters, type Page, type Report, type ReportRow, type Source,
 } from '../src/lib/siteAnalytics/model'
 import { add, group, orderedRows } from './analytics-report'
 
 type PublishedCell = {
-  page: Page
+  page: Page | null
   action: Action
   source: Source | ''
   campaign: keyof typeof campaigns | ''
@@ -17,25 +17,30 @@ type PublishedCell = {
   hits: number
 }
 
-export type PublishedData = { day: string; rows: PublishedCell[]; collecting: boolean }
+export type PublishedData = {
+  start: string
+  end: string
+  global: Partial<Counts>
+  rows: PublishedCell[]
+  collecting: boolean
+}
 
 export function publishedReport(data: PublishedData, filters: Filters, synthetic: boolean): Report {
-  const end = shiftDay(periodFor(data.day, 'week'), -1)
-  const start = shiftDay(end, 1 - filters.days)
+  const { start, end } = data
   const samples = new Map<string, ReportRow>()
   const pageRows = new Map<string, ReportRow>()
   const sourceRows = new Map<string, ReportRow>()
   const campaignRows = new Map<string, ReportRow>()
   const contentRows = new Map<string, ReportRow>()
   const totals = emptyCounts()
+  const totalsExact = !(filters.page || filters.test || filters.source || filters.campaign || filters.content)
   const coverage = { known: 0, total: 0 }
   const completion = { starts: 0, finishes: 0 }
 
   // Test indicators can only form a ratio within cells sharing the same publication interval.
   const comparable = new Map<string, { start: number; finish: number }>()
   for (const row of data.rows) {
-    if (row.first_day < start || row.after_day > shiftDay(end, 1) ||
-      (filters.page && row.page !== filters.page) || (filters.test && row.page !== filters.test)) continue
+    if ((filters.page && row.page !== filters.page) || (filters.test && row.page !== filters.test)) continue
 
     if (filters.stream === 'marketing' && row.action === 'view') {
       coverage.total += row.hits
@@ -48,9 +53,9 @@ export function publishedReport(data: PublishedData, filters: Filters, synthetic
     const counts = emptyCounts()
     counts[row.action] = row.hits
     const period = filters.grain === 'month' || row.precision === 'month'
-      ? row.month_start.slice(0, 7) : row.first_day
+      ? row.month_start.slice(0, 7) : periodFor(row.first_day, 'week')
     group(samples, period, period, counts)
-    group(pageRows, row.page, pages[row.page].label, counts)
+    if (row.page) group(pageRows, row.page, pages[row.page].label, counts)
     if (row.source) group(sourceRows, row.source, sources[row.source], counts)
     if (row.campaign) group(campaignRows, row.campaign, campaigns[row.campaign].label, counts)
     if (row.content) group(contentRows, row.content, row.content, counts)
@@ -73,7 +78,8 @@ export function publishedReport(data: PublishedData, filters: Filters, synthetic
   return {
     stream: filters.stream, start, end, samples: [...samples.values()].sort((a, b) => a.key.localeCompare(b.key)),
     pages: orderedRows(pageRows), sources: orderedRows(sourceRows), campaigns: orderedRows(campaignRows),
-    contents: orderedRows(contentRows), totals, coverage, completion, synthetic, collecting: data.collecting,
+    contents: orderedRows(contentRows), totals: totalsExact ? { ...emptyCounts(), ...data.global } : totals,
+    totalsExact, coverage, completion, synthetic, collecting: data.collecting,
     minimumGrain: 'week',
   }
 }

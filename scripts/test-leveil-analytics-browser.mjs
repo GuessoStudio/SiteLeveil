@@ -138,12 +138,62 @@ test('BFAS-40 en navigateur · consentement, campagnes, retrait, indisponibilit�
   assert.equal(await evaluate("document.querySelector('a[aria-current=location]')?.hash"), '#privacy')
 })
 
-test('Tableau privé · connexion, filtres, export visible, vues 1440 et 390 px', async () => {
+test('Tableau privé · périodes, actualisations, filtres, export et rendu mobile', async () => {
   await command('open', local + '/admin/analytics/')
   await wait("!!document.querySelector('#analytics-secret')")
+  await evaluate(`(() => {
+    const now = Date.now.bind(Date)
+    const timeout = window.setTimeout.bind(window)
+    const clear = window.clearTimeout.bind(window)
+    let offset = 0
+    let visibility = 'visible'
+    const pending = new Map()
+    Date.now = () => now() + offset
+    Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => visibility })
+    window.setTimeout = (fn, delay, ...args) => {
+      if (delay < 290000) return timeout(fn, delay, ...args)
+      const id = timeout(fn, 2147483647, ...args)
+      pending.set(id, { fn, delay, args })
+      return id
+    }
+    window.clearTimeout = id => { pending.delete(id); clear(id) }
+    window.reportClock = {
+      intervals: () => [...pending.values()].map(item => item.delay),
+      advance(ms) { offset += ms },
+      setVisibility(value) { visibility = value; document.dispatchEvent(new Event('visibilitychange')) },
+      run() {
+        for (const [id, timer] of pending) {
+          window.clearTimeout(id)
+          timer.fn(...timer.args)
+        }
+      },
+    }
+    return true
+  })()`)
   await command('fill', '#analytics-secret', secret)
   await command('press', 'Enter')
   await wait("!!document.querySelector('.analytics-metric')")
+  const reportCount = "performance.getEntriesByType('resource').filter(entry => entry.name.includes('/api/leveil-analytics/report?')).length"
+  const refresh = () => command('find', 'role', 'button', 'click', '--name', 'Actualiser', '--exact')
+  const status = "Array.from(document.querySelectorAll('[role=status]')).some(element => element.textContent.includes('Rapport actualisé'))"
+  await wait(`${status} && window.reportClock.intervals().length === 1`)
+  assert.equal(await evaluate("document.querySelector('.analytics-filters select').value"), 'today')
+  const timer = await evaluate('window.reportClock.intervals()[0]')
+  assert.ok(timer > 290000 && timer <= 300000)
+  let reports = await evaluate(reportCount)
+  await refresh()
+  await wait(`${reportCount} === ${reports + 1} && ${status}`)
+  reports++
+  await evaluate("window.reportClock.advance(300000); window.reportClock.run(); true")
+  await wait(`${reportCount} === ${reports + 1} && ${status}`)
+  reports++
+  await evaluate("window.reportClock.setVisibility('hidden'); window.reportClock.advance(600000); window.reportClock.run(); true")
+  assert.equal(await evaluate('window.reportClock.intervals().length'), 0)
+  assert.equal(await evaluate(reportCount), reports)
+  await evaluate("window.reportClock.setVisibility('visible'); true")
+  await wait(`${reportCount} === ${reports + 1} && ${status}`)
+  await command('select', '.analytics-filters label:first-of-type select', 'week')
+  await wait("document.querySelector('.analytics-header-actions a')?.href.includes('days=week')")
   await picture('tableau-audience.png')
   await command('find', 'role', 'button', 'click', '--name', 'Acquisition et campagnes')
   await expectText('Sources et réseaux')
@@ -158,4 +208,5 @@ test('Tableau privé · connexion, filtres, export visible, vues 1440 et 390 px'
   await picture('tableau-mobile.png')
   await command('find', 'role', 'button', 'click', '--name', 'Déconnexion')
   await wait("!!document.querySelector('#analytics-secret')")
+  assert.equal(await evaluate('window.reportClock.intervals().length'), 0)
 })

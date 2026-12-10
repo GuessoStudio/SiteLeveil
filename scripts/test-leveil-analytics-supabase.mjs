@@ -1,15 +1,20 @@
 import assert from 'node:assert/strict'
 import { createHmac, randomBytes } from 'node:crypto'
 import { spawnSync } from 'node:child_process'
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
 import { createServer } from 'vite'
 
 const env = process.env
-const project = 'drqhamkcqazqxeaflmsv'
+const project = env.LEVEIL_RECIPE_PROJECT
+assert.ok(project && project !== 'drqhamkcqazqxeaflmsv', 'Indiquer un projet Supabase de recette distinct de la production.')
 const url = 'https://' + project + '.supabase.co'
 const origin = 'https://leveil-recette.invalid'
 const key = env.LEVEIL_RECIPE_PUBLISHABLE
 const serverKey = env.LEVEIL_RECIPE_SERVER
 assert.ok(key && serverKey && env.LEVEIL_RECIPE_CLI && env.LEVEIL_RECIPE_WORKDIR)
+assert.equal(readFileSync(join(env.LEVEIL_RECIPE_WORKDIR, 'supabase', '.temp', 'project-ref'), 'utf8').trim(), project,
+  'Le projet lié à la CLI doit correspondre au projet de recette.')
 const sql = query => {
   const cmd = spawnSync(env.LEVEIL_RECIPE_CLI, ['db', 'query', '--linked', '--workdir', env.LEVEIL_RECIPE_WORKDIR, '-o', 'json', query], {
     encoding: 'utf8', windowsHide: true, timeout: 35000,
@@ -81,7 +86,7 @@ try {
   const publicChecks = await Promise.all([
     upstream('/rest/v1/cells?limit=1', 'GET'),
     upstream('/rest/v1/rpc/leveil_collect', 'POST', { p_synthetic: true, p_bucket: '0'.repeat(64), p_policy: POLICY_VERSION, p_audience: true, p_page: 'home', p_action: 'view', p_source: '', p_campaign: '', p_content: '' }),
-    upstream('/rest/v1/rpc/leveil_report', 'POST', { p_user: null, p_session: null, p_synthetic: true, p_stream: 'marketing' }),
+    upstream('/rest/v1/rpc/leveil_campaign_report', 'POST', { p_user: null, p_session: null, p_synthetic: true, p_stream: 'marketing', p_period: 'week' }),
   ])
   assert.ok(publicChecks.every(response => [401, 403, 404].includes(response.status)))
   process.stdout.write('API directe anonyme : table, collecte, rapport refusés.\n')
@@ -119,7 +124,7 @@ try {
   const adminCookie = headersCookie(verified).find(value => value.startsWith('__Secure-leveil_admin='))
   assert.ok(adminCookie)
   const token = adminCookie.slice(adminCookie.indexOf('=') + 1)
-  const direct = await upstream('/rest/v1/rpc/leveil_report', 'POST', { p_user: accounts[0], p_session: null, p_synthetic: true, p_stream: 'marketing' }, { token })
+  const direct = await upstream('/rest/v1/rpc/leveil_campaign_report', 'POST', { p_user: accounts[0], p_session: null, p_synthetic: true, p_stream: 'marketing', p_period: 'week' }, { token })
   assert.ok([401, 403, 404].includes(direct.status))
   process.stdout.write('Auth réelle : utilisateur non autorisé, mot de passe erroné, AAL1, OTP erroné et API directe AAL2 refusés. TOTP valide accepté.\n')
 
@@ -160,7 +165,7 @@ try {
   assert.deepEqual(sql('select count(*)::int as count from leveil_private.cells where not synthetic'), [{ count: 0 }])
   process.stdout.write('Consentements distincts, retrait, payload hors contrat, 60 requêtes concurrentes et 65 écritures max. Quotas journalier, mensuel et IP vérifiés.\n')
 
-  sql("with m as (select (date_trunc('month', current_date) - interval '2 months')::date as first) insert into leveil_private.cells select true, first+d, 'bfas40', 'marketing', action, source, campaign, content, hits from m cross join (values (1,'view','instagram','big-five-lancement','reel-big-five',6),(9,'view','instagram','big-five-lancement','reel-big-five',6),(1,'view','facebook','big-five-lancement','post-big-five',9),(8,'view','youtube','big-five-lancement','short-big-five',29),(8,'start','youtube','big-five-lancement','short-big-five',12),(8,'finish','youtube','big-five-lancement','short-big-five',3)) as sample(d,action,source,campaign,content,hits)")
+  sql("with m as (select date_trunc('week', date_trunc('month', current_date) - interval '2 months' + interval '6 days')::date as first) insert into leveil_private.cells select true, first+d, 'bfas40', 'marketing', action, source, campaign, content, hits from m cross join (values (0,'view','instagram','big-five-lancement','reel-big-five',3),(1,'view','instagram','big-five-lancement','reel-big-five',3),(0,'view','facebook','big-five-lancement','post-big-five',1),(0,'view','youtube','big-five-lancement','short-big-five',14),(1,'view','youtube','big-five-lancement','short-big-five',15),(0,'start','youtube','big-five-lancement','short-big-five',6),(1,'start','youtube','big-five-lancement','short-big-five',6),(0,'finish','youtube','big-five-lancement','short-big-five',3)) as sample(d,action,source,campaign,content,hits)")
   const report = async (query) => {
     const response = await call('/report?days=90&stream=marketing&' + query, { cookie: adminCookie })
     assert.equal(response.status, 200)
@@ -172,11 +177,11 @@ try {
   const monthly = await report('grain=month')
   assert.deepEqual(daily, weekly)
   assert.deepEqual(weekly.totals, monthly.totals)
-  assert.equal(weekly.totals.view, 30)
-  assert.equal(weekly.totals.finish, 0)
-  assert.equal((await report('grain=week&source=instagram')).totals.view, 10)
+  assert.equal(weekly.totals.view, 36)
+  assert.equal(weekly.totals.finish, 3)
+  assert.equal((await report('grain=week&source=instagram')).totals.view, 5)
   assert.equal((await report('grain=week&source=facebook')).totals.view, 0)
-  assert.equal((await report('grain=month&source=youtube')).totals.view, 20)
+  assert.equal((await report('grain=month&source=youtube')).totals.view, 25)
   assert.equal((await report('grain=week&campaign=big-five-lancement&content=post-big-five')).totals.view, 0)
   assert.equal(weekly.coverage.known, 30)
   assert.equal(weekly.completion.starts, 0)

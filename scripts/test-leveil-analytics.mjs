@@ -6,6 +6,8 @@ const loader = await createServer({ configFile: false, optimizeDeps: { noDiscove
 after(() => loader.close())
 const { readAttribution } = await loader.ssrLoadModule('/src/lib/siteAnalytics/attribution.ts')
 const { createLocalStore, reportCsv, seedLocalStore } = await loader.ssrLoadModule('/server/analytics-report.ts')
+const { publishedReport } = await loader.ssrLoadModule('/server/analytics-published.ts')
+const { parseFilters } = await loader.ssrLoadModule('/server/analytics-validation.ts')
 const { localAnalyticsPlugin, parseEvent } = await loader.ssrLoadModule('/server/analytics-local.ts')
 const { SIMULATION_POLICY: POLICY_VERSION, API, periodFor, dayKey } = await loader.ssrLoadModule('/src/lib/siteAnalytics/model.ts')
 const valid = { page: 'bfas40', action: 'start', policy: POLICY_VERSION, audience: true, marketing: null }
@@ -42,12 +44,12 @@ test('Cellules fixes avant tout regroupement, sorties séparées et CSV aligné'
   const now = new Date('2026-12-04T10:00:00Z')
   const filters = { days: 7, grain: 'week', stream: 'marketing' }
   const marketing = store.report(now, filters, true)
-  assert.equal(marketing.totals.view, 90)
+  assert.equal(marketing.totals.view, 123)
   assert.equal(marketing.coverage.known, 0)
   assert.equal(marketing.coverage.total, 90)
   assert.deepEqual(marketing.sources.map(row => row.key), ['unknown'])
   assert.equal(store.report(now, { ...filters, source: 'instagram' }, true).totals.view, 0)
-  assert.equal(store.report(now, { ...filters, stream: 'audience', grain: 'month' }, true).totals.view, 150)
+  assert.equal(store.report(now, { ...filters, stream: 'audience', grain: 'month' }, true).totals.view, 138)
   assert.doesNotMatch(reportCsv(marketing), /Instagram|reel-big-five/)
   assert.match(reportCsv(marketing), /"Origine inconnue".*"90"/)
   assert.equal(periodFor('2026-12-06', 'week'), '2026-11-30')
@@ -62,7 +64,54 @@ test('Le rapport de complétion ne traite pas de fin non publiable comme un zér
   const report = store.report(new Date('2026-12-04T12:00:00Z'), { days: 7, grain: 'day', stream: 'audience' }, true)
   assert.deepEqual(report.completion, { starts: 0, finishes: 0 })
   assert.equal(report.totals.start, 20)
-  assert.equal(report.totals.finish, 0)
+  assert.equal(report.totals.finish, 8)
+})
+
+test('Aujourd’hui et semaine de Paris incluent les événements unitaires dans la seule synthèse globale', () => {
+  const store = createLocalStore()
+  store.increment('2026-03-29', 'bfas40', 'audience', 'start', null, 2)
+  store.increment('2026-03-30', 'bfas40', 'audience', 'start', null)
+  const now = new Date('2026-03-29T22:05:00Z')
+  const today = parseFilters(new URLSearchParams('days=today'))
+  const week = parseFilters(new URLSearchParams('days=week'))
+  assert.equal(parseFilters(new URLSearchParams('days=07')), undefined)
+  assert.equal(parseFilters(new URLSearchParams('days=today&days=7')), undefined)
+  for (const filters of [today, week]) {
+    const report = store.report(now, filters, true)
+    assert.equal(report.start, '2026-03-30')
+    assert.equal(report.end, '2026-03-30')
+    assert.equal(report.totals.start, 1)
+    assert.equal(report.totalsExact, true)
+    assert.deepEqual(report.samples, [])
+    assert.equal(store.report(now, { ...filters, page: 'bfas40' }, true).totals.start, 0)
+  }
+})
+
+test('Une ligne d’acquisition à faible volume ne se décline ni par page ni par contenu', () => {
+  const filters = parseFilters(new URLSearchParams('days=week&stream=marketing&grain=week'))
+  const data = {
+    start: '2026-12-07', end: '2026-12-11', collecting: true, global: { view: 6, start: 1 },
+    rows: [{ page: null, action: 'view', source: 'instagram', campaign: 'big-five-lancement', content: '',
+      first_day: '2026-12-07', after_day: '2026-12-10', month_start: '2026-12-01', precision: 'week', hits: 5 }],
+  }
+  const full = publishedReport(data, filters, false)
+  assert.equal(full.totals.view, 6)
+  assert.equal(full.totals.start, 1)
+  assert.equal(full.sources[0].counts.view, 5)
+  assert.equal(full.campaigns[0].counts.view, 5)
+  assert.deepEqual(full.pages, [])
+  assert.deepEqual(full.contents, [])
+  assert.match(reportCsv(full), /Totaux globaux exacts/)
+  for (const extra of [
+    { source: 'instagram' }, { campaign: 'big-five-lancement' }, { source: 'instagram', campaign: 'big-five-lancement' },
+    { page: 'bfas40' }, { test: 'bfas40' }, { campaign: 'big-five-lancement', content: 'reel-big-five' },
+  ]) {
+    const filtered = publishedReport(data, { ...filters, ...extra, grain: 'month' }, false)
+    assert.equal(filtered.totalsExact, false)
+    assert.equal(filtered.totals.view, extra.page || extra.test || extra.content ? 0 : 5)
+    assert.equal(filtered.totals.start, 0)
+    assert.doesNotMatch(reportCsv(filtered), /Totaux globaux exacts|reel-big-five/)
+  }
 })
 
 test('Collecte HTTP concurrente, session réelle, export et interrupteur indépendant', async t => {

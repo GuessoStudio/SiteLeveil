@@ -177,7 +177,9 @@ export function createAnalyticsGateway(config: GatewayConfig, fetcher: typeof fe
       if (!identity) return reply(401)
       const filters = parseFilters(url.searchParams)
       if (!filters) return reply(400)
-      const data = await backend.rpc('leveil_report', { ...sessionArgs(identity), p_synthetic: config.synthetic, p_stream: filters.stream })
+      const data = await backend.rpc('leveil_campaign_report', {
+        ...sessionArgs(identity), p_synthetic: config.synthetic, p_stream: filters.stream, p_period: String(filters.days),
+      })
       if (!data) return reply(401)
       const report = publishedReport(data as PublishedData, filters, config.synthetic)
       report.collecting = report.collecting && config.collect

@@ -1,5 +1,5 @@
-import { useEffect, useState, type FormEvent, type ReactNode } from 'react'
-import { Activity, ArrowUpRight, BarChart3, Download, FileDown, Flag, Gauge, Link2, Lock, LogOut, PlayCircle, Share2, Target } from 'lucide-react'
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
+import { Activity, ArrowUpRight, BarChart3, Download, FileDown, Flag, Gauge, Link2, Lock, LogOut, PlayCircle, RefreshCw, Share2, Target } from 'lucide-react'
 import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import { actions, API, campaigns, pages, sources, type Action, type Campaign, type Filters, type Report, type ReportRow } from '../lib/siteAnalytics/model'
 import { analyticsLocal } from '../lib/siteAnalytics/client'
@@ -7,7 +7,9 @@ import './analytics-dashboard.css'
 
 const number = new Intl.NumberFormat('fr-FR')
 const percentage = new Intl.NumberFormat('fr-FR', { style: 'percent', maximumFractionDigits: 1 })
-const defaults: Filters = { days: 28, grain: 'day', stream: 'audience' }
+const defaults: Filters = { days: 'today', grain: 'week', stream: 'audience' }
+const refreshInterval = 5 * 60 * 1000
+const refreshTime = new Intl.DateTimeFormat('fr-FR', { timeStyle: 'short', timeZone: 'Europe/Paris' })
 
 function formatDate(value: string) {
   const date = new Date((value.length === 7 ? value + '-01' : value) + 'T12:00:00Z')
@@ -47,29 +49,67 @@ export default function AnalyticsDashboard() {
   const [mfa, setMfa] = useState(false)
   const [trend, setTrend] = useState<'view' | 'test'>('view')
   const [loadedQuery, setLoadedQuery] = useState('')
+  const [updatedAt, setUpdatedAt] = useState<Date>()
+  const [refreshing, setRefreshing] = useState(false)
+  const reportRequest = useRef<AbortController>()
+  const lastRequestAt = useRef(0)
   const query = new URLSearchParams(Object.entries(filters)
     .filter(([, value]) => value !== undefined).map(([name, value]) => [name, String(value)])).toString()
 
   useEffect(() => {
     const controller = new AbortController()
+    reportRequest.current = controller
+    lastRequestAt.current = Date.now()
+    setRefreshing(true)
     setError('')
     fetch(API + '/report?' + query, {
       signal: controller.signal, referrerPolicy: 'no-referrer', cache: 'no-store',
     }).then(async response => {
+      if (controller.signal.aborted) return
       if (response.status === 401) {
         setReport(undefined)
+        setUpdatedAt(undefined)
         setAuth('guest')
         return
       }
       if (!response.ok) throw new Error()
-      setReport(await response.json() as Report)
+      const next = await response.json() as Report
+      if (controller.signal.aborted) return
+      setReport(next)
       setLoadedQuery(query)
+      setUpdatedAt(new Date())
       setAuth('member')
     }).catch(() => {
       if (!controller.signal.aborted) setError('Le rapport est momentanément indisponible.')
+    }).finally(() => {
+      if (reportRequest.current === controller) {
+        reportRequest.current = undefined
+        if (!controller.signal.aborted) setRefreshing(false)
+      }
     })
     return () => controller.abort()
   }, [query, refresh])
+
+  useEffect(() => {
+    if (auth !== 'member' || busy || refreshing) return
+    let timer: number
+    const schedule = () => {
+      window.clearTimeout(timer)
+      if (document.visibilityState !== 'visible') return
+      const remaining = refreshInterval - (Date.now() - lastRequestAt.current)
+      timer = window.setTimeout(() => {
+        if (document.visibilityState === 'visible' && !reportRequest.current) {
+          setRefresh(value => value + 1)
+        }
+      }, Math.max(remaining, 0))
+    }
+    schedule()
+    document.addEventListener('visibilitychange', schedule)
+    return () => {
+      window.clearTimeout(timer)
+      document.removeEventListener('visibilitychange', schedule)
+    }
+  }, [auth, busy, refreshing])
 
   async function login(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -102,7 +142,10 @@ export default function AnalyticsDashboard() {
     try {
       const response = await fetch(API + '/logout', { method: 'POST', referrerPolicy: 'no-referrer' })
       if (!response.ok && response.status !== 401) throw new Error()
+      reportRequest.current?.abort()
+      setRefreshing(false)
       setReport(undefined)
+      setUpdatedAt(undefined)
       setAuth('guest')
       setError('')
     } catch { setError('La déconnexion n’a pas abouti. Réessayez.') }
@@ -142,7 +185,7 @@ export default function AnalyticsDashboard() {
   const stale = loadedQuery !== query
   const completion = report.completion.starts ? percentage.format(report.completion.finishes / report.completion.starts) : '—'
   const coverage = report.coverage.total ? percentage.format(report.coverage.known / report.coverage.total) : '—'
-  const counts = (action: Action) => report.totals[action] ? number.format(report.totals[action]) : '—'
+  const counts = (action: Action) => report.totalsExact || report.totals[action] ? number.format(report.totals[action]) : '—'
   const activeContents = filters.campaign ? Object.keys(campaigns[filters.campaign].contents) : []
   const reportTitle = trend === 'view' ? 'Évolution des vues' : 'Évolution des débuts et fins'
   return (
@@ -154,6 +197,8 @@ export default function AnalyticsDashboard() {
             <div><h1>L’Éveil Analytics</h1><p>{report.synthetic ? 'Données fictives · ' : ''}{report.collecting ? 'Collecte activée' : 'Collecte arrêtée'}</p></div>
           </div>
           <div className="analytics-header-actions">
+            <button type="button" className="analytics-secondary" disabled={busy || refreshing}
+              onClick={() => setRefresh(value => value + 1)}><RefreshCw size={17} aria-hidden="true" /> Actualiser</button>
             {stale ? <span className="analytics-secondary" aria-disabled="true"><Download size={17} /> Exporter le CSV</span>
               : <a className="analytics-secondary" href={API + '/export?' + query} referrerPolicy="no-referrer"><Download size={17} aria-hidden="true" /> Exporter le CSV</a>}
             <button type="button" className="analytics-secondary" onClick={logout} disabled={busy}><LogOut size={17} aria-hidden="true" /> Déconnexion</button>
@@ -164,11 +209,16 @@ export default function AnalyticsDashboard() {
           <button type="button" aria-pressed={marketing} onClick={() => setFilters({ ...filters, stream: 'marketing' })}><Target size={17} aria-hidden="true" /> Acquisition et campagnes</button>
         </nav>
         <div className="analytics-filters">
-          <label>Période<select value={filters.days} onChange={event => setFilters({ ...filters, days: Number(event.target.value) as Filters['days'] })}>
-            <option value="7">7 derniers jours</option><option value="28">28 derniers jours</option><option value="90">90 derniers jours</option>
+          <label>Période<select value={filters.days} onChange={event => {
+            const value = event.target.value
+            setFilters({ ...filters, days: (value === 'today' || value === 'week' ? value : Number(value)) as Filters['days'] })
+          }}>
+            <option value="today">Aujourd’hui</option><option value="week">Semaine en cours</option>
+            <option value="7">7 derniers jours clos</option><option value="28">28 derniers jours clos</option><option value="90">90 derniers jours clos</option>
           </select></label>
           <label>Regroupement<select value={filters.grain} onChange={event => setFilters({ ...filters, grain: event.target.value as Filters['grain'] })}>
-            <option value="day">Par jour</option><option value="week">Par semaine</option><option value="month">Par mois</option>
+            <option value="day">{analyticsLocal ? 'Par jour' : 'Par jour (détails regroupés)'}</option>
+            <option value="week">Par semaine</option><option value="month">Par mois</option>
           </select></label>
           <label>Page<select value={filters.page ?? ''} onChange={event => setFilters({ ...filters, page: (event.target.value || undefined) as Filters['page'] })}>
             <option value="">Toutes les pages</option>
@@ -189,8 +239,12 @@ export default function AnalyticsDashboard() {
             </select></label>
           </>}
         </div>
+        {!stale && <p className="analytics-footnote" role="status">{refreshing ? 'Actualisation du rapport…' :
+          updatedAt && `Rapport actualisé à ${refreshTime.format(updatedAt)} (Paris).`}</p>}
         {error && <p role="alert" className="analytics-error">{error}</p>}
         {stale ? <p role="status" className="analytics-card">Actualisation du rapport…</p> : <>
+          <p className="analytics-footnote">{report.totalsExact ? 'Totaux globaux exacts pour le périmètre sélectionné.' :
+            'Volumes filtrés publiables pour la sélection.'}</p>
           <section aria-label="Indicateurs" className="analytics-metrics">
             <Metric label="Vues" icon={<BarChart3 size={18} />} value={counts('view')} />
             <Metric label="Tests commencés" icon={<PlayCircle size={18} />} value={counts('start')} />
@@ -208,7 +262,9 @@ export default function AnalyticsDashboard() {
                 <option value="view">Vues</option><option value="test">Débuts et fins</option>
               </select>
             </div>
-            <div className="analytics-plot">
+            {report.samples.length === 0 ? <p className="analytics-muted">{filters.days === 'today'
+              ? 'Les détails du jour sont regroupés avec ceux des jours suivants.'
+              : 'Aucun volume détaillé publiable sur cette période.'}</p> : <div className="analytics-plot">
               <ResponsiveContainer width="100%" height="100%">
                 <AreaChart data={report.samples} margin={{ top: 12, right: 12, bottom: 1, left: 0 }}>
                   <defs><linearGradient id="analytics-wash" x1="0" x2="0" y1="0" y2="1">
@@ -223,7 +279,7 @@ export default function AnalyticsDashboard() {
                       <Area type="monotone" dataKey="counts.finish" name="Fins" stroke="#008274" strokeWidth={2} fill="transparent" isAnimationActive={false} /></>}
                 </AreaChart>
               </ResponsiveContainer>
-            </div>
+            </div>}
             <details><summary>Voir les données du graphique</summary>
               <Table title={reportTitle} label="Période" rows={report.samples.map(row => ({ ...row, label: formatDate(row.label) }))}
                 columns={trend === 'view' ? ['view'] : ['start', 'finish']} />
@@ -238,8 +294,10 @@ export default function AnalyticsDashboard() {
               <Table title="Contenus" label="Code de contenu" rows={report.contents} columns={['view', 'start', 'finish']} />
             </>}
           </div>
-          <p className="analytics-footnote">{report.minimumGrain === 'week' ? 'Périodes closes. Les volumes sont publiés à la semaine et certains petits volumes à l’échelle du mois. Les nombres sont arrondis par dizaines avant calcul des totaux.' : 'Jours clos. Les petits volumes sont masqués, les autres arrondis avant regroupement.'} Le rapport de complétion divise les fins par les débuts dans les groupes où les deux valeurs sont publiables. Il ne suit pas une personne ni une tentative. Un tiret indique une valeur non publiable.</p>
-          {marketing && <p className="analytics-footnote">L’origine connue mesure les vues consenties de source reconnue, avant les filtres d’acquisition. Le rapprochement se limite au même document, pendant 30 minutes. Une vue ou une action ne représente pas un visiteur unique.</p>}
+          <p className="analytics-footnote">{report.minimumGrain === 'week'
+            ? 'Les graphiques, les ventilations et les totaux filtrés utilisent les périodes closes et des volumes arrondis par paliers de cinq. Les volumes les plus faibles sont regroupés ou masqués.'
+            : 'Simulation des détails sur les jours clos.'} Le rapport de complétion divise les fins par les débuts dans les groupes où les deux valeurs sont publiables. Les indicateurs comptent des événements. Un tiret indique une valeur non publiable.</p>
+          {marketing && <p className="analytics-footnote">L’origine connue est calculée sur les vues publiables, avant les filtres d’acquisition. L’attribution se limite au même document, pendant 30 minutes.</p>}
         </>}
       </div>
     </div>
