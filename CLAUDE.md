@@ -1,9 +1,22 @@
 # L'Éveil Mental — leveilmental.fr
 
 ## Stack
-React + TypeScript + Tailwind + Vite + Netlify
-Build: `npm run build` | Dev: `npm run dev`
+React 18 + TypeScript + Tailwind + Vite 5 + `vite-react-ssg` (57 pages pré-rendues) + Netlify
+Fonctions Netlify (`netlify/functions/`) + Supabase (L'Éveil Analytics uniquement)
+Node **20** (production : `NODE_VERSION = "20"` dans `netlify.toml`) ; ne pas tester sous une autre version
+Build: `npm run build` (le `prebuild` régénère `public/sitemap.xml` et des variantes d'images : vérifier `git status` après) | Dev: `npm run dev`
 Test build: `npm run build && npm run preview`
+Scripts cassés, ne pas utiliser : `npm run deploy`, `new-post`, `build-content` (fichiers absents)
+
+## Exploitation : lire `docs/exploitation.md` avant tout build, déploiement ou changement de configuration
+- Source de vérité : GitHub `GuessoStudio/SiteLeveil`, branche `main` (dépôt PUBLIC : aucun secret, aucune donnée d'audience, aucun audit)
+- Déploiement : uniquement par build Git de `main` sur Netlify. JAMAIS de `netlify deploy` CLI ni de glisser-déposer. La production est verrouillée : publication manuelle après vérification
+- Toute modification passe par une branche et une pull request ; jamais de push forcé
+- Big Five : version choisie au build (`VITE_BIG_FIVE_VERSION=bfas40` en production, matrice dans `docs/bfas40-publication.md`)
+- GA4 retiré volontairement (confidentialité du test BFAS-40) : ne pas le réactiver sans décision écrite
+- Mesure d'audience : L'Éveil Analytics (`src/lib/siteAnalytics/`, `server/analytics-*.ts`, `supabase/migrations/`)
+- Tests : `node --test scripts/test-bfas40.mjs scripts/test-leveil-analytics.mjs` (sous Node 20). NE PAS lancer `scripts/test-leveil-analytics-supabase.mjs` : il interroge le projet Supabase de production
+- Variables d'environnement : noms dans `docs/exploitation.md` §7, valeurs uniquement dans Netlify
 
 ## Règles non-négociables
 - Mettre à jour `src/data/blog-articles.ts` à chaque article
