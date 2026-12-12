@@ -17,3 +17,19 @@ claude-seo/
 # Notes de travail / contexte perso (non versionné)
 context/
 .claude/commands/smart-handoff.md
+
+# Variables d'environnement : toutes les variantes (.env.local, .env.production…), sauf l'exemple versionné
+.env.*
+!.env.example
+
+# État local des outils de déploiement et de base de données
+.netlify/
+supabase/.temp/
+supabase/.branches/
+
+# Clés et certificats
+*.pem
+*.key
+
+# Fichier parasite issu d'une commande git mal saisie (conservé en local, non versionné)
+/e --abort
