@@ -294,6 +294,9 @@ export default function BurnOut() {
           <p>
             Le point important : le burn-out n'est pas une maladie du cerveau au sens strict, mais un état d'épuisement lié au travail avec des effets mesurables sur les circuits de stress et de contrôle. Cette distinction change tout. On ne « répare » pas un cerveau abîmé, on aide un système temporairement surchargé à retrouver son équilibre.
           </p>
+          <p>
+            Pour une lecture complémentaire centrée sur le monde professionnel, le magazine Neuro & Psycho explique <a href="https://www.neuroetpsycho.com/burnout-travail-limites/" target="_blank" rel="noopener noreferrer" className="text-violet-600 dark:text-violet-400 underline underline-offset-2">comment le travail peut dépasser les bornes et conduire au burn-out</a>.
+          </p>
 
           <h3>Burn-out, stress et dépression : trois choses différentes</h3>
           <p>

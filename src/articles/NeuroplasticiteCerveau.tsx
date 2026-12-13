@@ -542,6 +542,10 @@ export default function NeuroplasticiteCerveau() {
             Ces changements fonctionnels s'accompagnent de modifications structurelles mesurables : augmentation du volume hippocampique, renforcement de la connectivité préfrontale, normalisation de l'activité amygdalienne. La neuroplasticité est ainsi au cœur de l'efficacité thérapeutique psychologique.
           </p>
 
+          <p>
+            Cette plasticité intéresse aussi la recherche sur les troubles du neurodéveloppement. Le magazine Neuro & Psycho détaille <a href="https://www.neuroetpsycho.com/rigidite-neuronale-et-autisme-une-nouvelle-piste-therapeutique/" target="_blank" rel="noopener noreferrer" className="text-indigo-600 dark:text-indigo-400 underline underline-offset-2">comment la stimulation cérébrale pourrait assouplir la rigidité neuronale observée dans l'autisme</a>.
+          </p>
+
           <h2 id="limites">Quelles sont les idées fausses sur la neuroplasticité ?</h2>
 
           <p>

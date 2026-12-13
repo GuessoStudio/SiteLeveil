@@ -387,6 +387,9 @@ export default function AnxieteMecanismes() {
           <p>
             Mais attention : ce n'est pas un « gène de l'anxiété ». Son effet est modeste et contextuel. Les études montrent que ce polymorphisme augmente la vulnérabilité surtout en interaction avec l'environnement : un porteur de la version courte exposé à des événements de vie stressants a un risque accru, mais le même porteur dans un environnement soutenant ne développera pas nécessairement de trouble anxieux. Les réplications après 2010 ont été mitigées, ce qui confirme que c'est un facteur de vulnérabilité parmi d'autres, pas un déterminisme.
           </p>
+          <p>
+            Le magazine Neuro & Psycho prolonge cette question dans un article intitulé <a href="https://www.neuroetpsycho.com/anxiete-sommes-nous-tous-egaux/" target="_blank" rel="noopener noreferrer" className="text-violet-600 dark:text-violet-400 underline underline-offset-2">Anxiété, sommes-nous tous égaux ?</a>
+          </p>
 
           <h3>Expériences précoces et calibrage du circuit de menace</h3>
           <p>
