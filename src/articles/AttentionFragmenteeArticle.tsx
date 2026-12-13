@@ -338,6 +338,10 @@ export default function AttentionFragmenteeArticle() {
             Linda Stone a défini ce état où nous maintenons une surveillance périphérique constante des flux d'information, empêchant l'entrée en "deep focus" nécessaire pour les tâches cognitives complexes.
           </p>
 
+          <p>
+            Cette surveillance permanente nourrit aussi la peur de rater quelque chose. Neuro & Psycho décrit <a href="https://www.neuroetpsycho.com/fomo-ete-anxiete-reseaux-sociaux/" target="_blank" rel="noopener noreferrer" className="text-indigo-600 dark:text-indigo-400 underline underline-offset-2">comment le FOMO entretient l'anxiété à l'ère des réseaux sociaux</a>.
+          </p>
+
           <h2>Les 8 stratégies neuroscientifiques pour restaurer l'attention profonde</h2>
 
           <div className="not-prose my-8 bg-indigo-50 dark:bg-indigo-950/30 p-6 rounded-lg">
