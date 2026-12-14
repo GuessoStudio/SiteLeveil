@@ -1,4 +1,4 @@
-import { campaigns, hasKey, sources, type Attribution, type Source } from './model'
+import { campaignAllows, campaignForCode, contentAllowed, hasKey, sources, type Attribution, type Source } from './model'
 
 const referralHosts: ReadonlyArray<readonly [Source, readonly string[]]> = [
   ['instagram', ['instagram.com']],
@@ -11,7 +11,7 @@ const referralHosts: ReadonlyArray<readonly [Source, readonly string[]]> = [
 export function readAttribution(query: string, referrer: string): Attribution {
   const params = new URLSearchParams(query)
   const sourceCode = params.get('utm_source')
-  const campaign = params.get('utm_campaign')
+  const campaignCode = params.get('utm_campaign')
   const content = params.get('utm_content')
   let source: Source = 'unknown'
   if (hasKey(sources, sourceCode) && sourceCode !== 'unknown') {
@@ -25,11 +25,7 @@ export function readAttribution(query: string, referrer: string): Attribution {
     } catch { /* Accès direct ou provenance indisponible. */ }
   }
 
-  if (!hasKey(campaigns, campaign) || source === 'unknown') return { source }
-  const contents = campaigns[campaign].contents
-  const allowedContents = Object.entries(contents).filter(([, channel]) => channel === source)
-  if (allowedContents.length === 0) return { source }
-  return allowedContents.some(([key]) => key === content) && content
-    ? { source, campaign, content }
-    : { source, campaign }
+  const campaign = campaignForCode(campaignCode)
+  if (!campaign || source === 'unknown' || !campaignAllows(campaign, source)) return { source }
+  return contentAllowed(campaign, source, content) ? { source, campaign, content } : { source, campaign }
 }

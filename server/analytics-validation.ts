@@ -1,5 +1,5 @@
 import {
-  actions, campaigns, hasKey, pages, POLICY_VERSION, sources,
+  actions, campaignAllows, campaigns, contentAllowed, hasKey, pages, POLICY_VERSION, sources,
   type Attribution, type EventInput, type Filters,
 } from '../src/lib/siteAnalytics/model'
 
@@ -15,11 +15,10 @@ function parseAttribution(value: unknown): Attribution | null | undefined {
   if (!isObject(value) || !onlyKeys(value, ['source', 'campaign', 'content']) || !hasKey(sources, value.source)) return
   const { source, campaign, content } = value
   if (campaign === undefined) return content === undefined ? { source } : undefined
-  if (!hasKey(campaigns, campaign) || source === 'unknown') return
-  const allowed = Object.entries(campaigns[campaign].contents).filter(([, channel]) => channel === source)
-  if (allowed.length === 0) return
+  // Le navigateur envoie déjà le code canonique : un alias comme `bf` est refusé ici.
+  if (!hasKey(campaigns, campaign) || source === 'unknown' || !campaignAllows(campaign, source)) return
   if (content === undefined) return { source, campaign }
-  if (typeof content !== 'string' || !allowed.some(([key]) => key === content)) return
+  if (!contentAllowed(campaign, source, content)) return
   return { source, campaign, content }
 }
 
