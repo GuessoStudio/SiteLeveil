@@ -21,6 +21,38 @@ test('Attribution limitée au catalogue, aux sources exactes et aux associations
   assert.deepEqual(readAttribution('', 'https://instagram.com.example.org/test'), { source: 'unknown' })
 })
 
+test('Série vidéo Big Five : liens déjà publiés, alias court et contenus limités à leur canal', () => {
+  for (const episode of ['mbti', 'ambivert', 'en-boucle', 'maitrise', 'changer']) {
+    assert.deepEqual(
+      readAttribution('?utm_source=facebook&utm_medium=social&utm_campaign=bigfive&utm_content=' + episode, ''),
+      { source: 'facebook', campaign: 'bigfive', content: episode }, episode)
+  }
+  assert.deepEqual(readAttribution('?utm_source=instagram&utm_medium=bio&utm_campaign=bigfive', ''), { source: 'instagram', campaign: 'bigfive' })
+  assert.deepEqual(readAttribution('?utm_source=youtube&utm_medium=channel&utm_campaign=bigfive', ''), { source: 'youtube', campaign: 'bigfive' })
+  assert.deepEqual(readAttribution('?utm_source=tiktok&utm_campaign=bf', ''), { source: 'tiktok', campaign: 'bigfive' })
+  assert.deepEqual(readAttribution('?utm_source=facebook&utm_campaign=bf&utm_content=mbti', ''), { source: 'facebook', campaign: 'bigfive', content: 'mbti' })
+  // Contenu inconnu : la campagne est gardée, le contenu est ignoré.
+  assert.deepEqual(readAttribution('?utm_source=facebook&utm_campaign=bigfive&utm_content=episode-6', ''), { source: 'facebook', campaign: 'bigfive' })
+  // Épisode Facebook arrivé par TikTok : le contenu ne correspond pas au canal.
+  assert.deepEqual(readAttribution('?utm_source=tiktok&utm_campaign=bigfive&utm_content=mbti', ''), { source: 'tiktok', campaign: 'bigfive' })
+  // Sans source identifiable, aucune campagne n'est retenue.
+  assert.deepEqual(readAttribution('?utm_campaign=bigfive&utm_content=mbti', ''), { source: 'unknown' })
+  assert.deepEqual(readAttribution('?utm_source=google&utm_campaign=bf', ''), { source: 'google' })
+  // L'alias ne s'applique qu'à `bf` exact.
+  assert.deepEqual(readAttribution('?utm_source=tiktok&utm_campaign=BF', ''), { source: 'tiktok' })
+})
+
+test('Le serveur accepte la campagne bigfive canonique et refuse l\'alias ou un contenu hors canal', () => {
+  const ok = { source: 'facebook', campaign: 'bigfive', content: 'mbti' }
+  assert.deepEqual(parseEvent({ ...valid, marketing: ok }, POLICY_VERSION), { ...valid, marketing: ok })
+  assert.deepEqual(parseEvent({ ...valid, marketing: { source: 'tiktok', campaign: 'bigfive' } }, POLICY_VERSION)?.marketing, { source: 'tiktok', campaign: 'bigfive' })
+  assert.equal(parseEvent({ ...valid, marketing: { source: 'tiktok', campaign: 'bf' } }, POLICY_VERSION), undefined)
+  assert.equal(parseEvent({ ...valid, marketing: { source: 'tiktok', campaign: 'bigfive', content: 'mbti' } }, POLICY_VERSION), undefined)
+  assert.equal(parseEvent({ ...valid, marketing: { source: 'google', campaign: 'bigfive' } }, POLICY_VERSION), undefined)
+  assert.ok(parseFilters(new URLSearchParams('stream=marketing&campaign=bigfive&content=en-boucle')))
+  assert.equal(parseFilters(new URLSearchParams('stream=marketing&campaign=bf')), undefined)
+})
+
 test('Contrat strict, aucun champ libre ni événement sur une page tierce au questionnaire', () => {
   assert.deepEqual(parseEvent(valid, POLICY_VERSION), valid)
   for (const extra of ['answers', 'score', 'profile', 'health', 'ip', 'url', 'referrer', 'visitorId']) {

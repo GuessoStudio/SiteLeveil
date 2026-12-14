@@ -39,18 +39,45 @@ export const sources = {
 
 export type Source = keyof typeof sources
 
+// `channels` : sources pour lesquelles la campagne est gardée, avec ou sans contenu.
+// `contents` : codes utm_content acceptés, chacun pour un seul canal.
 export const campaigns = {
   'big-five-lancement': {
     label: 'Lancement Big Five',
+    channels: ['instagram', 'facebook', 'youtube', 'tiktok'],
     contents: { 'reel-big-five': 'instagram', 'post-big-five': 'facebook', 'short-big-five': 'youtube', 'tiktok-big-five': 'tiktok' },
   },
   'capsules-neuro': {
     label: 'Capsules neurosciences',
+    channels: ['instagram', 'youtube'],
     contents: { 'reel-neuro': 'instagram', 'short-neuro': 'youtube' },
   },
-} as const
+  bigfive: {
+    label: 'Série vidéo Big Five',
+    channels: ['facebook', 'instagram', 'youtube', 'tiktok'],
+    contents: { mbti: 'facebook', ambivert: 'facebook', 'en-boucle': 'facebook', maitrise: 'facebook', changer: 'facebook' },
+  },
+} as const satisfies Record<string, { label: string; channels: readonly Source[]; contents: Record<string, Source> }>
 
 export type Campaign = keyof typeof campaigns
+
+// Codes utm_campaign déjà publiés sous une autre forme (liens courts en bio).
+export const campaignAliases: Readonly<Record<string, Campaign>> = { bf: 'bigfive' }
+
+export function campaignForCode(code: unknown): Campaign | undefined {
+  if (hasKey(campaigns, code)) return code
+  return hasKey(campaignAliases, code) ? campaignAliases[code] : undefined
+}
+
+export function campaignAllows(campaign: Campaign, source: Source): boolean {
+  return (campaigns[campaign].channels as readonly Source[]).includes(source)
+}
+
+export function contentAllowed(campaign: Campaign, source: Source, content: unknown): content is string {
+  const contents: Readonly<Record<string, Source>> = campaigns[campaign].contents
+  return hasKey(contents, content) && contents[content] === source
+}
+
 export type Attribution = { source: Source; campaign?: Campaign; content?: string }
 export type Stream = 'audience' | 'marketing'
 export type Grain = 'day' | 'week' | 'month'
