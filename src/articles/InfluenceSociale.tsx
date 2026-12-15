@@ -298,6 +298,9 @@ export default function InfluenceSociale() {
           <p>
             Résultat : beaucoup de participants finissent par répéter l'erreur du groupe, contre ce que voient leurs propres yeux. C'est l'illustration parfaite de la pression de conformité. Concrètement, c'est ce qui se passe quand, en réunion, tu n'oses plus défendre ton idée après que tout le monde a validé la version opposée.
           </p>
+          <p className="text-sm text-neutral-600 dark:text-neutral-400">
+            En vidéo courte : <a href="https://www.youtube.com/shorts/BwZMvXYHhLY" className="hover:underline" target="_blank" rel="noopener noreferrer">« 7 contre 1 : tu donnerais la mauvaise réponse ? », l'expérience d'Asch sur notre chaîne YouTube</a>.
+          </p>
 
           <h3>Conformisme public ou adhésion privée ? Les 3 niveaux de Kelman</h3>
           <p>

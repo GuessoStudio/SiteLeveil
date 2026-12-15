@@ -14,7 +14,7 @@ export const articles: ArticleData[] = [
     {
         id: 1,
         title: "Rejet social : conséquences sur le cerveau et 7 stratégies validées",
-        excerpt: "Le rejet social fait-il aussi mal qu'une blessure physique ? Ses vraies conséquences sur le cerveau, ce que la recherche nuance, et 7 stratégies validées.",
+        excerpt: "Rejet social : pourquoi il fait si mal, ce qu'il change vraiment dans le cerveau (et ce que la recherche nuance), puis 7 stratégies validées pour s'en remettre.",
         category: "Neurosciences",
         readTime: 14,
         date: "2025-12-17",
@@ -359,8 +359,8 @@ export const articles: ArticleData[] = [
     },
     {
         id: 33,
-        title: "Intelligence sociale : 7 compétences relationnelles clés (Daniel Goleman)",
-        excerpt: "Intelligence sociale : les 7 compétences relationnelles clés du cadre de Daniel Goleman, ce que le cerveau social valide vraiment et comment les développer.",
+        title: "Intelligence sociale : définition et 7 compétences clés (Goleman)",
+        excerpt: "Intelligence sociale : définition selon Daniel Goleman, rôle du cerveau social et 7 compétences relationnelles entraînables, avec les études qui les valident.",
         category: "Relations Humaines",
         readTime: 13,
         date: "2026-07-09",

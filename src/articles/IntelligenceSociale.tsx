@@ -11,11 +11,11 @@ import SEO from "../components/SEO";
 
 const meta = {
   slug: "intelligence-sociale-competences-relationnelles",
-  title: "Intelligence sociale : 7 compétences relationnelles clés (Daniel Goleman)",
-  description: "Intelligence sociale : les 7 compétences relationnelles clés du cadre de Daniel Goleman, ce que le cerveau social valide vraiment et comment les développer.",
+  title: "Intelligence sociale : définition et 7 compétences clés (Goleman)",
+  description: "Intelligence sociale : définition selon Daniel Goleman, rôle du cerveau social et 7 compétences relationnelles entraînables, avec les études qui les valident.",
   cover: "/images/articles/intelligence-sociale-competences-relationnelles-cover",
   datePublished: "2026-07-09T08:00:00+01:00",
-  dateModified: "2026-07-09T08:00:00+01:00",
+  dateModified: "2026-12-15T08:00:00+01:00",
   tags: ["intelligence sociale", "compétences relationnelles", "Daniel Goleman", "cerveau social", "théorie de l'esprit", "relations humaines", "intelligence émotionnelle", "soft skills"],
   author: {
     "@type": "Person",
@@ -222,7 +222,7 @@ export default function IntelligenceSociale() {
 
         {/* H1 */}
         <h1 className="text-3xl md:text-4xl font-black text-neutral-900 dark:text-neutral-100 leading-tight mb-3">
-          Intelligence sociale : 7 compétences relationnelles clés (Daniel Goleman)
+          Intelligence sociale : définition et 7 compétences clés (Goleman)
         </h1>
 
         {/* Signal fraîcheur */}
@@ -364,7 +364,7 @@ export default function IntelligenceSociale() {
             Bonne nouvelle : ces circuits gardent leur plasticité, c'est-à-dire leur capacité à se renforcer avec l'usage. Chaque fois que tu écoutes vraiment ou que tu cherches à comprendre le point de vue d'un autre, tu sollicites ce réseau, un peu comme un muscle. Les compétences relationnelles, elles, se travaillent clairement.
           </p>
           <p>
-            La prudence porte sur le reste. Une partie de nos aptitudes sociales dépend du tempérament et de l'histoire de vie, et les tests qui mesurent l'intelligence sociale sont encore débattus. On peut donc progresser, sans transformer sa personnalité du jour au lendemain. C'est un entraînement, pas un interrupteur.
+            La prudence porte sur le reste. Une partie de nos aptitudes sociales dépend du tempérament (des traits comme l'extraversion ou l'agréabilité, que l'on peut situer avec notre <Link to="/test-personnalite-big-five/" className="hover:underline">test de personnalité Big Five</Link>) et de l'histoire de vie, et les tests qui mesurent l'intelligence sociale sont encore débattus. On peut donc progresser, sans transformer sa personnalité du jour au lendemain. C'est un entraînement, pas un interrupteur.
           </p>
 
           {/* H2 — 7 compétences */}

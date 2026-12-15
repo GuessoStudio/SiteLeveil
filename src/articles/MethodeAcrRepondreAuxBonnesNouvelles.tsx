@@ -293,7 +293,7 @@ export default function MethodeAcrRepondreAuxBonnesNouvelles() {
 
             <h3>Active-Constructive (ACR)</h3>
             <p>
-              Réponse enthousiaste avec questions ouvertes, reflet d'émotion et projection vers l'avenir. 
+              Réponse enthousiaste avec questions ouvertes, reflet d'émotion (une technique issue de l'<Link to="/blog/ecoute-active-technique-carl-rogers/" className="text-emerald-700 dark:text-emerald-400 underline hover:no-underline">écoute active de Carl Rogers</Link>) et projection vers l'avenir. 
               <strong> Exemple :</strong> "C'est formidable ! Qu'est-ce qui vous a le plus marqué dans cette expérience ? Vous devez être très fier de ce résultat."
             </p>
 

@@ -7,10 +7,10 @@ import EmailCaptureModal from "../../components/EmailCaptureModal";
 const meta = {
     slug: "surmonter-rejet-social",
     title: "Rejet social : conséquences sur le cerveau et 7 stratégies validées",
-    description: "Le rejet social fait-il aussi mal qu'une blessure physique ? Ses vraies conséquences sur le cerveau, ce que la recherche nuance, et 7 stratégies validées.",
+    description: "Rejet social : pourquoi il fait si mal, ce qu'il change vraiment dans le cerveau (et ce que la recherche nuance), puis 7 stratégies validées pour s'en remettre.",
     cover: "/images/articles/rejet-social-cover.webp",
     datePublished: "2024-01-15T08:00:00+01:00",
-    dateModified: "2026-10-22T08:00:00+02:00",
+    dateModified: "2026-12-15T08:00:00+01:00",
     tags: ["rejet social", "neurosciences", "amygdale", "neuroplasticité"],
     author: { name: "Guesso" },
     category: "Neurosciences",
@@ -54,6 +54,9 @@ const faqData = [
         answer: "Non, et ce n'est pas souhaitable. Le rejet social active un système d'alerte évolutif essentiel. L'objectif n'est pas l'insensibilité mais la régulation : réduire l'hyperréactivité amygdalienne tout en maintenant une sensibilité sociale adaptative. Les approches thérapeutiques permettent cette régulation."
     }
 ];
+
+// Fiche « 7 stratégies » : le PDF n'est pas publié (404) et sa version actuelle n'est pas validée.
+const GUIDE_PDF_DISPONIBLE = false;
 
 export default function RejetSocial() {
     // Capture d'email avant livraison du guide. useState(false) est correct :
@@ -991,6 +994,8 @@ export default function RejetSocial() {
                 {/* ============================================ */}
                 {/* CTA FINAL */}
                 {/* ============================================ */}
+                {/* Masqué tant que la fiche PDF n'est pas reconstruite et validée (R07, 15 déc. 2026). Repasser GUIDE_PDF_DISPONIBLE à true pour le réafficher. */}
+                {GUIDE_PDF_DISPONIBLE && (<>
                 <div className="not-prose mt-20 mb-12 bg-gray-900 dark:bg-black text-white p-8 md:p-12 rounded-3xl text-center shadow-2xl relative overflow-hidden group">
                     <div className="absolute top-0 right-0 w-64 h-64 bg-rose-500 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob"></div>
                     <div className="absolute -bottom-8 -left-8 w-64 h-64 bg-purple-500 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob animation-delay-2000"></div>
@@ -1022,6 +1027,7 @@ export default function RejetSocial() {
                     resourceTitle="7 stratégies pour surmonter le rejet social"
                     resourceFile="/Downloads/surmonter-rejet-social-guide.pdf"
                 />
+                </>)}
 
             </article>
         </>

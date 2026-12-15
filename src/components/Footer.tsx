@@ -1,6 +1,6 @@
 import { analyticsEnabled } from '../lib/siteAnalytics/client'
 import { Link } from 'react-router-dom'
-import { Mail, Instagram, Facebook, Heart, ArrowUp } from 'lucide-react'
+import { Mail, Instagram, Facebook, Youtube, Heart, ArrowUp } from 'lucide-react'
 import { SocialTooltip } from '@/components/ui/SocialTooltip'
 
 const XIcon = () => (
@@ -19,6 +19,7 @@ const socialItems = [
   { href: 'https://www.instagram.com/leveil.officiel/', ariaLabel: 'Instagram', tooltip: 'Instagram', icon: <Instagram size={20} />, color: '#E1306C' },
   { href: 'https://www.facebook.com/profile.php?id=61572902135677', ariaLabel: 'Facebook', tooltip: 'Facebook', icon: <Facebook size={20} />, color: '#1877F2' },
   { href: 'https://x.com/leveilmental', ariaLabel: 'X / Twitter', tooltip: 'X', icon: <XIcon />, color: '#000000' },
+  { href: 'https://www.youtube.com/channel/UCY4QemAG2QM2NsiofwgKjIQ', ariaLabel: 'YouTube', tooltip: 'YouTube', icon: <Youtube size={20} />, color: '#FF0000' },
   { href: 'https://www.tiktok.com/@leveil_mental', ariaLabel: 'TikTok', tooltip: 'TikTok', icon: <TikTokIcon />, color: '#010101' },
   { href: 'mailto:contact@leveilmental.fr', ariaLabel: 'Email', tooltip: 'Email', icon: <Mail size={20} />, color: '#C9953A' },
 ]
