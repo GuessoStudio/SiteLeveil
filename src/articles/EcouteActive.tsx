@@ -590,7 +590,7 @@ export default function EcouteActive() {
             Dans un contexte thérapeutique, le thérapeute est payé pour écouter et formé à gérer la charge émotionnelle que cela représente. Dans une relation ordinaire — amicale, conjugale, professionnelle — l'asymétrie peut devenir problématique : une personne écoute toujours, l'autre parle toujours.
           </p>
           <p>
-            L'écoute active sans réciprocité crée un déséquilibre qui s'accumule. Les recherches sur l'épuisement empathique montrent que les professionnels de l'aide (thérapeutes, médecins, travailleurs sociaux) sont particulièrement exposés à cet épuisement précisément parce qu'ils pratiquent une écoute intensive sans espace suffisant pour être eux-mêmes entendus.
+            L'écoute active sans réciprocité crée un déséquilibre qui s'accumule. Les recherches sur l'épuisement empathique montrent que les professionnels de l'aide (thérapeutes, médecins, travailleurs sociaux) sont particulièrement exposés à cet épuisement, proche du <Link to="/blog/burn-out-signaux-neurobiologiques-recuperation/" className="hover:underline">burn-out</Link>, précisément parce qu'ils pratiquent une écoute intensive sans espace suffisant pour être eux-mêmes entendus.
           </p>
 
           <h3>Le "good listener bias" et ses effets pervers</h3>

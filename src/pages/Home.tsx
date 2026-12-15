@@ -27,8 +27,8 @@ const Home = () => {
     <div className="min-h-screen">
       <SEO
         isHome
-        title="L'Éveil Mental | Neurosciences, Psychologie & Développement Personnel"
-        description="Neurosciences et psychologie appliquées : articles scientifiques, outils pratiques et protocoles validés pour comprendre votre cerveau et transformer votre vie. Sources peer-reviewed."
+        title="L'Éveil Mental | Neurosciences et psychologie, sources à l'appui"
+        description="L'Éveil Mental explique les neurosciences et la psychologie du quotidien : articles appuyés sur des études publiées, test de personnalité Big Five gratuit."
         path="/"
         image="/images/og-default.webp"
       />
