@@ -27,6 +27,22 @@ test('Seules les URL https du site sont retenues, sans doublon', () => {
   assert.equal(refusees.length, 5)
 })
 
+test('Paramètres, port et URL absentes du sitemap sont refusés', () => {
+  const canoniques = new Set(['https://leveilmental.fr/blog/', 'https://leveilmental.fr/a-propos/'])
+  const { acceptees, refusees } = normaliserUrls([
+    'https://leveilmental.fr/blog/',
+    'https://leveilmental.fr/blog/?utm_source=x',
+    'https://leveilmental.fr/blog/?',
+    'https://leveilmental.fr/a-propos/?email=lecteur@example.org',
+    'https://leveilmental.fr:8443/blog/',
+    'https://leveilmental.fr/admin/analytics/',
+    'https://leveilmental.fr/api/leveil-analytics/report',
+    'https://leveilmental.fr/blog',
+  ], canoniques)
+  assert.deepEqual(acceptees, ['https://leveilmental.fr/blog/'])
+  assert.equal(refusees.length, 7)
+})
+
 test('Au-delà de 10 000 URL, l\'envoi doit être découpé', () => {
   const urls = Array.from({ length: MAX_URLS + 1 }, (_, i) => `https://leveilmental.fr/p${i}/`)
   assert.throws(() => normaliserUrls(urls), /découper/)

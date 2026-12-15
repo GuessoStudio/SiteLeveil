@@ -35,15 +35,21 @@ const REPONSES = {
   429: 'Trop de requêtes : réessayer plus tard.',
 }
 
-/** Garde les seules URL https de leveilmental.fr, sans doublon. */
-export function normaliserUrls(liste) {
+/**
+ * Garde les seules URL https de leveilmental.fr, sans paramètre, port, ancre ni
+ * identifiant, sans doublon. Si `canoniques` est fourni (URL du sitemap), seules
+ * les URL qui y figurent exactement sont retenues : aucune page privée, de test
+ * ou d'API ne peut être annoncée.
+ */
+export function normaliserUrls(liste, canoniques) {
   const acceptees = []
   const refusees = []
   for (const brute of liste) {
     const texte = String(brute).trim()
     let url
     try { url = new URL(texte) } catch { refusees.push(texte); continue }
-    if (url.protocol !== 'https:' || url.hostname !== HOST || url.username || url.password || url.hash) {
+    if (url.protocol !== 'https:' || url.hostname !== HOST || url.port || url.username || url.password
+      || url.hash || url.search || texte.includes('?') || (canoniques && !canoniques.has(url.href))) {
       refusees.push(texte)
       continue
     }
@@ -95,10 +101,12 @@ async function main(argv) {
   const fichierCle = (await readFile(path.join(racine, 'public', `${KEY}.txt`), 'utf8')).trim()
   if (fichierCle !== KEY) throw new Error(`public/${KEY}.txt ne contient pas la clé attendue.`)
 
+  // Le sitemap sert de liste blanche : seules les URL canoniques publiques partent.
+  const duSitemap = urlsDuSitemap(await readFile(path.join(racine, 'public', 'sitemap.xml'), 'utf8'))
   const candidates = argv.filter(a => !a.startsWith('--'))
-  if (sitemap) candidates.push(...urlsDuSitemap(await readFile(path.join(racine, 'public', 'sitemap.xml'), 'utf8')))
-  const { acceptees, refusees } = normaliserUrls(candidates)
-  for (const r of refusees) console.warn(`Ignorée (hors de https://${HOST}) : ${r}`)
+  if (sitemap) candidates.push(...duSitemap)
+  const { acceptees, refusees } = normaliserUrls(candidates, new Set(duSitemap))
+  for (const r of refusees) console.warn(`Ignorée (absente du sitemap ou non canonique) : ${r}`)
 
   const resultat = await notifier(acceptees, { envoyer })
   if (resultat.simule) {
