@@ -17,7 +17,7 @@ const meta = {
   description: "30% des adultes dorment mal. Découvrez 7 techniques validées pour booster énergie et mémoire. Calculateur gratuit + guide PDF inclus.",
   cover: "/images/articles/sommeil-reparateur-cover.webp",
   datePublished: "2025-09-06T08:00:00+01:00",
-  dateModified: "2026-01-25T14:30:00+01:00",
+  dateModified: "2026-12-15T08:00:00+01:00",
   tags: ["sommeil", "récupération", "neurosciences", "chronobiologie", "système glymphatique", "rythmes circadiens"],
   author: {
     "@type": "Person",
@@ -387,7 +387,7 @@ export default function SommeilReparateur() {
               🧠 Point Clé : Le Système Glymphatique
             </h3>
             <p className="text-blue-800 dark:text-blue-200 text-sm">
-              Découvert en 2012 par Maiken Nedergaard (Université de Rochester), le système glymphatique est un réseau de drainage cérébral qui s'active principalement pendant le sommeil profond. Il élimine les déchets métaboliques toxiques, notamment la protéine bêta-amyloïde (impliquée dans Alzheimer). Pendant le sommeil, vos cellules gliales rétrécissent de 60%, créant des canaux qui permettent au liquide céphalorachidien de "laver" le cerveau. C'est littéralement le service de nettoyage nocturne de votre cerveau.
+              Décrit en 2012 par l'équipe de Maiken Nedergaard (University of Rochester, États-Unis), le système glymphatique est un réseau de drainage qui fait circuler le liquide céphalorachidien dans le cerveau et en évacue des déchets, dont la protéine bêta-amyloïde (impliquée dans la maladie d'Alzheimer). En 2013, la même équipe (Xie et al., <em>Science</em>) a montré chez la souris que, pendant le sommeil, l'espace entre les cellules du cerveau augmente d'environ 60 %. Le liquide circule alors plus facilement et la bêta-amyloïde est éliminée plus vite qu'à l'éveil. Ces résultats viennent de la souris : chez l'humain, le mécanisme est encore à l'étude.
             </p>
           </div>
 
@@ -430,11 +430,11 @@ export default function SommeilReparateur() {
           <h3>Déclin cognitif et mémoire</h3>
 
           <p>
-            Matthew Walker, neuroscientifique à Berkeley et auteur de <em>Why We Sleep</em>, a démontré que le manque de sommeil réduit la capacité d'apprentissage de 40%. Pendant le sommeil profond, l'hippocampe transfère les souvenirs de la mémoire à court terme vers le cortex pour un stockage à long terme. Sans sommeil profond suffisant, cette consolidation échoue — vos expériences s'évaporent littéralement.
+            En 2007, l'équipe de Seung-Schik Yoo (Harvard Medical School) et Matthew Walker (aujourd'hui à Berkeley) a privé des volontaires d'une nuit de sommeil avant une séance d'apprentissage. Résultat, publié dans <em>Nature Neuroscience</em> : leur hippocampe s'activait nettement moins pendant l'encodage, et ils retenaient moins bien les informations que ceux qui avaient dormi. Le sommeil prépare donc le cerveau à apprendre. Il sert aussi après l'apprentissage : pendant le sommeil profond, l'hippocampe transfère les souvenirs de la mémoire à court terme vers le cortex pour un stockage à long terme. Sans sommeil profond suffisant, cette consolidation se fait moins bien et les souvenirs récents se fixent mal.
           </p>
 
           <p>
-            Plus alarmant encore : une privation chronique de sommeil augmente le risque de démence et d'Alzheimer de 30-50%. Le mécanisme ? L'accumulation de protéines bêta-amyloïdes toxiques que le système glymphatique ne parvient plus à éliminer efficacement.
+            À long terme, une étude de l'Inserm et de l'University College London (Sabia et al., <em>Nature Communications</em>, 2021) a suivi près de 8 000 personnes pendant 25 ans. Celles qui dormaient 6 heures ou moins à 50, 60 et 70 ans avaient un risque de démence environ 30 % plus élevé que celles qui dormaient 7 heures. C'est une association, pas une preuve de cause. Une élimination moins efficace de la bêta-amyloïde est l'une des explications étudiées.
           </p>
 
           <h3>Dérèglement métabolique et prise de poids</h3>
@@ -454,7 +454,7 @@ export default function SommeilReparateur() {
           </p>
 
           <p>
-            Les personnes dormant moins de 6 heures ont 3 fois plus de risque d'attraper un rhume que celles dormant 8 heures, selon les travaux de l'<a href="https://institut-sommeil-vigilance.org/" target="_blank" rel="noopener noreferrer" className="text-blue-600 dark:text-blue-400 hover:underline">Institut National du Sommeil et de la Vigilance</a>.
+            Dans une expérience de l'University of California, San Francisco (Prather et al., <em>Sleep</em>, 2015), 164 volontaires ont reçu un virus du rhume. Ceux qui dormaient moins de 6 heures par nuit dans la semaine précédente avaient environ 4 fois plus de risque de tomber malades que ceux qui dormaient plus de 7 heures.
           </p>
 
           {/* Encadré avertissement */}
@@ -816,7 +816,7 @@ export default function SommeilReparateur() {
           <h2 id="recherches">Recherches de Pointe et Perspectives Futures</h2>
 
           <p>
-            Les neurosciences du sommeil évoluent rapidement. Les découvertes récentes les plus fascinantes incluent le <strong>système glymphatique</strong> (2012) qui a révolutionné notre compréhension de la détoxification cérébrale nocturne, démontrant que le cerveau "se lave" pendant le sommeil profond avec une efficacité 10 fois supérieure à l'état d'éveil.
+            Les neurosciences du sommeil évoluent rapidement. Les découvertes récentes les plus fascinantes incluent le <strong>système glymphatique</strong> (2012) qui a révolutionné notre compréhension de la détoxification cérébrale nocturne, montrant chez la souris que le cerveau élimine ses déchets plus efficacement pendant le sommeil qu'à l'éveil.
           </p>
 
           <p>
@@ -1042,10 +1042,10 @@ export default function SommeilReparateur() {
 
           <div className="not-prose text-sm text-neutral-700 dark:text-neutral-300 space-y-2">
             <p>
-              <strong>Walker, M.</strong> (2017). <em>Why We Sleep: Unlocking the Power of Sleep and Dreams</em>. Scribner. [Synthèse de 20 ans de recherches en neurosciences du sommeil]
+              <strong>Yoo, S.-S., Hu, P.T., Gujar, N., Jolesz, F.A., & Walker, M.P.</strong> (2007). <em>A deficit in the ability to form new human memories without sleep</em>. Nature Neuroscience, 10(3), 385-392. <a href="https://doi.org/10.1038/nn1851" target="_blank" rel="noopener noreferrer" className="text-blue-600 dark:text-blue-400 hover:underline">DOI : 10.1038/nn1851</a>
             </p>
             <p>
-              <strong>Nedergaard, M., & Goldman, S.A.</strong> (2012). <em>Sleep drives metabolite clearance from the adult brain</em>. Science, 342(6156), 373-377. [Découverte du système glymphatique]
+              <strong>Xie, L., Kang, H., Xu, Q., et al., & Nedergaard, M.</strong> (2013). <em>Sleep drives metabolite clearance from the adult brain</em>. Science, 342(6156), 373-377. <a href="https://doi.org/10.1126/science.1241224" target="_blank" rel="noopener noreferrer" className="text-blue-600 dark:text-blue-400 hover:underline">DOI : 10.1126/science.1241224</a>
             </p>
             <p>
               <strong>Dinges, D.F., et al.</strong> (1997). <em>Cumulative sleepiness, mood disturbance and psychomotor vigilance performance decrements during a week of sleep restricted to 4-5 hours per night</em>. Sleep, 20(4), 267-277.

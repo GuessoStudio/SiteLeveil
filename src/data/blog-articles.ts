@@ -205,8 +205,8 @@ export const articles: ArticleData[] = [
     },
     {
         id: 19,
-        title: "Écoute active : 5 techniques de Carl Rogers validées par la science",
-        excerpt: "Écoute active : 5 techniques de Carl Rogers, synchronisation inter-cérébrale fNIRS 2025, différence avec CNV. Guide scientifique complet avec limites.",
+        title: "Écoute active selon Carl Rogers : définition et 5 techniques",
+        excerpt: "Écoute active selon Carl Rogers : définition simple, 5 techniques avec exemples (reformulation, reflet, silence) et ce que la science en dit vraiment.",
         category: "Relations Humaines",
         readTime: 13,
         date: "2026-05-11",

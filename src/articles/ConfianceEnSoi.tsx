@@ -15,7 +15,7 @@ const meta = {
   description: "Découvrez 6 stratégies scientifiquement validées pour construire une confiance authentique et durable. Basé sur les recherches d'Albert Bandura et les neurosciences. Guide complet + exercices pratiques.",
   cover: "/images/articles/confiance-soi-cover",
   datePublished: "2024-01-10T08:00:00+01:00",
-  dateModified: "2026-01-23T11:00:00+01:00",
+  dateModified: "2026-12-15T08:00:00+01:00",
   tags: ["confiance en soi", "estime de soi", "psychologie", "auto-efficacité", "développement personnel", "Albert Bandura"],
   author: {
     "@type": "Person",
@@ -162,9 +162,9 @@ export default function ConfianceEnSoi() {
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "La technique de restructuration cognitive (méthode ABCDE)", description: "Développée par Albert Ellis ; réduit le manque de confiance chronique dans 75% des cas selon Butler et Beck (2000)." },
       { "@type": "ListItem", position: 2, name: "L'imagerie mentale optimale (visualisation)", description: "Améliore la performance de 13 à 16% ; les mêmes circuits neuronaux que l'action réelle sont activés (Driskell et al., 1994)." },
-      { "@type": "ListItem", position: 3, name: "L'exposition graduelle systématique", description: "Désensibilisation progressive de Joseph Wolpe ; taux de succès 60-90% selon méta-analyse de 108 études (Wolitzky-Taylor et al., 2008)." },
+      { "@type": "ListItem", position: 3, name: "L'exposition graduelle systématique", description: "Désensibilisation progressive de Joseph Wolpe ; effets importants de l'exposition sur les phobies spécifiques selon une méta-analyse de 33 essais randomisés (Wolitzky-Taylor et al., 2008)." },
       { "@type": "ListItem", position: 4, name: "Le développement de compétences spécifiques (pratique délibérée)", description: "La pratique délibérée d'Anders Ericsson développe une confiance authentique ancrée dans des compétences mesurables." },
-      { "@type": "ListItem", position: 5, name: "La méthode de l'auto-compassion selon Kristin Neff", description: "Réduit la dépression de 47% et l'anxiété de 39% selon méta-analyse de 79 études (MacBeth & Gumley, 2012)." },
+      { "@type": "ListItem", position: 5, name: "La méthode de l'auto-compassion selon Kristin Neff", description: "Associée à nettement moins de dépression, d'anxiété et de stress selon une méta-analyse de 14 études (MacBeth & Gumley, 2012)." },
       { "@type": "ListItem", position: 6, name: "Les postures de pouvoir (embodied cognition)", description: "Maintenir des postures expansives 2 minutes avant une situation challengeante modifie l'état mental et réduit le cortisol (Cuddy, Harvard)." }
     ]
   };
@@ -331,7 +331,7 @@ export default function ConfianceEnSoi() {
           <h3>1. Les expériences de maîtrise (la source la plus puissante)</h3>
 
           <p>
-            Nos succès passés constituent la source la plus puissante d'auto-efficacité, avec un effet environ 4 fois supérieur aux autres sources. Une méta-analyse monumentale de Stajkovic et Luthans (1998) portant sur 114 études et 21 616 participants confirme que les expériences positives antérieures prédisent significativement la performance future (d = 0.38, un effet de taille moyenne à grande).
+            Pour Bandura, nos succès passés sont la source la plus puissante d'auto-efficacité : réussir une tâche est la preuve la plus directe que l'on en est capable. Et cette croyance compte. Une méta-analyse d'Alexander Stajkovic et Fred Luthans (University of Nebraska, <em>Psychological Bulletin</em>, 1998), qui regroupe 114 études et 21 616 personnes, montre que plus l'auto-efficacité est élevée, meilleure est la performance au travail. Le lien est net (corrélation moyenne de 0,38), ce qui correspond selon les auteurs à environ 28 % de performance en plus. Attention : ce chiffre mesure le lien entre la croyance et la performance, pas l'effet d'un exercice précis.
           </p>
 
           <p>
@@ -434,7 +434,7 @@ export default function ConfianceEnSoi() {
 
 
           <p>
-            Basée sur les principes de désensibilisation de Joseph Wolpe (1958), cette approche comportementale réduit progressivement l'anxiété liée aux situations sociales ou professionnelles challengeantes. Une méta-analyse de 108 études (Wolitzky-Taylor et al., 2008) confirme un taux de succès de 60-90% selon les contextes.
+            Basée sur les principes de désensibilisation de Joseph Wolpe (1958), cette approche comportementale réduit progressivement l'anxiété liée aux situations sociales ou professionnelles challengeantes. Une méta-analyse de Kate Wolitzky-Taylor et ses collègues (University of Texas at Austin, <em>Clinical Psychology Review</em>, 2008), qui regroupe 33 essais randomisés sur les phobies spécifiques, montre que l'exposition progressive produit des effets importants, supérieurs à ceux d'un placebo et des autres psychothérapies testées. Elle porte sur les phobies : l'appliquer au manque de confiance en soi reste une extrapolation.
           </p>
 
           <p>
@@ -472,7 +472,7 @@ export default function ConfianceEnSoi() {
           <h3>5. La méthode de l'auto-compassion selon Kristin Neff</h3>
 
           <p>
-            Les recherches de Kristin Neff (University of Texas) montrent que l'auto-compassion prédit mieux le bien-être psychologique que l'estime de soi traditionnelle. L'auto-compassion comprend trois composantes interconnectées : auto-bienveillance (se traiter avec gentillesse), humanité commune (reconnaître que l'échec est universel), et pleine conscience (observer ses émotions sans jugement). Une méta-analyse de 79 études (MacBeth & Gumley, 2012) révèle que l'auto-compassion réduit la dépression de 47% et l'anxiété de 39%.
+            Les recherches de Kristin Neff (University of Texas) montrent que l'auto-compassion prédit mieux le bien-être psychologique que l'estime de soi traditionnelle. L'auto-compassion comprend trois composantes interconnectées : auto-bienveillance (se traiter avec gentillesse), humanité commune (reconnaître que l'échec est universel), et pleine conscience (observer ses émotions sans jugement). Une méta-analyse d'Angus MacBeth et Andrew Gumley (University of Glasgow, <em>Clinical Psychology Review</em>, 2012), portant sur 14 études, montre que les personnes les plus bienveillantes envers elles-mêmes ont nettement moins de symptômes dépressifs, anxieux et de stress (lien fort, corrélation de −0,54). Il s'agit d'une association : elle ne prouve pas à elle seule que l'auto-compassion fait baisser ces symptômes.
           </p>
 
           <p>
