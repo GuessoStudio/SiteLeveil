@@ -7,7 +7,7 @@ import { test } from 'node:test'
 // Dépendance de test facultative, comme scripts/test-leveil-analytics-postgres.mjs.
 const { PGlite } = await import(process.env.LEVEIL_ANALYTICS_POSTGRES_MODULE ?? '@electric-sql/pglite')
 const pg = new PGlite()
-const migration = await readFile('supabase/migrations/20261215160000_newsletter_limite_debit.sql', 'utf8')
+const migration = await readFile('supabase/migrations/20261215162644_newsletter_limite_debit.sql', 'utf8')
 await pg.exec('create role anon; create role authenticated; create role service_role;')
 // Comme sur Supabase : tout nouvel objet de « public » est ouvert par défaut à
 // anon, authenticated et service_role. La migration doit révoquer ces droits.
