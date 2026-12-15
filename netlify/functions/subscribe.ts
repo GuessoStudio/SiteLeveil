@@ -8,7 +8,7 @@ import { isIPv4, isIPv6 } from 'node:net'
 // - POST JSON de 2 Ko au plus, envoyé depuis le site lui-même (Origin) ;
 // - prénom et e-mail validés, champ piège (« site ») pour les robots ;
 // - limite de débit PERSISTANTE dans Supabase (migration
-//   supabase/migrations/20261215160000_newsletter_limite_debit.sql) : 5 essais
+//   supabase/migrations/20261215162644_newsletter_limite_debit.sql) : 5 essais
 //   par réseau et par heure, 2 par adresse et par jour, 50 pour tout le site et
 //   par jour. La fonction n'envoie que des empreintes HMAC (réseau tronqué en /24
 //   ou /48, adresse en minuscules), jamais l'IP ni l'e-mail. Ces empreintes à clé
