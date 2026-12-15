@@ -138,9 +138,109 @@ test('Double opt-in activé par BREVO_DOI_TEMPLATE_ID : confirmation par e-mail 
   const { appels, fetchImpl } = brevoSimule(201)
   const r = await creerGestionnaire({ fetchImpl, env: { ...ENV, BREVO_DOI_TEMPLATE_ID: '12' } })(requete(VALIDE))
   assert.equal(r.statusCode, 200)
+  assert.deepEqual(JSON.parse(r.body), { success: true, confirmation: true })
   assert.equal(appels[0].url, 'https://api.brevo.com/v3/contacts/doubleOptinConfirmation')
   assert.deepEqual(appels[0].corps, {
     email: VALIDE.email, attributes: { PRENOM: 'Camille' }, includeListIds: [6], templateId: 12,
     redirectionUrl: 'https://leveilmental.fr/merci-inscription/',
   })
+})
+
+// Limiteur persistant (Supabase simulé : aucune connexion réseau).
+const SUPA = {
+  LEVEIL_ANALYTICS_SUPABASE_URL: 'https://projetfictif.supabase.co',
+  LEVEIL_ANALYTICS_SERVER_KEY: 'sb_secret_cle-fictive-de-test',
+  LEVEIL_ANALYTICS_RATE_KEY: 'ab'.repeat(32),
+}
+
+function servicesSimules(limiteur) {
+  const appels = { rpc: [], brevo: [] }
+  const fetchImpl = async (url, init) => {
+    if (url.startsWith(SUPA.LEVEIL_ANALYTICS_SUPABASE_URL)) {
+      appels.rpc.push({ url, init, corps: JSON.parse(init.body) })
+      const r = typeof limiteur === 'function' ? limiteur() : limiteur
+      if (r instanceof Error) throw r
+      return { ok: r.status >= 200 && r.status < 300, status: r.status, json: async () => r.verdict }
+    }
+    appels.brevo.push({ url, corps: JSON.parse(init.body) })
+    return { ok: true, status: 201, json: async () => ({}) }
+  }
+  return { appels, fetchImpl }
+}
+
+test('Limiteur persistant : seules des empreintes HMAC partent vers Supabase, avant Brevo', async () => {
+  const { appels, fetchImpl } = servicesSimules({ status: 200, verdict: 'ok' })
+  const h = creerGestionnaire({ fetchImpl, env: { ...ENV, ...SUPA } })
+  assert.equal((await h(requete(VALIDE, { ip: '203.0.113.7' }))).statusCode, 200)
+  assert.equal((await h(requete({ email: 'LECTEUR@Example.org', prenom: 'Camille' }, { ip: '203.0.113.200' }))).statusCode, 200)
+  assert.equal((await h(requete(VALIDE, { ip: '198.51.100.7' }))).statusCode, 200)
+  assert.equal(appels.rpc.length, 3)
+  assert.equal(appels.brevo.length, 3)
+  const [a, b, c] = appels.rpc.map(x => x.corps)
+  assert.equal(appels.rpc[0].url, 'https://projetfictif.supabase.co/rest/v1/rpc/newsletter_check_attempt')
+  assert.equal(appels.rpc[0].init.redirect, 'error')
+  for (const corps of [a, b, c]) {
+    assert.deepEqual(Object.keys(corps).sort(), ['p_network', 'p_recipient'])
+    assert.match(corps.p_network, /^[0-9a-f]{64}$/)
+    assert.match(corps.p_recipient, /^[0-9a-f]{64}$/)
+  }
+  // Même réseau /24 et même adresse (casse ignorée) : mêmes empreintes ; autre réseau : autre empreinte.
+  assert.equal(a.p_network, b.p_network)
+  assert.equal(a.p_recipient, b.p_recipient)
+  assert.notEqual(a.p_network, c.p_network)
+  // Empreintes à clé : différentes d'un simple SHA-256 de l'adresse ou du réseau.
+  const { createHash } = await import('node:crypto')
+  assert.notEqual(a.p_recipient, createHash('sha256').update('lecteur@example.org').digest('hex'))
+  assert.notEqual(a.p_network, createHash('sha256').update('203.0.113').digest('hex'))
+  const brut = JSON.stringify(appels.rpc.map(x => x.corps))
+  assert.doesNotMatch(brut, /lecteur|example|Camille|203\.0\.113|198\.51/i)
+})
+
+test('Limiteur persistant : limite atteinte, coupure ou panne bloquent l\'envoi à Brevo', async () => {
+  for (const [limiteur, statut] of [
+    [{ status: 200, verdict: 'network' }, 429], [{ status: 200, verdict: 'recipient' }, 429], [{ status: 200, verdict: 'day' }, 429],
+    [{ status: 200, verdict: 'off' }, 503], [{ status: 200, verdict: 'invalid' }, 503], [{ status: 500 }, 503],
+    [{ status: 401 }, 503], [new TypeError('fetch failed for lecteur@example.org'), 503],
+  ]) {
+    const { appels, fetchImpl } = servicesSimules(limiteur)
+    const { resultat, lignes } = await avecJournal(() => creerGestionnaire({ fetchImpl, env: { ...ENV, ...SUPA } })(requete(VALIDE)))
+    assert.equal(resultat.statusCode, statut, JSON.stringify(limiteur))
+    if (statut === 429) assert.equal(resultat.headers['Retry-After'], '3600')
+    assert.equal(appels.brevo.length, 0)
+    assert.doesNotMatch(lignes.join('\n') + resultat.body, /lecteur|example\.org|Camille|203\.0\.113|sb_secret/)
+  }
+})
+
+test('Migration non appliquée (404) : limite en mémoire, signalée une seule fois', async () => {
+  const { appels, fetchImpl } = servicesSimules({ status: 404 })
+  const h = creerGestionnaire({ fetchImpl, env: { ...ENV, ...SUPA } })
+  const { resultat, lignes } = await avecJournal(async () => {
+    const premiers = []
+    for (let i = 0; i < 6; i++) premiers.push((await h(requete(VALIDE, { ip: '192.0.2.10' }))).statusCode)
+    return premiers
+  })
+  assert.deepEqual(resultat, [200, 200, 200, 200, 200, 429])
+  assert.equal(appels.brevo.length, 5)
+  assert.equal(lignes.length, 1)
+  assert.match(lignes[0], /limiteur persistant absent/)
+})
+
+test('Limiteur non configuré ou mal configuré : aucun appel à Supabase', async () => {
+  for (const env of [ENV, { ...ENV, ...SUPA, LEVEIL_ANALYTICS_SUPABASE_URL: 'https://exemple.test' },
+    { ...ENV, ...SUPA, LEVEIL_ANALYTICS_RATE_KEY: 'court' }, { ...ENV, ...SUPA, LEVEIL_ANALYTICS_SERVER_KEY: '' }]) {
+    const { appels, fetchImpl } = servicesSimules({ status: 200, verdict: 'network' })
+    assert.equal((await creerGestionnaire({ fetchImpl, env })(requete(VALIDE))).statusCode, 200)
+    assert.equal(appels.rpc.length, 0)
+    assert.equal(appels.brevo.length, 1)
+  }
+})
+
+test('Champ piège, données invalides ou configuration Brevo absente : le limiteur n\'est pas sollicité', async () => {
+  const { appels, fetchImpl } = servicesSimules({ status: 200, verdict: 'ok' })
+  const h = creerGestionnaire({ fetchImpl, env: { ...ENV, ...SUPA } })
+  assert.equal((await h(requete({ ...VALIDE, site: 'x' }))).statusCode, 200)
+  assert.equal((await h(requete({ email: 'invalide', prenom: 'Camille' }))).statusCode, 400)
+  const { resultat } = await avecJournal(() => creerGestionnaire({ fetchImpl, env: SUPA })(requete(VALIDE)))
+  assert.equal(resultat.statusCode, 503)
+  assert.equal(appels.rpc.length, 0)
 })

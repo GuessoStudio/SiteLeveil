@@ -15,6 +15,8 @@ export default function NewsletterSection() {
   const [prenom, setPrenom] = useState('')
   const [status, setStatus] = useState<Status>('idle')
   const [erreur, setErreur] = useState('')
+  // Double opt-in actif côté serveur : l'inscription attend le clic de confirmation.
+  const [confirmation, setConfirmation] = useState(false)
   // Champ piège invisible : un humain le laisse vide, un robot le remplit.
   const [site, setSite] = useState('')
 
@@ -36,6 +38,8 @@ export default function NewsletterSection() {
         setErreur(typeof data?.error === 'string' ? data.error : '')
         throw new Error()
       }
+      const data = await res.json().catch(() => ({}))
+      setConfirmation(data?.confirmation === true)
       setStatus('success')
       // Inscription réellement confirmée par la fonction Netlify. Pas de
       // navigation derrière, donc pas besoin d'attendre le callback GA4.
@@ -76,7 +80,9 @@ export default function NewsletterSection() {
                   Bienvenue&nbsp;!
                 </p>
                 <p className="text-neutral-600 dark:text-neutral-300 mb-3">
-                  Ton guide arrive dans quelques instants.
+                  {confirmation
+                    ? 'Dernière étape : clique sur le lien de confirmation que nous venons de t\'envoyer par e-mail. Ton guide suivra.'
+                    : 'Ton guide arrive dans quelques instants.'}
                 </p>
                 {/* Le domaine emet depuis peu : sans reputation etablie, le premier
                     message atterrit parfois en indesirables. Le dire evite un inscrit
