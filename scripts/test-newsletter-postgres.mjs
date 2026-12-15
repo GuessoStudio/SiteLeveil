@@ -9,6 +9,11 @@ const { PGlite } = await import(process.env.LEVEIL_ANALYTICS_POSTGRES_MODULE ?? 
 const pg = new PGlite()
 const migration = await readFile('supabase/migrations/20261215160000_newsletter_limite_debit.sql', 'utf8')
 await pg.exec('create role anon; create role authenticated; create role service_role;')
+// Comme sur Supabase : tout nouvel objet de « public » est ouvert par défaut à
+// anon, authenticated et service_role. La migration doit révoquer ces droits.
+await pg.exec(`alter default privileges in schema public grant all on tables to anon, authenticated, service_role;
+  alter default privileges in schema public grant all on functions to anon, authenticated, service_role;
+  alter default privileges grant execute on functions to public;`)
 await pg.exec(migration.split('create extension if not exists pg_cron;')[0])
 
 const h = c => c.repeat(64)

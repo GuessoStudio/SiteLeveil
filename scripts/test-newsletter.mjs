@@ -6,7 +6,7 @@ import { createServer } from 'vite'
 // et les adresses utilisées sont fictives (domaine réservé example.org).
 const loader = await createServer({ configFile: false, optimizeDeps: { noDiscovery: true, include: [] }, server: { middlewareMode: true, hmr: false } })
 after(() => loader.close())
-const { creerGestionnaire } = await loader.ssrLoadModule('/netlify/functions/subscribe.ts')
+const { creerGestionnaire, reseauDe } = await loader.ssrLoadModule('/netlify/functions/subscribe.ts')
 
 const ENV = { BREVO_API_KEY: 'cle-fictive-de-test', BREVO_LIST_ID: '6' }
 const HOST = 'leveilmental.fr'
@@ -223,6 +223,36 @@ test('Migration non appliquée (404) : limite en mémoire, signalée une seule f
   assert.equal(appels.brevo.length, 5)
   assert.equal(lignes.length, 1)
   assert.match(lignes[0], /limiteur persistant absent/)
+})
+
+test('Réseau canonique : écritures IPv4 et IPv6 équivalentes, même réseau', async () => {
+
+  const memes = [
+    ['2001:db8:abcd::1', '2001:0DB8:ABCD:0000:0000:0000:0000:0002', '[2001:db8:abcd:0:ffff::9]', '2001:db8:abcd::1%eth0'],
+    ['203.0.113.7', '203.0.113.250', '::ffff:203.0.113.9', '::FFFF:cb00:7101', '0:0:0:0:0:ffff:203.0.113.1'],
+    ['::1', '0:0:0:0:0:0:0:1'],
+  ]
+  for (const groupe of memes) assert.equal(new Set(groupe.map(reseauDe)).size, 1, groupe.join(' '))
+  assert.equal(reseauDe('2001:db8:abcd::1'), 'v6:2001:db8:abcd::/48')
+  assert.equal(reseauDe('203.0.113.7'), 'v4:203.0.113.0/24')
+  assert.notEqual(reseauDe('2001:db8:abce::1'), reseauDe('2001:db8:abcd::1'))
+  assert.equal(reseauDe('2001:db8::1'), reseauDe('2001:db8:0:1::1'), 'même /48')
+  assert.notEqual(reseauDe('2001:db8::1'), reseauDe('2001:db8:1::1'), '/48 différents')
+  for (const x of ['', 'inconnue', '999.1.1.1', '1.2.3', 'abc::xyz', '2001:db8::1::2']) assert.equal(reseauDe(x), 'inconnue')
+})
+
+test('Mode strict (après mise en service) : limiteur absent ou non configuré, inscription refusée', async () => {
+  for (const [env, limiteur] of [[{ ...ENV, ...SUPA, NEWSLETTER_LIMITEUR_STRICT: '1' }, { status: 404 }],
+    [{ ...ENV, NEWSLETTER_LIMITEUR_STRICT: '1' }, { status: 200, verdict: 'ok' }]]) {
+    const { appels, fetchImpl } = servicesSimules(limiteur)
+    const { resultat } = await avecJournal(() => creerGestionnaire({ fetchImpl, env })(requete(VALIDE)))
+    assert.equal(resultat.statusCode, 503)
+    assert.equal(appels.brevo.length, 0)
+  }
+  const { appels, fetchImpl } = servicesSimules({ status: 200, verdict: 'ok' })
+  const r = await creerGestionnaire({ fetchImpl, env: { ...ENV, ...SUPA, NEWSLETTER_LIMITEUR_STRICT: '1' } })(requete(VALIDE))
+  assert.equal(r.statusCode, 200)
+  assert.equal(appels.brevo.length, 1)
 })
 
 test('Limiteur non configuré ou mal configuré : aucun appel à Supabase', async () => {

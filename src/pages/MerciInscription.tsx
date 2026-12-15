@@ -30,7 +30,10 @@ const MerciInscription = () => {
           Merci pour ton inscription à L'Éveil Mental.
         </p>
         <p className="text-neutral-500 dark:text-neutral-400 mb-10">
-          Vérifie ta boîte email — un message de confirmation t'a été envoyé.
+          {/* Page commune : retour du double opt-in Brevo (adresse déjà confirmée)
+              et formulaires hébergés par Brevo (confirmation encore à faire). */}
+          Si tu viens de cliquer sur le lien de confirmation, ton inscription est active.
+          Sinon, vérifie ta boîte e-mail : un message de confirmation t'y attend.
           Si tu ne le vois pas dans 2 minutes, regarde dans les spams.
         </p>
 

@@ -5,7 +5,9 @@
 -- fonction repart de zéro à chaque nouvelle instance.
 --
 -- Données : uniquement des empreintes HMAC calculées par la fonction avec une clé
--- secrète absente de la base. Le réseau du visiteur est tronqué (/24 ou /48) avant
+-- secrète absente de la base. Ce sont des données personnelles PSEUDONYMISÉES
+-- (RGPD, art. 4.5), pas anonymes : qui détient la clé peut tester une adresse.
+-- Elles ne sont lisibles par aucun rôle d'API, pas même le rôle serveur. Le réseau du visiteur est tronqué (/24 ou /48) avant
 -- empreinte ; l'adresse e-mail n'arrive jamais en clair. Les empreintes d'adresse
 -- servent à empêcher l'envoi répété de messages de confirmation à un tiers et sont
 -- supprimées au plus tard 15 minutes après la fin du jour (Europe/Paris).
