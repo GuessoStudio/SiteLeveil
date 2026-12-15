@@ -14,19 +14,28 @@ export default function NewsletterSection() {
   const [email, setEmail]   = useState('')
   const [prenom, setPrenom] = useState('')
   const [status, setStatus] = useState<Status>('idle')
+  const [erreur, setErreur] = useState('')
+  // Champ piège invisible : un humain le laisse vide, un robot le remplit.
+  const [site, setSite] = useState('')
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setStatus('loading')
+    setErreur('')
 
     try {
       const res = await fetch('/.netlify/functions/subscribe', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, prenom }),
+        body: JSON.stringify({ email, prenom, site }),
       })
 
-      if (!res.ok) throw new Error()
+      if (!res.ok) {
+        // Messages génériques rédigés par la fonction, jamais ceux de Brevo.
+        const data = await res.json().catch(() => ({}))
+        setErreur(typeof data?.error === 'string' ? data.error : '')
+        throw new Error()
+      }
       setStatus('success')
       // Inscription réellement confirmée par la fonction Netlify. Pas de
       // navigation derrière, donc pas besoin d'attendre le callback GA4.
@@ -88,6 +97,8 @@ export default function NewsletterSection() {
                     id="nl-prenom"
                     type="text"
                     required
+                    maxLength={50}
+                    autoComplete="given-name"
                     placeholder="Votre prénom"
                     value={prenom}
                     onChange={e => setPrenom(e.target.value)}
@@ -106,6 +117,8 @@ export default function NewsletterSection() {
                     id="nl-email"
                     type="email"
                     required
+                    maxLength={254}
+                    autoComplete="email"
                     placeholder="votre@email.com"
                     value={email}
                     onChange={e => setEmail(e.target.value)}
@@ -116,9 +129,22 @@ export default function NewsletterSection() {
                   />
                 </div>
 
+                {/* Champ piège : hors écran, ignoré des lecteurs d'écran et du clavier */}
+                <div aria-hidden="true" className="absolute -left-[10000px] top-auto w-px h-px overflow-hidden">
+                  <label htmlFor="nl-site">Ne pas remplir ce champ</label>
+                  <input
+                    id="nl-site"
+                    type="text"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={site}
+                    onChange={e => setSite(e.target.value)}
+                  />
+                </div>
+
                 {status === 'error' && (
-                  <p className="text-sm text-red-500 dark:text-red-400">
-                    Une erreur est survenue, réessaie.
+                  <p role="alert" className="text-sm text-red-500 dark:text-red-400">
+                    {erreur || 'Une erreur est survenue, réessaie.'}
                   </p>
                 )}
 
