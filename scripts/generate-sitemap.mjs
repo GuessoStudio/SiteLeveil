@@ -29,7 +29,7 @@ const staticRoutes = [
 ];
 
 const articles = [
-  { path: "/blog/surmonter-rejet-social/",                          file: "src/articles/RejetSocial.tsx" },
+  { path: "/blog/surmonter-rejet-social/",                          file: "src/pages/Blog/RejetSocial.tsx" },
   { path: "/blog/neuroplasticite-cerveau/",                         file: "src/articles/NeuroplasticiteCerveau.tsx" },
   { path: "/blog/confiance-en-soi-durable/",                        file: "src/articles/ConfianceEnSoi.tsx" },
   { path: "/blog/neuro-dopamine-routine/",                          file: "src/articles/NeuroDopamineRoutine.tsx" },
