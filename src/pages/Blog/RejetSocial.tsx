@@ -47,7 +47,7 @@ const faqData = [
     },
     {
         question: "Le rejet sur les réseaux sociaux a-t-il le même impact ?",
-        answer: "Oui. Les études montrent que le rejet virtuel (exclusion d'un groupe WhatsApp, être ignoré sur Instagram) active les mêmes circuits cérébraux que le rejet en personne. L'absence d'indices non-verbaux amplifie même parfois l'impact car le cerveau comble les vides avec des projections négatives."
+        answer: "Oui, en grande partie. La plupart des études sur le rejet utilisent déjà une exclusion en ligne, le jeu Cyberball, où des partenaires virtuels cessent de vous passer la balle. Cette exclusion minime suffit à blesser et à mobiliser le réseau cérébral de la pensée sociale (méta-analyse de 53 études, McGill, 2020)."
     },
     {
         question: "Peut-on devenir complètement insensible au rejet ?",
@@ -128,7 +128,7 @@ export default function RejetSocial() {
         about: {
             "@type": "DefinedTerm",
             name: "Rejet social",
-            description: "Expérience d'exclusion sociale activant les circuits cérébraux de la douleur physique — amygdale, insula antérieure et cortex cingulaire antérieur"
+            description: "Expérience d'exclusion sociale : douleur sociale en partie partagée avec la douleur physique, réseau cérébral par défaut, régulation par le cortex préfrontal"
         },
         mainEntityOfPage: { "@type": "WebPage", "@id": url },
         keywords: meta.tags.join(", "),
@@ -410,9 +410,9 @@ export default function RejetSocial() {
                     </h3>
                     <p className="text-blue-900 dark:text-blue-100 font-medium leading-relaxed mb-4">
                         Le rejet social, c'est quand votre cerveau interprète une exclusion sociale
-                        comme une <strong>menace vitale</strong>. Il active alors les <strong>mêmes
-                            circuits cérébraux que la douleur physique</strong> — ce qui explique pourquoi
-                        "ça fait si mal".
+                        comme une <strong>menace</strong>. La douleur ressentie partage une partie de ses
+                        mécanismes avec la douleur physique (un antidouleur l'atténue), même si le cerveau
+                        n'active pas exactement les mêmes zones. C'est pourquoi « ça fait si mal ».
                     </p>
                     <div className="flex items-center gap-3 bg-white/50 dark:bg-black/20 p-4 rounded-xl">
                         <span className="text-2xl">🧠</span>
@@ -556,19 +556,19 @@ export default function RejetSocial() {
                     l'amygdale dans un état d'hypervigilance permanente après des rejets répétés.
                 </p>
 
-                <h3>Le cortex préfrontal dysfonctionnel</h3>
+                <h3>Le cortex préfrontal, un frein émotionnel</h3>
 
                 <p>
-                    Le <strong>cortex préfrontal médian</strong>, situé juste derrière votre front, est
-                    responsable de la régulation émotionnelle et de l'évaluation objective des situations sociales.
-                    C'est lui qui devrait dire à l'amygdale : "Stop, pas de danger réel ici".
+                    Le <strong>cortex préfrontal</strong>, situé juste derrière votre front, participe à la
+                    régulation des émotions et à l'évaluation des situations sociales. C'est lui qui peut dire
+                    à l'amygdale : « Stop, pas de danger réel ici ».
                 </p>
 
                 <p>
-                    Problème : lors d'un rejet social, cette région montre une <strong>activation réduite</strong>.
-                    Les travaux d'<strong>Eisenberger</strong> (2003) démontrent que le cortex préfrontal médian
-                    s'active lors de l'anticipation de résultats sociaux. Quand on anticipe des réponses négatives,
-                    cette zone déclenche un <em>stress anticipatoire</em> — même en l'absence de menace réelle.
+                    Dans l'étude de <strong>Naomi Eisenberger</strong> (UCLA, 2003), une zone de cette région,
+                    le cortex préfrontal ventral droit, s'activait pendant l'exclusion. Et plus elle s'activait,
+                    moins les participants se disaient blessés. Les auteurs y voient un mécanisme de régulation :
+                    le cerveau ne fait pas que ressentir le rejet, il tente aussi d'en amortir l'effet.
                 </p>
 
                 <h3>La "douleur sociale" : ce qui est établi et ce qui ne l'est pas</h3>
