@@ -1,5 +1,6 @@
 import type { Handler, HandlerEvent } from '@netlify/functions'
 import { createHash, createHmac, randomBytes } from 'node:crypto'
+import { isIPv4, isIPv6 } from 'node:net'
 
 // Inscription à la newsletter (formulaire de la page d'accueil) via l'API Brevo.
 //
@@ -10,12 +11,16 @@ import { createHash, createHmac, randomBytes } from 'node:crypto'
 //   supabase/migrations/20261215160000_newsletter_limite_debit.sql) : 5 essais
 //   par réseau et par heure, 2 par adresse et par jour, 50 pour tout le site et
 //   par jour. La fonction n'envoie que des empreintes HMAC (réseau tronqué en /24
-//   ou /48, adresse en minuscules), jamais l'IP ni l'e-mail. Si le limiteur est
-//   configuré mais injoignable, l'inscription est refusée (503) ;
+//   ou /48, adresse en minuscules), jamais l'IP ni l'e-mail. Ces empreintes à clé
+//   restent des données personnelles PSEUDONYMISÉES (RGPD, art. 4.5) : courte
+//   durée, accès limité au rôle serveur. Si le limiteur est configuré mais
+//   injoignable, l'inscription est refusée (503) ;
 // - limite de secours en mémoire de l'instance (5 essais par réseau et 20 au
 //   total par tranche de 10 minutes), toujours active. Elle seule s'applique si
 //   Supabase n'est pas configuré (prévisualisations, local) ou si la migration
-//   n'est pas encore appliquée (réponse 404, signalée une fois dans les journaux) ;
+//   n'est pas encore appliquée (réponse 404, signalée une fois dans les journaux).
+//   Une fois la migration appliquée, NEWSLETTER_LIMITEUR_STRICT=1 supprime ce
+//   repli : limiteur absent ou non configuré = inscription refusée (503) ;
 // - messages d'erreur génériques, jamais la réponse brute de Brevo ;
 // - aucun e-mail, prénom ni adresse IP dans les journaux.
 //
@@ -49,9 +54,28 @@ function reponse(statusCode: number, body: Record<string, unknown>, extra: Recor
   return { statusCode, headers: { ...HEADERS, ...extra }, body: JSON.stringify(body) }
 }
 
-/** Réseau du visiteur : /24 en IPv4, /48 en IPv6. L'adresse complète n'est jamais utilisée. */
-function reseauDe(ip: string) {
-  return ip.includes(':') ? ip.split(':').slice(0, 3).join(':') : ip.split('.').slice(0, 3).join('.')
+/**
+ * Réseau du visiteur, sous une forme canonique : /24 en IPv4, /48 en IPv6.
+ * Les écritures équivalentes d'une même adresse (IPv6 compressée ou non, zéros
+ * de tête, majuscules, crochets, zone, IPv4 encapsulée « ::ffff:a.b.c.d »)
+ * donnent le même réseau. L'adresse complète n'est jamais conservée.
+ */
+export function reseauDe(ip: string) {
+  let s = ip.trim().replace(/^\[|\]$/g, '').split('%')[0].toLowerCase()
+  const v4 = (a: string) => 'v4:' + a.split('.').slice(0, 3).map(Number).join('.') + '.0/24'
+  if (isIPv4(s)) return v4(s)
+  if (!isIPv6(s)) return 'inconnue'
+  const finV4 = s.match(/^(.*:)(\d+\.\d+\.\d+\.\d+)$/)
+  if (finV4) {
+    const o = finV4[2].split('.').map(Number)
+    s = finV4[1] + ((o[0] << 8) | o[1]).toString(16) + ':' + ((o[2] << 8) | o[3]).toString(16)
+  }
+  const [tete, queue] = s.split('::')
+  const a = tete ? tete.split(':') : []
+  const b = queue === undefined ? [] : queue ? queue.split(':') : []
+  const g = [...a, ...Array(8 - a.length - b.length).fill('0'), ...b].map(x => Number.parseInt(x, 16))
+  if (g.slice(0, 5).every(x => x === 0) && g[5] === 0xffff) return v4([g[6] >> 8, g[6] & 255, g[7] >> 8, g[7] & 255].join('.'))
+  return 'v6:' + g.slice(0, 3).map(x => x.toString(16)).join(':') + '::/48'
 }
 
 function entete(event: HandlerEvent, nom: string) {
@@ -104,6 +128,7 @@ export function creerGestionnaire({ fetchImpl = globalThis.fetch, env = process.
   const compteurs = new Map<string, { debut: number; n: number }>()
   let instance = { debut: 0, n: 0 }
   const persistant = limiteurPersistant(env, fetchImpl)
+  const strict = env.NEWSLETTER_LIMITEUR_STRICT === '1'
   let absenceSignalee = false
 
   function limite(cle: string) {
@@ -163,8 +188,16 @@ export function creerGestionnaire({ fetchImpl = globalThis.fetch, env = process.
       return reponse(503, { error: 'Inscription momentanément indisponible.' })
     }
 
+    if (strict && !persistant) {
+      console.error('subscribe : mode strict sans limiteur configuré')
+      return reponse(503, { error: 'Inscription momentanément indisponible.' })
+    }
     if (persistant) {
       const verdict = await persistant(reseau, email)
+      if (verdict === 'absent' && strict) {
+        console.error('subscribe : limiteur persistant absent en mode strict')
+        return reponse(503, { error: 'Inscription momentanément indisponible.' })
+      }
       if (verdict === 'limite') {
         return reponse(429, { error: 'Trop de tentatives. Réessaie plus tard.' }, { 'Retry-After': '3600' })
       }
