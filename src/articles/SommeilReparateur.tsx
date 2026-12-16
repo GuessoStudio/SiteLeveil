@@ -17,7 +17,7 @@ const meta = {
   description: "30% des adultes dorment mal. Découvrez 7 techniques validées pour booster énergie et mémoire. Calculateur gratuit + guide PDF inclus.",
   cover: "/images/articles/sommeil-reparateur-cover.webp",
   datePublished: "2025-09-06T08:00:00+01:00",
-  dateModified: "2026-12-15T08:00:00+01:00",
+  dateModified: "2026-12-16T08:00:00+01:00",
   tags: ["sommeil", "récupération", "neurosciences", "chronobiologie", "système glymphatique", "rythmes circadiens"],
   author: {
     "@type": "Person",

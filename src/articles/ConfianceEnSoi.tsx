@@ -15,7 +15,7 @@ const meta = {
   description: "Découvrez 6 stratégies scientifiquement validées pour construire une confiance authentique et durable. Basé sur les recherches d'Albert Bandura et les neurosciences. Guide complet + exercices pratiques.",
   cover: "/images/articles/confiance-soi-cover",
   datePublished: "2024-01-10T08:00:00+01:00",
-  dateModified: "2026-12-15T08:00:00+01:00",
+  dateModified: "2026-12-16T08:00:00+01:00",
   tags: ["confiance en soi", "estime de soi", "psychologie", "auto-efficacité", "développement personnel", "Albert Bandura"],
   author: {
     "@type": "Person",

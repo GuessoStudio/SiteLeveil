@@ -1,31 +1,38 @@
 import { writeFileSync, readFileSync } from "fs";
 
 const base = "https://leveilmental.fr";
-const today = new Date().toISOString().split("T")[0];
+// RÈGLE DES DATES (lastmod) : une date ne change que si le contenu visible
+// de la page change (texte, titre, description, sources). Une retouche
+// technique (CSS, liens, performance, analytics) ne la change pas.
+// Google n'utilise lastmod que s'il le juge fiable : la date du build, qui
+// changeait à chaque déploiement, ne l'était pas.
 
-// Extraire dateModified depuis un fichier TSX article
+// Articles : dateModified de l'objet meta du fichier. Absente = erreur.
+const erreurs = [];
 function getDateModified(filePath) {
-  try {
-    const content = readFileSync(filePath, "utf-8");
-    const match = content.match(/dateModified:\s*["']([0-9]{4}-[0-9]{2}-[0-9]{2})/);
-    return match ? match[1] : today;
-  } catch {
-    return today;
-  }
+  let content = "";
+  try { content = readFileSync(filePath, "utf-8"); } catch { erreurs.push(`${filePath} : fichier introuvable`); return null; }
+  const match = content.match(/dateModified:\s*["']([0-9]{4}-[0-9]{2}-[0-9]{2})/);
+  if (!match) erreurs.push(`${filePath} : dateModified absente`);
+  return match ? match[1] : null;
 }
 
+// Pages fixes : date de la dernière modification visible, relevée dans
+// l'historique Git le 16 décembre 2026. À mettre à jour à la main, en même
+// temps que la modification de contenu. /blog/ prend la date de l'article
+// le plus récent (calculée plus bas).
 const staticRoutes = [
-  { path: "/", lastmod: today },
-  { path: "/blog/", lastmod: today },
-  { path: "/a-propos/", lastmod: today },
-  { path: "/ressources/", lastmod: today },
-  { path: "/contact/", lastmod: today },
-  { path: "/methodologie/", lastmod: today },
-  { path: "/test-personnalite-big-five/", lastmod: today },
-  { path: "/neuro-journal/", lastmod: today },
-  { path: "/stress-zero/", lastmod: today },
-  { path: "/calculateur-sommeil/", lastmod: today },
-  { path: "/habit-tracker/", lastmod: today },
+  { path: "/",                            lastmod: "2026-12-15" }, // vague 1 SEO : titre, description, lien YouTube
+  { path: "/blog/",                       lastmod: null },          // = dernier article modifié
+  { path: "/a-propos/",                   lastmod: "2026-08-15" },
+  { path: "/ressources/",                 lastmod: "2026-12-05" }, // ajout du test BFAS-40
+  { path: "/contact/",                    lastmod: "2026-08-09" },
+  { path: "/methodologie/",               lastmod: "2026-08-05" },
+  { path: "/test-personnalite-big-five/", lastmod: "2026-12-07" },
+  { path: "/neuro-journal/",              lastmod: "2026-08-14" },
+  { path: "/stress-zero/",                lastmod: "2026-08-14" },
+  { path: "/calculateur-sommeil/",        lastmod: "2026-08-03" },
+  { path: "/habit-tracker/",              lastmod: "2026-01-25" },
 ];
 
 const articles = [
@@ -68,9 +75,15 @@ const articles = [
   { path: "/blog/guide-communication-interpersonnelle/",            file: "src/articles/GuideCommunicationInterpersonnelle.tsx" },
 ];
 
+const articleUrls = articles.map(({ path, file }) => ({ path, lastmod: getDateModified(file), isArticle: true }));
+if (erreurs.length) {
+  console.error("❌ Sitemap : dates manquantes\n  " + erreurs.join("\n  "));
+  process.exit(1);
+}
+const dernierArticle = articleUrls.map(u => u.lastmod).sort().at(-1);
 const allUrls = [
-  ...staticRoutes.map(({ path, lastmod }) => ({ path, lastmod, isArticle: false })),
-  ...articles.map(({ path, file }) => ({ path, lastmod: getDateModified(file), isArticle: true })),
+  ...staticRoutes.map(({ path, lastmod }) => ({ path, lastmod: lastmod ?? dernierArticle, isArticle: false })),
+  ...articleUrls,
 ];
 
 const urls = allUrls.map(({ path, lastmod, isArticle }) => `
