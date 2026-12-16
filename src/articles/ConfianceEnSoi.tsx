@@ -53,7 +53,7 @@ const faqData = [
   },
   {
     question: "Les exercices de visualisation fonctionnent-ils vraiment pour développer la confiance ?",
-    answer: "Absolument, et les preuves scientifiques sont solides. Les recherches en psychologie du sport montrent que la visualisation mentale améliore la performance de 13 à 16% en moyenne. L'efficacité est maximale lorsque vous visualisez le processus complet (chaque étape d'action) plutôt que seulement le résultat final. Une étude de l'Université de Chicago a révélé que des basketteurs qui visualisaient leurs lancers francs amélioraient leur performance presque autant que ceux qui s'entraînaient physiquement. Le mécanisme neurologique : la visualisation active les mêmes régions cérébrales que l'action réelle, créant des traces neuronales similaires. Pour maximiser l'efficacité, pratiquez 10 minutes de visualisation quotidienne en mode 'première personne', en incluant les sensations physiques et les émotions positives associées au succès."
+    answer: "Oui, avec des limites. Une méta-analyse (Driskell et al., 1994) montre que la répétition mentale améliore la performance, avec un effet qui dépend du type de tâche et de la durée de l'entraînement mental. Elle fonctionne mieux pour les tâches qui demandent de la réflexion et quand elle complète l'entraînement. L'imagerie cérébrale montre que s'imaginer agir mobilise une partie des régions de l'action réelle, pas toutes."
   },
   {
     question: "Comment maintenir la confiance en soi face aux critiques répétées ?",
@@ -161,7 +161,7 @@ export default function ConfianceEnSoi() {
     numberOfItems: 6,
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "La technique de restructuration cognitive (méthode ABCDE)", description: "Développée par Albert Ellis ; réduit le manque de confiance chronique dans 75% des cas selon Butler et Beck (2000)." },
-      { "@type": "ListItem", position: 2, name: "L'imagerie mentale optimale (visualisation)", description: "Améliore la performance de 13 à 16% ; les mêmes circuits neuronaux que l'action réelle sont activés (Driskell et al., 1994)." },
+      { "@type": "ListItem", position: 2, name: "L'imagerie mentale optimale (visualisation)", description: "La répétition mentale améliore la performance ; l'effet dépend du type de tâche et de la durée de l'entraînement (méta-analyse de Driskell et al., 1994)." },
       { "@type": "ListItem", position: 3, name: "L'exposition graduelle systématique", description: "Désensibilisation progressive de Joseph Wolpe ; effets importants de l'exposition sur les phobies spécifiques selon une méta-analyse de 33 essais randomisés (Wolitzky-Taylor et al., 2008)." },
       { "@type": "ListItem", position: 4, name: "Le développement de compétences spécifiques (pratique délibérée)", description: "La pratique délibérée d'Anders Ericsson développe une confiance authentique ancrée dans des compétences mesurables." },
       { "@type": "ListItem", position: 5, name: "La méthode de l'auto-compassion selon Kristin Neff", description: "Associée à nettement moins de dépression, d'anxiété et de stress selon une méta-analyse de 14 études (MacBeth & Gumley, 2012)." },
@@ -423,7 +423,7 @@ export default function ConfianceEnSoi() {
           <h3>2. L'imagerie mentale optimale (visualisation basée sur les neurosciences)</h3>
 
           <p>
-            Les recherches en psychologie du sport révèlent que la visualisation améliore la performance de 13-16% en moyenne (Driskell et al., 1994). L'efficacité est maximale quand on visualise le **processus** (étapes d'action détaillées) plutôt que seulement le résultat final. Une étude célèbre de l'Université de Chicago a montré que des basketteurs visualisant leurs lancers francs amélioraient leur performance de 23%, presque autant que l'entraînement physique (24%).
+            Une méta-analyse de James Driskell et ses collègues (<em>Journal of Applied Psychology</em>, 1994), montre que la répétition mentale améliore la performance de façon significative. L'effet dépend du type de tâche, de la durée de l'entraînement mental et du délai avant l'épreuve. Elle complète la pratique réelle sans la remplacer. L'efficacité est maximale quand on visualise le **processus** (étapes d'action détaillées) plutôt que seulement le résultat final.
           </p>
 
           <p>

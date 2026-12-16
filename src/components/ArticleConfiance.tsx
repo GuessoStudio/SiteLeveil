@@ -31,7 +31,8 @@ export default function ArticleConfiance({ slug }: { slug: string }) {
       <div className="rounded-lg border border-neutral-200 dark:border-neutral-700 bg-neutral-50 dark:bg-neutral-900/60 p-5 text-sm text-neutral-700 dark:text-neutral-300 space-y-3">
         <p>
           <strong>Rédigé par <Link to="/a-propos/" className="text-indigo-600 dark:text-indigo-400 hover:underline">Guesso</Link></strong>,
-          fondateur de L'Éveil Mental. Chaque affirmation renvoie à une étude publiée, citée dans les sources de l'article.
+          fondateur de L'Éveil Mental, site de vulgarisation. Les études citées sont listées en fin d'article ;
+          les mises à jour sont datées en tête de page.
         </p>
         <p>
           <Link to="/methodologie/" className="text-indigo-600 dark:text-indigo-400 hover:underline">Notre méthode : comment nous choisissons et vérifions les sources</Link>
