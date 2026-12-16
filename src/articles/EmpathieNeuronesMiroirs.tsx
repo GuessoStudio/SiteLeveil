@@ -233,7 +233,7 @@ export default function EmpathieNeuronesMiroirs() {
             <span className="mx-2 text-neutral-400" aria-hidden>›</span>
             <Link to="/blog/?category=relations-humaines" className="text-neutral-500 hover:text-neutral-700 dark:text-neutral-400">Relations Humaines</Link>
             <span className="mx-2 text-neutral-400" aria-hidden>›</span>
-            <span aria-current="page" className="text-neutral-700 dark:text-neutral-300 truncate max-w-[180px] sm:max-w-none">{meta.title}</span>
+            <span aria-current="page" className="text-neutral-700 dark:text-neutral-300 inline-block max-w-full truncate align-bottom">{meta.title}</span>
           </nav>
 
           {/* Badges */}
@@ -311,7 +311,7 @@ export default function EmpathieNeuronesMiroirs() {
           <div className="not-prose my-6 bg-teal-50 dark:bg-teal-950/30 p-5 rounded-lg border border-teal-200 dark:border-teal-800">
             <div className="flex items-start gap-4">
               <div className="text-3xl font-black text-teal-600 dark:text-teal-400 leading-none">1992</div>
-              <div>
+              <div className="min-w-0 [overflow-wrap:anywhere]">
                 <p className="text-sm font-semibold text-teal-900 dark:text-teal-100">
                   Année de la découverte accidentelle des neurones miroirs chez le macaque rhésus, dans le cortex prémoteur ventral (zone F5) — des neurones qui s'activaient aussi bien lors d'une action que lors de son observation chez un congénère. Données animales uniquement.
                 </p>
@@ -399,7 +399,7 @@ export default function EmpathieNeuronesMiroirs() {
           <div className="not-prose my-6 bg-indigo-50 dark:bg-indigo-950/30 p-5 rounded-lg border border-indigo-200 dark:border-indigo-800">
             <div className="flex items-start gap-4">
               <div className="text-3xl font-black text-indigo-600 dark:text-indigo-400 leading-none">r&nbsp;sig.</div>
-              <div>
+              <div className="min-w-0 [overflow-wrap:anywhere]">
                 <p className="text-sm font-semibold text-indigo-900 dark:text-indigo-100">
                   L'activation de l'insula antérieure lors de l'observation de la douleur d'autrui corrèle significativement avec le score de trait d'empathie mesuré par questionnaire — plus une personne se déclare empathique, plus son insula s'active face à la souffrance d'un proche. Données humaines (fMRI), n = 16 couples.
                 </p>
@@ -454,7 +454,7 @@ export default function EmpathieNeuronesMiroirs() {
           <div className="not-prose my-6 bg-indigo-50 dark:bg-indigo-950/30 p-5 rounded-lg border border-indigo-200 dark:border-indigo-800">
             <div className="flex items-start gap-4">
               <div className="text-3xl font-black text-indigo-600 dark:text-indigo-400 leading-none">24&nbsp;UI</div>
-              <div>
+              <div className="min-w-0 [overflow-wrap:anywhere]">
                 <p className="text-sm font-semibold text-indigo-900 dark:text-indigo-100">
                   Dose d'ocytocine intranasale (24 unités internationales, double aveugle contre placebo) suffisant à augmenter significativement les scores d'empathie affective et à réduire l'activation de l'amygdale droite — sans modifier l'empathie cognitive. Données humaines, n = 40. ⚠️ Population uniquement chinoise.
                 </p>
@@ -498,7 +498,7 @@ export default function EmpathieNeuronesMiroirs() {
           <div className="not-prose my-6 bg-indigo-50 dark:bg-indigo-950/30 p-5 rounded-lg border border-indigo-200 dark:border-indigo-800">
             <div className="flex items-start gap-4">
               <div className="text-3xl font-black text-indigo-600 dark:text-indigo-400 leading-none">↑ ↓</div>
-              <div>
+              <div className="min-w-0 [overflow-wrap:anywhere]">
                 <p className="text-sm font-semibold text-indigo-900 dark:text-indigo-100">
                   Entraînement compassion vs empathie brute : la compassion inversait l'affect négatif (↑ affect positif, ↑ striatum ventral) tandis que l'empathie non régulée l'amplifiait (↑ insula, ↑ aMCC). Les deux états activent des réseaux cérébraux non-chevauchants. Données humaines (fMRI longitudinal), n = 60, protocole ReSource.
                 </p>

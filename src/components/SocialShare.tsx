@@ -175,7 +175,7 @@ const SocialShare: React.FC<SocialShareProps> = ({
 
   // Variant "buttons" (default)
   return (
-    <div className={`flex items-center gap-2 ${className}`}>
+    <div className={`flex flex-wrap items-center gap-2 ${className}`}>
       {showLabels && (
         <span className="text-sm font-medium text-neutral-600 dark:text-neutral-400 mr-2">
           Partager :

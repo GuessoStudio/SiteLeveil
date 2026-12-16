@@ -225,7 +225,7 @@ export default function ConfianceEnSoi() {
               Développement Personnel
             </Link>
             <span className="mx-2 text-neutral-400" aria-hidden>›</span>
-            <span aria-current="page" className="text-neutral-700 dark:text-neutral-300 truncate max-w-[180px] sm:max-w-none">
+            <span aria-current="page" className="text-neutral-700 dark:text-neutral-300 inline-block max-w-full truncate align-bottom">
               {meta.title}
             </span>
           </nav>
@@ -258,7 +258,7 @@ export default function ConfianceEnSoi() {
               Mis à jour le {new Date(meta.dateModified).toLocaleDateString("fr-FR")}
             </time>
             <span className="hidden sm:inline text-neutral-400" aria-hidden>•</span>
-            <div className="flex gap-1">
+            <div className="flex flex-wrap gap-1">
               {meta.tags.map((tag, i) => (
                 <span key={tag} className="text-emerald-600 dark:text-emerald-400">
                   #{tag}{i < meta.tags.length - 1 && " "}

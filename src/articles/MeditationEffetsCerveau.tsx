@@ -247,7 +247,7 @@ export default function MeditationEffetsCerveau() {
         <div className="not-prose my-6 bg-teal-50 dark:bg-teal-950/30 p-5 rounded-lg border border-teal-200 dark:border-teal-800">
           <div className="flex items-start gap-4">
             <div className="text-3xl font-black text-teal-600 dark:text-teal-400 leading-none">8<br/>semaines</div>
-            <div>
+            <div className="min-w-0 [overflow-wrap:anywhere]">
               <p className="text-sm font-semibold text-teal-900 dark:text-teal-100">
                 En 2011, l'équipe de Britta Hölzel (Harvard et Massachusetts General Hospital, États-Unis) a fait passer une IRM à 16 personnes n'ayant jamais médité, avant et après un programme de pleine conscience de 8 semaines (le MBSR), puis les a comparées à 17 personnes en liste d'attente. Résultat : une augmentation de la densité de matière grise dans l'hippocampe gauche, la région clé de la mémoire. C'est l'une des premières preuves que quelques semaines de pratique laissent une trace visible.
               </p>
@@ -320,7 +320,7 @@ export default function MeditationEffetsCerveau() {
           <div className="not-prose my-6 bg-indigo-50 dark:bg-indigo-950/30 p-5 rounded-lg border border-indigo-200 dark:border-indigo-800">
             <div className="flex items-start gap-4">
               <div className="text-3xl font-black text-indigo-600 dark:text-indigo-400 leading-none">21<br/>études</div>
-              <div>
+              <div className="min-w-0 [overflow-wrap:anywhere]">
                 <p className="text-sm font-semibold text-indigo-900 dark:text-indigo-100">
                   L'équipe de Kieran Fox (University of British Columbia, Canada) a regroupé 21 études d'imagerie portant sur environ 300 pratiquants. Huit régions ressortent comme régulièrement modifiées chez les méditants, dont l'insula (la conscience du corps), l'hippocampe et le cortex cingulaire (la gestion des émotions). L'effet global est « moyen », ni négligeable ni spectaculaire. Surtout, les auteurs préviennent eux-mêmes qu'un biais de publication gonfle probablement le résultat, car les études qui ne trouvent rien sont rarement publiées.
                 </p>
@@ -388,7 +388,7 @@ export default function MeditationEffetsCerveau() {
           <div className="not-prose my-6 bg-indigo-50 dark:bg-indigo-950/30 p-5 rounded-lg border border-indigo-200 dark:border-indigo-800">
             <div className="flex items-start gap-4">
               <div className="text-3xl font-black text-indigo-600 dark:text-indigo-400 leading-none">1<br/>région</div>
-              <div>
+              <div className="min-w-0 [overflow-wrap:anywhere]">
                 <p className="text-sm font-semibold text-indigo-900 dark:text-indigo-100">
                   En 2021, l'équipe de Cyril Pernet (University of Edinburgh, Royaume-Uni) a repris 25 études sur la matière grise avec des méthodes statistiques plus strictes. Verdict : une seule région, l'insula antérieure droite, montre un effet vraiment reproductible. Les auteurs pointent des échantillons trop petits et plusieurs biais, et concluent qu'il est encore trop tôt pour présenter la méditation comme une « thérapie » qui remodèle le cerveau. La prudence n'annule pas les effets : elle les remet à leur juste taille.
                 </p>

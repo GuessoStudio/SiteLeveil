@@ -268,7 +268,7 @@ export default function RoutineMatinaleScientifique() {
         <div className="not-prose my-6 bg-teal-50 dark:bg-teal-950/30 p-5 rounded-lg border border-teal-200 dark:border-teal-800">
           <div className="flex items-start gap-4">
             <div className="text-3xl font-black text-teal-600 dark:text-teal-400 leading-none">+50<br/>à<br/>+150%</div>
-            <div>
+            <div className="min-w-0 [overflow-wrap:anywhere]">
               <p className="text-sm font-semibold text-teal-900 dark:text-teal-100">
                 La Cortisol Awakening Response produit une élévation programmée du cortisol de 50 à 150% dans les 30 à 45 premières minutes après le réveil. Ce pic est orchestré par le noyau suprachiasmatique, l'horloge biologique centrale du cerveau. Une CAR aplatie est associée au <Link to="/blog/burn-out-signaux-neurobiologiques-recuperation/" className="text-teal-700 dark:text-teal-300 underline">burn-out et à ses signaux neurobiologiques</Link>, ainsi qu'aux troubles de l'axe hypothalamo-hypophyso-surrénalien.
               </p>
@@ -361,7 +361,7 @@ export default function RoutineMatinaleScientifique() {
           <div className="not-prose my-6 bg-indigo-50 dark:bg-indigo-950/30 p-5 rounded-lg border border-indigo-200 dark:border-indigo-800">
             <div className="flex items-start gap-4">
               <div className="text-3xl font-black text-indigo-600 dark:text-indigo-400 leading-none">7j<br/>n=58</div>
-              <div>
+              <div className="min-w-0 [overflow-wrap:anywhere]">
                 <p className="text-sm font-semibold text-indigo-900 dark:text-indigo-100">
                   Suivi de 58 adultes pendant 7 jours en vie réelle : une exposition lumineuse diurne plus intense et moins fragmentée est associée à de meilleures performances de mémoire de travail, de vigilance et de recherche visuelle. Les couchers plus précoces amplifient l'effet. L'intensité lumineuse compte autant que la durée d'exposition.
                 </p>
@@ -419,7 +419,7 @@ export default function RoutineMatinaleScientifique() {
           <div className="not-prose my-6 bg-indigo-50 dark:bg-indigo-950/30 p-5 rounded-lg border border-indigo-200 dark:border-indigo-800">
             <div className="flex items-start gap-4">
               <div className="text-3xl font-black text-indigo-600 dark:text-indigo-400 leading-none">CAR<br/>réduite</div>
-              <div>
+              <div className="min-w-0 [overflow-wrap:anywhere]">
                 <p className="text-sm font-semibold text-indigo-900 dark:text-indigo-100">
                   Un exercice intense en soirée (à environ 87% de la fréquence cardiaque maximale) entraîne le lendemain matin une CAR significativement réduite. Autrement dit : s'épuiser intensément le soir aplatit le pic de cortisol naturel du réveil, avec un impact direct sur la vigilance cognitive de la matinée suivante.
                 </p>

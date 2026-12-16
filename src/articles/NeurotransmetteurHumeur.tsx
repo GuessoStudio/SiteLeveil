@@ -245,7 +245,7 @@ export default function NeurotransmetteurHumeur() {
             <span className="mx-2 text-neutral-400" aria-hidden>›</span>
             <Link to="/blog/?category=neurosciences" className="text-neutral-500 hover:text-neutral-700 dark:text-neutral-400">Neurosciences</Link>
             <span className="mx-2 text-neutral-400" aria-hidden>›</span>
-            <span aria-current="page" className="text-neutral-700 dark:text-neutral-300 truncate max-w-[180px] sm:max-w-none">{meta.title}</span>
+            <span aria-current="page" className="text-neutral-700 dark:text-neutral-300 inline-block max-w-full truncate align-bottom">{meta.title}</span>
           </nav>
 
           {/* Badges */}
@@ -259,7 +259,7 @@ export default function NeurotransmetteurHumeur() {
           </div>
 
           {/* H1 */}
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-neutral-900 dark:text-white mb-4 leading-tight">
+          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-neutral-900 dark:text-white mb-4 leading-tight [overflow-wrap:anywhere] sm:[overflow-wrap:normal]">
             {meta.title}
           </h1>
 
@@ -323,7 +323,7 @@ export default function NeurotransmetteurHumeur() {
           <div className="not-prose my-6 bg-teal-50 dark:bg-teal-950/30 p-5 rounded-lg border border-teal-200 dark:border-teal-800">
             <div className="flex items-start gap-4">
               <div className="text-3xl font-black text-teal-600 dark:text-teal-400 leading-none">~40 NT</div>
-              <div>
+              <div className="min-w-0 [overflow-wrap:anywhere]">
                 <p className="text-sm font-semibold text-teal-900 dark:text-teal-100">
                   neurotransmetteurs distincts identifiés dans le cerveau humain — chacun se fixe sur des récepteurs spécifiques dans des zones précises pour produire des effets précis sur humeur, motivation, anxiété et cognition.
                 </p>
@@ -430,7 +430,7 @@ export default function NeurotransmetteurHumeur() {
           <div className="not-prose my-6 bg-indigo-50 dark:bg-indigo-950/30 p-5 rounded-lg border border-indigo-200 dark:border-indigo-800">
             <div className="flex items-start gap-4">
               <div className="text-3xl font-black text-indigo-600 dark:text-indigo-400 leading-none">n&nbsp;=&nbsp;1845</div>
-              <div>
+              <div className="min-w-0 [overflow-wrap:anywhere]">
                 <p className="text-sm font-semibold text-indigo-900 dark:text-indigo-100">
                   Aucune corrélation cohérente entre activité sérotoninergique réduite et dépression — résultat de la plus grande méta-analyse sur les transporteurs de sérotonine (SERT). Ni les études sur le tryptophane, ni les méta-analyses des récepteurs 5-HT n'ont établi de lien clair.
                 </p>
@@ -518,7 +518,7 @@ export default function NeurotransmetteurHumeur() {
           <div className="not-prose my-6 bg-indigo-50 dark:bg-indigo-950/30 p-5 rounded-lg border border-indigo-200 dark:border-indigo-800">
             <div className="flex items-start gap-4">
               <div className="text-3xl font-black text-indigo-600 dark:text-indigo-400 leading-none">r&nbsp;=&nbsp;0,748</div>
-              <div>
+              <div className="min-w-0 [overflow-wrap:anywhere]">
                 <p className="text-sm font-semibold text-indigo-900 dark:text-indigo-100">
                   Corrélation (p = 0,004) entre activation du striatum ventral et libération de dopamine lors de l'ANTICIPATION d'une récompense — pas lors de sa réception. La dopamine code le désir et la motivation, pas le plaisir ressenti. Étude n = 11 participants sains (double session PET ¹¹C-raclopride + IRMf).
                 </p>
@@ -551,7 +551,7 @@ export default function NeurotransmetteurHumeur() {
           <div className="not-prose my-6 bg-indigo-50 dark:bg-indigo-950/30 p-5 rounded-lg border border-indigo-200 dark:border-indigo-800">
             <div className="flex items-start gap-4">
               <div className="text-3xl font-black text-indigo-600 dark:text-indigo-400 leading-none">Causal</div>
-              <div>
+              <div className="min-w-0 [overflow-wrap:anywhere]">
                 <p className="text-sm font-semibold text-indigo-900 dark:text-indigo-100">
                   La diminution de l'activité GABA aggrave l'anxiété de façon causale. Les modulateurs GABA-A (benzodiazépines) restent l'approche pharmacologique la mieux validée pour l'anxiété aiguë. Ces résultats combinent études humaines et données animales.
                 </p>
@@ -576,7 +576,7 @@ export default function NeurotransmetteurHumeur() {
           <div className="not-prose my-6 bg-indigo-50 dark:bg-indigo-950/30 p-5 rounded-lg border border-indigo-200 dark:border-indigo-800">
             <div className="flex items-start gap-4">
               <div className="text-3xl font-black text-indigo-600 dark:text-indigo-400 leading-none">~15 000/hémis.</div>
-              <div>
+              <div className="min-w-0 [overflow-wrap:anywhere]">
                 <p className="text-sm font-semibold text-indigo-900 dark:text-indigo-100">
                   neurones par hémisphère dans le locus coeruleus (~30 000 bilatéral) — mais ils projettent sur l'intégralité du cortex cérébral et contrôlent l'état d'éveil global. Stress chronique : hypersécrétion CRF, dérèglement LC, vulnérabilité au PTSD. Mécanismes moléculaires issus d'études murines avec données humaines partielles.
                 </p>

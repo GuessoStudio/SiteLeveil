@@ -298,7 +298,7 @@ export default function RejetSocial() {
                 <div className="not-prose my-6 bg-teal-50 dark:bg-teal-950/30 p-5 rounded-lg border border-teal-200 dark:border-teal-800">
                     <div className="flex items-start gap-4">
                         <div className="text-3xl font-black text-teal-600 dark:text-teal-400 leading-none">1&nbsp;817</div>
-                        <div>
+                        <div className="min-w-0 [overflow-wrap:anywhere]">
                             <p className="text-sm font-semibold text-teal-900 dark:text-teal-100">
                                 participants, répartis sur 53 études, ont été réanalysés ensemble en 2020. Résultat :
                                 aucune activation fiable de la zone cérébrale de la douleur physique lors d'une exclusion sociale.
@@ -625,7 +625,7 @@ export default function RejetSocial() {
                 <div className="not-prose my-6 bg-indigo-50 dark:bg-indigo-950/30 p-5 rounded-lg border border-indigo-200 dark:border-indigo-800">
                     <div className="flex items-start gap-4">
                         <div className="text-3xl font-black text-indigo-600 dark:text-indigo-400 leading-none">3&nbsp;sem.</div>
-                        <div>
+                        <div className="min-w-0 [overflow-wrap:anywhere]">
                             <p className="text-sm font-semibold text-indigo-900 dark:text-indigo-100">
                                 de paracétamol quotidien ont suffi à faire baisser la douleur sociale rapportée chaque soir
                                 par les participants. Le groupe placebo, lui, n'a rien vu changer. C'est l'argument le plus
@@ -677,7 +677,7 @@ export default function RejetSocial() {
                 <div className="not-prose my-6 bg-indigo-50 dark:bg-indigo-950/30 p-5 rounded-lg border border-indigo-200 dark:border-indigo-800">
                     <div className="flex items-start gap-4">
                         <div className="text-3xl font-black text-indigo-600 dark:text-indigo-400 leading-none">+29&nbsp;%</div>
-                        <div>
+                        <div className="min-w-0 [overflow-wrap:anywhere]">
                             <p className="text-sm font-semibold text-indigo-900 dark:text-indigo-100">
                                 de risque de mourir plus tôt chez les personnes socialement isolées. Le chiffre vient
                                 du regroupement de 70 études. Attention à ce qu'il dit exactement : il porte sur
@@ -905,7 +905,7 @@ export default function RejetSocial() {
                         ].map((source, i) => (
                             <li key={i} className="flex gap-3">
                                 <span className="text-neutral-400 select-none">•</span>
-                                <span>{source}</span>
+                                <span className="min-w-0 [overflow-wrap:anywhere]">{source}</span>
                             </li>
                         ))}
                     </ul>

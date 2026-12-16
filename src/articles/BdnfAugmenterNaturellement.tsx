@@ -214,7 +214,7 @@ export default function BdnfAugmenterNaturellement() {
             <span className="mx-2 text-neutral-400" aria-hidden>›</span>
             <Link to="/blog/?category=neurosciences" className="text-neutral-500 hover:text-neutral-700 dark:text-neutral-400">Neurosciences</Link>
             <span className="mx-2 text-neutral-400" aria-hidden>›</span>
-            <span aria-current="page" className="text-neutral-700 dark:text-neutral-300 truncate max-w-[180px] sm:max-w-none">{meta.title}</span>
+            <span aria-current="page" className="text-neutral-700 dark:text-neutral-300 inline-block max-w-full truncate align-bottom">{meta.title}</span>
           </nav>
 
           {/* Badges */}
@@ -313,7 +313,7 @@ export default function BdnfAugmenterNaturellement() {
           <div className="not-prose my-6 bg-indigo-50 dark:bg-indigo-950/30 p-5 rounded-lg border border-indigo-200 dark:border-indigo-800">
             <div className="flex items-start gap-4">
               <div className="text-3xl font-black text-indigo-600 dark:text-indigo-400 leading-none">67%</div>
-              <div>
+              <div className="min-w-0 [overflow-wrap:anywhere]">
                 <p className="text-sm font-semibold text-indigo-900 dark:text-indigo-100">
                   des personnes atteintes de dépression majeure présentent des niveaux de BDNF significativement réduits
                 </p>
@@ -361,7 +361,7 @@ export default function BdnfAugmenterNaturellement() {
           <div className="not-prose my-6 bg-rose-50 dark:bg-rose-950/30 p-5 rounded-lg border border-rose-200 dark:border-rose-800">
             <div className="flex items-start gap-4">
               <div className="text-3xl font-black text-rose-600 dark:text-rose-400 leading-none">-40%</div>
-              <div>
+              <div className="min-w-0 [overflow-wrap:anywhere]">
                 <p className="text-sm font-semibold text-rose-900 dark:text-rose-100">
                   de BDNF hippocampique après 3 semaines de stress chronique modéré non traité
                 </p>
@@ -456,7 +456,7 @@ export default function BdnfAugmenterNaturellement() {
           <div className="not-prose my-6 bg-sky-50 dark:bg-sky-950/30 p-5 rounded-lg border border-sky-200 dark:border-sky-800">
             <div className="flex items-start gap-4">
               <div className="text-3xl font-black text-sky-600 dark:text-sky-400 leading-none">+300%</div>
-              <div>
+              <div className="min-w-0 [overflow-wrap:anywhere]">
                 <p className="text-sm font-semibold text-sky-900 dark:text-sky-100">
                   de noradrénaline selon l'hypothèse de Shevchuk — une augmentation associée à la stimulation BDNF, proposée comme mécanisme antidépresseur
                 </p>

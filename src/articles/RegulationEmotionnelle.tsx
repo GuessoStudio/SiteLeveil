@@ -285,7 +285,7 @@ export default function RegulationEmotionnelle() {
         <div className="not-prose my-6 bg-teal-50 dark:bg-teal-950/30 p-5 rounded-lg border border-teal-200 dark:border-teal-800">
           <div className="flex items-start gap-4">
             <div className="text-3xl font-black text-teal-600 dark:text-teal-400 leading-none">×11</div>
-            <div>
+            <div className="min-w-0 [overflow-wrap:anywhere]">
               <p className="text-sm font-semibold text-teal-900 dark:text-teal-100">
                 La prise de perspective est environ 11 fois plus efficace que la suppression émotionnelle — la stratégie que la plupart des gens utilisent par défaut. La suppression ne réduit pas l'état interne : elle change seulement l'expression extérieure, tout en consommant des ressources cognitives précieuses.
               </p>
@@ -361,7 +361,7 @@ export default function RegulationEmotionnelle() {
           <div className="not-prose my-6 bg-indigo-50 dark:bg-indigo-950/30 p-5 rounded-lg border border-indigo-200 dark:border-indigo-800">
             <div className="flex items-start gap-4">
               <div className="text-3xl font-black text-indigo-600 dark:text-indigo-400 leading-none">fMRI<br/><span className="text-lg">15 études</span></div>
-              <div>
+              <div className="min-w-0 [overflow-wrap:anywhere]">
                 <p className="text-sm font-semibold text-indigo-900 dark:text-indigo-100">
                   Durant le recadrage cognitif, le cortex préfrontal ventrolatéral gauche s'active tandis que l'amygdale se calme en parallèle — les deux structures s'activent en opposition inverse mesurable en IRM fonctionnelle. Nommer une émotion à voix haute (affect labeling) produit une réduction amygdalienne comparable au recadrage complet, mais sans effort cognitif équivalent.
                 </p>
@@ -529,7 +529,7 @@ export default function RegulationEmotionnelle() {
           <div className="not-prose my-6 bg-indigo-50 dark:bg-indigo-950/30 p-5 rounded-lg border border-indigo-200 dark:border-indigo-800">
             <div className="flex items-start gap-4">
               <div className="text-3xl font-black text-indigo-600 dark:text-indigo-400 leading-none">90<br/><span className="text-lg font-bold">RCTs</span></div>
-              <div>
+              <div className="min-w-0 [overflow-wrap:anywhere]">
                 <p className="text-sm font-semibold text-indigo-900 dark:text-indigo-100">
                   Une méta-analyse portant sur 90 essais cliniques contrôlés (11 652 participants) montre que les traitements psychologiques réduisent de façon forte et robuste la dysrégulation émotionnelle, la dépression et l'anxiété — quel que soit le protocole utilisé (TCC, DBT ou ACT). Dans 95% des études, les stratégies de désengagement émotionnel (suppression, évitement) diminuent significativement.
                 </p>

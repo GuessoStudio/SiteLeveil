@@ -243,7 +243,7 @@ export default function ResiliencePsychologique() {
         <div className="not-prose my-6 bg-teal-50 dark:bg-teal-950/30 p-5 rounded-lg border border-teal-200 dark:border-teal-800">
           <div className="flex items-start gap-4">
             <div className="text-3xl font-black text-teal-600 dark:text-teal-400 leading-none">Ça<br/>s'entraîne</div>
-            <div>
+            <div className="min-w-0 [overflow-wrap:anywhere]">
               <p className="text-sm font-semibold text-teal-900 dark:text-teal-100">
                 Le neuroscientifique Richard Davidson (University of Wisconsin-Madison, États-Unis), l'un des pionniers de l'étude des émotions au cerveau, a montré avec Bruce McEwen (Rockefeller University) que les circuits de la résilience sont plastiques. Autrement dit, ils se modifient avec l'entraînement et l'environnement. La résilience n'est donc pas un trait figé qu'on aurait ou non à la naissance : c'est une compétence que le cerveau peut renforcer, à tout âge.
               </p>
@@ -324,7 +324,7 @@ export default function ResiliencePsychologique() {
           <div className="not-prose my-6 bg-indigo-50 dark:bg-indigo-950/30 p-5 rounded-lg border border-indigo-200 dark:border-indigo-800">
             <div className="flex items-start gap-4">
               <div className="text-3xl font-black text-indigo-600 dark:text-indigo-400 leading-none">3<br/>zones</div>
-              <div>
+              <div className="min-w-0 [overflow-wrap:anywhere]">
                 <p className="text-sm font-semibold text-indigo-900 dark:text-indigo-100">
                   Une revue de 2020 parue dans <em>Biological Psychiatry: Cognitive Neuroscience and Neuroimaging</em> a synthétisé le cerveau des adultes restés solides malgré une enfance difficile. Trois constats reviennent : un hippocampe plus robuste, une meilleure mise en sourdine des régions émotionnelles par le cortex préfrontal, et une amygdale qui s'habitue mieux au stress répété. La résilience se lit donc dans un réseau de trois zones, pas dans une seule.
                 </p>
@@ -344,7 +344,7 @@ export default function ResiliencePsychologique() {
           <div className="not-prose my-6 bg-indigo-50 dark:bg-indigo-950/30 p-5 rounded-lg border border-indigo-200 dark:border-indigo-800">
             <div className="flex items-start gap-4">
               <div className="text-3xl font-black text-indigo-600 dark:text-indigo-400 leading-none">Retour<br/>au calme</div>
-              <div>
+              <div className="min-w-0 [overflow-wrap:anywhere]">
                 <p className="text-sm font-semibold text-indigo-900 dark:text-indigo-100">
                   En 2024, une étude de neuroimagerie a soumis des volontaires à un stress de laboratoire (le Montreal Imaging Stress Task, une tâche conçue pour stresser sous IRM). Les personnes les moins résilientes voyaient leur cortisol grimper et rester haut ; les plus résilientes le voyaient redescendre plus vite vers l'équilibre. La résilience se reflète donc davantage dans la vitesse de retour à l'équilibre après un stress que dans l'absence de réponse au stress elle-même.
                 </p>

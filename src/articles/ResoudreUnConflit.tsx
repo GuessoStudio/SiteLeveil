@@ -273,7 +273,7 @@ export default function ResoudreUnConflit() {
         <div className="not-prose my-6 bg-teal-50 dark:bg-teal-950/30 p-5 rounded-lg border border-teal-200 dark:border-teal-800">
           <div className="flex items-start gap-4">
             <div className="text-3xl font-black text-teal-600 dark:text-teal-400 leading-none">fMRI<br /><span className="text-lg font-bold">n=22</span></div>
-            <div>
+            <div className="min-w-0 [overflow-wrap:anywhere]">
               <p className="text-sm font-semibold text-teal-900 dark:text-teal-100">
                 Recevoir une réponse empathique (reformulation de ce qu'on a dit) active un réseau fronto-pariétal spécifique dans le cerveau. Se sentir incompris active l'inverse : l'amygdale, l'insula et le cortex cingulaire antérieur, exactement les régions associées à la douleur sociale et à la menace identitaire.
               </p>
@@ -346,7 +346,7 @@ export default function ResoudreUnConflit() {
           <div className="not-prose my-6 bg-indigo-50 dark:bg-indigo-950/30 p-5 rounded-lg border border-indigo-200 dark:border-indigo-800">
             <div className="flex items-start gap-4">
               <div className="text-3xl font-black text-indigo-600 dark:text-indigo-400 leading-none">dmPFC<br /><span className="text-lg font-bold">n=50</span></div>
-              <div>
+              <div className="min-w-0 [overflow-wrap:anywhere]">
                 <p className="text-sm font-semibold text-indigo-900 dark:text-indigo-100">
                   Une étude par IRM fonctionnelle (50 participants) a montré que le cortex médial préfrontal dorsal (dmPFC) et rostral (rmPFC) s'active exclusivement lors du traitement de conflits impliquant des informations sociales, pas lors de conflits cognitifs ordinaires. Ce circuit supplémentaire mobilise des ressources cérébrales distinctes, rendant les conflits interpersonnels biologiquement plus épuisants que les simples problèmes à résoudre seul.
                 </p>
@@ -410,7 +410,7 @@ export default function ResoudreUnConflit() {
           <div className="not-prose my-6 bg-indigo-50 dark:bg-indigo-950/30 p-5 rounded-lg border border-indigo-200 dark:border-indigo-800">
             <div className="flex items-start gap-4">
               <div className="text-3xl font-black text-indigo-600 dark:text-indigo-400 leading-none">86%<br /><span className="text-lg font-bold">vs 33%</span></div>
-              <div>
+              <div className="min-w-0 [overflow-wrap:anywhere]">
                 <p className="text-sm font-semibold text-indigo-900 dark:text-indigo-100">
                   Les couples stables répondent positivement aux offres de connexion de leur partenaire dans 86% des cas. Les couples qui divorcent y répondent dans 33% des cas. Un essai clinique récent sur 49 couples (après infidélité confirmée) montre que la thérapie basée sur la méthode Gottman est significativement plus efficace que le traitement standard sur la gestion des conflits, la confiance et la satisfaction relationnelle.
                 </p>

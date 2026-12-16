@@ -219,7 +219,7 @@ const NeuroDopamineRoutine = () => {
               Neurosciences
             </Link>
             <span className="mx-2 text-neutral-400" aria-hidden="true">›</span>
-            <span aria-current="page" className="text-neutral-700 dark:text-neutral-300 font-medium truncate max-w-[180px] sm:max-w-none">
+            <span aria-current="page" className="text-neutral-700 dark:text-neutral-300 font-medium inline-block max-w-full truncate align-bottom">
               Dopamine Naturelle
             </span>
           </nav>
@@ -262,7 +262,7 @@ const NeuroDopamineRoutine = () => {
           </div>
 
           {/* Partage social */}
-          <div className="flex items-center justify-between py-4 border-y border-neutral-200 dark:border-neutral-700 mb-8">
+          <div className="flex flex-wrap items-center justify-between gap-3 py-4 border-y border-neutral-200 dark:border-neutral-700 mb-8">
             <div className="text-sm text-neutral-600 dark:text-neutral-400">
               Cet article vous aide ? Partagez-le !
             </div>

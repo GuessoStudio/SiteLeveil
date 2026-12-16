@@ -239,7 +239,7 @@ export default function CortisolStressChronique() {
             <span className="mx-2 text-neutral-400" aria-hidden>›</span>
             <Link to="/blog/?category=neurosciences" className="text-neutral-500 hover:text-neutral-700 dark:text-neutral-400">Neurosciences</Link>
             <span className="mx-2 text-neutral-400" aria-hidden>›</span>
-            <span aria-current="page" className="text-neutral-700 dark:text-neutral-300 truncate max-w-[180px] sm:max-w-none">{meta.title}</span>
+            <span aria-current="page" className="text-neutral-700 dark:text-neutral-300 inline-block max-w-full truncate align-bottom">{meta.title}</span>
           </nav>
 
           {/* Badges */}
@@ -317,7 +317,7 @@ export default function CortisolStressChronique() {
           <div className="not-prose my-6 bg-teal-50 dark:bg-teal-950/30 p-5 rounded-lg border border-teal-200 dark:border-teal-800">
             <div className="flex items-start gap-4">
               <div className="text-3xl font-black text-teal-600 dark:text-teal-400 leading-none">185&nbsp;μg/L</div>
-              <div>
+              <div className="min-w-0 [overflow-wrap:anywhere]">
                 <p className="text-sm font-semibold text-teal-900 dark:text-teal-100">
                   Taux moyen de cortisol sérique chez des patients Alzheimer, contre 130 μg/L chez des seniors sains (p &lt; 0,001). La norme matinale chez l'adulte sain se situe entre 60 et 184 μg/L.
                 </p>
@@ -393,7 +393,7 @@ export default function CortisolStressChronique() {
           <div className="not-prose my-6 bg-indigo-50 dark:bg-indigo-950/30 p-5 rounded-lg border border-indigo-200 dark:border-indigo-800">
             <div className="flex items-start gap-4">
               <div className="text-3xl font-black text-indigo-600 dark:text-indigo-400 leading-none">r&nbsp;=&nbsp;−0,44</div>
-              <div>
+              <div className="min-w-0 [overflow-wrap:anywhere]">
                 <p className="text-sm font-semibold text-indigo-900 dark:text-indigo-100">
                   Corrélation entre cortisol sérique et volume hippocampique gauche chez 29 seniors sains (p = 0,016). Le cortisol agit aussi sur la mémoire verbale indépendamment du volume — effet indirect bootstrappé de −0,219 (IC 95 % [−0,469 ; −0,048]).
                 </p>
@@ -432,7 +432,7 @@ export default function CortisolStressChronique() {
           <div className="not-prose my-6 bg-indigo-50 dark:bg-indigo-950/30 p-5 rounded-lg border border-indigo-200 dark:border-indigo-800">
             <div className="flex items-start gap-4">
               <div className="text-3xl font-black text-indigo-600 dark:text-indigo-400 leading-none">40</div>
-              <div>
+              <div className="min-w-0 [overflow-wrap:anywhere]">
                 <p className="text-sm font-semibold text-indigo-900 dark:text-indigo-100">
                   études analysées dans une revue systématique (PMC, 2025) : niveaux plus élevés de cortisol ET durée plus longue d'exposition sont tous deux associés à une altération cognitive plus sévère. La durée de rémission n'améliore pas systématiquement la mémoire — suggérant des effets possiblement durables.
                 </p>
@@ -497,7 +497,7 @@ export default function CortisolStressChronique() {
           <div className="not-prose my-6 bg-indigo-50 dark:bg-indigo-950/30 p-5 rounded-lg border border-indigo-200 dark:border-indigo-800">
             <div className="flex items-start gap-4">
               <div className="text-3xl font-black text-indigo-600 dark:text-indigo-400 leading-none">g&nbsp;=&nbsp;0,62</div>
-              <div>
+              <div className="min-w-0 [overflow-wrap:anywhere]">
                 <p className="text-sm font-semibold text-indigo-900 dark:text-indigo-100">
                   Hedges' g mesuré sur le cortisol sanguin dans une méta-analyse de 10 essais contrôlés randomisés (n = 395, IC 95 % [0,22 ; 1,02], p = 0,003). L'effet est significativement plus fort pour les populations à risque et les interventions longues (&gt; 1 200 minutes cumulées).
                 </p>

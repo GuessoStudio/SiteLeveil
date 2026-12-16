@@ -243,7 +243,7 @@ export default function AxeIntestinCerveau() {
         <div className="not-prose my-6 bg-teal-50 dark:bg-teal-950/30 p-5 rounded-lg border border-teal-200 dark:border-teal-800">
           <div className="flex items-start gap-4">
             <div className="text-3xl font-black text-teal-600 dark:text-teal-400 leading-none">4<br/>voies</div>
-            <div>
+            <div className="min-w-0 [overflow-wrap:anywhere]">
               <p className="text-sm font-semibold text-teal-900 dark:text-teal-100">
                 En 2024, l'équipe de Zhuang et ses collègues a synthétisé, dans la revue <em>Gut Microbes</em>, tout ce que la recherche récente sait de l'axe microbiote-intestin-cerveau. Leur conclusion : ce n'est pas un seul canal, mais un réseau. Quatre grandes voies reviennent : le nerf vague (la voie nerveuse), l'axe du stress et ses hormones (la voie hormonale), le système immunitaire (la voie inflammatoire) et les molécules fabriquées par les bactéries (la voie chimique). Comprendre ces voies séparément, c'est ce qui manque à la plupart des articles grand public.
               </p>
@@ -339,7 +339,7 @@ export default function AxeIntestinCerveau() {
           <div className="not-prose my-6 bg-indigo-50 dark:bg-indigo-950/30 p-5 rounded-lg border border-indigo-200 dark:border-indigo-800">
             <div className="flex items-start gap-4">
               <div className="text-3xl font-black text-indigo-600 dark:text-indigo-400 leading-none">90-95 %</div>
-              <div>
+              <div className="min-w-0 [overflow-wrap:anywhere]">
                 <p className="text-sm font-semibold text-indigo-900 dark:text-indigo-100">
                   On répète partout que « 90 à 95 % de la sérotonine est produite dans l'intestin ». C'est vrai, mais il faut préciser deux choses. D'abord, il s'agit de la sérotonine du corps (digestion, transit), pas directement de celle qui circule dans le cerveau. Ensuite, la preuve que les bactéries pilotent cette production vient d'une étude sur des souris, menée par Elaine Hsiao et Jessica Yano (California Institute of Technology, États-Unis). Le mécanisme est réel et important, mais il n'a pas été démontré à l'identique chez l'humain.
                 </p>
@@ -363,7 +363,7 @@ export default function AxeIntestinCerveau() {
           <div className="not-prose my-6 bg-indigo-50 dark:bg-indigo-950/30 p-5 rounded-lg border border-indigo-200 dark:border-indigo-800">
             <div className="flex items-start gap-4">
               <div className="text-3xl font-black text-indigo-600 dark:text-indigo-400 leading-none">4<br/>troubles</div>
-              <div>
+              <div className="min-w-0 [overflow-wrap:anywhere]">
                 <p className="text-sm font-semibold text-indigo-900 dark:text-indigo-100">
                   Une revue de 2025 publiée dans <em>Pharmacological Research</em> (Lee, Han et Shin) fait le point sur les liens entre microbiote et santé mentale. Des différences de microbiote sont associées à l'anxiété, à la dépression, à la schizophrénie et aux troubles neurocognitifs. Mais les auteurs insistent sur un mot : ce sont des associations, des corrélations observées, pas des preuves qu'un microbiote donné cause la maladie. La prudence n'efface pas le lien, elle le remet à sa juste place.
                 </p>
@@ -389,7 +389,7 @@ export default function AxeIntestinCerveau() {
           <div className="not-prose my-6 bg-indigo-50 dark:bg-indigo-950/30 p-5 rounded-lg border border-indigo-200 dark:border-indigo-800">
             <div className="flex items-start gap-4">
               <div className="text-3xl font-black text-indigo-600 dark:text-indigo-400 leading-none">2023</div>
-              <div>
+              <div className="min-w-0 [overflow-wrap:anywhere]">
                 <p className="text-sm font-semibold text-indigo-900 dark:text-indigo-100">
                   En 2023, des recommandations méthodologiques publiées dans <em>Microbiome Research Reports</em> ont fait un constat gênant mais honnête : chez l'humain, les liens entre microbiote et traits mentaux sont souvent inconstants d'une étude à l'autre. La raison ? De nombreux facteurs de confusion (alimentation, âge, médicaments, mode de vie) brouillent les résultats. Les auteurs appellent à des méthodes plus strictes avant de conclure à une véritable cause.
                 </p>

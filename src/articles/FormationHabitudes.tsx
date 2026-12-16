@@ -262,7 +262,7 @@ export default function FormationHabitudes() {
         <div className="not-prose my-6 bg-teal-50 dark:bg-teal-950/30 p-5 rounded-lg border border-teal-200 dark:border-teal-800">
           <div className="flex items-start gap-4">
             <div className="text-3xl font-black text-teal-600 dark:text-teal-400 leading-none">66<br/>jours</div>
-            <div>
+            <div className="min-w-0 [overflow-wrap:anywhere]">
               <p className="text-sm font-semibold text-teal-900 dark:text-teal-100">
                 Former une nouvelle habitude prend en moyenne 66 jours, mais la plage réelle s'étend de 18 à 254 jours selon la complexité du comportement et la régularité de la pratique. Le mythe des 21 jours ne correspond à aucune donnée publiée. Bonne nouvelle : manquer un jour ne rompt pas la formation, l'automatisation reprend ensuite.
               </p>
@@ -344,7 +344,7 @@ export default function FormationHabitudes() {
           <div className="not-prose my-6 bg-indigo-50 dark:bg-indigo-950/30 p-5 rounded-lg border border-indigo-200 dark:border-indigo-800">
             <div className="flex items-start gap-4">
               <div className="text-3xl font-black text-indigo-600 dark:text-indigo-400 leading-none">Avant<br/>→ arrière</div>
-              <div>
+              <div className="min-w-0 [overflow-wrap:anywhere]">
                 <p className="text-sm font-semibold text-indigo-900 dark:text-indigo-100">
                   En IRMf chez l'humain, un entraînement prolongé rend le comportement insensible à la baisse de valeur de la récompense, signe d'une habitude. En parallèle, l'activité se déplace vers le putamen postérieur (l'arrière du striatum). Ce glissement de l'avant vers l'arrière du striatum est le marqueur neurologique du passage de l'action volontaire à l'automatisme.
                 </p>
@@ -419,7 +419,7 @@ export default function FormationHabitudes() {
           <div className="not-prose my-6 bg-indigo-50 dark:bg-indigo-950/30 p-5 rounded-lg border border-indigo-200 dark:border-indigo-800">
             <div className="flex items-start gap-4">
               <div className="text-3xl font-black text-indigo-600 dark:text-indigo-400 leading-none">Contexte<br/>&gt; volonté</div>
-              <div>
+              <div className="min-w-0 [overflow-wrap:anywhere]">
                 <p className="text-sm font-semibold text-indigo-900 dark:text-indigo-100">
                   Les habitudes se forment quand on répète une action récompensée dans un contexte stable. Une fois formées, elles s'activent par la simple perception du contexte, sans passer par la motivation. Conséquence pratique : changer ses intentions a un effet limité sur les comportements habituels. Agir sur le contexte, la friction et la récompense fonctionne mieux que la volonté seule.
                 </p>

@@ -276,7 +276,7 @@ export default function MindsetDeCroissance() {
         <div className="not-prose my-6 bg-teal-50 dark:bg-teal-950/30 p-5 rounded-lg border border-teal-200 dark:border-teal-800">
           <div className="flex items-start gap-4">
             <div className="text-3xl font-black text-teal-600 dark:text-teal-400 leading-none">1&nbsp;142</div>
-            <div>
+            <div className="min-w-0 [overflow-wrap:anywhere]">
               <p className="text-sm font-semibold text-teal-900 dark:text-teal-100">
                 Le mindset de croissance prédit le bien-être psychologique via deux chemins : la persévérance (grit) et l'engagement dans l'apprentissage. Étude sur 1 142 adolescents en situation de stress académique réel — Shandong et Jiangsu, Chine.
               </p>
@@ -367,7 +367,7 @@ export default function MindsetDeCroissance() {
           <div className="not-prose my-6 bg-indigo-50 dark:bg-indigo-950/30 p-5 rounded-lg border border-indigo-200 dark:border-indigo-800">
             <div className="flex items-start gap-4">
               <div className="text-3xl font-black text-indigo-600 dark:text-indigo-400 leading-none">Pe↑</div>
-              <div>
+              <div className="min-w-0 [overflow-wrap:anywhere]">
                 <p className="text-sm font-semibold text-indigo-900 dark:text-indigo-100">
                   Les personnes avec un mindset de croissance montrent une activité électrique cérébrale (Pe) significativement plus forte après une erreur — leur cerveau alloue plus d'attention à l'erreur pour la corriger. Mesuré par EEG sur 25 participants en tâche cognitive contrôlée.
                 </p>
@@ -402,7 +402,7 @@ export default function MindsetDeCroissance() {
           <div className="not-prose my-6 bg-indigo-50 dark:bg-indigo-950/30 p-5 rounded-lg border border-indigo-200 dark:border-indigo-800">
             <div className="flex items-start gap-4">
               <div className="text-3xl font-black text-indigo-600 dark:text-indigo-400 leading-none">d&nbsp;=&nbsp;0,05</div>
-              <div>
+              <div className="min-w-0 [overflow-wrap:anywhere]">
                 <p className="text-sm font-semibold text-indigo-900 dark:text-indigo-100">
                   La méta-analyse la plus rigoureuse (63 études, 97 672 élèves) montre un effet global très faible des interventions growth mindset sur la performance scolaire après correction du biais de publication. L'effet est plus fort pour le bien-être psychologique et pour les élèves issus de milieux défavorisés.
                 </p>

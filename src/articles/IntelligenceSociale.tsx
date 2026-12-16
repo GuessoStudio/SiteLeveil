@@ -245,7 +245,7 @@ export default function IntelligenceSociale() {
         <div className="not-prose my-6 bg-teal-50 dark:bg-teal-950/30 p-5 rounded-lg border border-teal-200 dark:border-teal-800">
           <div className="flex items-start gap-4">
             <div className="text-3xl font-black text-teal-600 dark:text-teal-400 leading-none">+50%</div>
-            <div>
+            <div className="min-w-0 [overflow-wrap:anywhere]">
               <p className="text-sm font-semibold text-teal-900 dark:text-teal-100">
                 La psychologue Julianne Holt-Lunstad (Brigham Young University, États-Unis) a réuni les données de plus de 300 000 personnes suivies pendant des années. Résultat : celles qui entretiennent des relations sociales de qualité s'en sortent nettement mieux sur la durée du suivi, avec une survie associée supérieure d'environ 50 %. C'est une association robuste, pas une garantie individuelle : l'isolement social apparaît comme un facteur de risque majeur pour la santé, d'une ampleur comparable à d'autres grands comportements de santé. Savoir tisser des liens n'est donc pas un simple luxe social.
               </p>
@@ -321,7 +321,7 @@ export default function IntelligenceSociale() {
           <div className="not-prose my-6 bg-indigo-50 dark:bg-indigo-950/30 p-5 rounded-lg border border-indigo-200 dark:border-indigo-800">
             <div className="flex items-start gap-4">
               <div className="text-3xl font-black text-indigo-600 dark:text-indigo-400 leading-none">~150</div>
-              <div>
+              <div className="min-w-0 [overflow-wrap:anywhere]">
                 <p className="text-sm font-semibold text-indigo-900 dark:text-indigo-100">
                   C'est le fameux nombre de Dunbar : une estimation théorique d'environ 150 relations stables qu'un humain gère en moyenne, selon les travaux du psychologue Robin Dunbar (aujourd'hui à l'University of Oxford). Ce repère relie la taille du cortex, la partie pensante du cerveau, à notre capacité à suivre un réseau social. Ce n'est pas un plafond biologique identique pour tous, mais un ordre de grandeur. La leçon pour toi : l'intelligence sociale se joue dans la qualité de quelques dizaines de liens, pas dans une collection de contacts.
                 </p>
@@ -344,7 +344,7 @@ export default function IntelligenceSociale() {
           <div className="not-prose my-6 bg-indigo-50 dark:bg-indigo-950/30 p-5 rounded-lg border border-indigo-200 dark:border-indigo-800">
             <div className="flex items-start gap-4">
               <div className="text-3xl font-black text-indigo-600 dark:text-indigo-400 leading-none">Nœud<br/>clé</div>
-              <div>
+              <div className="min-w-0 [overflow-wrap:anywhere]">
                 <p className="text-sm font-semibold text-indigo-900 dark:text-indigo-100">
                   En 2003, Rebecca Saxe et Nancy Kanwisher (MIT) ont montré par imagerie cérébrale que la jonction temporo-pariétale droite s'active bien davantage quand on pense à ce que pense autrui que pour de simples informations physiques ou factuelles. Comprendre les autres n'est donc pas un vague talent : le cerveau mobilise un réseau identifiable, dont cette région est l'un des nœuds centraux, chaque fois qu'on tente de deviner une intention.
                 </p>

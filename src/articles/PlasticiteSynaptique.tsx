@@ -231,7 +231,7 @@ export default function PlasticiteSynaptique() {
             <span className="mx-2 text-neutral-400" aria-hidden>›</span>
             <Link to="/blog/?category=neurosciences" className="text-neutral-500 hover:text-neutral-700 dark:text-neutral-400">Neurosciences</Link>
             <span className="mx-2 text-neutral-400" aria-hidden>›</span>
-            <span aria-current="page" className="text-neutral-700 dark:text-neutral-300 truncate max-w-[180px] sm:max-w-none">{meta.title}</span>
+            <span aria-current="page" className="text-neutral-700 dark:text-neutral-300 inline-block max-w-full truncate align-bottom">{meta.title}</span>
           </nav>
 
           {/* Badges */}
@@ -309,7 +309,7 @@ export default function PlasticiteSynaptique() {
           <div className="not-prose my-6 bg-teal-50 dark:bg-teal-950/30 p-5 rounded-lg border border-teal-200 dark:border-teal-800">
             <div className="flex items-start gap-4">
               <div className="text-3xl font-black text-teal-600 dark:text-teal-400 leading-none">150M</div>
-              <div>
+              <div className="min-w-0 [overflow-wrap:anywhere]">
                 <p className="text-sm font-semibold text-teal-900 dark:text-teal-100">
                   synapses par millimètre cube de cortex cérébral humain — densité mesurée directement sur tissu humain en 3D. Chacune est capable de se renforcer ou de s'affaiblir selon ce que tu fais.
                 </p>
@@ -380,7 +380,7 @@ export default function PlasticiteSynaptique() {
           <div className="not-prose my-6 bg-indigo-50 dark:bg-indigo-950/30 p-5 rounded-lg border border-indigo-200 dark:border-indigo-800">
             <div className="flex items-start gap-4">
               <div className="text-3xl font-black text-indigo-600 dark:text-indigo-400 leading-none">r&nbsp;=&nbsp;−0,32</div>
-              <div>
+              <div className="min-w-0 [overflow-wrap:anywhere]">
                 <p className="text-sm font-semibold text-indigo-900 dark:text-indigo-100">
                   Corrélation mesurée en EEG sur 111 adultes sains : plus les symptômes dépressifs augmentent, plus la plasticité synaptique LTP diminue — lien statistiquement significatif (p = 0,001)
                 </p>
@@ -438,7 +438,7 @@ export default function PlasticiteSynaptique() {
           <div className="not-prose my-6 bg-violet-50 dark:bg-violet-950/30 p-5 rounded-lg border border-violet-200 dark:border-violet-800">
             <div className="flex items-start gap-4">
               <div className="text-3xl font-black text-violet-600 dark:text-violet-400 leading-none">+50%</div>
-              <div>
+              <div className="min-w-0 [overflow-wrap:anywhere]">
                 <p className="text-sm font-semibold text-violet-900 dark:text-violet-100">
                   Capacité de stockage synaptique après induction de la LTP : de 2 bits à 3 bits — l'équivalent de passer d'un simple interrupteur marche/arrêt à un potentiomètre à 10 positions (étude préliminaire non encore évaluée par des pairs, réalisée sur rongeurs)
                 </p>
@@ -475,7 +475,7 @@ export default function PlasticiteSynaptique() {
           <div className="not-prose my-6 bg-amber-50 dark:bg-amber-950/30 p-5 rounded-lg border border-amber-200 dark:border-amber-800">
             <div className="flex items-start gap-4">
               <div className="text-3xl font-black text-amber-600 dark:text-amber-400 leading-none">×2</div>
-              <div>
+              <div className="min-w-0 [overflow-wrap:anywhere]">
                 <p className="text-sm font-semibold text-amber-900 dark:text-amber-100">
                   Règles de plasticité distinctes dans un même neurone : dendrites apicales et basales obéissent à des mécanismes totalement différents pendant l'apprentissage moteur, découverts par imagerie in vivo à résolution synapse unique (études sur souris)
                 </p>

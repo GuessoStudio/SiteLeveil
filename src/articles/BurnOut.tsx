@@ -245,7 +245,7 @@ export default function BurnOut() {
         <div className="not-prose my-6 bg-teal-50 dark:bg-teal-950/30 p-5 rounded-lg border border-teal-200 dark:border-teal-800">
           <div className="flex items-start gap-4">
             <div className="text-3xl font-black text-teal-600 dark:text-teal-400 leading-none">17<br/>études</div>
-            <div className="min-w-0">
+            <div className="min-w-0 [overflow-wrap:anywhere]">
               <p className="text-sm font-semibold text-teal-900 dark:text-teal-100">
                 Une revue de 2025 passe en revue 17 études d'imagerie cérébrale sur le burn-out, portant sur environ 1 365 personnes. Elle décrit un profil fronto-limbique perturbé (perte de matière grise dans le cortex préfrontal, augmentation du volume de l'amygdale) et, surtout, des indices de réversibilité partielle après pleine conscience, exercice, TCC ou neurofeedback. Le cerveau épuisé n'est pas un cerveau cassé pour toujours.
               </p>
@@ -337,7 +337,7 @@ export default function BurnOut() {
           <div className="not-prose my-6 bg-indigo-50 dark:bg-indigo-950/30 p-5 rounded-lg border border-indigo-200 dark:border-indigo-800">
             <div className="flex items-start gap-4">
               <div className="text-3xl font-black text-indigo-600 dark:text-indigo-400 leading-none">Aucune<br/>différence</div>
-              <div className="min-w-0">
+              <div className="min-w-0 [overflow-wrap:anywhere]">
                 <p className="text-sm font-semibold text-indigo-900 dark:text-indigo-100">
                   En comparant 55 personnes en burn-out à 61 témoins soumis à un stress en laboratoire, les chercheurs de l'Université de Regensburg (Allemagne) ne trouvent aucune différence de cortisol moyen ni de réponse neuronale globale. La particularité observée est ailleurs : face au stress répété, les témoins s'habituent (leur cortex cingulaire s'active moins la deuxième fois), tandis que le groupe burn-out montre le pattern inverse. Le burn-out n'est pas « trop de cortisol », c'est une capacité d'adaptation altérée.
                 </p>
@@ -358,7 +358,7 @@ export default function BurnOut() {
           <div className="not-prose my-6 bg-indigo-50 dark:bg-indigo-950/30 p-5 rounded-lg border border-indigo-200 dark:border-indigo-800">
             <div className="flex items-start gap-4">
               <div className="text-3xl font-black text-indigo-600 dark:text-indigo-400 leading-none">98<br/>cerveaux</div>
-              <div className="min-w-0">
+              <div className="min-w-0 [overflow-wrap:anywhere]">
                 <p className="text-sm font-semibold text-indigo-900 dark:text-indigo-100">
                   En comparant l'activité électrique cérébrale de 49 personnes en burn-out à celle de 49 témoins sains, une étude EEG de 2025 montre une réduction significative de la connectivité dans les régions frontales et médianes, dans une bande de fréquence précise (alpha3, 11-13 Hz), surtout à droite. Traduction : les zones de contrôle du cerveau communiquent moins bien entre elles, ce qui correspond au sentiment de « déconnexion » et de fatigue mentale.
                 </p>

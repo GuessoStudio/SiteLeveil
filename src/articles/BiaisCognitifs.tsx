@@ -257,7 +257,7 @@ export default function BiaisCognitifs() {
         <div className="not-prose my-6 bg-teal-50 dark:bg-teal-950/30 p-5 rounded-lg border border-teal-200 dark:border-teal-800">
           <div className="flex items-start gap-4">
             <div className="text-3xl font-black text-teal-600 dark:text-teal-400 leading-none">3<br/>raccourcis</div>
-            <div>
+            <div className="min-w-0 [overflow-wrap:anywhere]">
               <p className="text-sm font-semibold text-teal-900 dark:text-teal-100">
                 Trois raccourcis mentaux (représentativité, disponibilité et ancrage) suffisent à produire des erreurs de jugement systématiques et prévisibles face à l'incertitude. La conclusion clé de l'article fondateur n'est pas que les gens « raisonnent mal », mais qu'ils utilisent des raccourcis stables qui biaisent leurs estimations de façon reproductible.
               </p>
@@ -333,7 +333,7 @@ export default function BiaisCognitifs() {
           <div className="not-prose my-6 bg-indigo-50 dark:bg-indigo-950/30 p-5 rounded-lg border border-indigo-200 dark:border-indigo-800">
             <div className="flex items-start gap-4">
               <div className="text-3xl font-black text-indigo-600 dark:text-indigo-400 leading-none">Émotion<br/>vs raison</div>
-              <div>
+              <div className="min-w-0 [overflow-wrap:anywhere]">
                 <p className="text-sm font-semibold text-indigo-900 dark:text-indigo-100">
                   Quand les participants suivaient l'effet de cadrage (donc le biais), l'activité de l'amygdale, le centre des émotions, était plus forte. À l'inverse, les personnes qui résistaient au biais montraient plus d'activité dans le cortex préfrontal, le centre de l'analyse. Le biais n'est pas qu'une idée abstraite : il a une signature cérébrale, où l'émotion prend le pas sur le raisonnement.
                 </p>
@@ -508,7 +508,7 @@ export default function BiaisCognitifs() {
           <div className="not-prose my-6 bg-indigo-50 dark:bg-indigo-950/30 p-5 rounded-lg border border-indigo-200 dark:border-indigo-800">
             <div className="flex items-start gap-4">
               <div className="text-3xl font-black text-indigo-600 dark:text-indigo-400 leading-none">10&nbsp;941<br/>sujets</div>
-              <div>
+              <div className="min-w-0 [overflow-wrap:anywhere]">
                 <p className="text-sm font-semibold text-indigo-900 dark:text-indigo-100">
                   Une méta-analyse de 2025 portant sur 41 études et 10 941 participants montre qu'une formation au débiaisage réduit réellement la probabilité de commettre un biais. L'effet est statistiquement solide, mais modeste, et mesuré surtout en contexte éducatif : son transfert aux décisions du quotidien reste à confirmer. La formation aide, sans rendre personne parfaitement rationnel.
                 </p>
