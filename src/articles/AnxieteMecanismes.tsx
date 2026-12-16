@@ -248,7 +248,7 @@ export default function AnxieteMecanismes() {
         <div className="not-prose my-6 bg-teal-50 dark:bg-teal-950/30 p-5 rounded-lg border border-teal-200 dark:border-teal-800">
           <div className="flex items-start gap-4">
             <div className="text-3xl font-black text-teal-600 dark:text-teal-400 leading-none">1&nbsp;sur&nbsp;5</div>
-            <div>
+            <div className="min-w-0 [overflow-wrap:anywhere]">
               <p className="text-sm font-semibold text-teal-900 dark:text-teal-100">
                 En France, une personne sur cinq est concernée par un trouble anxieux au cours de sa vie. C'est la catégorie de troubles psychiques la plus fréquente, devant la dépression, et elle touche davantage les femmes que les hommes.
               </p>
@@ -321,7 +321,7 @@ export default function AnxieteMecanismes() {
           <div className="not-prose my-6 bg-indigo-50 dark:bg-indigo-950/30 p-5 rounded-lg border border-indigo-200 dark:border-indigo-800">
             <div className="flex items-start gap-4">
               <div className="text-3xl font-black text-indigo-600 dark:text-indigo-400 leading-none">2&nbsp;circuits<br/>distincts</div>
-              <div>
+              <div className="min-w-0 [overflow-wrap:anywhere]">
                 <p className="text-sm font-semibold text-indigo-900 dark:text-indigo-100">
                   Une méta-analyse de neuroimagerie fonctionnelle suggère que l'amygdale basale est davantage impliquée dans la peur réflexe (stimulus présent, réponse rapide), tandis que le BNST (noyau du lit de la strie terminale) contribue surtout à l'anxiété anticipatoire (menace incertaine, activation prolongée). Cette distinction est documentée, sans pour autant que les deux circuits soient totalement étanches, et elle ouvre des pistes thérapeutiques : peur et anxiété ne mobilisent pas exactement les mêmes structures.
                 </p>
@@ -351,7 +351,7 @@ export default function AnxieteMecanismes() {
           <div className="not-prose my-6 bg-indigo-50 dark:bg-indigo-950/30 p-5 rounded-lg border border-indigo-200 dark:border-indigo-800">
             <div className="flex items-start gap-4">
               <div className="text-3xl font-black text-indigo-600 dark:text-indigo-400 leading-none">Hypo&shy;connectivité</div>
-              <div>
+              <div className="min-w-0 [overflow-wrap:anywhere]">
                 <p className="text-sm font-semibold text-indigo-900 dark:text-indigo-100">
                   Les méta-analyses d'IRMf en état de repos montrent que les patients avec un trouble anxieux présentent une hypoconnectivité entre l'amygdale et le cortex préfrontal médian. Cette donnée peut être un marqueur, un corrélat ou une partie du mécanisme selon les études, mais elle déplace le regard : le problème n'est pas seulement une amygdale trop active, c'est aussi un mPFC insuffisamment connecté pour la réguler. Plusieurs approches thérapeutiques visent ainsi à améliorer la régulation préfrontale des réponses de menace, plutôt qu'à seulement « calmer l'amygdale ».
                 </p>
@@ -462,7 +462,7 @@ export default function AnxieteMecanismes() {
           <div className="not-prose my-6 bg-indigo-50 dark:bg-indigo-950/30 p-5 rounded-lg border border-indigo-200 dark:border-indigo-800">
             <div className="flex items-start gap-4">
               <div className="text-3xl font-black text-indigo-600 dark:text-indigo-400 leading-none">mPFC</div>
-              <div>
+              <div className="min-w-0 [overflow-wrap:anywhere]">
                 <p className="text-sm font-semibold text-indigo-900 dark:text-indigo-100">
                   Le cortex préfrontal médian apparaît comme un nœud important reliant le soutien social perçu et la réduction de l'anxiété. Le soutien social recrute des circuits préfrontaux impliqués dans la régulation émotionnelle, qui modulent l'activation du circuit amygdale-hypothalamus. L'isolement social n'est donc pas seulement un facteur de risque psychologique : c'est plausiblement un facteur neurobiologique qui réduit le tonus préfrontal régulateur.
                 </p>

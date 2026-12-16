@@ -160,7 +160,7 @@ export default function SystemeLimbique() {
             <span className="mx-2 text-neutral-400" aria-hidden>›</span>
             <Link to="/blog/?category=neurosciences" className="text-neutral-500 hover:text-neutral-700 dark:text-neutral-400">Neurosciences</Link>
             <span className="mx-2 text-neutral-400" aria-hidden>›</span>
-            <span aria-current="page" className="text-neutral-700 dark:text-neutral-300 truncate max-w-[180px] sm:max-w-none">{meta.title}</span>
+            <span aria-current="page" className="text-neutral-700 dark:text-neutral-300 inline-block max-w-full truncate align-bottom">{meta.title}</span>
           </nav>
 
           {/* Badges */}
@@ -286,7 +286,7 @@ export default function SystemeLimbique() {
           <div className="not-prose my-6 bg-indigo-50 dark:bg-indigo-950/30 p-5 rounded-lg border border-indigo-200 dark:border-indigo-800">
             <div className="flex items-start gap-4">
               <div className="text-3xl font-black text-indigo-600 dark:text-indigo-400 leading-none">929</div>
-              <div>
+              <div className="min-w-0 [overflow-wrap:anywhere]">
                 <p className="text-sm font-semibold text-indigo-900 dark:text-indigo-100">
                   patients dépressifs et bipolaires présentent une hyperactivité de l'insula limbique et une hypoactivité préfrontale pendant la régulation émotionnelle (méta-analyse fMRI, 33 études)
                 </p>
@@ -363,7 +363,7 @@ export default function SystemeLimbique() {
           <div className="not-prose my-6 bg-violet-50 dark:bg-violet-950/30 p-5 rounded-lg border border-violet-200 dark:border-violet-800">
             <div className="flex items-start gap-4">
               <div className="text-3xl font-black text-violet-600 dark:text-violet-400 leading-none">15</div>
-              <div>
+              <div className="min-w-0 [overflow-wrap:anywhere]">
                 <p className="text-sm font-semibold text-violet-900 dark:text-violet-100">
                   études fMRI confirment une connectivité convergente amygdale–cortex préfrontal ventrolatéral gauche pendant le recadrage cognitif — mécanisme robuste de régulation émotionnelle
                 </p>
@@ -388,7 +388,7 @@ export default function SystemeLimbique() {
           <div className="not-prose my-6 bg-rose-50 dark:bg-rose-950/30 p-5 rounded-lg border border-rose-200 dark:border-rose-800">
             <div className="flex items-start gap-4">
               <div className="text-3xl font-black text-rose-600 dark:text-rose-400 leading-none">999</div>
-              <div>
+              <div className="min-w-0 [overflow-wrap:anywhere]">
                 <p className="text-sm font-semibold text-rose-900 dark:text-rose-100">
                   patients bipolaires présentent une hyperactivité amygdalienne même en euthymie — suggérant un trait limbique chronique indépendant des épisodes
                 </p>

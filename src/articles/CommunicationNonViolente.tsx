@@ -270,7 +270,7 @@ export default function CommunicationNonViolente() {
         <div className="not-prose my-6 bg-teal-50 dark:bg-teal-950/30 p-5 rounded-lg border border-teal-200 dark:border-teal-800">
           <div className="flex items-start gap-4">
             <div className="text-3xl font-black text-teal-600 dark:text-teal-400 leading-none">F&nbsp;=&nbsp;8,540</div>
-            <div>
+            <div className="min-w-0 [overflow-wrap:anywhere]">
               <p className="text-sm font-semibold text-teal-900 dark:text-teal-100">
                 La CNV améliore l'empathie (p&lt;0,001) et les relations interpersonnelles (p=0,029) sur 5 semaines — sans effet significatif sur le stress (F=0,366, p=0,694) ni sur la résilience
               </p>
@@ -465,7 +465,7 @@ export default function CommunicationNonViolente() {
           <div className="not-prose my-6 bg-indigo-50 dark:bg-indigo-950/30 p-5 rounded-lg border border-indigo-200 dark:border-indigo-800">
             <div className="flex items-start gap-4">
               <div className="text-3xl font-black text-indigo-600 dark:text-indigo-400 leading-none">r&nbsp;=&nbsp;−0,40</div>
-              <div>
+              <div className="min-w-0 [overflow-wrap:anywhere]">
                 <p className="text-sm font-semibold text-indigo-900 dark:text-indigo-100">
                   Corrélation négative entre comportements CNV et symptômes dépressifs (p&lt;0,001). À score CNV faible (NVCBS ≤15), le PTSD prédit la dépression à 3 mois (B=0,149, p=0,019) — au-delà de ce seuil, l'effet perd sa significativité (p=0,595)
                 </p>
@@ -505,7 +505,7 @@ export default function CommunicationNonViolente() {
           <div className="not-prose my-6 bg-indigo-50 dark:bg-indigo-950/30 p-5 rounded-lg border border-indigo-200 dark:border-indigo-800">
             <div className="flex items-start gap-4">
               <div className="text-3xl font-black text-indigo-600 dark:text-indigo-400 leading-none">Insula<br/>ant.</div>
-              <div>
+              <div className="min-w-0 [overflow-wrap:anywhere]">
                 <p className="text-sm font-semibold text-indigo-900 dark:text-indigo-100">
                   Zone <em>constamment activée</em> dans 32 études IRMf sur l'empathie (méta-analyse Lamm 2011). Les études lésionnelles humaines (Hutchison 2012) confirment son rôle non substituable dans la discrimination de la douleur d'autrui
                 </p>

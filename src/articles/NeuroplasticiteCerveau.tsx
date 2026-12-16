@@ -225,7 +225,7 @@ export default function NeuroplasticiteCerveau() {
               Neurosciences
             </Link>
             <span className="mx-2 text-neutral-400" aria-hidden>›</span>
-            <span aria-current="page" className="text-neutral-700 dark:text-neutral-300 truncate max-w-[180px] sm:max-w-none">
+            <span aria-current="page" className="text-neutral-700 dark:text-neutral-300 inline-block max-w-full truncate align-bottom">
               {meta.title}
             </span>
           </nav>
@@ -258,7 +258,7 @@ export default function NeuroplasticiteCerveau() {
               Mis à jour le {new Date(meta.dateModified).toLocaleDateString("fr-FR")}
             </time>
             <span className="hidden sm:inline text-neutral-400" aria-hidden>•</span>
-            <div className="flex gap-1">
+            <div className="flex flex-wrap gap-1">
               {meta.tags.map((tag, i) => (
                 <span key={tag} className="text-indigo-600 dark:text-indigo-400">
                   #{tag}{i < meta.tags.length - 1 && " "}
@@ -311,7 +311,7 @@ export default function NeuroplasticiteCerveau() {
           <div className="not-prose my-6 bg-teal-50 dark:bg-teal-950/30 p-5 rounded-lg border border-teal-200 dark:border-teal-800">
             <div className="flex items-start gap-4">
               <div className="text-3xl font-black text-teal-600 dark:text-teal-400 leading-none">4 ans</div>
-              <div>
+              <div className="min-w-0 [overflow-wrap:anywhere]">
                 <p className="text-sm font-semibold text-teal-900 dark:text-teal-100">
                   d'apprentissage intensif suffisent à faire grossir l'hippocampe, la zone de la mémoire : c'est ce qu'on observe chez les chauffeurs de taxi londoniens qui mémorisent 25 000 rues
                 </p>
@@ -369,7 +369,7 @@ export default function NeuroplasticiteCerveau() {
           <div className="not-prose my-6 bg-indigo-50 dark:bg-indigo-950/30 p-5 rounded-lg border border-indigo-200 dark:border-indigo-800">
             <div className="flex items-start gap-4">
               <div className="text-3xl font-black text-indigo-600 dark:text-indigo-400 leading-none">+30&nbsp;%</div>
-              <div>
+              <div className="min-w-0 [overflow-wrap:anywhere]">
                 <p className="text-sm font-semibold text-indigo-900 dark:text-indigo-100">
                   de BDNF sanguin en plus mesuré après un effort aérobie maximal chez l'humain — aucune hausse n'apparaît en dessous du seuil aérobie, c'est l'intensité de l'effort qui compte, pas seulement sa durée
                 </p>
@@ -439,7 +439,7 @@ export default function NeuroplasticiteCerveau() {
           <div className="not-prose my-6 bg-indigo-50 dark:bg-indigo-950/30 p-5 rounded-lg border border-indigo-200 dark:border-indigo-800">
             <div className="flex items-start gap-4">
               <div className="text-3xl font-black text-indigo-600 dark:text-indigo-400 leading-none">8 sem.</div>
-              <div>
+              <div className="min-w-0 [overflow-wrap:anywhere]">
                 <p className="text-sm font-semibold text-indigo-900 dark:text-indigo-100">
                   de méditation de pleine conscience (MBSR) suffisent à produire une augmentation mesurable de la matière grise dans l'hippocampe, détectée par IRM avant/après
                 </p>

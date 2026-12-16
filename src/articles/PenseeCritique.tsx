@@ -244,7 +244,7 @@ export default function PenseeCritique() {
         <div className="not-prose my-6 bg-teal-50 dark:bg-teal-950/30 p-5 rounded-lg border border-teal-200 dark:border-teal-800">
           <div className="flex items-start gap-4">
             <div className="text-3xl font-black text-teal-600 dark:text-teal-400 leading-none">Réfléchir<br/>aide</div>
-            <div>
+            <div className="min-w-0 [overflow-wrap:anywhere]">
               <p className="text-sm font-semibold text-teal-900 dark:text-teal-100">
                 Le psychologue Gordon Pennycook (University of Regina, Canada), spécialiste de la désinformation, a étudié plus de 1 600 personnes pour comprendre qui croit aux fausses informations. Résultat : ce n'est pas le niveau d'intelligence qui protège le mieux, mais une pensée analytique, l'habitude de réfléchir avant de juger. À l'inverse, la tendance à gober des formules creuses et à surestimer ses connaissances va de pair avec une plus grande crédulité. Prendre le temps de réfléchir est associé à un meilleur discernement du vrai et du faux.
               </p>
@@ -328,7 +328,7 @@ export default function PenseeCritique() {
           <div className="not-prose my-6 bg-indigo-50 dark:bg-indigo-950/30 p-5 rounded-lg border border-indigo-200 dark:border-indigo-800">
             <div className="flex items-start gap-4">
               <div className="text-3xl font-black text-indigo-600 dark:text-indigo-400 leading-none">À<br/>plusieurs</div>
-              <div>
+              <div className="min-w-0 [overflow-wrap:anywhere]">
                 <p className="text-sm font-semibold text-indigo-900 dark:text-indigo-100">
                   Les chercheurs Hugo Mercier et Dan Sperber ont proposé une idée qui a marqué la psychologie du raisonnement : nous raisonnons d'abord pour argumenter, pas pour être neutres. C'est pourquoi une personne seule défend surtout ses convictions, alors qu'un groupe qui confronte des arguments contradictoires aboutit souvent à de meilleures conclusions. L'objectivité doit beaucoup à la confrontation des points de vue.
                 </p>
@@ -352,7 +352,7 @@ export default function PenseeCritique() {
           <div className="not-prose my-6 bg-indigo-50 dark:bg-indigo-950/30 p-5 rounded-lg border border-indigo-200 dark:border-indigo-800">
             <div className="flex items-start gap-4">
               <div className="text-3xl font-black text-indigo-600 dark:text-indigo-400 leading-none">Un<br/>rappel</div>
-              <div>
+              <div className="min-w-0 [overflow-wrap:anywhere]">
                 <p className="text-sm font-semibold text-indigo-900 dark:text-indigo-100">
                   Dans une étude sur plus de 1 700 adultes, l'équipe de Gordon Pennycook a testé une intervention minuscule : rappeler simplement aux gens de penser à l'exactitude avant de partager. Ce petit coup de pouce a suffi à améliorer la qualité de ce qui était partagé et à réduire la diffusion de fausses informations. La leçon est encourageante : il ne faut pas devenir un expert, juste réactiver le réflexe de se demander « est-ce vrai ? ».
                 </p>

@@ -262,7 +262,7 @@ export default function ObjectifsSmart() {
         <div className="not-prose my-6 bg-teal-50 dark:bg-teal-950/30 p-5 rounded-lg border border-teal-200 dark:border-teal-800">
           <div className="flex items-start gap-4">
             <div className="text-3xl font-black text-teal-600 dark:text-teal-400 leading-none">1&nbsp;000+<br/>études</div>
-            <div>
+            <div className="min-w-0 [overflow-wrap:anywhere]">
               <p className="text-sm font-semibold text-teal-900 dark:text-teal-100">
                 Un objectif à la fois précis ET difficile produit une performance nettement supérieure à un objectif vague du type « fais de ton mieux ». C'est l'un des résultats les plus solides et les plus reproduits de la psychologie, appuyé par plus de 1 000 études. Une méta-analyse de 2011 portant spécifiquement sur des objectifs assignés à des groupes confirme un effet fort sur la performance, encore plus robuste en contexte collectif qu'individuel.
               </p>
@@ -386,7 +386,7 @@ export default function ObjectifsSmart() {
           <div className="not-prose my-6 bg-indigo-50 dark:bg-indigo-950/30 p-5 rounded-lg border border-indigo-200 dark:border-indigo-800">
             <div className="flex items-start gap-4">
               <div className="text-3xl font-black text-indigo-600 dark:text-indigo-400 leading-none">94<br/>études</div>
-              <div>
+              <div className="min-w-0 [overflow-wrap:anywhere]">
                 <p className="text-sm font-semibold text-indigo-900 dark:text-indigo-100">
                   Les plans « si/alors » augmentent fortement le passage à l'action. Une synthèse de 94 études indépendantes le confirme : l'effet est moyen à fort, particulièrement utile pour démarrer une action, résister aux distractions et abandonner les stratégies qui ne marchent pas. C'est la technique la plus efficace pour combler l'écart entre l'intention et l'acte.
                 </p>
@@ -447,7 +447,7 @@ export default function ObjectifsSmart() {
           <div className="not-prose my-6 bg-indigo-50 dark:bg-indigo-950/30 p-5 rounded-lg border border-indigo-200 dark:border-indigo-800">
             <div className="flex items-start gap-4">
               <div className="text-3xl font-black text-indigo-600 dark:text-indigo-400 leading-none">Estime<br/>touchée</div>
-              <div>
+              <div className="min-w-0 [overflow-wrap:anywhere]">
                 <p className="text-sm font-semibold text-indigo-900 dark:text-indigo-100">
                   Les personnes qui échouent un objectif élevé et précis voient leur affect positif, leur estime de soi et leur motivation baisser, davantage que celles qui ratent un objectif modéré. Autrement dit : viser haut puis échouer ne laisse pas neutre, cela peut blesser. La littérature documente les gains de performance, mais ignore largement ce coût psychologique.
                 </p>

@@ -249,7 +249,7 @@ export default function InfluenceSociale() {
         <div className="not-prose my-6 bg-teal-50 dark:bg-teal-950/30 p-5 rounded-lg border border-teal-200 dark:border-teal-800">
           <div className="flex items-start gap-4">
             <div className="text-3xl font-black text-teal-600 dark:text-teal-400 leading-none">~75%</div>
-            <div>
+            <div className="min-w-0 [overflow-wrap:anywhere]">
               <p className="text-sm font-semibold text-teal-900 dark:text-teal-100">
                 Dans l'expérience du psychologue Solomon Asch (Swarthmore College, États-Unis), on demandait à des participants laquelle de trois lignes avait la même longueur qu'un modèle. La réponse était évidente. Mais quand un groupe complice donnait tout haut une réponse fausse, environ 75 % des participants ont fini par se ranger au moins une fois à l'avis du groupe, contre ce que voyaient leurs propres yeux. Preuve que la pression du groupe pèse même face à l'évidence.
               </p>
@@ -347,7 +347,7 @@ export default function InfluenceSociale() {
           <div className="not-prose my-6 bg-indigo-50 dark:bg-indigo-950/30 p-5 rounded-lg border border-indigo-200 dark:border-indigo-800">
             <div className="flex items-start gap-4">
               <div className="text-3xl font-black text-indigo-600 dark:text-indigo-400 leading-none">65%</div>
-              <div>
+              <div className="min-w-0 [overflow-wrap:anywhere]">
                 <p className="text-sm font-semibold text-indigo-900 dark:text-indigo-100">
                   Dans l'étude de Stanley Milgram (Yale University), environ 65 % des participants sont allés jusqu'au choc présenté comme le plus fort, uniquement parce qu'une autorité le leur ordonnait. Ce chiffre glaçant illustre l'obéissance, pas le conformisme : la pression ne venait pas d'un groupe de pairs, mais d'une figure d'autorité. C'est pourquoi il faut garder Asch et Milgram séparés : l'un révèle la force du groupe, l'autre la puissance d'une figure d'autorité, sans qu'aucun ne résume à lui seul un trait de personnalité.
                 </p>
@@ -373,7 +373,7 @@ export default function InfluenceSociale() {
           <div className="not-prose my-6 bg-indigo-50 dark:bg-indigo-950/30 p-5 rounded-lg border border-indigo-200 dark:border-indigo-800">
             <div className="flex items-start gap-4">
               <div className="text-3xl font-black text-indigo-600 dark:text-indigo-400 leading-none">Signal<br/>d'erreur</div>
-              <div>
+              <div className="min-w-0 [overflow-wrap:anywhere]">
                 <p className="text-sm font-semibold text-indigo-900 dark:text-indigo-100">
                   En 2009, l'équipe de Vasily Klucharev a mesuré ce qui se passe dans le cerveau quand notre jugement diffère de celui d'un groupe. Le cerveau produit un signal semblable à une erreur de prédiction, le même type de réaction qu'une déception face à une récompense manquée. Plus ce signal est fort, plus la personne ajuste ensuite son avis vers celui du groupe. Le conformisme apparaît donc en partie comme un apprentissage : le cerveau « corrige » son écart avec les autres.
                 </p>

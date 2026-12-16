@@ -276,7 +276,7 @@ export default function EcouteActive() {
         <div className="not-prose my-6 bg-teal-50 dark:bg-teal-950/30 p-5 rounded-lg border border-teal-200 dark:border-teal-800">
           <div className="flex items-start gap-4">
             <div className="text-3xl font-black text-teal-600 dark:text-teal-400 leading-none">2&nbsp;cerveaux</div>
-            <div>
+            <div className="min-w-0 [overflow-wrap:anywhere]">
               <p className="text-sm font-semibold text-teal-900 dark:text-teal-100">
                 Quand une personne écoute activement, l'activité de son cerveau se synchronise davantage avec celle de la personne qui parle, notamment à l'avant du cerveau (cortex préfrontal), une zone liée à l'attention et à la compréhension de l'autre. Ce couplage était plus faible lors d'une écoute ordinaire. C'est un résultat d'imagerie, à confirmer sur de plus grands groupes.
               </p>
@@ -419,7 +419,7 @@ export default function EcouteActive() {
           <div className="not-prose my-6 bg-indigo-50 dark:bg-indigo-950/30 p-5 rounded-lg border border-indigo-200 dark:border-indigo-800">
             <div className="flex items-start gap-4">
               <div className="text-3xl font-black text-indigo-600 dark:text-indigo-400 leading-none">Effet fort</div>
-              <div>
+              <div className="min-w-0 [overflow-wrap:anywhere]">
                 <p className="text-sm font-semibold text-indigo-900 dark:text-indigo-100">
                   Les personnes très bien écoutées se sentent nettement plus libres de leurs choix et plus reliées aux autres que celles écoutées de façon moyenne. Ce sont deux besoins psychologiques fondamentaux. L'effet est fort (taille d'effet de 0,85) et a été mesuré dans une étude dont le protocole était enregistré à l'avance, un gage de rigueur.
                 </p>
@@ -470,7 +470,7 @@ export default function EcouteActive() {
           <div className="not-prose my-6 bg-indigo-50 dark:bg-indigo-950/30 p-5 rounded-lg border border-indigo-200 dark:border-indigo-800">
             <div className="flex items-start gap-4">
               <div className="text-3xl font-black text-indigo-600 dark:text-indigo-400 leading-none">3&nbsp;858</div>
-              <div>
+              <div className="min-w-0 [overflow-wrap:anywhere]">
                 <p className="text-sm font-semibold text-indigo-900 dark:text-indigo-100">
                   salariés, répartis dans 10 études : plus ils se sentent écoutés par leur manager, moins ils montrent de signes d'épuisement professionnel. Le lien est modéré (corrélation de −0,28), mais il compte parmi les plus solides observés en psychologie du travail.
                 </p>

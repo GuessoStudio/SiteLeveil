@@ -229,7 +229,7 @@ export default function SyndromeImposteur() {
               Blog
             </Link> 
             <span className="mx-2 text-neutral-400" aria-hidden="true">›</span>
-            <span aria-current="page" className="text-neutral-700 dark:text-neutral-300 truncate max-w-[180px] sm:max-w-none">
+            <span aria-current="page" className="text-neutral-700 dark:text-neutral-300 inline-block max-w-full truncate align-bottom">
               Syndrome de l'imposteur
             </span>
           </nav>

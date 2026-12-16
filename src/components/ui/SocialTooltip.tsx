@@ -18,7 +18,7 @@ const SocialTooltip = React.forwardRef<HTMLUListElement, SocialTooltipProps>(
     return (
       <ul
         ref={ref}
-        className={cn("flex items-center justify-center gap-4", className)}
+        className={cn("flex flex-wrap items-center justify-center gap-4", className)}
         {...props}
       >
         {items.map((item, index) => (
@@ -42,7 +42,12 @@ const SocialTooltip = React.forwardRef<HTMLUListElement, SocialTooltipProps>(
               </span>
             </a>
             <div
-              className="absolute bottom-[-50px] left-1/2 -translate-x-1/2 px-2.5 py-1.5 text-xs text-white whitespace-nowrap rounded-md opacity-0 invisible transition-all duration-300 ease-in-out group-hover:opacity-100 group-hover:visible group-hover:bottom-[-44px] z-50"
+              className={cn(
+                "absolute bottom-[-50px] px-2.5 py-1.5 text-xs text-white whitespace-nowrap rounded-md opacity-0 invisible transition-all duration-300 ease-in-out group-hover:opacity-100 group-hover:visible group-hover:bottom-[-44px] z-50",
+                // Les infobulles des icônes aux extrémités s'alignent sur leur
+                // bord pour ne pas dépasser de l'écran sur mobile.
+                index === 0 ? "left-0" : index === items.length - 1 ? "right-0" : "left-1/2 -translate-x-1/2",
+              )}
               style={{ backgroundColor: item.color }}
             >
               {item.tooltip}
