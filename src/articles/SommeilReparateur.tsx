@@ -747,7 +747,7 @@ export default function SommeilReparateur() {
           <h3>Erreur 3 : Prendre des somnifères comme solution à long terme</h3>
 
           <p>
-            Les hypnotiques (benzodiazépines, Z-drugs) induisent une sédation, pas un vrai sommeil réparateur physiologique. Les enregistrements du sommeil montrent qu'ils réduisent le sommeil profond et modifient l'architecture normale des cycles. À long terme (&gt;3 mois), ils créent dépendance et tolérance — des doses croissantes produisent des effets décroissants. L'American Academy of Sleep Medicine recommande la TCC-I (thérapie cognitive-comportementale) comme traitement de première ligne, avec 70-80% de succès durable sans médication.
+            Les hypnotiques (benzodiazépines, Z-drugs) induisent une sédation, pas un vrai sommeil réparateur physiologique. Les enregistrements du sommeil montrent qu'ils réduisent le sommeil profond et modifient l'architecture normale des cycles. À long terme (&gt;3 mois), ils créent dépendance et tolérance : des doses croissantes produisent des effets décroissants. L'American Academy of Sleep Medicine recommande la TCC-I (thérapie cognitive-comportementale) comme traitement de première ligne, avec 70-80% de succès durable sans médication.
           </p>
 
           <h2 id="technologie">Technologies et Applications Utiles</h2>
