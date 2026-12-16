@@ -41,8 +41,7 @@ export default function NewsletterSection() {
       const data = await res.json().catch(() => ({}))
       setConfirmation(data?.confirmation === true)
       setStatus('success')
-      // Inscription réellement confirmée par la fonction Netlify. Pas de
-      // navigation derrière, donc pas besoin d'attendre le callback GA4.
+      // Ancienne mesure GA4, neutralisée (voir src/lib/analytics.ts).
       trackLead('newsletter_section', { form_name: 'section_newsletter' })
     } catch {
       setStatus('error')
