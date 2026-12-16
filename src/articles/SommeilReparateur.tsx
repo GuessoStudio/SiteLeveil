@@ -53,7 +53,7 @@ const faqData = [
   },
   {
     question: "Que faire si je n'arrive vraiment pas à m'endormir après 30 minutes au lit ?",
-    answer: "La règle d'or en thérapie cognitive-comportementale de l'insomnie (TCC-I) : ne restez jamais couché éveillé plus de 20-30 minutes. Levez-vous, allez dans une autre pièce faiblement éclairée, et pratiquez une activité calme et non stimulante (lecture d'un livre physique, méditation, étirements légers) jusqu'à ressentir de vraies sensations de somnolence. Ce protocole évite le conditionnement négatif où le lit devient associé à l'anxiété et à la frustration. Le cerveau doit associer le lit exclusivement au sommeil et à l'intimité, jamais à l'éveil prolongé. Cette technique, bien qu'inconfortable au début, résout 60-70% des insomnies chroniques en 4-6 semaines."
+    answer: "La règle d'or en thérapie cognitive-comportementale de l'insomnie (TCC-I) : ne restez jamais couché éveillé plus de 20-30 minutes. Levez-vous, allez dans une autre pièce faiblement éclairée, et pratiquez une activité calme et non stimulante (lecture d'un livre physique, méditation, étirements légers) jusqu'à ressentir de vraies sensations de somnolence. Ce protocole évite le conditionnement négatif où le lit devient associé à l'anxiété et à la frustration. Le cerveau doit associer le lit exclusivement au sommeil et à l'intimité, jamais à l'éveil prolongé. Cette technique, inconfortable au début, fait partie de la thérapie cognitive et comportementale de l'insomnie, le traitement recommandé en première intention pour l'insomnie chronique."
   },
   {
     question: "Les applications de suivi du sommeil sont-elles vraiment fiables ?",
@@ -747,7 +747,7 @@ export default function SommeilReparateur() {
           <h3>Erreur 3 : Prendre des somnifères comme solution à long terme</h3>
 
           <p>
-            Les hypnotiques (benzodiazépines, Z-drugs) induisent une sédation, pas un vrai sommeil réparateur physiologique. Les études d'EEG montrent qu'ils réduisent le sommeil profond de 30% et altèrent l'architecture normale des cycles. À long terme (&gt;3 mois), ils créent dépendance et tolérance — des doses croissantes produisent des effets décroissants. L'American Academy of Sleep Medicine recommande la TCC-I (thérapie cognitive-comportementale) comme traitement de première ligne, avec 70-80% de succès durable sans médication.
+            Les hypnotiques (benzodiazépines, Z-drugs) induisent une sédation, pas un vrai sommeil réparateur physiologique. Les enregistrements du sommeil montrent qu'ils réduisent le sommeil profond et modifient l'architecture normale des cycles. À long terme (&gt;3 mois), ils créent dépendance et tolérance — des doses croissantes produisent des effets décroissants. L'American Academy of Sleep Medicine recommande la TCC-I (thérapie cognitive-comportementale) comme traitement de première ligne, avec 70-80% de succès durable sans médication.
           </p>
 
           <h2 id="technologie">Technologies et Applications Utiles</h2>

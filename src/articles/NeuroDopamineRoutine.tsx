@@ -306,7 +306,7 @@ const NeuroDopamineRoutine = () => {
             </li>
             <li className="flex items-start gap-2">
               <span className="text-indigo-600 dark:text-indigo-400 font-bold mt-0.5">•</span>
-              <span>Chaque affirmation renvoie à une source listée en fin d'article</span>
+              <span>Les études citées sont listées en fin d'article</span>
             </li>
           </ul>
         </div>
