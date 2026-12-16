@@ -41,7 +41,7 @@ const faqData = [
   },
   {
     question: "Les siestes sont-elles bénéfiques ou perturbent-elles le sommeil nocturne ?",
-    answer: "Les siestes courtes de 10-20 minutes (power naps) améliorent la vigilance de 34% et la performance cognitive sans perturber le sommeil nocturne, selon les recherches de la NASA. Le timing optimal est entre 13h et 15h, aligné sur le creux circadien naturel de l'après-midi. En revanche, les siestes de plus de 30 minutes ou après 16h peuvent effectivement fragmenter le cycle veille-sommeil et réduire la pression de sommeil nocturne, particulièrement chez les personnes souffrant d'insomnie. Les siestes longues (90 minutes = un cycle complet) peuvent être bénéfiques pour la consolidation créative mais doivent rester occasionnelles."
+    answer: "Une sieste courte (moins de 30 minutes) améliore la vigilance sans gêner le sommeil de la nuit. Dans une étude de la NASA (Rosekind et al., 1994) menée sur des pilotes de long-courrier, une sieste d'environ 26 minutes en vol améliorait la performance de 34 % et la vigilance de 54 %. Le timing optimal est entre 13h et 15h, aligné sur le creux circadien naturel de l'après-midi. En revanche, les siestes de plus de 30 minutes ou après 16h peuvent effectivement fragmenter le cycle veille-sommeil et réduire la pression de sommeil nocturne, particulièrement chez les personnes souffrant d'insomnie. Les siestes longues (90 minutes = un cycle complet) peuvent être bénéfiques pour la consolidation créative mais doivent rester occasionnelles."
   },
   {
     question: "Comment gérer le décalage horaire (jet lag) efficacement ?",
@@ -61,7 +61,7 @@ const faqData = [
   },
   {
     question: "Peut-on vraiment rattraper une dette de sommeil le week-end ?",
-    answer: "Partiellement seulement. Les études montrent que dormir 2-3 heures supplémentaires le week-end compense environ 30-40% de la dette de sommeil accumulée, mais ne restaure pas complètement les fonctions cognitives et métaboliques. Une seule nuit de récupération après 5 jours de restriction de sommeil (4-5h) ne suffit pas à normaliser l'attention, la mémoire et la régulation glycémique. Plus grave : ce pattern créée un 'social jet lag' (désynchronisation entre semaine et week-end) qui perturbe les rythmes circadiens et augmente le risque de dépression de 33%. La solution : maintenir des horaires réguliers 7 jours sur 7, avec maximum 1 heure de variation entre semaine et week-end."
+    answer: "Partiellement seulement. Dormir plus le week-end compense une partie de la dette de sommeil, mais pas tout : les fonctions cognitives et métaboliques ne reviennent pas complètement à la normale. Une seule nuit de récupération après 5 jours de restriction de sommeil (4-5h) ne suffit pas à normaliser l'attention, la mémoire et la régulation glycémique. Plus grave : ce pattern créée un 'social jet lag' (désynchronisation entre semaine et week-end) qui perturbe les rythmes circadiens et a été associé à une moins bonne humeur dans plusieurs études d'observation. La solution : maintenir des horaires réguliers 7 jours sur 7, avec maximum 1 heure de variation entre semaine et week-end."
   }
 ];
 
@@ -183,7 +183,7 @@ export default function SommeilReparateur() {
         "@type": "ListItem",
         position: 4,
         name: "Pratiquer la sieste stratégique",
-        description: "Siestes courtes de 10-20 minutes entre 13h et 15h améliorent la vigilance de 34% sans perturber le sommeil nocturne (recherches NASA)"
+        description: "Siestes de moins de 30 minutes en début d'après-midi ; chez des pilotes, une sieste de 26 minutes améliorait la performance de 34 % (NASA, Rosekind et al., 1994)"
       },
       {
         "@type": "ListItem",
@@ -195,7 +195,7 @@ export default function SommeilReparateur() {
         "@type": "ListItem",
         position: 6,
         name: "Appliquer le protocole TCC-I pour l'insomnie",
-        description: "Ne pas rester couché éveillé plus de 20-30 minutes — évite le conditionnement négatif du lit et résout 60-70% des insomnies en 4-6 semaines"
+        description: "Ne pas rester couché éveillé plus de 20-30 minutes : évite d'associer le lit à l'éveil ; c'est le « contrôle du stimulus », une composante validée des thérapies cognitives et comportementales de l'insomnie"
       },
       {
         "@type": "ListItem",
@@ -353,7 +353,7 @@ export default function SommeilReparateur() {
 
           {/* Introduction engageante */}
           <p className="lead">
-            <strong>Laisse-moi te raconter l'histoire de Thomas.</strong> Cadre de 38 ans, il dormait 6 heures par nuit depuis des années. "Je récupère vite", se disait-il. Jusqu'au jour où sa mémoire a flanché lors d'une réunion importante. Son médecin lui a révélé une vérité troublante : son cerveau accumulait des déchets métaboliques depuis des années, un processus invisible qui sabotait progressivement ses capacités cognitives.
+            <strong>Prenons un exemple fictif, inspiré de situations courantes : Thomas.</strong> Cadre de 38 ans, il dort 6 heures par nuit depuis des années. « Je récupère vite », se dit-il. Jusqu'au jour où sa mémoire flanche lors d'une réunion importante. Ce n'est pas une fatalité : le manque de sommeil chronique pèse réellement sur l'attention et la mémoire, comme le montrent les études présentées plus bas.
           </p>
 
           <p>
@@ -450,7 +450,7 @@ export default function SommeilReparateur() {
           <h3>Système immunitaire affaibli</h3>
 
           <p>
-            Après seulement 4 heures de sommeil, la production d'anticorps suite à un vaccin chute de 50% (Lange et al., 2003). C'est comme combattre une infection avec une armée réduite de moitié. Les cellules Natural Killer (NK), essentielles pour éliminer les cellules cancéreuses et virales, diminuent de 70% après une seule nuit de 4 heures de sommeil.
+            Le sommeil influence aussi la réponse aux vaccins. Des volontaires limités à 4 heures de sommeil pendant 6 nuits ont fabriqué nettement moins d'anticorps après un vaccin contre la grippe (Spiegel et al., University of Chicago, <em>JAMA</em>, 2002). Et après une nuit écourtée (réveil à 3 heures), l'activité des cellules « tueuses naturelles » (NK), qui éliminent les cellules infectées, tombait à environ 72 % de son niveau habituel chez 23 hommes en bonne santé (Irwin et al., University of California, San Diego, 1994). Elle revenait à la normale après une nuit complète.
           </p>
 
           <p>
@@ -616,7 +616,7 @@ export default function SommeilReparateur() {
           <h3>Stratégie 6 : Gérer l'anxiété nocturne et les ruminations</h3>
 
           <p>
-            40% des troubles du sommeil sont exacerbés par l'anxiété et la rumination mentale. Allongé dans le noir, votre cerveau se met à analyser chaque problème de la journée en boucle obsessive — un pattern neurologique dysfonctionnel mais extrêmement commun.
+            L'anxiété et la rumination comptent parmi les causes les plus fréquentes des difficultés d'endormissement. Allongé dans le noir, votre cerveau se met à repasser en boucle les problèmes de la journée : un mécanisme très courant, qui se travaille.
           </p>
 
           <p>
@@ -647,7 +647,7 @@ export default function SommeilReparateur() {
           <h3>Stratégie 7 : Utiliser les siestes stratégiquement</h3>
 
           <p>
-            Les siestes courtes (power naps) de 10-20 minutes améliorent la vigilance de 34%, la mémoire de travail de 15%, et la créativité de 20%, selon les recherches de la NASA sur les pilotes de ligne. Le timing est crucial : entre 13h et 15h, pendant le creux circadien naturel de l'après-midi (appelé "post-lunch dip").
+            Les siestes courtes (moins de 30 minutes) améliorent la vigilance. Dans une étude de la NASA (Rosekind et al., 1994) menée sur des pilotes de long-courrier, une sieste d'environ 26 minutes en vol améliorait la performance de 34 % et la vigilance de 54 %. Le timing est crucial : entre 13h et 15h, pendant le creux circadien naturel de l'après-midi (appelé "post-lunch dip").
           </p>
 
           <p>
@@ -711,7 +711,7 @@ export default function SommeilReparateur() {
           </p>
 
           <p>
-            <strong>Semaine 8 :</strong> Réévaluez avec le même journal de sommeil. Comparez vos métriques semaine 1 vs semaine 8. Les améliorations typiques : +15-25% de sommeil profond, -40% de réveils nocturnes, +30% d'énergie matinale perçue.
+            <strong>Semaine 8 :</strong> Réévaluez avec le même journal de sommeil. Comparez vos métriques semaine 1 vs semaine 8. Notez ce qui a changé : temps d'endormissement, réveils nocturnes, énergie le matin. Si rien ne s'améliore après 8 semaines, parlez-en à un médecin.
           </p>
 
           {/* Encadré tracker */}
@@ -798,7 +798,7 @@ export default function SommeilReparateur() {
           <h3>Suppléments validés par la recherche (avec prudence)</h3>
 
           <p>
-            <strong>Magnésium glycinate (200-400mg) :</strong> Relaxant musculaire naturel, améliore la profondeur du sommeil de 10-15%. Sûr et bien toléré.
+            <strong>Magnésium :</strong> les études sur le sommeil sont peu nombreuses et de faible qualité ; un bénéfice n'est pas démontré chez la personne sans carence. Demandez conseil à un médecin ou à un pharmacien avant tout complément.
           </p>
 
           <p>
@@ -824,7 +824,7 @@ export default function SommeilReparateur() {
           </p>
 
           <p>
-            L'émergence de <strong>dispositifs de stimulation transcrânienne</strong> (comme le bandeau Dreem) qui appliquent de micro-stimulations électriques pour augmenter le sommeil profond de 30-40% ouvre des perspectives révolutionnaires, bien que ces technologies restent encore expérimentales.
+            Des chercheurs testent aussi la <strong>stimulation acoustique</strong> : des sons brefs, diffusés au bon moment pendant le sommeil profond, renforcent les ondes lentes en laboratoire (Ngo et al., <em>Neuron</em>, 2013). Ces dispositifs restent expérimentaux et leurs bénéfices à long terme ne sont pas établis.
           </p>
 
           {/* CTA EMAIL CAPTURE - Lead Magnet Sommeil */}
@@ -911,7 +911,7 @@ export default function SommeilReparateur() {
             </form>
           </div>
 
-          <h2 id="cas-pratique">Cas Pratique : La Transformation de Thomas</h2>
+          <h2 id="cas-pratique">Exemple illustratif : le parcours de Thomas (cas fictif)</h2>
 
           <p>
             Revenons à Thomas, ce cadre de 38 ans qui dormait 6 heures depuis des années. Après avoir appliqué ces stratégies pendant 8 semaines :
@@ -930,7 +930,7 @@ export default function SommeilReparateur() {
           </p>
 
           <p>
-            <strong>Résultats semaine 8 :</strong> Sommeil profond +35%, réveils nocturnes -60%, énergie matinale 8/10 (vs 4/10 initialement). Sa mémoire est revenue. Son énergie a décuplé. "J'ai retrouvé une version de moi que j'avais oubliée", confie-t-il.
+            <strong>Semaine 8 :</strong> il compare son journal de sommeil avec celui des deux premières semaines : endormissement plus rapide, moins de réveils, meilleure énergie le matin. Ces changements sont ceux qu'on peut espérer ; leur ampleur varie beaucoup d'une personne à l'autre.
           </p>
 
           <h2 id="faq">Questions Fréquentes sur le Sommeil Réparateur</h2>

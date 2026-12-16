@@ -41,7 +41,7 @@ const faqData = [
   },
   {
     question: "Quel type d'exercice optimise la dopamine ?",
-    answer: "L'exercice HIIT (intervalles haute intensité) et l'exercice aérobie modéré augmentent la dopamine de 20 à 40% pendant 1 à 2 heures post-effort. L'exercice régulier (3-5x/semaine) augmente le nombre de récepteurs D2 et améliore la sensibilité dopaminergique. 30 minutes minimum par session pour effets mesurables."
+    answer: "Une revue de 15 études (Marques et al., Université de Lisbonne, 2021) conclut que l'activité physique agit de façon robuste sur la dopamine chez l'adulte, quel que soit le type d'exercice. L'ampleur exacte varie selon les études. La hausse des récepteurs D2 avec l'entraînement a surtout été montrée chez l'animal. Les recommandations de santé restent 150 minutes d'activité modérée par semaine."
   },
   {
     question: "La dopamine detox fonctionne-t-elle vraiment ?",
@@ -57,7 +57,7 @@ const faqData = [
   },
   {
     question: "La méditation augmente-t-elle la dopamine ?",
-    answer: "Oui. La méditation de pleine conscience augmente la dopamine de 65% dans le noyau accumbens selon des études PET-scan. La méditation régulière (20min/jour) améliore la régulation émotionnelle via le circuit préfrontal-striatal. Effets cumulatifs après 8 semaines de pratique quotidienne."
+    answer: "Peut-être, mais les preuves sont minces. Une étude danoise (Kjaer et al., 2002) a estimé une hausse d’environ 65 % de la libération de dopamine dans le striatum pendant une séance de yoga nidra, chez seulement 8 pratiquants. Les bénéfices de la méditation sur le stress et la régulation émotionnelle sont mieux établis que son effet sur la dopamine."
   }
 ];
 
@@ -154,15 +154,15 @@ export default function NeuroDopamineRoutine() {
     description: "Protocoles validés par les neurosciences pour restaurer et renforcer le système dopaminergique sans stimulations artificielles",
     numberOfItems: 10,
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Aliments riches en tyrosine", description: "1000-1500mg de tyrosine/jour augmente la synthèse dopaminergique de 20-30% (Fernstrom & Fernstrom, 2007)." },
-      { "@type": "ListItem", position: 2, name: "Exercice HIIT", description: "Le HIIT augmente la dopamine de 50-100% pendant l'effort et maintient +20-30% pendant 2-3h post-exercice (Biddle et al., 2021)." },
-      { "@type": "ListItem", position: 3, name: "Sommeil optimal", description: "Une nuit de privation réduit la disponibilité des récepteurs D2/D3 de 30% (Volkow et al., 2012) ; 7-9h sont non négociables." },
-      { "@type": "ListItem", position: 4, name: "Exposition lumière naturelle matinale", description: "15-30 minutes de lumière naturelle dans l'heure suivant le réveil synchronise le pic dopaminergique matinal (+10-20% baseline, Huberman Lab)." },
-      { "@type": "ListItem", position: 5, name: "Méditation dopaminergique", description: "+65% de dopamine striatale pendant méditation pleine conscience mesurée par PET-scan (Kjaer et al., 2002)." },
+      { "@type": "ListItem", position: 1, name: "Aliments riches en tyrosine", description: "La tyrosine est le précurseur de la dopamine ; un apport supplémentaire n'augmente la synthèse que lorsque les neurones sont très sollicités (Fernstrom & Fernstrom, 2007)." },
+      { "@type": "ListItem", position: 2, name: "Exercice HIIT", description: "L'activité physique agit de façon robuste sur la dopamine chez l'adulte selon une revue de 15 études (Marques et al., 2021)." },
+      { "@type": "ListItem", position: 3, name: "Sommeil optimal", description: "Une nuit sans sommeil réduit la disponibilité des récepteurs D2/D3 dans le striatum ventral (Volkow et al., 2012, 20 volontaires)." },
+      { "@type": "ListItem", position: 4, name: "Exposition lumière naturelle matinale", description: "La lumière du matin aide à caler l'horloge biologique, qui règle aussi le rythme de la dopamine ; effet direct sur la dopamine non chiffré chez l'humain." },
+      { "@type": "ListItem", position: 5, name: "Méditation dopaminergique", description: "Libération de dopamine estimée à +65 % dans le striatum pendant une séance de yoga nidra, chez 8 pratiquants expérimentés (Kjaer et al., 2002, imagerie TEP)." },
       { "@type": "ListItem", position: 6, name: "Détox dopamine 7-30 jours", description: "Réduction temporaire des stimulations intenses pour reprendre le contrôle de ses habitudes ; approche clinique d'Anna Lembke (Stanford), sans effet mesuré sur les récepteurs chez la personne en bonne santé." },
       { "@type": "ListItem", position: 7, name: "Musique et circuits de récompense", description: "+9% de dopamine et activation du striatum ventral à l'écoute de musique préférée (Salimpoor et al., Nature Neuroscience, 2011)." },
-      { "@type": "ListItem", position: 8, name: "Système accomplissements progressifs", description: "Chaque micro-tâche complétée génère un pic dopaminergique de +20-30% ; enchaîner 5-10 tâches maintient niveau élevé 2-3h." },
-      { "@type": "ListItem", position: 9, name: "Relations sociales de qualité", description: "Interactions authentiques : +20-40% de dopamine selon qualité (Depue & Morrone-Strupinsky, 2005) ; 5 relations intimes optimales (Dunbar, Oxford)." },
+      { "@type": "ListItem", position: 8, name: "Système accomplissements progressifs", description: "Découper un objectif en étapes courtes aide à rester motivé ; principe cohérent avec le rôle de la dopamine dans la récompense, sans mesure chiffrée." },
+      { "@type": "ListItem", position: 9, name: "Relations sociales de qualité", description: "Le lien social mobilise le circuit de la récompense, selon le modèle théorique de Depue et Morrone-Strupinsky (Cornell, 2005) ; non chiffré." },
       { "@type": "ListItem", position: 10, name: "Supplémentation naturelle", description: "L-tyrosine (500-1000mg à jeun), mucuna pruriens (300-500mg), rhodiola rosea (200-400mg) — toujours sous supervision médicale." }
     ]
   };
@@ -359,7 +359,7 @@ const NeuroDopamineRoutine = () => {
               <strong>Dopamine tonique (baseline)</strong> : Niveau de base constant. Détermine ton état motivationnel général. Une baseline basse = anhédonie chronique, procrastination, apathie. Régulée par sommeil, alimentation, exercice.
             </li>
             <li>
-              <strong>Dopamine phasique (pics)</strong> : Pics rapides en réponse à récompenses. Durée : 1-3 secondes. Amplitude : +50% à +400% du baseline. Les stimulations modernes (réseaux sociaux, jeux, porn) créent des pics massifs qui désensibilisent les récepteurs.
+              <strong>Dopamine phasique (pics)</strong> : Pics rapides en réponse à récompenses. Durée : 1-3 secondes. Leur ampleur varie beaucoup selon la récompense ; les drogues en provoquent de bien plus forts que les récompenses naturelles. L'idée que les réseaux sociaux « désensibilisent » les récepteurs reste une hypothèse chez la personne en bonne santé.
             </li>
             <li>
               <strong>Dopamine circadienne</strong> : Variation naturelle sur 24h. Maximum en début de matinée (8h-12h), minimum en soirée (22h-2h). Synchronisée par lumière naturelle et rythme sommeil-éveil.
@@ -367,7 +367,7 @@ const NeuroDopamineRoutine = () => {
           </ol>
 
           <p>
-            <strong>Le problème moderne</strong> : L'environnement numérique crée des pics phasiques artificiels massifs (+300-400%) qui écrasent ton baseline. Résultat ? Tes activités "normales" (travail, lecture, sport) semblent ennuyeuses car elles ne génèrent que +20-50% de dopamine.
+            <strong>Le problème moderne</strong> : L'environnement numérique offre des récompenses rapides et sans effort. Par comparaison, des activités plus lentes (travail, lecture, sport) peuvent paraître moins attirantes. Ce mécanisme d'habituation est plausible, mais il n'a pas été chiffré en dopamine chez l'humain.
           </p>
 
           <h2 id="duel-neurologique">Le duel neurologique : Pourquoi tu perds (pour l'instant)</h2>
@@ -410,7 +410,7 @@ const NeuroDopamineRoutine = () => {
           </p>
 
           <p>
-            <strong>Dose optimale</strong> : 1000-1500mg de tyrosine/jour augmente la synthèse dopaminergique de 20-30% selon Fernstrom et Fernstrom (2007).
+            <strong>Ce que dit la recherche</strong> : selon la revue de John et Madelyn Fernstrom (University of Pittsburgh, <em>Journal of Nutrition</em>, 2007), un apport supplémentaire de tyrosine n'augmente la production de dopamine que lorsque les neurones sont très sollicités (stress intense, par exemple). Une alimentation variée suffit à couvrir les besoins.
           </p>
 
           <div className="not-prose my-6 bg-green-50 dark:bg-green-900/10 p-5 rounded-lg border-l-4 border-green-500">
@@ -444,7 +444,7 @@ const NeuroDopamineRoutine = () => {
           </p>
 
           <p>
-            <strong>Les données</strong> : Une méta-analyse de Biddle et al. (2021) sur 23 études montre que le HIIT augmente la dopamine de <strong>50-100%</strong> pendant l'effort et maintient une élévation de +20-30% pendant 2-3h post-exercice.
+            <strong>Les données</strong> : une revue systématique d'Adilson Marques et ses collègues (Université de Lisbonne, <em>Brain Sciences</em>, 2021), portant sur 15 études chez l'adulte, conclut que l'activité physique agit de façon robuste sur la dopamine, quels que soient l'âge, le sexe et le type d'exercice. Les études ne permettent pas de donner un pourcentage unique.
           </p>
 
           <div className="not-prose my-6 p-5 bg-orange-50 dark:bg-orange-900/10 rounded-lg border-l-4 border-orange-500">
@@ -459,7 +459,7 @@ const NeuroDopamineRoutine = () => {
           </div>
 
           <p>
-            <strong>Bonus long terme</strong> : 12 semaines d'exercice régulier augmentent la densité des récepteurs D2 de 15-20%, améliorant ta sensibilité dopaminergique globale (Vuckovic et al., 2010).
+            <strong>Bonus long terme</strong> : chez la souris modèle de la maladie de Parkinson, un entraînement intensif sur tapis roulant augmente les récepteurs D2 du striatum (Vučković et al., University of Southern California, 2010). Chez l'humain en bonne santé, cet effet reste à confirmer.
           </p>
 
           <p>
@@ -473,7 +473,7 @@ const NeuroDopamineRoutine = () => {
           </p>
 
           <p>
-            <strong>Les preuves</strong> : Volkow et al. (2012) montrent qu'une privation de sommeil de 24h réduit la disponibilité des récepteurs D2/D3 de <strong>30%</strong>. Traduction concrète ? Ta sensibilité à la récompense et ta motivation s'effondrent.
+            <strong>Les preuves</strong> : Nora Volkow et ses collègues (National Institute on Drug Abuse, <em>Journal of Neuroscience</em>, 2012) ont montré qu'une seule nuit sans sommeil réduit la disponibilité des récepteurs D2/D3 dans le striatum ventral, une zone clé de la récompense (Volkow et al., 2012, 20 volontaires). Les participants étaient aussi moins vigilants et plus somnolents.
           </p>
 
           <div className="not-prose my-6 p-5 bg-indigo-50 dark:bg-indigo-900/10 rounded-lg border-l-4 border-indigo-500">
@@ -513,21 +513,21 @@ const NeuroDopamineRoutine = () => {
           </div>
 
           <p>
-            <strong>Effet dopamine</strong> : Huberman Lab (Stanford) montre que ce protocole augmente la dopamine baseline de <strong>10-20%</strong> et améliore focus + motivation pour les 6-8h suivantes.
+            <strong>Effet dopamine</strong> : la lumière du matin aide surtout à caler l'horloge biologique, qui règle à son tour le rythme de la dopamine. Les chiffres de hausse de dopamine qui circulent (souvent attribués au podcast Huberman Lab) ne viennent pas d'une étude publiée chez l'humain.
           </p>
 
           <p>
             La lumière naturelle matinale agit simultanément sur la dopamine et sur de nombreux autres systèmes cérébraux. Notre article sur les <Link to="/blog/lumiere-naturelle-cerveau-sommeil-sante-mentale/" className="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">effets de la lumière naturelle sur le cerveau</Link> détaille ces mécanismes et leur impact sur le sommeil et la santé mentale. Pour structurer ces leviers heure par heure, consulte notre <Link to="/blog/routine-matinale-scientifique-cerveau/" className="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">routine matinale fondée sur les neurosciences</Link>.
           </p>
 
-          <h3 id="meditation-dopamine">5. Méditation dopaminergique : +65% dopamine striatale</h3>
+          <h3 id="meditation-dopamine">5. Méditation : un effet sur la dopamine observé sur un petit groupe</h3>
 
           <p>
             La méditation n'est pas que relaxation. C'est un outil neuroscientifique de régulation dopaminergique prouvé en imagerie cérébrale.
           </p>
 
           <p>
-            <strong>Étude clé</strong> : Kjaer et al. (2002) mesurent par PET-scan une augmentation de <strong>+65% de dopamine striatale</strong> pendant méditation de pleine conscience chez pratiquants réguliers.
+            <strong>Étude clé</strong> : Troels Kjaer et ses collègues (Institut John F. Kennedy, Danemark, 2002) estiment par imagerie TEP une hausse d’environ <strong>65 % de la libération de dopamine</strong> dans le striatum pendant une séance de yoga nidra, une méditation guidée, chez 8 pratiquants expérimentés. Un résultat marquant, mais sur un très petit groupe et une seule forme de méditation.
           </p>
 
           <div className="not-prose my-6 p-5 bg-purple-50 dark:bg-purple-900/10 rounded-lg border-l-4 border-purple-500">
@@ -741,7 +741,7 @@ const NeuroDopamineRoutine = () => {
             <p><strong>Type</strong> : Musique que tu aimes vraiment (pas musique de fond)</p>
             <p><strong>Moment</strong> : Avant tâche importante ou pendant exercice</p>
             <p><strong>Astuce anticipation</strong> : Alterner morceaux familiers + nouveaux. La nouveauté musicale maximise l'effet d'anticipation dopaminergique.</p>
-            <p><strong>Éviter</strong> : Musique pendant travail cognitif complexe (réduit focus de 15-20%)</p>
+            <p><strong>Éviter</strong> : Musique avec paroles pendant un travail de lecture ou d’écriture, qui peut gêner la concentration</p>
           </div>
         </div>
 
@@ -756,7 +756,7 @@ const NeuroDopamineRoutine = () => {
         </p>
 
         <p>
-          <strong>Principe neuroscientifique</strong> : Chaque tâche complétée = pic dopaminergique de +20-30% pendant 30-90 secondes. En enchaînant 5-10 micro-tâches, tu maintiens ton niveau dopaminergique élevé pendant 2-3h.
+          <strong>Principe neuroscientifique</strong> : terminer une tâche apporte une petite récompense, et découper un gros objectif en étapes courtes aide à rester motivé. Ce principe est cohérent avec le rôle de la dopamine dans la récompense, mais aucun chiffre de dopamine par tâche n'a été mesuré.
         </p>
 
         <div className="not-prose my-6 p-5 bg-teal-50 dark:bg-teal-900/10 rounded-lg border-l-4 border-teal-500">
@@ -772,7 +772,7 @@ const NeuroDopamineRoutine = () => {
             </div>
             <div>
               <p className="font-semibold mb-1">Règle 3 : Tracker visuel</p>
-              <p>Liste papier avec cases à cocher. L'acte physique de cocher active système récompense (+15% dopamine vs mental seulement).</p>
+              <p>Liste papier avec cases à cocher. Cocher une case rend le progrès visible, ce qui aide à rester motivé.</p>
             </div>
             <div>
               <p className="font-semibold mb-1">Règle 4 : Randomisation récompenses</p>
@@ -792,7 +792,7 @@ const NeuroDopamineRoutine = () => {
         </p>
 
         <p>
-          <strong>Les données</strong> : Les connexions sociales authentiques augmentent la dopamine de 20-40% selon qualité de l'interaction (Depue & Morrone-Strupinsky, 2005). Mais attention : les interactions superficielles (likes, commentaires) ne produisent que +5% et créent un déficit post-stimulation.
+          <strong>Les données</strong> : Richard Depue et Jeannine Morrone-Strupinsky (Cornell University, 2005) proposent un modèle théorique où le lien social mobilise le circuit de la récompense (dopamine) et les opioïdes du cerveau. C'est un modèle, pas une mesure : aucun pourcentage de dopamine par interaction n'en découle.
         </p>
 
         <div className="not-prose my-6 p-5 bg-rose-50 dark:bg-rose-900/10 rounded-lg border-l-4 border-rose-500">
@@ -833,11 +833,11 @@ const NeuroDopamineRoutine = () => {
             </div>
             <div>
               <p className="font-semibold">Rhodiola Rosea</p>
-              <p>Dose : 200-400mg/jour. Adaptogène qui optimise sensibilité récepteurs. Réduit fatigue mentale de 20% (Olsson et al., 2009).</p>
+              <p>Un essai contrôlé chez 60 patients épuisés (Olsson et al., Uppsala, 2009) a montré une baisse des symptômes d'épuisement par rapport au placebo après 28 jours. Aucun effet sur les récepteurs de la dopamine n'a été mesuré. Demander l'avis d'un médecin ou d'un pharmacien avant tout complément.</p>
             </div>
             <div>
               <p className="font-semibold">Ginkgo Biloba</p>
-              <p>Dose : 120-240mg/jour. Améliore flux sanguin cérébral et densité récepteurs D2 modérément (+8-12%).</p>
+              <p>Aucune étude humaine solide ne montre d'effet sur les récepteurs de la dopamine. Interactions possibles avec les anticoagulants : avis médical indispensable.</p>
             </div>
           </div>
         </div>
@@ -865,7 +865,7 @@ const NeuroDopamineRoutine = () => {
             Quels aliments augmentent naturellement la dopamine ?
           </summary>
           <p className="mt-3 text-sm text-neutral-700 dark:text-neutral-300">
-            Les aliments riches en tyrosine (précurseur de la dopamine) sont les plus efficaces : amandes, avocats, bananes, œufs, fromages affinés, saumon, poulet, graines de courge. Une étude de Fernstrom (2013) confirme que 1000-1500mg de tyrosine alimentaire augmente la synthèse dopaminergique de 20-30%.
+            Les aliments riches en tyrosine (précurseur de la dopamine) sont les plus efficaces : amandes, avocats, bananes, œufs, fromages affinés, saumon, poulet, graines de courge. Mais selon les travaux de John Fernstrom (University of Pittsburgh), un supplément de tyrosine n'augmente la production de dopamine que lorsque les neurones sont très sollicités : chez une personne bien nourrie, l'effet d'un aliment isolé est faible.
           </p>
         </details>
 
@@ -883,7 +883,7 @@ const NeuroDopamineRoutine = () => {
             Quel type d'exercice optimise le mieux la dopamine ?
           </summary>
           <p className="mt-3 text-sm text-neutral-700 dark:text-neutral-300">
-            L'exercice HIIT (High Intensity Interval Training) de 20-30 minutes augmente la dopamine de 50-100% selon Biddle et al. (2021). L'exercice modéré régulier (150 min/semaine) améliore également la densité des récepteurs D2 de 15-20%, optimisant la sensibilité dopaminergique à long terme.
+            Une revue de 15 études (Marques et al., 2021) conclut que l'activité physique agit de façon robuste sur la dopamine chez l'adulte, sans qu'un type d'exercice ressorte nettement. La hausse des récepteurs D2 avec l'entraînement a surtout été montrée chez l'animal.
           </p>
         </details>
 
@@ -892,7 +892,7 @@ const NeuroDopamineRoutine = () => {
             Le sommeil affecte-t-il la dopamine ?
           </summary>
           <p className="mt-3 text-sm text-neutral-700 dark:text-neutral-300">
-            Le sommeil régule fortement le système dopaminergique. Une privation de sommeil réduit la disponibilité des récepteurs D2/D3 de 30% selon Volkow (2012), diminuant la sensibilité à la récompense. Inversement, 7-9h de sommeil qualité maintient un niveau de base optimal et une synthèse dopaminergique stable.
+            Le sommeil régule fortement le système dopaminergique. Selon Volkow et ses collègues (2012), une nuit sans sommeil réduit la disponibilité des récepteurs D2/D3 dans le striatum ventral, ce qui s'accompagne d'une baisse de vigilance. Inversement, 7-9h de sommeil qualité maintient un niveau de base optimal et une synthèse dopaminergique stable.
           </p>
         </details>
 
@@ -910,7 +910,7 @@ const NeuroDopamineRoutine = () => {
             La méditation peut-elle vraiment augmenter la dopamine ?
           </summary>
           <p className="mt-3 text-sm text-neutral-700 dark:text-neutral-300">
-            Oui, la méditation de pleine conscience augmente la dopamine striatale de 65% selon Kjaer et al. (2002). Une pratique régulière de 10-20 minutes améliore également la régulation du système de récompense et réduit les comportements compulsifs liés aux pics dopaminergiques artificiels.
+            Probablement, mais les preuves sont minces : une étude danoise (Kjaer et al., 2002) a estimé une hausse d’environ 65 % de la libération de dopamine pendant une séance de yoga nidra, chez seulement 8 pratiquants. Une pratique régulière aide surtout à mieux gérer le stress et les envies impulsives ; son effet propre sur la dopamine reste peu étudié.
           </p>
         </details>
 
@@ -1006,10 +1006,10 @@ const NeuroDopamineRoutine = () => {
             <div>
               <h4 className="font-semibold mb-2">Exercice & Performance (4 sources)</h4>
               <ul className="space-y-1 text-xs">
-                <li>• Biddle SJ et al. (2021). Bidirectional association physical activity & dopamine. <em>PMC8301978</em></li>
+                <li>• Marques A. et al. (2021). Bidirectional association between physical activity and dopamine across adulthood: a systematic review. <em>Brain Sciences</em>, 11(7), 829. DOI : 10.3390/brainsci11070829</li>
                 <li>• Dopamine boost during exercise helps brain perform better. <em>Myprotein Blog, 2025</em></li>
                 <li>• Dopamine and exercise for brain fitness. <em>IDEA FIT, 2024</em></li>
-                <li>• Vuckovic MG et al. (2010). Exercise elevates dopamine D2 receptor. <em>Synapse</em></li>
+                <li>• Vučković M.G. et al. (2010). Exercise elevates dopamine D2 receptor in a mouse model of Parkinson's disease. <em>Movement Disorders</em>, 25(16), 2777-2784. DOI : 10.1002/mds.23407 (étude chez la souris)</li>
               </ul>
             </div>
 
@@ -1034,7 +1034,7 @@ const NeuroDopamineRoutine = () => {
             <div>
               <h4 className="font-semibold mb-2">Sommeil & Rythmes Circadiens (5 sources)</h4>
               <ul className="space-y-1 text-xs">
-                <li>• Volkow ND et al. (2012). Sleep deprivation decreases dopamine D2/D3 receptors. <em>J Neurosci</em></li>
+                <li>• Volkow N.D. et al. (2012). Evidence that sleep deprivation downregulates dopamine D2R in ventral striatum in the human brain. <em>Journal of Neuroscience</em>, 32(19), 6711-6717. DOI : 10.1523/JNEUROSCI.0045-12.2012</li>
                 <li>• Mathematical modeling dopamine rhythms. <em>PMC12494296</em></li>
                 <li>• Role of dopamine in sleep regulation. <em>ScienceDaily, 2026</em></li>
                 <li>• Dopamine and circadian system. <em>PMC7324687</em></li>
@@ -1102,10 +1102,9 @@ const NeuroDopamineRoutine = () => {
               <h4 className="font-semibold mb-2">Suppléments (4 sources)</h4>
               <ul className="space-y-1 text-xs">
                 <li>• Deijen JB et al. (1999). Tyrosine improves cognitive performance. <em>Brain Research Bulletin</em></li>
-                <li>• Olsson EM et al. (2009). Rhodiola rosea reduces stress fatigue. <em>Planta Medica</em></li>
+                <li>• Olsson E.M. et al. (2009). Essai randomisé en double aveugle du Rhodiola rosea SHR-5 dans la fatigue liée au stress. <em>Planta Medica</em>, 75(2), 105-112. DOI : 10.1055/s-0028-1088346</li>
                 <li>• Mucuna pruriens: review of chemistry & pharmacology. <em>PMC8323743</em></li>
-                <li>• Ginkgo biloba: effects dopamine pathway. <em>Journal Ethnopharmacology</em></li>
-              </ul>
+                              </ul>
             </div>
           </div>
         </div>
@@ -1116,7 +1115,7 @@ const NeuroDopamineRoutine = () => {
           <h3 className="text-lg font-bold text-blue-900 dark:text-blue-100 mb-4">👤 Expertise & Méthodologie Scientifique</h3>
           <div className="text-sm text-blue-800 dark:text-blue-200 space-y-3">
             <p>
-              <strong>Auteur</strong> : Guesso, fondateur de L'Éveil Mental, spécialisé en neurosciences appliquées et psychologie comportementale.
+              <strong>Auteur</strong> : Guesso, fondateur de L'Éveil Mental, site de vulgarisation en neurosciences et en psychologie.
             </p>
             <p>
               <strong>Méthodologie de recherche</strong> : Cet article s'appuie sur les études et ouvrages listés ci-dessus. La section sur la détox dopamine a été corrigée en décembre 2026 : elle distingue désormais les recommandations cliniques des résultats mesurés.
