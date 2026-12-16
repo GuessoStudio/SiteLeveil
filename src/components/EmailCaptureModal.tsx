@@ -64,10 +64,8 @@ const BrevoForm = ({ resourceFile }: { resourceFile?: string }) => {
     form.submit()
     form.target = ''
 
-    // 3. Mesurer PUIS rediriger. L'ordre compte : la redirection détruit la
-    //    page, donc on laisse à GA4 le temps d'envoyer l'événement. `trackLead`
-    //    rappelle au plus tard après son timeout, la redirection a donc lieu
-    //    même si gtag.js n'est pas encore chargé.
+    // 3. Rediriger. `trackLead` (ancienne mesure GA4, neutralisée) rappelle
+    //    immédiatement la fonction de redirection.
     trackLead(
       'modal_lead_magnet',
       { form_name: 'modal_brevo', resource: pdfUrl.split('/').pop() || 'inconnu' },

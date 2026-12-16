@@ -183,15 +183,6 @@
                 const url = this.href;
                 const text = this.textContent.trim();
 
-                // Send to Google Analytics if available
-                if (typeof gtag === 'function') {
-                    gtag('event', 'click', {
-                        'event_category': 'External Link',
-                        'event_label': text,
-                        'value': url
-                    });
-                }
-
                 // Log to console for debugging
                 console.log('External link clicked:', { url, text });
             });
