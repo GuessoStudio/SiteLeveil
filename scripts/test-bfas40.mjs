@@ -228,7 +228,8 @@ test('Métadonnées, GA historique et en-tête de recette suivent les trois rég
       assert.match(rendered, /rel="canonical" href="[^"]+\/test-personnalite-big-five\/"/)
       assert.equal(rendered.includes('Test de personnalité Big Five gratuit (BFAS-40)'), Boolean(version))
       for (const page of [rendered, config.ssgOptions.onPageRendered('/ressources/', html), plugin.transformIndexHtml(html)]) {
-        assert.equal(page.includes('www.googletagmanager.com/gtag'), !version && !preview && !gaDisabled)
+        // GA4 est retiré à la source : aucune combinaison de réglages ne doit le réintroduire.
+        assert.equal(page.includes('www.googletagmanager.com/gtag'), false)
       }
     }
   } finally {

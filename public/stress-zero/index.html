@@ -1054,37 +1054,6 @@
     }
     </script>
 
-    <!-- Google Analytics (Deferred) -->
-    <script>
-        // Defer GA loading until interaction
-        (function () {
-            var gaLoaded = false;
-            var loadGA = function () {
-                if (gaLoaded) return;
-                gaLoaded = true;
-                var script = document.createElement('script');
-                script.async = true;
-                script.src = 'https://www.googletagmanager.com/gtag/js?id=G-X04TK20VY6';
-                document.head.appendChild(script);
-
-                window.dataLayer = window.dataLayer || [];
-                function gtag() { dataLayer.push(arguments); }
-                gtag('js', new Date());
-                gtag('config', 'G-X04TK20VY6');
-
-                // Cleanup listeners
-                ['click', 'scroll', 'mousemove', 'touchstart'].forEach(function (event) {
-                    window.removeEventListener(event, loadGA);
-                });
-            };
-
-            // Trigger on interaction or timeout
-            ['click', 'scroll', 'mousemove', 'touchstart'].forEach(function (event) {
-                window.addEventListener(event, loadGA, { passive: true });
-            });
-            setTimeout(loadGA, 5000); // Fallback 5s
-        })();
-    </script>
 </head>
 
 <body>

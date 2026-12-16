@@ -72,17 +72,6 @@ const SocialShare: React.FC<SocialShareProps> = ({
   // Ouvrir dans nouvelle fenêtre
   const openShare = (shareUrl: string) => {
     window.open(shareUrl, '_blank', 'width=600,height=400,scrollbars=yes,resizable=yes')
-    
-    // Analytics tracking
-    if (typeof window !== 'undefined' && (window as any).gtag) {
-      (window as any).gtag('event', 'share', {
-        method: shareUrl.includes('twitter') ? 'twitter' : 
-               shareUrl.includes('facebook') ? 'facebook' :
-               shareUrl.includes('linkedin') ? 'linkedin' : 'other',
-        content_type: 'article',
-        item_id: title
-      })
-    }
   }
 
   // Données des plateformes

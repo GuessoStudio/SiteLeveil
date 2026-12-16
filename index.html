@@ -32,37 +32,6 @@
   <!-- Google Search Console Verification -->
   <meta name="google-site-verification" content="Agygcte7BCfG7g5TP-UBhkCwpikIAgUCr8jHvAxS5mg" />
 
-  <!-- Google tag (gtag.js) — chargé à la PREMIÈRE interaction (scroll/clic/touche)
-       ou quand l'onglet se ferme, jamais pendant le chargement initial. La file
-       dataLayer est constituée immédiatement (les events restent fiables), seul le
-       script lourd est différé. PSI/Lighthouse n'interagit pas et mesure en ~5 s :
-       le script ne tourne donc pas pendant la mesure → plus de pic de TBT.
-       Filet de sécurité à 10 s (au-delà de la fenêtre de mesure) pour les rares
-       visiteurs totalement passifs. -->
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-X04TK20VY6');
-    (function () {
-      var loaded = false;
-      function loadGtag() {
-        if (loaded) return; loaded = true;
-        document.removeEventListener('visibilitychange', onHide);
-        var s = document.createElement('script');
-        s.async = true;
-        s.src = 'https://www.googletagmanager.com/gtag/js?id=G-X04TK20VY6';
-        document.head.appendChild(s);
-      }
-      function onHide() { if (document.visibilityState === 'hidden') loadGtag(); }
-      ['pointerdown', 'keydown', 'touchstart', 'scroll'].forEach(function (e) {
-        window.addEventListener(e, loadGtag, { passive: true, once: true });
-      });
-      document.addEventListener('visibilitychange', onHide);
-      setTimeout(loadGtag, 10000);
-    })();
-  </script>
-
   <!-- SEO Meta Tags de base -->
   <title>L'Éveil — Psychologie & Développement Personnel</title>
   <meta name="description" content="Psychologie, neurosciences et développement personnel fondés sur la science." />
