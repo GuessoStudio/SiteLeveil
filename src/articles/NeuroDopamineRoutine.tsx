@@ -11,7 +11,7 @@ export const meta = {
   excerpt: "Les 10 méthodes neuroscientifiques pour optimiser votre dopamine naturellement : aliments, exercice, détox complète. Protocole étape par étape avec sources scientifiques.",
   cover: "/images/articles/dopamine-cover",
   datePublished: "2025-08-13T08:00:00+01:00",
-  dateModified: "2026-12-15T08:00:00+01:00",
+  dateModified: "2026-12-16T08:00:00+01:00",
   tags: ["dopamine", "neurosciences", "motivation", "habitudes", "detox"],
   author: {
     "@type": "Person",
