@@ -500,7 +500,7 @@ export default function ConfianceEnSoi() {
             <p className="mb-6 text-emerald-50 leading-relaxed">
               Téléchargez notre guide PDF de 15 pages avec les 6 modules complets :
               Journal des Victoires, Méthode ABCDE, Hiérarchies d'Exposition, Visualisation,
-              Plan 8 Semaines, et Auto-Compassion. Utilisé par 2 500+ personnes.
+              Plan 8 Semaines, et Auto-Compassion.
             </p>
 
             {/* FORMULAIRE FORMSPREE */}

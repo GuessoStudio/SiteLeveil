@@ -31,6 +31,13 @@ function = "og"
   [headers.values]
   Cache-Control = "public, max-age=0, s-maxage=600"
 
+# Guide « Le deuxième regard » : envoyé par e-mail après inscription, absent de
+# la page Ressources. Hors des moteurs de recherche pour ne pas contourner l'inscription.
+[[headers]]
+  for = "/Downloads/le-deuxieme-regard-leveil-mental.pdf"
+  [headers.values]
+  X-Robots-Tag = "noindex, nofollow"
+
 # Catch-all géré dans public/_redirects (règles dans les deux fichiers créent des conflits)
 
 # Security Headers — toutes les pages

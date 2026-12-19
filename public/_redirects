@@ -9,6 +9,11 @@
 /blog/empathie-neurones-miroirs  /blog/empathie-neurones-miroirs-connexion-humaine/  301!
 /blog/empathie-neurones-miroirs/ /blog/empathie-neurones-miroirs-connexion-humaine/  301!
 
+# Ancien guide « 21 déclencheurs mentaux », retiré le 19 décembre 2026 et remplacé
+# par « Le deuxième regard », envoyé par e-mail après inscription : les anciens
+# liens mènent au formulaire d'inscription.
+/resources/21-declencheurs-mentaux-pour-reussir.pdf  /#newsletter  301!
+
 # ─── Routes applicatives non pré-rendues — fallback SPA en 200 ───────────────
 # Ces routes sont volontairement exclues du pré-rendu SSG
 # (vite.config.ts → ssgOptions.includedRoutes). Elles n'ont donc pas de fichier

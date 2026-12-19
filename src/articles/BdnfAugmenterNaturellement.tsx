@@ -586,7 +586,7 @@ export default function BdnfAugmenterNaturellement() {
             </h3>
             <p className="text-indigo-100 text-sm mb-6">
               Les leviers validés pour stimuler naturellement votre BDNF, avec les protocoles
-              et les sources. Vous recevrez aussi le guide « 21 déclencheurs mentaux » par email.
+              et les sources. Vous recevrez aussi le guide « Le deuxième regard » par email.
             </p>
             <button
               type="button"
