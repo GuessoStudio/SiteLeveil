@@ -58,20 +58,6 @@ const Resources = () => {
       featured: true
     },
     {
-      id: 1,
-      title: "21 Déclencheurs Mentaux pour Réussir",
-      description: "Guide complet des biais cognitifs et techniques de persuasion basés sur la psychologie comportementale.",
-      category: "E-books",
-      type: "PDF",
-      pages: 28,
-      downloads: 2500,
-      rating: 4.8,
-      image: "/images/resources/21-déclencheurs-mentaux-pour-réussir.webp",
-      featured: true,
-      free: true,
-      downloadUrl: "/resources/21-declencheurs-mentaux-pour-reussir.pdf"
-    },
-    {
       id: 2,
       title: "Tracker d'Habitudes Scientifique",
       description: "Application web pour suivre vos habitudes avec des insights basés sur la recherche comportementale.",
@@ -475,10 +461,6 @@ const Resources = () => {
                             <span>{featuredResource.pages} pages</span>
                           </div>
                         )}
-                        <div className="flex items-center gap-1">
-                          <Download className="w-4 h-4" />
-                          <span>2500+ téléchargements</span>
-                        </div>
                         <div className="flex items-center gap-1">
                           <Star className="w-4 h-4 text-yellow-400" />
                           <span>{featuredResource.rating}/5</span>

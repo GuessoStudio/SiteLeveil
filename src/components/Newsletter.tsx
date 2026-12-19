@@ -136,7 +136,7 @@ const Newsletter = () => {
               Rejoignez notre communauté d'esprits curieux
             </h2>
             <p className="text-xl text-indigo-100 mb-8 max-w-2xl mx-auto">
-              Une newsletter hebdomadaire + votre guide gratuit "21 déclencheurs mentaux" immédiatement
+              Une newsletter hebdomadaire + votre guide gratuit « Le deuxième regard »
             </p>
           </div>
 
@@ -147,7 +147,7 @@ const Newsletter = () => {
           <div className="grid md:grid-cols-3 gap-6 text-left">
             {[
               { icon: Mail, title: "Articles exclusifs", desc: "Nos meilleurs articles en avant-première" },
-              { icon: Gift, title: "Guide gratuit", desc: "Guide PDF : 21 déclencheurs mentaux" },
+              { icon: Gift, title: "Guide gratuit", desc: "Guide PDF : Le deuxième regard" },
               { icon: CheckCircle, title: "Conseils pratiques", desc: "Des conseils simples et actionnables" }
             ].map((benefit, index) => (
               <div key={index} className="flex items-start gap-4 text-white">

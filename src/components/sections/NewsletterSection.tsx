@@ -6,7 +6,7 @@ type Status = 'idle' | 'loading' | 'success' | 'error'
 
 const BENEFITS = [
   { icon: Mail,         title: 'Articles exclusifs',  desc: 'Nos meilleurs articles en avant-première' },
-  { icon: Gift,         title: 'Guide gratuit',        desc: 'Guide PDF : 21 déclencheurs mentaux' },
+  { icon: Gift,         title: 'Guide gratuit',        desc: 'Guide PDF : Le deuxième regard' },
   { icon: CheckCircle,  title: 'Conseils pratiques',   desc: 'Des conseils simples et actionnables' },
 ]
 
@@ -66,7 +66,8 @@ export default function NewsletterSection() {
             </h2>
             <p className="text-neutral-500 dark:text-neutral-400 max-w-2xl mx-auto">
               Une newsletter hebdomadaire + votre guide gratuit
-              «&nbsp;21 déclencheurs mentaux&nbsp;» immédiatement
+              «&nbsp;Le deuxième regard&nbsp;»&nbsp;: 12&nbsp;expériences qui révèlent
+              les angles morts de votre cerveau
             </p>
           </div>
 
