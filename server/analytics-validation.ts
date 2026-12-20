@@ -1,5 +1,5 @@
 import {
-  actions, campaignAllows, campaigns, contentAllowed, hasKey, pages, POLICY_VERSION, sources,
+  actionAllowed, actions, campaignAllows, campaigns, contentAllowed, hasKey, pages, POLICY_VERSION, sources,
   type Attribution, type EventInput, type Filters,
 } from '../src/lib/siteAnalytics/model'
 
@@ -26,7 +26,7 @@ export function parseEvent(body: unknown, policy: EventInput["policy"] = POLICY_
   if (!isObject(body) || !onlyKeys(body, ['page', 'action', 'policy', 'audience', 'marketing'])
     || !hasKey(pages, body.page) || !hasKey(actions, body.action)
     || body.policy !== policy || typeof body.audience !== 'boolean'
-    || (body.action !== 'view' && pages[body.page].kind !== 'test')) return
+    || !actionAllowed(body.page, body.action)) return
   const marketing = parseAttribution(body.marketing)
   if (marketing === undefined || (!body.audience && marketing === null)) return
   return { page: body.page, action: body.action, policy, audience: body.audience, marketing }

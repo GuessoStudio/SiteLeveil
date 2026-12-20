@@ -1,9 +1,15 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { CheckCircle, Loader2 } from 'lucide-react'
-import { trackLead } from '../lib/analytics'
+import { sendAction } from '../lib/siteAnalytics/client'
 
 type Status = 'idle' | 'loading' | 'success' | 'error'
+
+// Mesure agrégée (L'Éveil Analytics), seulement avec le consentement du visiteur :
+// un compteur par jour, sans adresse e-mail ni identifiant. Chaque formulaire compte
+// au plus un affichage et une demande par chargement du site, même s'il est rouvert.
+const affiches = new Set<string>()
+const demandes = new Set<string>()
 
 /**
  * Formulaire d'envoi du guide gratuit « Le deuxième regard », partagé par la
@@ -14,7 +20,7 @@ type Status = 'idle' | 'loading' | 'success' | 'error'
  * envoyé par e-mail ; la newsletter n'est demandée que si la case, non cochée par
  * défaut, est cochée (voir netlify/functions/subscribe.ts). Le prénom est facultatif.
  */
-export default function GuideSignupForm({ idp, source }: { idp: string; source: 'newsletter_section' | 'modal_lead_magnet' }) {
+export default function GuideSignupForm({ idp }: { idp: string }) {
   const [email, setEmail]   = useState('')
   const [prenom, setPrenom] = useState('')
   const [newsletter, setNewsletter] = useState(false)
@@ -24,6 +30,21 @@ export default function GuideSignupForm({ idp, source }: { idp: string; source: 
   const [confirmation, setConfirmation] = useState(false)
   // Champ piège invisible : un humain le laisse vide, un robot le remplit.
   const [site, setSite] = useState('')
+  const formulaire = useRef<HTMLFormElement>(null)
+
+  // « Formulaire vu » : au moins la moitié du formulaire visible à l'écran.
+  useEffect(() => {
+    const element = formulaire.current
+    if (!element || affiches.has(idp) || typeof IntersectionObserver === 'undefined') return
+    const observer = new IntersectionObserver(entries => {
+      if (!entries.some(entry => entry.isIntersecting) || affiches.has(idp)) return
+      affiches.add(idp)
+      sendAction('guide', 'exposure')
+      observer.disconnect()
+    }, { threshold: 0.5 })
+    observer.observe(element)
+    return () => observer.disconnect()
+  }, [idp])
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -46,8 +67,12 @@ export default function GuideSignupForm({ idp, source }: { idp: string; source: 
       const data = await res.json().catch(() => ({}))
       setConfirmation(data?.confirmation === true)
       setStatus('success')
-      // Ancienne mesure GA4, neutralisée (voir src/lib/analytics.ts).
-      trackLead(source, { form_name: source })
+      // « Inscription demandée » : seulement après une réponse positive du serveur.
+      // La confirmation par e-mail, elle, se lit dans Brevo.
+      if (!demandes.has(idp)) {
+        demandes.add(idp)
+        sendAction('guide', 'request')
+      }
     } catch {
       setStatus('error')
     }
@@ -82,7 +107,7 @@ export default function GuideSignupForm({ idp, source }: { idp: string; source: 
           </p>
         </div>
       ) : (
-        <form onSubmit={handleSubmit} noValidate className="space-y-5">
+        <form ref={formulaire} onSubmit={handleSubmit} noValidate className="space-y-5">
           <div>
             <label htmlFor={`${idp}-email`} className="block text-sm font-medium text-neutral-700 dark:text-neutral-300 mb-1.5">
               Email

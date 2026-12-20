@@ -125,6 +125,7 @@ export function seedLocalStore(now: Date) {
     const date = shiftDay(day, -offset)
     const trend = 50 + ((offset * 37) % 70) + Math.max(0, 60 - offset)
     for (const [index, page] of (Object.keys(pages) as Page[]).entries()) {
+      if (page === 'guide') continue
       store.increment(date, page, 'audience', 'view', null, trend + 17 * index)
       if (page !== 'bfas40') continue
       store.increment(date, page, 'audience', 'start', null, Math.round(trend * 0.8))
@@ -146,6 +147,12 @@ export function seedLocalStore(now: Date) {
       source: 'youtube', campaign: 'capsules-neuro', content: 'short-neuro',
     }
     store.increment(date, 'neuroplasticite', 'marketing', 'view', capsule, Math.round(trend * 0.34))
+    // Simulation locale du formulaire du guide (jamais utilisée en production).
+    store.increment(date, 'guide', 'audience', 'exposure', null, Math.round(trend * 0.6))
+    store.increment(date, 'guide', 'audience', 'request', null, 2 + (offset % 7))
+    const guideVideo: Attribution = { source: 'tiktok', campaign: 'deuxieme-regard' }
+    store.increment(date, 'guide', 'marketing', 'exposure', guideVideo, Math.round(trend * 0.2))
+    store.increment(date, 'guide', 'marketing', 'request', guideVideo, 1 + (offset % 4))
   }
   return store
 }
