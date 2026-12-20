@@ -164,7 +164,7 @@ const Legal = () => {
                           <strong>Données :</strong> votre adresse e-mail (obligatoire) et votre prénom (facultatif), saisis dans le formulaire du guide «&nbsp;Le deuxième regard&nbsp;».
                         </p>
                         <p className="mt-2">
-                          <strong>Finalités et base légale :</strong> vous envoyer le guide que vous demandez, après confirmation de votre adresse par e-mail, et, seulement si vous cochez la case prévue (non cochée par défaut), vous envoyer la newsletter. Ces deux traitements reposent sur votre consentement, que vous pouvez retirer à tout moment par le lien de désinscription présent dans chaque e-mail. Le téléchargement des fiches du site ne demande aucune inscription.
+                          <strong>Finalités et base légale :</strong> vous envoyer le guide que vous demandez (le cas échéant après confirmation de votre adresse par e-mail) et, seulement si vous cochez la case prévue (non cochée par défaut), vous envoyer la newsletter. Ces deux traitements reposent sur votre consentement, que vous pouvez retirer à tout moment par le lien de désinscription présent dans chaque e-mail. Le téléchargement des fiches du site ne demande aucune inscription.
                         </p>
                         <p className="mt-2">
                           <strong>Destinataire :</strong> Brevo, notre prestataire d’envoi d’e-mails, qui traite ces données pour notre compte. [À COMPLÉTER : localisation des données et garanties de transfert, d’après le contrat Brevo.]
@@ -182,25 +182,16 @@ const Legal = () => {
                           2. Autres formulaires de ressources (Formspree)
                         </h4>
                         <p>
-                          Certaines pages (des articles et le calculateur de sommeil) proposent une ressource par e-mail au moyen d’un formulaire géré par Formspree, notre prestataire de formulaires. Il reçoit votre adresse e-mail, votre accord coché dans le formulaire et la ressource demandée. Le formulaire du calculateur de sommeil transmet aussi les résultats du calcul : heures de coucher et de lever, âge indiqué, difficulté de sommeil choisie et nombre de cycles.
+                          Deux pages proposent encore une ressource par e-mail au moyen d’un formulaire géré par Formspree, notre prestataire de formulaires. Il reçoit l’adresse e-mail saisie (et, sur l’une d’elles, le prénom) ainsi que le nom de la ressource demandée. Le calculateur de sommeil et les articles n’utilisent plus Formspree : les résultats du calculateur restent dans votre navigateur.
                         </p>
                         <p className="mt-2">
                           <strong>Finalité et base légale :</strong> vous envoyer la ressource demandée, sur la base de votre consentement. [À COMPLÉTER : usage réel de ces adresses, localisation des données chez Formspree, garanties de transfert et durée de conservation.]
                         </p>
                       </div>
 
-                      <div className="border-l-4 border-sky-600 pl-4">
-                        <h4 className="font-semibold text-neutral-900 dark:text-white mb-2">
-                          3. Polices de caractères (Google Fonts)
-                        </h4>
-                        <p>
-                          Les polices Inter et Playfair Display sont chargées depuis les serveurs de Google Fonts. À chaque chargement, votre navigateur transmet à Google votre adresse IP et des informations techniques sur la requête. Les autres polices du site sont hébergées sur nos propres serveurs.
-                        </p>
-                      </div>
-
                       <div className="border-l-4 border-green-600 pl-4">
                         <h4 className="font-semibold text-neutral-900 dark:text-white mb-2">
-                          4. Données gardées dans votre navigateur
+                          3. Données gardées dans votre navigateur
                         </h4>
                         <p>
                           Votre choix de thème (clair ou sombre) et, si vous utilisez ces outils, les données du suivi d’habitudes et vos favoris et progression de lecture du journal sont stockés localement dans votre navigateur.
@@ -212,10 +203,13 @@ const Legal = () => {
 
                       <div className="border-l-4 border-amber-600 pl-4">
                         <h4 className="font-semibold text-neutral-900 dark:text-white mb-2">
-                          5. Hébergement et statistiques
+                          4. Hébergement et statistiques
                         </h4>
                         <p>
                           Netlify héberge le site. Pour notre compte, il traite l’adresse IP et des métadonnées de requête, comme le chemin demandé, l’horodatage et les informations du navigateur, pour livrer les pages, diagnostiquer les erreurs et protéger le site. Ces traitements techniques reposent sur notre intérêt légitime et ont lieu quel que soit votre choix concernant les statistiques. Netlify Web Analytics et Google Analytics sont désactivés.
+                        </p>
+                        <p>
+                          Toutes les polices de caractères sont hébergées sur nos propres serveurs : votre navigateur ne contacte pas Google Fonts.
                         </p>
                         <p>
                           Selon son accord de traitement, Netlify conserve les journaux CDN et d’accès 30 jours en ligne et jusqu’à 13 mois en archive, et les journaux généraux de plateforme 90 jours en ligne et un an hors ligne. La catégorie des journaux de sécurité et d’abus est conservée 365 jours en ligne et jusqu’à six ans en archive.
