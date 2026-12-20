@@ -8,7 +8,7 @@ const loader = await createServer({ configFile: false, optimizeDeps: { noDiscove
 after(() => loader.close())
 const { creerGestionnaire, reseauDe } = await loader.ssrLoadModule('/netlify/functions/subscribe.ts')
 
-const ENV = { BREVO_API_KEY: 'cle-fictive-de-test', BREVO_LIST_ID: '6' }
+const ENV = { BREVO_API_KEY: 'cle-fictive-de-test', BREVO_LIST_ID: '6', BREVO_GUIDE_LIST_ID: '9' }
 const HOST = 'leveilmental.fr'
 
 function requete(corps, { headers = {}, method = 'POST', ip = '203.0.113.7' } = {}) {
@@ -96,7 +96,7 @@ test('Prénom facultatif : absent ou vide, il n\'est pas transmis à Brevo', asy
 
 test('Guide sans newsletter : liste du guide seule, jamais celle de la newsletter', async () => {
   const { appels, fetchImpl } = brevoSimule(201)
-  const h = creerGestionnaire({ fetchImpl, env: { ...ENV, BREVO_GUIDE_LIST_ID: '9' } })
+  const h = creerGestionnaire({ fetchImpl, env: ENV })
   // Case non cochée, champ absent ou valeur autre que le booléen true : guide seul.
   for (const newsletter of [false, undefined, 'true', 1]) {
     const r = await h(requete({ email: VALIDE.email, prenom: 'Camille', newsletter }))
@@ -107,13 +107,42 @@ test('Guide sans newsletter : liste du guide seule, jamais celle de la newslette
   assert.deepEqual((await (async () => { await h(requete(VALIDE)); return appels[4].corps.listIds })()), [6])
 })
 
-test('Guide sans newsletter et liste du guide non configurée : 503, sans repli sur la newsletter', async () => {
+test('Listes mal configurées : 503 pour toute demande, sans aucun repli', async () => {
   const { appels, fetchImpl } = brevoSimule(201)
-  for (const env of [ENV, { ...ENV, BREVO_GUIDE_LIST_ID: 'abc' }, { ...ENV, BREVO_GUIDE_LIST_ID: '0' }]) {
-    const { resultat } = await avecJournal(() => creerGestionnaire({ fetchImpl, env })(requete({ email: VALIDE.email, newsletter: false })))
-    assert.equal(resultat.statusCode, 503)
+  const { BREVO_GUIDE_LIST_ID, ...sansGuide } = ENV
+  const { BREVO_LIST_ID, ...sansNewsletter } = ENV
+  for (const env of [
+    sansGuide, sansNewsletter,
+    { ...ENV, BREVO_GUIDE_LIST_ID: 'abc' }, { ...ENV, BREVO_GUIDE_LIST_ID: '0' }, { ...ENV, BREVO_GUIDE_LIST_ID: '9 ' },
+    { ...ENV, BREVO_LIST_ID: '-6' }, { ...ENV, BREVO_LIST_ID: '6.5' },
+    // Même liste pour les deux choix : refusé, sinon le guide seul abonnerait à la newsletter.
+    { ...ENV, BREVO_GUIDE_LIST_ID: '6' }, { ...ENV, BREVO_GUIDE_LIST_ID: '06' },
+  ]) {
+    for (const newsletter of [true, false]) {
+      const { resultat } = await avecJournal(() => creerGestionnaire({ fetchImpl, env })(requete({ email: VALIDE.email, newsletter })))
+      assert.equal(resultat.statusCode, 503, JSON.stringify(env) + ' ' + newsletter)
+    }
   }
   assert.equal(appels.length, 0)
+})
+
+test('Adresse déjà inscrite ou ancien désabonné : guide seul sans toucher à la newsletter', async () => {
+  // Brevo répond 204 quand un contact existant est mis à jour (updateEnabled).
+  for (const doi of [undefined, '12']) {
+    const { appels, fetchImpl } = brevoSimule(204)
+    const env = doi ? { ...ENV, BREVO_DOI_TEMPLATE_ID: doi } : ENV
+    const h = creerGestionnaire({ fetchImpl, env })
+    // Même adresse : d'abord guide et newsletter, puis guide seul, puis de nouveau guide seul.
+    for (const newsletter of [true, false, false]) {
+      assert.equal((await h(requete({ email: VALIDE.email, newsletter }))).statusCode, 200)
+    }
+    const listes = appels.map(a => a.corps.listIds ?? a.corps.includeListIds)
+    assert.deepEqual(listes, [[6], [9], [9]])
+    for (const appel of appels.slice(1)) {
+      // Jamais de liste newsletter, ni de retrait de liste, ni de levée de désinscription.
+      assert.doesNotMatch(JSON.stringify(appel.corps), /"6"|\b6\b|emailBlacklisted|unlinkListIds|smsBlacklisted/)
+    }
+  }
 })
 
 test('Champ piège rempli : faux succès, rien n\'est transmis à Brevo', async () => {
@@ -139,7 +168,7 @@ test('Les erreurs de Brevo ne sont jamais relayées et les journaux ne contienne
 
 test('Configuration absente ou invalide : 503 sans appel', async () => {
   const { appels, fetchImpl } = brevoSimule()
-  for (const env of [{}, { ...ENV, BREVO_LIST_ID: 'abc' }, { ...ENV, BREVO_DOI_TEMPLATE_ID: 'x' }]) {
+  for (const env of [{}, { ...ENV, BREVO_LIST_ID: 'abc' }, { ...ENV, BREVO_DOI_TEMPLATE_ID: 'x' }, { ...ENV, BREVO_DOI_TEMPLATE_ID: '0' }]) {
     const { resultat } = await avecJournal(() => creerGestionnaire({ fetchImpl, env })(requete(VALIDE)))
     assert.equal(resultat.statusCode, 503)
   }
@@ -172,6 +201,16 @@ test('Double opt-in activé par BREVO_DOI_TEMPLATE_ID : confirmation par e-mail 
   assert.equal(appels[0].url, 'https://api.brevo.com/v3/contacts/doubleOptinConfirmation')
   assert.deepEqual(appels[0].corps, {
     email: VALIDE.email, attributes: { PRENOM: 'Camille' }, includeListIds: [6], templateId: 12,
+    redirectionUrl: 'https://leveilmental.fr/merci-inscription/',
+  })
+})
+
+test('Double opt-in, guide seul : confirmation vers la liste du guide uniquement', async () => {
+  const { appels, fetchImpl } = brevoSimule(201)
+  const r = await creerGestionnaire({ fetchImpl, env: { ...ENV, BREVO_DOI_TEMPLATE_ID: '12' } })(requete({ email: VALIDE.email, newsletter: false }))
+  assert.equal(r.statusCode, 200)
+  assert.deepEqual(appels[0].corps, {
+    email: VALIDE.email, includeListIds: [9], templateId: 12,
     redirectionUrl: 'https://leveilmental.fr/merci-inscription/',
   })
 })
