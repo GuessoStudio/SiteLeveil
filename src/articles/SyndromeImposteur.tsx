@@ -580,7 +580,7 @@ export default function SyndromeImposteur() {
           <div className="not-prose my-12 bg-gradient-to-r from-green-600 to-emerald-600 p-8 rounded-2xl text-white text-center">
             <h3 className="text-2xl font-bold mb-4">Libère ton véritable potentiel</h3>
             <p className="text-lg mb-6 opacity-90">
-              Rejoins +10 000 lecteurs qui reçoivent chaque semaine nos outils pratiques et insights neuroscientifiques pour développer une confiance authentique et durable.
+              Reçois régulièrement nos outils pratiques et insights neuroscientifiques pour développer une confiance authentique et durable.
             </p>
             <Link 
               to="/#newsletter" 

@@ -864,7 +864,7 @@ export default function NeurotransmetteurHumeur() {
           {/* ====================================================== */}
 
           <div className="not-prose my-12 bg-indigo-50 dark:bg-indigo-950/30 p-8 rounded-xl border border-indigo-200 dark:border-indigo-800 text-center">
-            <p className="text-xs font-bold text-indigo-600 dark:text-indigo-400 uppercase tracking-wide mb-2">Neurosciences chaque semaine</p>
+            <p className="text-xs font-bold text-indigo-600 dark:text-indigo-400 uppercase tracking-wide mb-2">Neurosciences appliquées</p>
             <h3 className="text-xl font-bold text-neutral-900 dark:text-white mb-3">
               Recevez les découvertes neuroscientifiques récentes directement dans votre boîte mail
             </h3>

@@ -562,7 +562,7 @@ export default function ConfianceEnSoi() {
                   className="mt-1 w-5 h-5 rounded border-white/30"
                 />
                 <label htmlFor="consent" className="text-sm text-emerald-50">
-                  J'accepte de recevoir le guide par email et la newsletter hebdomadaire
+                  J'accepte de recevoir le guide par email et la newsletter
                   (désinscription possible à tout moment)
                 </label>
               </div>
@@ -575,7 +575,9 @@ export default function ConfianceEnSoi() {
               </button>
 
               <p className="text-xs text-emerald-100 text-center">
-                🔒 Vos données sont sécurisées • Pas de spam • Désinscription en 1 clic
+                Votre e-mail sert à vous envoyer le guide et la newsletter.
+                Ils sont transmis à notre prestataire de formulaires Formspree. Désinscription à tout moment. 
+                <Link to="/confidentialite/" className="underline">Politique de confidentialité</Link>
               </p>
             </form>
           </div>

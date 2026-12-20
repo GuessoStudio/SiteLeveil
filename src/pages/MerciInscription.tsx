@@ -10,7 +10,7 @@ const MerciInscription = () => {
           et elle ne doit pas apparaître dans les résultats. noindex explicite. */}
       <SEO
         title="Merci pour votre inscription"
-        description="Confirmation d'inscription à la newsletter L'Éveil Mental."
+        description="Confirmation de votre demande auprès de L'Éveil Mental."
         path="/merci-inscription/"
         type="website"
         noindex
@@ -24,17 +24,18 @@ const MerciInscription = () => {
 
         {/* Message principal */}
         <h1 className="text-3xl font-bold text-neutral-900 dark:text-white mb-4">
-          Bienvenue dans la communauté !
+          Merci !
         </h1>
         <p className="text-lg text-neutral-600 dark:text-neutral-300 mb-3">
-          Merci pour ton inscription à L'Éveil Mental.
+          Votre demande a bien été prise en compte.
         </p>
         <p className="text-neutral-500 dark:text-neutral-400 mb-10">
           {/* Page commune : retour du double opt-in Brevo (adresse déjà confirmée)
               et formulaires hébergés par Brevo (confirmation encore à faire). */}
-          Si tu viens de cliquer sur le lien de confirmation, ton inscription est active.
-          Sinon, vérifie ta boîte e-mail : un message de confirmation t'y attend.
-          Si tu ne le vois pas dans 2 minutes, regarde dans les spams.
+          Si vous venez de cliquer sur le lien de confirmation, c'est terminé : votre
+          guide arrive par e-mail. Sinon, vérifiez votre boîte de réception : un message
+          de confirmation vous y attend. S'il n'apparaît pas d'ici quelques minutes,
+          regardez dans vos courriers indésirables.
         </p>
 
         {/* CTA Guide BDNF */}
@@ -45,10 +46,10 @@ const MerciInscription = () => {
             </div>
             <div>
               <h2 className="font-semibold text-neutral-900 dark:text-white mb-1">
-                En attendant, télécharge le guide BDNF
+                En attendant, découvrez le guide BDNF
               </h2>
               <p className="text-sm text-neutral-500 dark:text-neutral-400 mb-3">
-                Comment booster naturellement ton BDNF — le facteur de croissance neuronal — en 7 habitudes validées par la recherche.
+                Comment soutenir naturellement votre BDNF, le facteur de croissance neuronal, avec 7 habitudes étudiées par la recherche.
               </p>
               <Link
                 to="/blog/bdnf-augmenter-naturellement-neurosciences/"
@@ -69,10 +70,10 @@ const MerciInscription = () => {
             </div>
             <div>
               <h2 className="font-semibold text-neutral-900 dark:text-white mb-1">
-                Explore nos articles
+                Explorez nos articles
               </h2>
               <p className="text-sm text-neutral-500 dark:text-neutral-400 mb-3">
-                Neurosciences, psychologie, habitudes — tous les articles sont gratuits et sourcés scientifiquement.
+                Neurosciences, psychologie, habitudes : tous les articles sont gratuits et sourcés.
               </p>
               <Link
                 to="/blog/"
