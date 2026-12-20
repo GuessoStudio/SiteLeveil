@@ -585,7 +585,7 @@ export default function DissonanceCognitive() {
           {/* CTA newsletter */}
           <div className="not-prose my-10 bg-violet-50 dark:bg-violet-950/30 p-6 rounded-xl border border-violet-200 dark:border-violet-800 text-center">
             <p className="text-xs font-bold text-violet-600 dark:text-violet-400 uppercase tracking-wide mb-2">Aller plus loin</p>
-            <p className="text-lg font-bold text-violet-900 dark:text-violet-100 mb-2">Un mécanisme du cerveau décrypté chaque semaine</p>
+            <p className="text-lg font-bold text-violet-900 dark:text-violet-100 mb-2">Des mécanismes du cerveau décryptés régulièrement</p>
             <p className="text-sm text-violet-700 dark:text-violet-300 mb-4">
               Des articles sourcés sur le fonctionnement réel de la pensée, sans promesses floues ni raccourcis. Les études sont citées, les limites aussi.
             </p>

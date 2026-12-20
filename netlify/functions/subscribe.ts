@@ -30,6 +30,16 @@ import { isIPv4, isIPv6 } from 'node:net'
 // Double opt-in : si BREVO_DOI_TEMPLATE_ID est défini, Brevo envoie d'abord un
 // e-mail de confirmation et n'inscrit le contact qu'après son clic. Sinon, le
 // contact est ajouté directement à la liste, comme avant.
+//
+// Guide et newsletter sont deux consentements distincts (recommandation CNIL :
+// l'accès à un contenu ne doit pas être conditionné à l'abonnement). Le
+// formulaire envoie `newsletter: true` seulement si la case, non cochée par
+// défaut, a été cochée :
+// - `newsletter: true`  → liste BREVO_LIST_ID (newsletter, guide compris) ;
+// - sinon               → liste BREVO_GUIDE_LIST_ID (envoi du guide seul).
+// Sans BREVO_GUIDE_LIST_ID, une demande « guide seul » est refusée (503) plutôt
+// que versée dans la liste de la newsletter.
+// Le prénom est facultatif : absent, il n'est pas transmis à Brevo.
 
 const MAX_BODY = 2048
 const WINDOW_MS = 10 * 60 * 1000
@@ -171,17 +181,21 @@ export function creerGestionnaire({ fetchImpl = globalThis.fetch, env = process.
 
     const email = typeof donnees.email === 'string' ? donnees.email.trim() : ''
     const prenom = typeof donnees.prenom === 'string' ? donnees.prenom.trim().replace(/\s+/g, ' ') : ''
-    if (email.length > 254 || !EMAIL.test(email) || !PRENOM.test(prenom)) {
-      return reponse(400, { error: 'Vérifie ton prénom et ton adresse e-mail.' })
+    const prenomInvalide = (donnees.prenom !== undefined && typeof donnees.prenom !== 'string') || (prenom !== '' && !PRENOM.test(prenom))
+    if (email.length > 254 || !EMAIL.test(email) || prenomInvalide) {
+      return reponse(400, { error: 'Vérifiez votre prénom et votre adresse e-mail.' })
     }
+    const newsletter = donnees.newsletter === true
 
     const reseau = reseauDe(entete(event, 'x-nf-client-connection-ip') || 'inconnue')
     if (limite(createHash('sha256').update(sel).update(reseau).digest('base64url'))) {
-      return reponse(429, { error: 'Trop de tentatives. Réessaie dans quelques minutes.' }, { 'Retry-After': '600' })
+      return reponse(429, { error: 'Trop de tentatives. Réessayez dans quelques minutes.' }, { 'Retry-After': '600' })
     }
 
     const apiKey = env.BREVO_API_KEY
-    const listId = Number.parseInt(env.BREVO_LIST_ID || '6', 10)
+    const listId = newsletter
+      ? Number.parseInt(env.BREVO_LIST_ID || '6', 10)
+      : Number.parseInt(env.BREVO_GUIDE_LIST_ID || '', 10)
     const doiTemplate = env.BREVO_DOI_TEMPLATE_ID ? Number.parseInt(env.BREVO_DOI_TEMPLATE_ID, 10) : undefined
     if (!apiKey || !Number.isInteger(listId) || listId <= 0 || (doiTemplate !== undefined && (!Number.isInteger(doiTemplate) || doiTemplate <= 0))) {
       console.error('subscribe : configuration Brevo incomplète')
@@ -199,7 +213,7 @@ export function creerGestionnaire({ fetchImpl = globalThis.fetch, env = process.
         return reponse(503, { error: 'Inscription momentanément indisponible.' })
       }
       if (verdict === 'limite') {
-        return reponse(429, { error: 'Trop de tentatives. Réessaie plus tard.' }, { 'Retry-After': '3600' })
+        return reponse(429, { error: 'Trop de tentatives. Réessayez plus tard.' }, { 'Retry-After': '3600' })
       }
       if (verdict === 'coupe' || verdict === 'panne') return reponse(503, { error: 'Inscription momentanément indisponible.' })
       if (verdict === 'absent' && !absenceSignalee) {
@@ -208,12 +222,13 @@ export function creerGestionnaire({ fetchImpl = globalThis.fetch, env = process.
       }
     }
 
+    const attributs = prenom ? { attributes: { PRENOM: prenom } } : {}
     const [url, corps] = doiTemplate
       ? ['https://api.brevo.com/v3/contacts/doubleOptinConfirmation', {
-          email, attributes: { PRENOM: prenom }, includeListIds: [listId], templateId: doiTemplate,
+          email, ...attributs, includeListIds: [listId], templateId: doiTemplate,
           redirectionUrl: `https://${host}/merci-inscription/`,
         }]
-      : ['https://api.brevo.com/v3/contacts', { email, attributes: { PRENOM: prenom }, listIds: [listId], updateEnabled: true }]
+      : ['https://api.brevo.com/v3/contacts', { email, ...attributs, listIds: [listId], updateEnabled: true }]
 
     try {
       const res = await fetchImpl(url, {
@@ -224,7 +239,7 @@ export function creerGestionnaire({ fetchImpl = globalThis.fetch, env = process.
       })
       if (res.ok) return reponse(200, doiTemplate ? { success: true, confirmation: true } : { success: true })
       console.error('subscribe : Brevo a répondu', res.status)
-      if (res.status === 400) return reponse(400, { error: 'Vérifie ton prénom et ton adresse e-mail.' })
+      if (res.status === 400) return reponse(400, { error: 'Vérifiez votre prénom et votre adresse e-mail.' })
       return reponse(502, { error: 'Inscription momentanément indisponible.' })
     } catch (err) {
       console.error('subscribe : échec de l\'appel à Brevo', err instanceof Error ? err.name : 'erreur inconnue')

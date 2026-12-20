@@ -39,7 +39,7 @@ async function avecJournal(fn) {
   try { return { resultat: await fn(), lignes } } finally { console.error = original }
 }
 
-const VALIDE = { email: 'lecteur@example.org', prenom: 'Camille' }
+const VALIDE = { email: 'lecteur@example.org', prenom: 'Camille', newsletter: true }
 
 test('Inscription valide : Brevo reçoit la liste prévue, la réponse est générique', async () => {
   const { appels, fetchImpl } = brevoSimule(201)
@@ -72,18 +72,48 @@ test('Prénom et e-mail invalides sont refusés sans appel à Brevo', async () =
   for (const corps of [
     { email: 'sans-arobase', prenom: 'Camille' },
     { email: 'a@b', prenom: 'Camille' },
-    { email: 'lecteur@example.org', prenom: '' },
     { email: 'lecteur@example.org', prenom: 'Visitez https://spam.test' },
     { email: 'lecteur@example.org', prenom: 'Robot42' },
     { email: 'lecteur@example.org', prenom: 'a'.repeat(51) },
-    { email: 'lecteur@example.org' },
     { email: ['lecteur@example.org'], prenom: 'Camille' },
+    { email: 'lecteur@example.org', prenom: 42 },
   ]) {
     const r = await h(requete(corps))
     assert.equal(r.statusCode, 400, JSON.stringify(corps))
   }
   assert.equal(appels.length, 0)
-  assert.equal((await h(requete({ email: 'lecteur@example.org', prenom: "Marie-Ève D'Arc" }))).statusCode, 200)
+  assert.equal((await h(requete({ email: 'lecteur@example.org', prenom: "Marie-Ève D'Arc", newsletter: true }))).statusCode, 200)
+})
+
+test('Prénom facultatif : absent ou vide, il n\'est pas transmis à Brevo', async () => {
+  const { appels, fetchImpl } = brevoSimule(201)
+  const h = creerGestionnaire({ fetchImpl, env: ENV })
+  for (const corps of [{ email: VALIDE.email, newsletter: true }, { email: VALIDE.email, prenom: '  ', newsletter: true }]) {
+    assert.equal((await h(requete(corps))).statusCode, 200)
+  }
+  for (const appel of appels) assert.deepEqual(appel.corps, { email: VALIDE.email, listIds: [6], updateEnabled: true })
+})
+
+test('Guide sans newsletter : liste du guide seule, jamais celle de la newsletter', async () => {
+  const { appels, fetchImpl } = brevoSimule(201)
+  const h = creerGestionnaire({ fetchImpl, env: { ...ENV, BREVO_GUIDE_LIST_ID: '9' } })
+  // Case non cochée, champ absent ou valeur autre que le booléen true : guide seul.
+  for (const newsletter of [false, undefined, 'true', 1]) {
+    const r = await h(requete({ email: VALIDE.email, prenom: 'Camille', newsletter }))
+    assert.equal(r.statusCode, 200)
+  }
+  assert.equal(appels.length, 4)
+  for (const appel of appels) assert.deepEqual(appel.corps.listIds, [9])
+  assert.deepEqual((await (async () => { await h(requete(VALIDE)); return appels[4].corps.listIds })()), [6])
+})
+
+test('Guide sans newsletter et liste du guide non configurée : 503, sans repli sur la newsletter', async () => {
+  const { appels, fetchImpl } = brevoSimule(201)
+  for (const env of [ENV, { ...ENV, BREVO_GUIDE_LIST_ID: 'abc' }, { ...ENV, BREVO_GUIDE_LIST_ID: '0' }]) {
+    const { resultat } = await avecJournal(() => creerGestionnaire({ fetchImpl, env })(requete({ email: VALIDE.email, newsletter: false })))
+    assert.equal(resultat.statusCode, 503)
+  }
+  assert.equal(appels.length, 0)
 })
 
 test('Champ piège rempli : faux succès, rien n\'est transmis à Brevo', async () => {
@@ -172,7 +202,7 @@ test('Limiteur persistant : seules des empreintes HMAC partent vers Supabase, av
   const { appels, fetchImpl } = servicesSimules({ status: 200, verdict: 'ok' })
   const h = creerGestionnaire({ fetchImpl, env: { ...ENV, ...SUPA } })
   assert.equal((await h(requete(VALIDE, { ip: '203.0.113.7' }))).statusCode, 200)
-  assert.equal((await h(requete({ email: 'LECTEUR@Example.org', prenom: 'Camille' }, { ip: '203.0.113.200' }))).statusCode, 200)
+  assert.equal((await h(requete({ email: 'LECTEUR@Example.org', prenom: 'Camille', newsletter: true }, { ip: '203.0.113.200' }))).statusCode, 200)
   assert.equal((await h(requete(VALIDE, { ip: '198.51.100.7' }))).statusCode, 200)
   assert.equal(appels.rpc.length, 3)
   assert.equal(appels.brevo.length, 3)

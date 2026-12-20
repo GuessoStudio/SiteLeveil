@@ -1006,7 +1006,7 @@ export default function RejetSocial() {
                         </h3>
                         <p className="text-lg text-gray-300 mb-10 max-w-2xl mx-auto">
                             Recevez la fiche des 7 stratégies en PDF, prête à garder sous la main la prochaine
-                            fois que ça fait mal. Vous rejoignez aussi la newsletter L'Éveil Mental.
+                            fois que ça fait mal. Téléchargement libre, sans inscription.
                         </p>
                         <button
                             type="button"
@@ -1016,7 +1016,7 @@ export default function RejetSocial() {
                             Télécharger la fiche (PDF gratuit)
                         </button>
                         <p className="text-xs text-gray-500 mt-6">
-                            100% gratuit. Désabonnement en 1 clic. Pas de spam.
+                            100&nbsp;% gratuit, sans inscription obligatoire.
                         </p>
                     </div>
                 </div>

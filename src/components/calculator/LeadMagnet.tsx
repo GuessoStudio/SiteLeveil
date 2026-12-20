@@ -165,7 +165,9 @@ const LeadMagnet: React.FC<LeadMagnetProps> = ({ calculationData, onSuccess }) =
                 </button>
 
                 <p className="text-center text-sm text-white/80">
-                    🔒 Pas de spam. Désinscription en 1 clic.
+                    Les informations envoyées (e-mail et résultats du calcul) sont transmises à notre
+                    prestataire de formulaires Formspree pour vous envoyer le guide. Désinscription à tout moment.{' '}
+                    <a href="/confidentialite/" className="underline">Politique de confidentialité</a>
                 </p>
             </form>
         </div>

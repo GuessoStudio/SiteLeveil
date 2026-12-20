@@ -567,7 +567,7 @@ export default function SystemeLimbique() {
               Recevez nos analyses neuroscientifiques
             </h3>
             <p className="text-indigo-100 text-sm mb-6">
-              Chaque semaine, un mécanisme neurologique décrypté avec ses applications pratiques validées.
+              Des mécanismes neurologiques décryptés, avec leurs applications pratiques validées.
             </p>
             <Link
               to="/ressources/"

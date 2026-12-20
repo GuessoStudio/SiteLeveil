@@ -44,7 +44,7 @@ const BrevoForm = () => (
           <div style={{ padding: '16px 0' }}>
             <div className="sib-form-block" style={{ fontSize: '16px', textAlign: 'left', fontFamily: 'Helvetica, sans-serif', color: '#3C4858', backgroundColor: 'transparent' }}>
               <div className="sib-text-form-block">
-                <p>Reçois chaque semaine un article scientifique sur neurosciences et psychologie</p>
+                <p>Recevez régulièrement un article scientifique sur les neurosciences et la psychologie</p>
               </div>
             </div>
           </div>
@@ -136,7 +136,7 @@ const Newsletter = () => {
               Rejoignez notre communauté d'esprits curieux
             </h2>
             <p className="text-xl text-indigo-100 mb-8 max-w-2xl mx-auto">
-              Une newsletter hebdomadaire + votre guide gratuit « Le deuxième regard »
+              Une newsletter + votre guide gratuit « Le deuxième regard »
             </p>
           </div>
 

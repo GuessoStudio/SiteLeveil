@@ -645,7 +645,7 @@ export default function EmpathieNeuronesMiroirs() {
 
           {/* CTA Newsletter */}
           <div className="not-prose my-12 bg-gradient-to-br from-rose-50 to-pink-50 dark:from-rose-950/30 dark:to-pink-950/30 p-8 rounded-xl border border-rose-200 dark:border-rose-800 text-center">
-            <p className="text-xs font-bold text-rose-600 dark:text-rose-400 uppercase tracking-wide mb-2">Chaque semaine</p>
+            <p className="text-xs font-bold text-rose-600 dark:text-rose-400 uppercase tracking-wide mb-2">Newsletter</p>
             <h3 className="text-xl font-bold text-neutral-900 dark:text-white mb-3">
               Une découverte en neurosciences. Une application concrète. Directement dans ta boîte mail.
             </h3>
