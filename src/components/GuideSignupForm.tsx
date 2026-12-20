@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { CheckCircle, Loader2 } from 'lucide-react'
-import { trackLead } from '../lib/analytics'
 
 type Status = 'idle' | 'loading' | 'success' | 'error'
 
@@ -14,7 +13,7 @@ type Status = 'idle' | 'loading' | 'success' | 'error'
  * envoyé par e-mail ; la newsletter n'est demandée que si la case, non cochée par
  * défaut, est cochée (voir netlify/functions/subscribe.ts). Le prénom est facultatif.
  */
-export default function GuideSignupForm({ idp, source }: { idp: string; source: 'newsletter_section' | 'modal_lead_magnet' }) {
+export default function GuideSignupForm({ idp }: { idp: string }) {
   const [email, setEmail]   = useState('')
   const [prenom, setPrenom] = useState('')
   const [newsletter, setNewsletter] = useState(false)
@@ -46,8 +45,6 @@ export default function GuideSignupForm({ idp, source }: { idp: string; source: 
       const data = await res.json().catch(() => ({}))
       setConfirmation(data?.confirmation === true)
       setStatus('success')
-      // Ancienne mesure GA4, neutralisée (voir src/lib/analytics.ts).
-      trackLead(source, { form_name: source })
     } catch {
       setStatus('error')
     }

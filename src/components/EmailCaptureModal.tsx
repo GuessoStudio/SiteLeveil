@@ -67,7 +67,7 @@ const EmailCaptureModal: React.FC<EmailCaptureModalProps> = ({ isOpen, onClose, 
               12&nbsp;expériences pour découvrir les angles morts de votre cerveau,
               envoyées gratuitement par e-mail.
             </p>
-            <GuideSignupForm idp="modal" source="modal_lead_magnet" />
+            <GuideSignupForm idp="modal" />
           </div>
         </div>
       </div>
