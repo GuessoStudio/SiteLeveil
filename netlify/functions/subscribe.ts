@@ -37,8 +37,12 @@ import { isIPv4, isIPv6 } from 'node:net'
 // défaut, a été cochée :
 // - `newsletter: true`  → liste BREVO_LIST_ID (newsletter, guide compris) ;
 // - sinon               → liste BREVO_GUIDE_LIST_ID (envoi du guide seul).
-// Sans BREVO_GUIDE_LIST_ID, une demande « guide seul » est refusée (503) plutôt
-// que versée dans la liste de la newsletter.
+// Les deux identifiants sont obligatoires, entiers positifs et différents : sinon
+// toute demande est refusée (503). Aucune valeur par défaut, donc aucun repli
+// silencieux sur une ancienne liste ni sur la liste de la newsletter.
+// Une demande « guide seul » d'un contact déjà inscrit n'ajoute que la liste du
+// guide : elle ne retire ni n'ajoute la newsletter, et n'envoie jamais
+// `emailBlacklisted` (un ancien désabonné n'est jamais réabonné par ce biais).
 // Le prénom est facultatif : absent, il n'est pas transmis à Brevo.
 
 const MAX_BODY = 2048
@@ -51,6 +55,12 @@ const SUPABASE_URL = /^https:\/\/[a-z0-9]+\.supabase\.co$/
 const HEX64 = /^[0-9a-f]{64}$/i
 
 type Env = Record<string, string | undefined>
+
+// Identifiant Brevo : entier positif écrit en chiffres seuls, sinon 0.
+function identifiant(valeur: string | undefined): number {
+  const nombre = /^[0-9]{1,9}$/.test(valeur ?? '') ? Number(valeur) : 0
+  return nombre > 0 ? nombre : 0
+}
 type Options = { fetchImpl?: typeof fetch; env?: Env; now?: () => number }
 type Verdict = 'ok' | 'limite' | 'coupe' | 'absent' | 'panne'
 
@@ -193,11 +203,11 @@ export function creerGestionnaire({ fetchImpl = globalThis.fetch, env = process.
     }
 
     const apiKey = env.BREVO_API_KEY
-    const listId = newsletter
-      ? Number.parseInt(env.BREVO_LIST_ID || '6', 10)
-      : Number.parseInt(env.BREVO_GUIDE_LIST_ID || '', 10)
-    const doiTemplate = env.BREVO_DOI_TEMPLATE_ID ? Number.parseInt(env.BREVO_DOI_TEMPLATE_ID, 10) : undefined
-    if (!apiKey || !Number.isInteger(listId) || listId <= 0 || (doiTemplate !== undefined && (!Number.isInteger(doiTemplate) || doiTemplate <= 0))) {
+    const listeNewsletter = identifiant(env.BREVO_LIST_ID)
+    const listeGuide = identifiant(env.BREVO_GUIDE_LIST_ID)
+    const listId = newsletter ? listeNewsletter : listeGuide
+    const doiTemplate = env.BREVO_DOI_TEMPLATE_ID ? identifiant(env.BREVO_DOI_TEMPLATE_ID) : undefined
+    if (!apiKey || !listeNewsletter || !listeGuide || listeNewsletter === listeGuide || !listId || doiTemplate === 0) {
       console.error('subscribe : configuration Brevo incomplète')
       return reponse(503, { error: 'Inscription momentanément indisponible.' })
     }
