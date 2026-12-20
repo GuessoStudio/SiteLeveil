@@ -9,6 +9,11 @@
 /blog/empathie-neurones-miroirs  /blog/empathie-neurones-miroirs-connexion-humaine/  301!
 /blog/empathie-neurones-miroirs/ /blog/empathie-neurones-miroirs-connexion-humaine/  301!
 
+# Adresse courte de la politique de confidentialité (liens des formulaires et du
+# pied de page) : une seule source, la section « Vie privée » de /legal/.
+/confidentialite   /legal/#privacy   301!
+/confidentialite/  /legal/#privacy   301!
+
 # ─── Routes applicatives non pré-rendues — fallback SPA en 200 ───────────────
 # Ces routes sont volontairement exclues du pré-rendu SSG
 # (vite.config.ts → ssgOptions.includedRoutes). Elles n'ont donc pas de fichier

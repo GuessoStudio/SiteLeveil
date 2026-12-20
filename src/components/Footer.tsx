@@ -141,7 +141,7 @@ const Footer = () => {
             <ul className="space-y-3">
               {[
                 { name: 'Mentions légales', href: '/legal/#mentions' },
-                { name: 'Confidentialité', href: '/legal/#privacy' },
+                { name: 'Confidentialité', href: '/confidentialite/' },
                 { name: 'Cookies', href: '/legal/#cookies' },
                 { name: 'CGU', href: '/legal/#terms' },
               ].map((item) => (
