@@ -37,7 +37,7 @@ export default function NewsletterSection() {
 
           {/* Card formulaire */}
           <div className="bg-white dark:bg-neutral-800 rounded-2xl shadow-xl p-8 md:p-10">
-            <GuideSignupForm idp="nl" source="newsletter_section" />
+            <GuideSignupForm idp="nl" />
           </div>
 
         </div>
