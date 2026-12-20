@@ -6,6 +6,7 @@
 
 import { Link } from "react-router-dom";
 import SEO from "../components/SEO";
+import GuideSignupForm from "../components/GuideSignupForm";
 
 // ==================== MÉTADONNÉES ====================
 
@@ -827,90 +828,17 @@ export default function SommeilReparateur() {
             Des chercheurs testent aussi la <strong>stimulation acoustique</strong> : des sons brefs, diffusés au bon moment pendant le sommeil profond, renforcent les ondes lentes en laboratoire (Ngo et al., <em>Neuron</em>, 2013). Ces dispositifs restent expérimentaux et leurs bénéfices à long terme ne sont pas établis.
           </p>
 
-          {/* CTA EMAIL CAPTURE - Lead Magnet Sommeil */}
-          <div className="not-prose my-12 bg-gradient-to-r from-blue-600 to-indigo-600 p-8 rounded-xl text-white shadow-2xl">
-            <h3 className="text-2xl font-bold mb-4">
-              📥 Guide Complet GRATUIT : Journal de Sommeil + Templates
-            </h3>
-            <p className="mb-6 text-blue-50 leading-relaxed">
-              Recevez notre ebook PDF exclusif de 20 pages : journal de sommeil structuré, tracker de cycles, checklist environnement optimal, rituels de transition détaillés, et protocoles de gestion de l'anxiété nocturne. Plus de 1 800 téléchargements.
+          {/* Offre du guide gratuit (remplace un formulaire Formspree qui promettait
+              un ebook jamais envoyé, avec un compteur de téléchargements non vérifié). */}
+          <div className="not-prose my-12 bg-white dark:bg-neutral-800 p-8 rounded-xl shadow-xl border border-neutral-200 dark:border-neutral-700">
+            <p className="text-xs font-bold uppercase tracking-wide text-amber-700 dark:text-amber-400 mb-2">Guide gratuit</p>
+            <h3 className="text-2xl font-bold text-neutral-900 dark:text-white mb-2">Le deuxième regard</h3>
+            <p className="mb-6 text-neutral-600 dark:text-neutral-300 leading-relaxed">
+              12 expériences qui révèlent les angles morts de votre cerveau, à faire seul sur votre téléphone.
+              Pour calculer vos heures de coucher, utilisez notre{' '}
+              <Link to="/calculateur-sommeil/" className="underline">calculateur de sommeil</Link>.
             </p>
-
-            {/* FORMULAIRE FORMSPREE */}
-            <form
-              action="https://formspree.io/f/xrepjypl"
-              method="POST"
-              className="space-y-4"
-              onSubmit={(e) => {
-                const form = e.currentTarget;
-                e.preventDefault();
-
-                fetch(form.action, {
-                  method: 'POST',
-                  body: new FormData(form),
-                  headers: { 'Accept': 'application/json' }
-                }).then(response => {
-                  if (response.ok) {
-                    form.innerHTML = `
-                      <div class="bg-white text-blue-600 p-6 rounded-lg text-center">
-                        <h4 class="font-bold text-xl mb-3">✅ Merci ! Votre guide arrive dans quelques instants</h4>
-                        <p class="mb-4 text-blue-700">Vérifiez votre boîte mail (et vos spams si besoin)</p>
-                        <a 
-                          href="/calculateur-sommeil/" 
-                          class="inline-block bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700"
-                        >
-                          🧮 Utilisez le Calculateur Sommeil
-                        </a>
-                      </div>
-                    `;
-                  } else {
-                    alert('Une erreur est survenue. Réessayez.');
-                  }
-                }).catch(() => {
-                  alert('Erreur réseau. Vérifiez votre connexion.');
-                });
-              }}
-            >
-              <input type="hidden" name="resource" value="guide-sommeil" />
-              <input type="hidden" name="_subject" value="Nouveau téléchargement : Guide Sommeil" />
-
-              <div>
-                <input
-                  type="email"
-                  name="email"
-                  required
-                  placeholder="Votre email"
-                  className="w-full px-4 py-3 rounded-lg text-gray-900 font-medium focus:ring-2 focus:ring-blue-300 focus:outline-none"
-                />
-              </div>
-
-              <div className="flex items-start gap-3">
-                <input
-                  type="checkbox"
-                  id="consent-sommeil"
-                  name="consent"
-                  required
-                  className="mt-1 w-5 h-5 rounded border-white/30"
-                />
-                <label htmlFor="consent-sommeil" className="text-sm text-blue-50">
-                  J'accepte de recevoir le guide par email et la newsletter
-                  (désinscription possible à tout moment)
-                </label>
-              </div>
-
-              <button
-                type="submit"
-                className="w-full bg-white text-blue-600 px-8 py-4 rounded-lg font-bold text-lg hover:bg-blue-50 transition-all hover:scale-105 shadow-lg"
-              >
-                📥 Recevoir le Guide Gratuit par Email
-              </button>
-
-              <p className="text-xs text-blue-100 text-center">
-                Votre e-mail sert à vous envoyer le guide et la newsletter.
-                Ils sont transmis à notre prestataire de formulaires Formspree. Désinscription à tout moment. 
-                <Link to="/confidentialite/" className="underline">Politique de confidentialité</Link>
-              </p>
-            </form>
+            <GuideSignupForm idp="sommeil-article" />
           </div>
 
           <h2 id="cas-pratique">Exemple illustratif : le parcours de Thomas (cas fictif)</h2>

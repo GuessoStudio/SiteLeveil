@@ -59,7 +59,6 @@ export const routes: RouteRecord[] = [
 
       // Pages admin/dev — exclues du pré-rendu via ssgOptions.includedRoutes
       { path: 'og-test', lazy: lazyPage(() => import('./pages/OGTest')) },
-      { path: 'admin/emails', lazy: lazyPage(() => import('./pages/EmailDashboard')) },
       ...(analyticsEnabled || (import.meta.env.PROD && import.meta.env.VITE_LEVEIL_ANALYTICS_ADMIN === '1')
         ? [{ path: 'admin/analytics', lazy: lazyPage(() => import('./pages/AnalyticsDashboard')) }]
         : []),
