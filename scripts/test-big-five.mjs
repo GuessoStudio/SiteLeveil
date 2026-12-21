@@ -628,21 +628,31 @@ test('Introduction lisible sans JavaScript', browserOptions, async t => {
     });
 });
 
-test('La modale d’une autre ressource reste accessible, sans soumission', browserOptions, async t => {
+test('La modale d’une ressource propose le téléchargement direct, sans soumission', browserOptions, async t => {
     await withPage(t, {}, async page => {
         await page.navigate('/ressources/');
         await page.wait(`!!document.head?.querySelector('link[rel=canonical][href$="/ressources/"]')`);
         await page.mouse('Télécharger gratuitement');
-        await page.wait(`!!document.querySelector('input#EMAIL-modal')`);
+        // Depuis le remplacement du formulaire Brevo hébergé (sibforms), la modale
+        // propose un téléchargement direct et, en option, le formulaire du guide,
+        // envoyé à la fonction du site, avec une case newsletter non cochée.
+        await page.wait(`!!document.querySelector('input#modal-email')`);
         const modal = await page.evaluate(`(() => {
-            const form = document.querySelector('input#EMAIL-modal').form;
-            return { host: new URL(form.action).host, method: form.method, submit: form.querySelector('button').textContent.trim() };
+            const form = document.querySelector('input#modal-email').form;
+            const lien = [...document.querySelectorAll('a[download]')].find(a => a.closest('.fixed'));
+            return {
+                action: form.getAttribute('action'),
+                newsletter: document.querySelector('input#modal-newsletter').checked,
+                telechargement: lien ? new URL(lien.href).host : null,
+                externe: !!document.querySelector('form[action*="sibforms"], form[action*="brevo"]'),
+            };
         })()`);
-        assert.match(modal.host, /\.sibforms\.com$/);
-        assert.equal(modal.method, 'post');
-        assert.equal(modal.submit, 'Télécharger gratuitement');
+        assert.equal(modal.action, null);
+        assert.equal(modal.newsletter, false);
+        assert.equal(modal.telechargement, new URL(base).host);
+        assert.equal(modal.externe, false);
         await page.evaluate(`document.querySelector('button[aria-label="Fermer"]').click()`);
-        await page.wait(`!document.querySelector('input#EMAIL-modal')`);
+        await page.wait(`!document.querySelector('input#modal-email')`);
         assert.deepEqual(page.errors, []);
     });
 });
