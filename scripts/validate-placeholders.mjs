@@ -13,6 +13,13 @@ for (const f of FICHIERS) {
     if (ligne.includes('[À COMPLÉTER')) restes.push(`${f}:${i + 1}: ${ligne.trim().slice(0, 120)}`)
   })
 }
+// Identité légale du responsable du traitement : jamais dans le dépôt, fournie au
+// build par la variable VITE_RESPONSABLE_TRAITEMENT. Obligatoire pour le build de
+// production Netlify (CONTEXT=production) ; les prévisualisations affichent une
+// mention neutre.
+if (process.env.CONTEXT === 'production' && !String(process.env.VITE_RESPONSABLE_TRAITEMENT ?? '').trim()) {
+  restes.push('variable VITE_RESPONSABLE_TRAITEMENT absente du build de production (identité légale du responsable du traitement)')
+}
 if (restes.length) {
   console.error(`❌ ${restes.length} mention(s) « [À COMPLÉTER] » à remplir avant publication :`)
   for (const r of restes) console.error('  ' + r)

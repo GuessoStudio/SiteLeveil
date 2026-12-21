@@ -3,6 +3,12 @@ import { Link, useLocation } from 'react-router-dom'
 import SEO from '../components/SEO'
 import { Shield, Eye, Cookie, FileText } from 'lucide-react'
 
+// Identité légale du responsable du traitement (RGPD, art. 13) : lue au build
+// depuis une variable d'environnement Netlify (contexte Production) ou un
+// .env.local ignoré par Git, pour ne pas l'inscrire dans le dépôt public.
+// Le build de production échoue si elle manque (scripts/validate-placeholders.mjs).
+const RESPONSABLE_TRAITEMENT = String(import.meta.env.VITE_RESPONSABLE_TRAITEMENT ?? '').trim()
+
 const Legal = () => {
   const { hash } = useLocation()
   const activeSection = hash === '#privacy' || hash === '#cookies' ? hash.slice(1) : 'mentions'
@@ -156,7 +162,7 @@ const Legal = () => {
                       Qui est responsable de vos données ?
                     </h3>
                     <p>
-                      Le responsable du traitement est l’éditeur du site, qui signe ses contenus sous le nom de Guesso : [À COMPLÉTER : prénom et nom légaux du responsable du traitement]. Pour toute question ou demande sur vos données : <a href="mailto:contact@leveilmental.fr" className="text-indigo-600 dark:text-indigo-400 hover:underline">contact@leveilmental.fr</a>.
+                      Le responsable du traitement est l’éditeur du site, qui signe ses contenus sous le nom de Guesso{RESPONSABLE_TRAITEMENT ? ` : ${RESPONSABLE_TRAITEMENT}` : ' (identité légale ajoutée lors de la publication)'}. Pour toute question ou demande sur vos données : <a href="mailto:contact@leveilmental.fr" className="text-indigo-600 dark:text-indigo-400 hover:underline">contact@leveilmental.fr</a>.
                     </p>
                   </div>
 
