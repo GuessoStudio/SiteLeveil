@@ -177,21 +177,9 @@ const Legal = () => {
                         </p>
                       </div>
 
-                      <div className="border-l-4 border-amber-600 pl-4">
-                        <h4 className="font-semibold text-neutral-900 dark:text-white mb-2">
-                          2. Autres formulaires de ressources (Formspree)
-                        </h4>
-                        <p>
-                          Deux pages proposent encore une ressource par e-mail au moyen d’un formulaire géré par Formspree, notre prestataire de formulaires. Il reçoit l’adresse e-mail saisie (et, sur l’une d’elles, le prénom) ainsi que le nom de la ressource demandée. Le calculateur de sommeil et les articles n’utilisent plus Formspree : les résultats du calculateur restent dans votre navigateur.
-                        </p>
-                        <p className="mt-2">
-                          <strong>Finalité et base légale :</strong> vous envoyer la ressource demandée, sur la base de votre consentement. [À COMPLÉTER : usage réel de ces adresses, localisation des données chez Formspree, garanties de transfert et durée de conservation.]
-                        </p>
-                      </div>
-
                       <div className="border-l-4 border-green-600 pl-4">
                         <h4 className="font-semibold text-neutral-900 dark:text-white mb-2">
-                          3. Données gardées dans votre navigateur
+                          2. Données gardées dans votre navigateur
                         </h4>
                         <p>
                           Votre choix de thème (clair ou sombre) et, si vous utilisez ces outils, les données du suivi d’habitudes et vos favoris et progression de lecture du journal sont stockés localement dans votre navigateur.
@@ -203,7 +191,7 @@ const Legal = () => {
 
                       <div className="border-l-4 border-amber-600 pl-4">
                         <h4 className="font-semibold text-neutral-900 dark:text-white mb-2">
-                          4. Hébergement et statistiques
+                          3. Hébergement et statistiques
                         </h4>
                         <p>
                           Netlify héberge le site. Pour notre compte, il traite l’adresse IP et des métadonnées de requête, comme le chemin demandé, l’horodatage et les informations du navigateur, pour livrer les pages, diagnostiquer les erreurs et protéger le site. Ces traitements techniques reposent sur notre intérêt légitime et ont lieu quel que soit votre choix concernant les statistiques. Netlify Web Analytics et Google Analytics sont désactivés.
