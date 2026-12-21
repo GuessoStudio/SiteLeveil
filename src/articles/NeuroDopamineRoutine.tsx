@@ -652,18 +652,6 @@ const NeuroDopamineRoutine = () => {
 
         </div>
 
-        <h4>Témoignages réels (anonymisés)</h4>
-
-        <blockquote className="border-l-4 border-indigo-500 pl-4 italic text-neutral-600 dark:text-neutral-400">
-          "Jour 22. Première fois depuis 5 ans que j'arrive à lire 2h d'affilée sans regarder mon téléphone. Mon cortex préfrontal a repris le volant. C'est radical."<br />
-          <cite className="text-sm not-italic">— Thomas, 28 ans, développeur</cite>
-        </blockquote>
-
-        <blockquote className="border-l-4 border-indigo-500 pl-4 italic text-neutral-600 dark:text-neutral-400 mt-4">
-          "Jour 7 était l'enfer. Jour 30 je me sens humaine à nouveau. Mon système dopaminergique n'est plus piloté par Zuckerberg."<br />
-          <cite className="text-sm not-italic">— Marie, 34 ans, architecte</cite>
-        </blockquote>
-
         <h3 id="musique-dopamine">7. Musique et circuits de récompense : +9% dopamine</h3>
 
         <p>
