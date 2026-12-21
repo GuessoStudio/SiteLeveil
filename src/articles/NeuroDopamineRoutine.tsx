@@ -650,67 +650,6 @@ const NeuroDopamineRoutine = () => {
             La dopamine hard (sport, lecture, création) = effort → satisfaction stable → fierté → renforcement positif.
           </p>
 
-          <div className="not-prose my-12 bg-gradient-to-r from-purple-600 to-indigo-600 p-8 rounded-xl text-white shadow-2xl">
-            <div className="flex flex-col md:flex-row items-start gap-6">
-              {/* Image Cover - placeholder pour ton workbook */}
-              <div className="flex-shrink-0 w-full md:w-40">
-                <img
-                  src="/images/workbooks/detox-dopamine-cover.jpg"
-                  alt="Workbook Détox Dopamine 30 jours"
-                  className="w-40 h-auto rounded-lg shadow-xl"
-                  width="400"
-                  height="560"
-                  loading="lazy"
-                />
-                <p className="text-xs">185 pages</p>
-              </div>
-            </div>
-
-            {/* Content */}
-            <div className="flex-1">
-              <h3 className="text-2xl font-bold mb-3">
-                Programme Complet : Détox Dopamine 30 Jours
-              </h3>
-
-              <p className="mb-4 text-purple-50 text-lg leading-relaxed">
-                Le workbook de 185 pages d'exercices jour par jour,
-                trackers neuroscientifiques, outils de survie, et programme maintenance 66 jours.
-                Protocole validé sur programme L'ÉVEIL.
-              </p>
-
-              <div className="grid grid-cols-2 gap-3 mb-6 text-sm">
-                <div className="flex items-start gap-2">
-                  <span className="text-yellow-300 font-bold">✓</span>
-                  <span>Phase 1 : L'Éveil (Jours 1-7)</span>
-                </div>
-                <div className="flex items-start gap-2">
-                  <span className="text-yellow-300 font-bold">✓</span>
-                  <span>Phase 2 : Le Sevrage (Jours 8-14)</span>
-                </div>
-                <div className="flex items-start gap-2">
-                  <span className="text-yellow-300 font-bold">✓</span>
-                  <span>Phase 3 : L'Automatisation (21-66j)</span>
-                </div>
-                <div className="flex items-start gap-2">
-                  <span className="text-yellow-300 font-bold">✓</span>
-                  <span>Outils survie + protocoles reset</span>
-                </div>
-              </div>
-
-              <a
-                href="https://www.amazon.fr/D%C3%A9tox-Dopamine-dExercices-Neurosciences-Maintenance/dp/B0GJJDZYWN/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center bg-white text-purple-600 px-8 py-4 rounded-lg font-bold text-lg hover:bg-yellow-50 transition-all hover:scale-105 shadow-lg"
-              >
-                📚 Voir sur Amazon →
-              </a>
-
-              <p className="mt-4 text-xs text-purple-100">
-                ⭐  Programme scientifique complet
-              </p>
-            </div>
-          </div>
         </div>
 
         <h4>Témoignages réels (anonymisés)</h4>
@@ -1128,7 +1067,7 @@ const NeuroDopamineRoutine = () => {
               <strong>Avertissement médical</strong> : Ce contenu est à visée informative et éducative uniquement. Il ne remplace pas un avis médical professionnel. Consultez toujours un professionnel de santé qualifié pour tout questionnement médical ou avant modification significative de mode de vie.
             </p>
             <p>
-              <strong>Conflits d'intérêt</strong> : Aucun conflit d'intérêt financier. Le workbook Amazon mentionné est un produit créé par l'auteur pour accompagner les protocoles décrits dans cet article.
+              <strong>Conflits d'intérêt</strong> : Aucun conflit d'intérêt financier : cet article ne fait la promotion d'aucun produit.
             </p>
           </div>
         </div>
