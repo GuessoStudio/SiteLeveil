@@ -409,7 +409,7 @@ const Legal = () => {
 
           {/* Last updated */}
           <div className="text-center mt-8 text-sm text-neutral-500 dark:text-neutral-400">
-            Dernière mise à jour le [À COMPLÉTER : date de publication]
+            Dernière mise à jour le 21 décembre 2026
           </div>
         </div>
       </div>
