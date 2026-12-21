@@ -158,22 +158,31 @@ const Legal = () => {
                     <div className="space-y-4">
                       <div className="border-l-4 border-indigo-600 pl-4">
                         <h4 className="font-semibold text-neutral-900 dark:text-white mb-2">
-                          1. Adresses email (avec votre consentement)
+                          1. Guide gratuit et newsletter (Brevo)
                         </h4>
                         <p>
-                          Collectées uniquement quand vous téléchargez une ressource gratuite (guide PDF) ou vous inscrivez à la newsletter.
+                          <strong>Données :</strong> votre adresse e-mail (obligatoire) et votre prénom (facultatif), saisis dans le formulaire du guide «&nbsp;Le deuxième regard&nbsp;».
+                        </p>
+                        <p className="mt-2">
+                          <strong>Finalités et base légale :</strong> vous envoyer le guide que vous demandez (le cas échéant après confirmation de votre adresse par e-mail) et, seulement si vous cochez la case prévue (non cochée par défaut), vous envoyer la newsletter. Ces deux traitements reposent sur votre consentement, que vous pouvez retirer à tout moment par le lien de désinscription présent dans chaque e-mail. Le téléchargement des fiches du site ne demande aucune inscription.
+                        </p>
+                        <p className="mt-2">
+                          <strong>Destinataire :</strong> Brevo, notre prestataire d’envoi d’e-mails, qui traite ces données pour notre compte. [À COMPLÉTER : localisation des données et garanties de transfert, d’après le contrat Brevo.]
+                        </p>
+                        <p className="mt-2">
+                          <strong>Durée de conservation :</strong> [À COMPLÉTER : durée de conservation des contacts, y compris non confirmés et désinscrits.]
                         </p>
                         <p className="text-sm text-neutral-500 dark:text-neutral-400 mt-2">
-                          Votre prénom et votre adresse e-mail sont transmis à Brevo pour gérer l’inscription lorsque le formulaire est envoyé. Certains formulaires mémorisent également des informations dans votre navigateur.
+                          <strong>Protection contre les abus :</strong> pour limiter les inscriptions répétées, notre serveur calcule des empreintes à clé de votre réseau (adresse IP tronquée) et de votre adresse e-mail, sans jamais les enregistrer en clair. Elles sont conservées chez Supabase à Francfort : les empreintes de réseau jusqu’à la fin de leur fenêtre d’une heure, celles d’adresse au plus tard 15&nbsp;minutes après la fin du jour (heure de Paris). Ce traitement repose sur notre intérêt légitime à protéger le service.
                         </p>
                       </div>
 
                       <div className="border-l-4 border-green-600 pl-4">
                         <h4 className="font-semibold text-neutral-900 dark:text-white mb-2">
-                          2. Préférences de navigation
+                          2. Données gardées dans votre navigateur
                         </h4>
                         <p>
-                          Mode sombre/clair, ressources téléchargées - stockées localement dans votre navigateur uniquement.
+                          Votre choix de thème (clair ou sombre) et, si vous utilisez ces outils, les données du suivi d’habitudes et vos favoris et progression de lecture du journal sont stockés localement dans votre navigateur.
                         </p>
                         <p className="text-sm text-neutral-500 dark:text-neutral-400 mt-2">
                           <strong>Important :</strong> Ces données ne quittent JAMAIS votre appareil.
@@ -186,6 +195,9 @@ const Legal = () => {
                         </h4>
                         <p>
                           Netlify héberge le site. Pour notre compte, il traite l’adresse IP et des métadonnées de requête, comme le chemin demandé, l’horodatage et les informations du navigateur, pour livrer les pages, diagnostiquer les erreurs et protéger le site. Ces traitements techniques reposent sur notre intérêt légitime et ont lieu quel que soit votre choix concernant les statistiques. Netlify Web Analytics et Google Analytics sont désactivés.
+                        </p>
+                        <p>
+                          Toutes les polices de caractères sont hébergées sur nos propres serveurs : votre navigateur ne contacte pas Google Fonts.
                         </p>
                         <p>
                           Selon son accord de traitement, Netlify conserve les journaux CDN et d’accès 30 jours en ligne et jusqu’à 13 mois en archive, et les journaux généraux de plateforme 90 jours en ligne et un an hors ligne. La catégorie des journaux de sécurité et d’abus est conservée 365 jours en ligne et jusqu’à six ans en archive.
@@ -235,7 +247,7 @@ const Legal = () => {
                       </li>
                       <li className="flex items-start gap-2">
                         <span className="text-green-600 dark:text-green-400 mt-1">✓</span>
-                        <span><strong>Préférences :</strong> Améliorer votre expérience (se souvenir de vos téléchargements).</span>
+                        <span><strong>Préférences :</strong> Mémoriser votre thème et les données de vos outils dans votre navigateur.</span>
                       </li>
                       <li className="flex items-start gap-2">
                         <span className="text-green-600 dark:text-green-400 mt-1">✓</span>
@@ -319,10 +331,10 @@ const Legal = () => {
                     <div className="space-y-3">
                       <div className="bg-white dark:bg-neutral-900 rounded-lg p-4 border border-neutral-200 dark:border-neutral-700">
                         <h4 className="font-semibold text-neutral-900 dark:text-white mb-2">
-                          📧 Emails capturés
+                          📊 Préférences de statistiques
                         </h4>
                         <p className="text-sm">
-                          Certains formulaires mémorisent votre adresse dans le navigateur pour éviter de la redemander. Quand vous envoyez une inscription, Brevo la reçoit pour la traiter.
+                          Vos choix concernant la mesure d’audience facultative, leur date et la version de l’interface, pendant 180&nbsp;jours au plus.
                         </p>
                       </div>
 
@@ -337,10 +349,10 @@ const Legal = () => {
 
                       <div className="bg-white dark:bg-neutral-900 rounded-lg p-4 border border-neutral-200 dark:border-neutral-700">
                         <h4 className="font-semibold text-neutral-900 dark:text-white mb-2">
-                          📥 Liste de téléchargements
+                          🧰 Outils du site
                         </h4>
                         <p className="text-sm">
-                          Garde la trace des ressources déjà téléchargées pour éviter les doublons.
+                          Les données du suivi d’habitudes, et vos favoris et progression de lecture du journal, si vous utilisez ces outils. Elles restent sur votre appareil.
                         </p>
                       </div>
                     </div>
@@ -377,7 +389,7 @@ const Legal = () => {
 
           {/* Last updated */}
           <div className="text-center mt-8 text-sm text-neutral-500 dark:text-neutral-400">
-            Dernière mise à jour le 8 décembre 2026
+            Dernière mise à jour le [À COMPLÉTER : date de publication]
           </div>
         </div>
       </div>

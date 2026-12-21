@@ -1,6 +1,12 @@
 # Netlify Redirects for L'Éveil Mental
 # https://docs.netlify.com/routing/redirects/
 
+# ─── Pages légales ───────────────────────────────────────────────────────────
+# Adresse courte de la politique de confidentialité (liens des formulaires et du
+# pied de page) : une seule source, la section « Vie privée » de /legal/.
+/confidentialite   /legal/#privacy   301!
+/confidentialite/  /legal/#privacy   301!
+
 # ─── Redirections SEO 301 (URLs EN → FR) ─────────────────────────────────────
 /about      /a-propos/     301!
 /about/     /a-propos/     301!
