@@ -37,22 +37,9 @@
   <meta name="description" content="Psychologie, neurosciences et développement personnel fondés sur la science." />
 
 
-  <!-- Fonts optimisées (non-bloquantes) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-  <link rel="preload" as="style"
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap">
-
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"
-    media="print" onload="this.media='all'">
-  <noscript>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap">
-  </noscript>
-
-  <!-- Police secondaire -->
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&display=swap"
-    rel="stylesheet" media="print" onload="this.media='all'">
+  <!-- Inter et Playfair Display : self-hostées (voir @font-face dans src/index.css).
+       Aucun appel à Google Fonts. -->
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/inter-latin-variable.woff2" crossorigin>
 
   <!-- Polices Hero (Cormorant Garamond + Outfit) : self-hostées en same-origin
        (voir @font-face dans src/index.css). Le preload des 2 variantes
@@ -94,9 +81,6 @@
   <!-- Preload Hero Image pour LCP -->
   <link rel="preload" as="image" href="/brain-cerebral.svg" type="image/svg+xml" fetchpriority="high">
 
-  <!-- DNS Prefetch pour ressources externes -->
-  <link rel="dns-prefetch" href="//fonts.googleapis.com">
-  <link rel="dns-prefetch" href="//fonts.gstatic.com">
 
 
 </head>

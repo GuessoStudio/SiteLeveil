@@ -50,12 +50,6 @@ const SleepCalculator: React.FC = () => {
         ga.trackFormStart();
     };
 
-    const handleLeadSuccess = () => {
-        if (formData) {
-            ga.trackLead(formData.sleepChallenge);
-        }
-    };
-
     const handleShare = (platform: string) => {
         ga.trackShare(platform);
     };
@@ -152,17 +146,7 @@ const SleepCalculator: React.FC = () => {
                             />
 
                             {/* Lead Magnet */}
-                            <LeadMagnet
-                                calculationData={{
-                                    bedtime: calculation.bedtime,
-                                    wakeTime: formData.wakeTime,
-                                    sleepChallenge: formData.sleepChallenge,
-                                    age: formData.age,
-                                    numCycles: calculation.numCycles,
-                                    actualHours: calculation.actualHours,
-                                }}
-                                onSuccess={handleLeadSuccess}
-                            />
+                            <LeadMagnet />
 
                             {/* Recalculate Button */}
                             <div className="text-center pt-8">
