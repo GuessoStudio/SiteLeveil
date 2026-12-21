@@ -495,91 +495,26 @@ export default function ConfianceEnSoi() {
           {/* CTA mid-content avec lead magnet + FORMULAIRE INTÉGRÉ */}
           <div className="not-prose my-12 bg-gradient-to-r from-emerald-600 to-teal-600 p-8 rounded-xl text-white shadow-2xl">
             <h3 className="text-2xl font-bold mb-4">
-              🎁 Guide Pratique GRATUIT : 6 Stratégies Scientifiques
+              🎁 Guide pratique gratuit : 6 stratégies scientifiques
             </h3>
             <p className="mb-6 text-emerald-50 leading-relaxed">
-              Téléchargez notre guide PDF de 15 pages avec les 6 modules complets :
+              Téléchargez notre guide PDF avec les 6 modules complets :
               Journal des Victoires, Méthode ABCDE, Hiérarchies d'Exposition, Visualisation,
               Plan 8 Semaines, et Auto-Compassion.
             </p>
 
-            {/* FORMULAIRE FORMSPREE */}
-            <form
-              action="https://formspree.io/f/xrepjypl"
-              method="POST"
-              className="space-y-4"
-              onSubmit={(e) => {
-                const form = e.currentTarget;
-                e.preventDefault();
-
-                fetch(form.action, {
-                  method: 'POST',
-                  body: new FormData(form),
-                  headers: { 'Accept': 'application/json' }
-                }).then(response => {
-                  if (response.ok) {
-                    // Afficher message succès
-                    form.innerHTML = `
-            <div class="bg-white text-emerald-600 p-6 rounded-lg text-center">
-              <h4 class="font-bold text-xl mb-3">✅ Merci ! Votre guide arrive dans quelques instants</h4>
-              <p class="mb-4 text-emerald-700">Vérifiez votre boîte mail (et vos spams si besoin)</p>
-              <a 
-                href="/ressources/Guide-Confiance-LEveilMental.pdf"
-                download
-                class="inline-block bg-emerald-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-emerald-700"
-              >
-                📥 Télécharger le PDF maintenant
-              </a>
-            </div>
-          `;
-                  } else {
-                    alert('Une erreur est survenue. Réessayez.');
-                  }
-                }).catch(() => {
-                  alert('Erreur réseau. Vérifiez votre connexion.');
-                });
-              }}
+            {/* Téléchargement libre : plus de collecte d'adresse pour ce guide. */}
+            <a
+              href="/resources/Guide-Confiance-LEveilMental.pdf"
+              download
+              className="block w-full text-center !no-underline bg-white !text-emerald-700 px-8 py-4 rounded-lg font-bold text-lg hover:bg-emerald-50 transition-colors shadow-lg"
             >
-              <input type="hidden" name="resource" value="guide-confiance" />
-              <input type="hidden" name="_subject" value="Nouveau téléchargement : Guide Confiance" />
-
-              <div>
-                <input
-                  type="email"
-                  name="email"
-                  required
-                  placeholder="Votre email"
-                  className="w-full px-4 py-3 rounded-lg text-gray-900 font-medium focus:ring-2 focus:ring-emerald-300 focus:outline-none"
-                />
-              </div>
-
-              <div className="flex items-start gap-3">
-                <input
-                  type="checkbox"
-                  id="consent"
-                  name="consent"
-                  required
-                  className="mt-1 w-5 h-5 rounded border-white/30"
-                />
-                <label htmlFor="consent" className="text-sm text-emerald-50">
-                  J'accepte de recevoir le guide par email et la newsletter
-                  (désinscription possible à tout moment)
-                </label>
-              </div>
-
-              <button
-                type="submit"
-                className="w-full bg-white text-emerald-600 px-8 py-4 rounded-lg font-bold text-lg hover:bg-emerald-50 transition-all hover:scale-105 shadow-lg"
-              >
-                📥 Recevoir le Guide Gratuit par Email
-              </button>
-
-              <p className="text-xs text-emerald-100 text-center">
-                Votre e-mail sert à vous envoyer le guide et la newsletter.
-                Ils sont transmis à notre prestataire de formulaires Formspree. Désinscription à tout moment. 
-                <Link to="/confidentialite/" className="underline">Politique de confidentialité</Link>
-              </p>
-            </form>
+              📥 Télécharger le guide (PDF)
+            </a>
+            <p className="text-sm text-emerald-50 text-center mt-4">
+              Téléchargement libre, sans inscription. Vous pouvez aussi recevoir par e-mail notre guide{' '}
+              <Link to="/#newsletter" className="underline !text-white">« Le deuxième regard »</Link>.
+            </p>
           </div>
 
           <h2 id="contextes">Applications Contextuelles de la Confiance</h2>
