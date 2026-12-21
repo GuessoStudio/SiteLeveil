@@ -44,20 +44,6 @@ const Resources = () => {
       featured: true
     },
     {
-      id: 102,
-      title: "Stress Zéro, Finances Héros",
-      description: "Le livre et la méthode complète pour retrouver la sérénité financière en 30 jours, sans privation.",
-      category: "E-books",
-      type: "Livre / Méthode",
-      users: "Bestseller",
-      rating: 4.9,
-      image: "/images/resources/Cover.webp",
-      free: false,
-      isWebApp: true,
-      webAppUrl: "/stress-zero/",
-      featured: true
-    },
-    {
       id: 2,
       title: "Tracker d'Habitudes Scientifique",
       description: "Application web pour suivre vos habitudes avec des insights basés sur la recherche comportementale.",

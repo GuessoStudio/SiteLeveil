@@ -30,7 +30,6 @@ const staticRoutes = [
   { path: "/methodologie/",               lastmod: "2026-08-05" },
   { path: "/test-personnalite-big-five/", lastmod: "2026-12-07" },
   { path: "/neuro-journal/",              lastmod: "2026-08-14" },
-  { path: "/stress-zero/",                lastmod: "2026-08-14" },
   { path: "/calculateur-sommeil/",        lastmod: "2026-08-03" },
   { path: "/habit-tracker/",              lastmod: "2026-01-25" },
 ];
