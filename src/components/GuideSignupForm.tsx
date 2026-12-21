@@ -77,6 +77,20 @@ export default function GuideSignupForm({ idp }: { idp: string }) {
             Rien reçu&nbsp;? Regardez dans vos courriers indésirables, et marquez
             le message comme «&nbsp;non indésirable&nbsp;» pour recevoir les suivants.
           </p>
+          {/* Lien de secours, sans réabonnement : Brevo n'envoie pas d'e-mail à un
+              contact désinscrit, et ne relance pas l'automatisation d'un contact
+              déjà présent dans la liste. Le guide reste accessible dans ces cas. */}
+          <p className="text-sm text-neutral-500 dark:text-neutral-400 mt-2">
+            Toujours rien&nbsp;?{' '}
+            <a
+              href="/Downloads/le-deuxieme-regard-leveil-mental.pdf"
+              download
+              className="underline hover:text-neutral-700 dark:hover:text-neutral-200"
+            >
+              Téléchargez le guide directement (PDF)
+            </a>
+            .
+          </p>
         </div>
       ) : (
         <form onSubmit={handleSubmit} noValidate className="space-y-5">
