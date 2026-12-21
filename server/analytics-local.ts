@@ -1,6 +1,4 @@
 import { createHash, randomBytes, timingSafeEqual } from 'node:crypto'
-import { readFileSync } from 'node:fs'
-import { resolve } from 'node:path'
 import type { IncomingMessage, ServerResponse } from 'node:http'
 import type { Plugin } from 'vite'
 import { API, SIMULATION_POLICY } from '../src/lib/siteAnalytics/model'
@@ -51,9 +49,6 @@ export function localAnalyticsPlugin(now = () => new Date()): Plugin {
       let totalAccepted = 0
       let rejectedLogins = 0
       let loginWindow = 0
-      const stressZero = readFileSync(resolve('public/stress-zero/index.html'), 'utf8')
-        .replace(/<!-- Google Analytics \(Deferred\) -->\s*<script>[\s\S]*?<\/script>\s*/, '')
-      if (/googletagmanager\.com\/gtag/.test(stressZero)) throw new Error('Balise Google encore présente dans Stress Zéro.')
 
       const cookieValue = (token: string, seconds: number) =>
         cookie + '=' + token + '; Path=' + API + '; HttpOnly; SameSite=Strict; Max-Age=' + seconds
@@ -73,10 +68,6 @@ export function localAnalyticsPlugin(now = () => new Date()): Plugin {
       server.middlewares.use((request, response, next) => {
         response.setHeader('Referrer-Policy', 'no-referrer')
         const [path] = (request.url ?? '').split('?')
-        if (path === '/stress-zero/index.html' || path === '/stress-zero/') {
-          response.setHeader('Content-Type', 'text/html; charset=utf-8')
-          return response.end(stressZero)
-        }
         if (path !== API && !path.startsWith(API + '/')) return next()
         void handle(request, response, path).catch(() => {
           if (!response.headersSent) json(response, 500)

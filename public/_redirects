@@ -14,6 +14,10 @@
 # liens mènent au formulaire d'inscription.
 /resources/21-declencheurs-mentaux-pour-reussir.pdf  /#newsletter  301!
 
+# Ancienne page « stress-zero », retirée le 21 décembre 2026.
+/stress-zero    /   301!
+/stress-zero/*  /   301!
+
 # ─── Routes applicatives non pré-rendues — fallback SPA en 200 ───────────────
 # Ces routes sont volontairement exclues du pré-rendu SSG
 # (vite.config.ts → ssgOptions.includedRoutes). Elles n'ont donc pas de fichier

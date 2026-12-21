@@ -3,6 +3,7 @@ import SEO from "../components/SEO";
 import SocialShare from "../components/SocialShare";
 import SmartImg from "../components/SmartImg";
 import Breadcrumb from "../components/Breadcrumb";
+import GuideSignupForm from "../components/GuideSignupForm";
 
 export const meta = {
   slug: "neuro-dopamine-routine",
@@ -1161,67 +1162,14 @@ const NeuroDopamineRoutine = () => {
         </div>
 
 
-        {/* CTA Lead Magnet PDF Gratuit - FIN D'ARTICLE */}
-        <div className="not-prose my-16 bg-gradient-to-br from-blue-600 via-indigo-600 to-purple-600 p-10 rounded-2xl text-white shadow-2xl">
-          <div className="max-w-2xl mx-auto text-center">
-            <h3 className="text-3xl font-bold mb-4">
-              🎁 Guide Gratuit : Protocole Détox Dopamine 7 Jours
-            </h3>
-
-            <p className="mb-6 text-blue-50 text-lg leading-relaxed">
-              Recevez <strong>gratuitement</strong> le protocole condensé "Version Sprint"
-              pour réduire progressivement les sollicitations. Programme jour par jour, exercices pratiques,
-              et outils de survie inclus. <strong>Commencez dès aujourd'hui.</strong>
-            </p>
-
-            <div className="bg-white/10 backdrop-blur-sm rounded-xl p-6 mb-6">
-              <p className="text-sm mb-4 font-semibold">✨ Ce que vous recevrez immédiatement par email :</p>
-              <ul className="text-sm space-y-2 text-left max-w-md mx-auto">
-                <li>📋 Protocole 7 jours complet (Jours 0 à 7)</li>
-                <li>🧠 Science du "Duel Neurologique" (Système 1 vs 2)</li>
-                <li>⚡ Outils de survie indispensables (Version Minimale, Protocole Reset)</li>
-                <li>💪 Plan d'action jour par jour avec checklist</li>
-                <li>📊 Trackers quotidiens à imprimer</li>
-              </ul>
-            </div>
-
-            {/* FORMULAIRE FORMSPREE */}
-            <form
-              action="https://formspree.io/f/xrepjypl"
-              method="POST"
-              className="flex flex-col sm:flex-row gap-3 max-w-xl mx-auto"
-            >
-              <input
-                type="email"
-                name="email"
-                required
-                placeholder="Votre email"
-                className="flex-1 px-6 py-4 rounded-lg text-gray-900 font-medium focus:ring-4 focus:ring-yellow-300 outline-none text-base"
-              />
-
-              <input type="hidden" name="lead_magnet" value="detox-dopamine-7j" />
-              <input type="hidden" name="_subject" value="Nouveau téléchargement : Guide Détox Dopamine 7j" />
-              <input type="hidden" name="_next" value="https://leveilmental.fr/merci-guide-detox" />
-
-              <button
-                type="submit"
-                className="bg-yellow-400 hover:bg-yellow-300 text-gray-900 px-8 py-4 rounded-lg font-bold text-lg transition-all hover:scale-105 shadow-lg whitespace-nowrap"
-              >
-                📥 Recevoir le Guide
-              </button>
-            </form>
-
-            <p className="mt-4 text-xs text-blue-100">
-              🔒 Zéro spam. Conforme RGPD. Désabonnement en 1 clic.
-            </p>
-
-            <p className="mt-6 text-sm text-blue-50">
-              Vous voulez le programme complet 30 jours avec maintenance 66 jours ?
-              <a href="https://www.amazon.fr/D%C3%A9tox-Dopamine-dExercices-Neurosciences-Maintenance/dp/B0GJJDZYWN/" target="_blank" rel="noopener noreferrer" className="underline font-semibold ml-1">
-                Voir le Workbook Amazon →
-              </a>
-            </p>
-          </div>
+        {/* Offre du guide gratuit (remplace un formulaire Formspree retiré le 21 décembre 2026). */}
+        <div className="not-prose my-16 bg-white dark:bg-neutral-800 p-8 rounded-2xl shadow-xl border border-neutral-200 dark:border-neutral-700 max-w-2xl mx-auto">
+          <p className="text-xs font-bold uppercase tracking-wide text-amber-700 dark:text-amber-400 mb-2">Guide gratuit</p>
+          <h3 className="text-2xl font-bold text-neutral-900 dark:text-white mb-2">Le deuxième regard</h3>
+          <p className="mb-6 text-neutral-600 dark:text-neutral-300 leading-relaxed">
+            12 expériences qui révèlent les angles morts de votre cerveau, à faire seul sur votre téléphone.
+          </p>
+          <GuideSignupForm idp="dopamine-article" />
         </div>
 
         {/* Partage social en bas d'article */}
