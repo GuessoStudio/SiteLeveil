@@ -36,7 +36,6 @@ const Resources = () => {
       category: "Outils",
       type: "Web App",
       users: "Beta",
-      rating: 5.0,
       image: "/images/resources/neuro-journal-cover.webp", // Fallback needed if not exists, but code handles it with Icon
       free: true,
       isWebApp: true,
@@ -49,8 +48,6 @@ const Resources = () => {
       description: "Application web pour suivre vos habitudes avec des insights basés sur la recherche comportementale.",
       category: "Applications",
       type: "Web App",
-      users: "5K+",
-      rating: 4.6,
       image: "/images/resources/habit-tracker-cover.webp",
       free: true,
       isWebApp: true,
@@ -64,7 +61,6 @@ const Resources = () => {
       type: "PDF",
       pages: 6,
       downloads: 100,
-      rating: 4.6,
       image: "/images/resources/reset-mental-express.webp",
       featured: true,
       free: true,
@@ -77,7 +73,6 @@ const Resources = () => {
       category: "Guides",
       type: "PDF",
       pages: 1,
-      rating: 5.0,
       image: "/images/resources/plasticite-synaptique-checklist-cover.webp",
       free: true,
       downloadUrl: "/Downloads/plasticite-synaptique-checklist.pdf"
@@ -89,7 +84,6 @@ const Resources = () => {
       category: "Guides",
       type: "PDF",
       pages: 1,
-      rating: 5.0,
       image: "/images/resources/neurotransmetteurs-humeur-cerveau-cover.webp",
       free: true,
       downloadUrl: "/Downloads/neurotransmetteurs-humeur-checklist.pdf"
@@ -101,7 +95,6 @@ const Resources = () => {
       category: "Guides",
       type: "PDF",
       pages: 1,
-      rating: 5.0,
       image: "/images/resources/ecoute-active-technique-carl-rogers-cover.webp",
       free: true,
       downloadUrl: "/Downloads/ecoute-active-technique-carl-rogers-guide.pdf"
@@ -113,7 +106,6 @@ const Resources = () => {
       category: "Guides",
       type: "PDF",
       pages: 1,
-      rating: 5.0,
       image: "/images/resources/communication-non-violente-cnv-cover.webp",
       free: true,
       downloadUrl: "/Downloads/communication-non-violente-cnv-guide.pdf"
@@ -125,7 +117,6 @@ const Resources = () => {
       category: "Guides",
       type: "PDF",
       pages: 1,
-      rating: 5.0,
       image: "/images/resources/empathie-neurones-miroirs-cover.webp",
       free: true,
       downloadUrl: "/Downloads/empathie-neurones-miroirs-checklist.pdf"
@@ -137,7 +128,6 @@ const Resources = () => {
       category: "Guides",
       type: "PDF",
       pages: 1,
-      rating: 5.0,
       image: "/images/resources/mindset-de-croissance-psychologie-dweck-cover.webp",
       free: true,
       downloadUrl: "/Downloads/mindset-de-croissance-guide.pdf"
@@ -149,7 +139,6 @@ const Resources = () => {
       category: "Guides",
       type: "PDF",
       pages: 1,
-      rating: 5.0,
       image: "/images/resources/routine-matinale-scientifique-cerveau-cover.webp",
       free: true,
       downloadUrl: "/Downloads/routine-matinale-scientifique-cerveau-guide.pdf"
@@ -161,7 +150,6 @@ const Resources = () => {
       category: "Guides",
       type: "PDF",
       pages: 1,
-      rating: 5.0,
       image: "/images/articles/resoudre-un-conflit-methodes-psychologie-cover.webp",
       free: true,
       downloadUrl: "/Downloads/resoudre-un-conflit-methodes-psychologie-guide.html"
@@ -173,7 +161,6 @@ const Resources = () => {
       category: "Guides",
       type: "PDF",
       pages: 1,
-      rating: 5.0,
       image: "/images/articles/objectifs-smart-methode-neurosciences-cover.webp",
       free: true,
       downloadUrl: "/Downloads/objectifs-smart-methode-neurosciences-guide.pdf"
@@ -185,7 +172,6 @@ const Resources = () => {
       category: "Guides",
       type: "PDF",
       pages: 1,
-      rating: 5.0,
       image: "/images/articles/formation-habitudes-cerveau-neurosciences-cover.webp",
       free: true,
       downloadUrl: "/Downloads/formation-habitudes-cerveau-neurosciences-guide.pdf"
@@ -197,7 +183,6 @@ const Resources = () => {
       category: "Guides",
       type: "PDF",
       pages: 1,
-      rating: 5.0,
       image: "/images/articles/concentration-profonde-deep-work-neurosciences-cover.webp",
       free: true,
       downloadUrl: "/Downloads/concentration-profonde-deep-work-neurosciences-guide.pdf"
@@ -209,7 +194,6 @@ const Resources = () => {
       category: "Guides",
       type: "PDF",
       pages: 1,
-      rating: 5.0,
       image: "/images/articles/biais-cognitifs-liste-psychologie-cover.webp",
       free: true,
       downloadUrl: "/Downloads/biais-cognitifs-liste-psychologie-guide.pdf"
@@ -221,7 +205,6 @@ const Resources = () => {
       category: "Guides",
       type: "PDF",
       pages: 1,
-      rating: 5.0,
       image: "/images/articles/anxiete-mecanismes-neurologiques-solutions-scientifiques-cover.webp",
       free: true,
       downloadUrl: "/Downloads/anxiete-mecanismes-neurologiques-solutions-scientifiques-guide.pdf"
@@ -233,7 +216,6 @@ const Resources = () => {
       category: "Guides",
       type: "PDF",
       pages: 1,
-      rating: 5.0,
       image: "/images/articles/burn-out-signaux-neurobiologiques-recuperation-cover.webp",
       free: true,
       downloadUrl: "/Downloads/burn-out-signaux-neurobiologiques-recuperation-guide.pdf"
@@ -245,7 +227,6 @@ const Resources = () => {
       category: "Guides",
       type: "PDF",
       pages: 1,
-      rating: 5.0,
       image: "/images/articles/meditation-effets-cerveau-cover.webp",
       free: true,
       downloadUrl: "/Downloads/meditation-effets-cerveau-checklist.pdf"
@@ -257,7 +238,6 @@ const Resources = () => {
       category: "Guides",
       type: "PDF",
       pages: 1,
-      rating: 5.0,
       image: "/images/articles/axe-intestin-cerveau-microbiote-humeur-cover.webp",
       free: true,
       downloadUrl: "/Downloads/axe-intestin-cerveau-microbiote-humeur-checklist.pdf"
@@ -269,7 +249,6 @@ const Resources = () => {
       category: "Guides",
       type: "PDF",
       pages: 1,
-      rating: 5.0,
       image: "/images/articles/resilience-psychologique-developper-cover.webp",
       free: true,
       downloadUrl: "/Downloads/resilience-psychologique-developper-checklist.pdf"
@@ -281,7 +260,6 @@ const Resources = () => {
       category: "Guides",
       type: "PDF",
       pages: 1,
-      rating: 5.0,
       image: "/images/articles/intelligence-sociale-competences-relationnelles-cover.webp",
       free: true,
       downloadUrl: "/Downloads/intelligence-sociale-competences-relationnelles-checklist.pdf"
@@ -293,7 +271,6 @@ const Resources = () => {
       category: "Guides",
       type: "PDF",
       pages: 1,
-      rating: 5.0,
       image: "/images/articles/influence-sociale-conformisme-cover.webp",
       free: true,
       downloadUrl: "/Downloads/influence-sociale-conformisme-checklist.pdf"
@@ -305,7 +282,6 @@ const Resources = () => {
       category: "Guides",
       type: "PDF",
       pages: 1,
-      rating: 5.0,
       image: "/images/articles/pensee-critique-developper-cover.webp",
       free: true,
       downloadUrl: "/Downloads/pensee-critique-developper-checklist.pdf"
@@ -317,7 +293,6 @@ const Resources = () => {
       category: "Guides",
       type: "PDF",
       pages: 1,
-      rating: 5.0,
       image: "/images/articles/guide-communication-interpersonnelle-cover.webp",
       free: true,
       downloadUrl: "/Downloads/guide-communication-interpersonnelle-carte.pdf"
@@ -328,8 +303,6 @@ const Resources = () => {
       description: "Découvre ton heure de coucher optimale basée sur les cycles de 90 minutes. Réveille-toi FRAIS chaque matin.",
       category: "Outils",
       type: "Web App",
-      users: "2K+",
-      rating: 4.8,
       image: "/images/resources/calculator-sleep.webp",
       free: true,
       isWebApp: true,
@@ -447,10 +420,6 @@ const Resources = () => {
                             <span>{featuredResource.pages} pages</span>
                           </div>
                         )}
-                        <div className="flex items-center gap-1">
-                          <Star className="w-4 h-4 text-yellow-400" />
-                          <span>{featuredResource.rating}/5</span>
-                        </div>
                       </div>
                       <button
                         onClick={() => handleDownloadClick(featuredResource)}
@@ -521,7 +490,7 @@ const Resources = () => {
                     {resource.description}
                   </p>
 
-                  {(resource.pages || resource.users || resource.rating != null) && (
+                  {(resource.pages || resource.users) && (
                     <div className="flex items-center justify-between mb-4 text-sm text-neutral-500 dark:text-neutral-400">
                       {resource.pages && (
                         <div className="flex items-center gap-1">
@@ -533,12 +502,6 @@ const Resources = () => {
                         <div className="flex items-center gap-1">
                           <Users className="w-4 h-4" />
                           <span>{resource.users}</span>
-                        </div>
-                      )}
-                      {resource.rating != null && (
-                        <div className="flex items-center gap-1">
-                          <Star className="w-4 h-4 text-yellow-400 fill-current" />
-                          <span>{resource.rating}</span>
                         </div>
                       )}
                     </div>
