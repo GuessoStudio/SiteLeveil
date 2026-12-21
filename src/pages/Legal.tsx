@@ -88,7 +88,8 @@ const Legal = () => {
                       Hébergement
                     </h3>
                     <p><strong>Hébergeur :</strong> Netlify, Inc.</p>
-                    <p><strong>Adresse :</strong> 44 Montgomery Street, Suite 300, San Francisco, CA 94104, USA</p>
+                    <p><strong>Adresse :</strong> 101 2nd Street, Suite 575, San Francisco, CA 94105, États-Unis</p>
+                    <p><strong>Contact :</strong> <a href="https://www.netlify.com/support/" target="_blank" rel="noopener noreferrer" className="text-indigo-600 dark:text-indigo-400 hover:underline">www.netlify.com/support</a></p>
                     <p className="mt-2">
                       <strong>Site :</strong> <a href="https://www.netlify.com" target="_blank" rel="noopener noreferrer" className="text-indigo-600 dark:text-indigo-400 hover:underline">www.netlify.com</a>
                     </p>
@@ -149,6 +150,16 @@ const Legal = () => {
                     </p>
                   </div>
 
+                  {/* Responsable du traitement (RGPD, art. 13) */}
+                  <div>
+                    <h3 className="text-lg font-semibold text-neutral-900 dark:text-white mb-3">
+                      Qui est responsable de vos données ?
+                    </h3>
+                    <p>
+                      Le responsable du traitement est l’éditeur du site, qui signe ses contenus sous le nom de Guesso : [À COMPLÉTER : prénom et nom légaux du responsable du traitement]. Pour toute question ou demande sur vos données : <a href="mailto:contact@leveilmental.fr" className="text-indigo-600 dark:text-indigo-400 hover:underline">contact@leveilmental.fr</a>.
+                    </p>
+                  </div>
+
                   {/* Collecte */}
                   <div>
                     <h3 className="text-lg font-semibold text-neutral-900 dark:text-white mb-3">
@@ -170,7 +181,10 @@ const Legal = () => {
                           <strong>Destinataire :</strong> Brevo (RCS Paris 498&nbsp;019&nbsp;298, 9-17 rue Salneuve, 75017 Paris), notre prestataire d’envoi d’e-mails, qui traite ces données pour notre compte selon son accord de traitement des données (conditions d’utilisation de Brevo du 1er&nbsp;octobre 2025). Les données sont hébergées en France (OVH) et en Belgique (Google Cloud). Certains sous-traitants de Brevo, par exemple pour le support ou la diffusion de contenu, peuvent y accéder depuis l’extérieur de l’Union européenne, notamment les États-Unis. Ces transferts reposent sur le cadre de protection des données UE–États-Unis (Data Privacy Framework) lorsque le sous-traitant y adhère, et sur les clauses contractuelles types de la Commission européenne, accompagnées de mesures complémentaires. La liste à jour des sous-traitants figure dans les <a href="https://www.brevo.com/legal/termsofuse/" target="_blank" rel="noopener noreferrer" className="text-indigo-600 dark:text-indigo-400 hover:underline">conditions de Brevo</a>.
                         </p>
                         <p className="mt-2">
-                          <strong>Durée de conservation :</strong> si vous demandez seulement le guide, votre adresse et votre prénom sont supprimés 6&nbsp;mois après votre demande. Si vous êtes inscrit à la newsletter, ils sont conservés jusqu’à votre désinscription, et supprimés si vous n’avez ouvert ni cliqué aucun de nos e-mails pendant 3&nbsp;ans. Après une désinscription, seule votre adresse est conservée 3&nbsp;ans dans une liste d’opposition, pour garantir que vous ne recevrez plus de message, puis elle est supprimée. Vous pouvez demander la suppression de vos données à tout moment à contact@leveilmental.fr : elle est faite dans un délai d’un mois au plus.
+                          <strong>Durée de conservation :</strong> si vous demandez seulement le guide, votre adresse et votre prénom sont supprimés au plus tard 6&nbsp;mois après votre demande, délai qui permet de répondre à une demande de renvoi ou à une réclamation. Si vous êtes inscrit à la newsletter, ils sont conservés jusqu’à votre désinscription, et au plus 3&nbsp;ans à compter de votre inscription ou de votre dernier contact volontaire (nouvelle demande du guide, clic sur un lien de nos e-mails, réponse à un message) ; la simple ouverture d’un e-mail ne prolonge pas ce délai. Si vous vous désinscrivez, vous ne recevez plus aucun message à compter de votre désinscription ; seules votre adresse e-mail et la date de votre désinscription sont conservées, 3&nbsp;ans, pour garantir le respect de votre opposition, puis supprimées. Vous pouvez demander la suppression de vos données à tout moment à contact@leveilmental.fr : elle est faite dans un délai d’un mois au plus.
+                        </p>
+                        <p className="mt-2">
+                          <strong>Mineurs :</strong> le guide et la newsletter s’adressent aux personnes de 15&nbsp;ans et plus. Si vous avez moins de 15&nbsp;ans, l’inscription demande aussi l’accord d’un de vos parents ou de la personne qui exerce l’autorité parentale (article 45 de la loi Informatique et Libertés).
                         </p>
                         <p className="text-sm text-neutral-500 dark:text-neutral-400 mt-2">
                           <strong>Protection contre les abus :</strong> pour limiter les inscriptions répétées, notre serveur calcule des empreintes à clé de votre réseau (adresse IP tronquée) et de votre adresse e-mail, sans jamais les enregistrer en clair. Elles sont conservées chez Supabase à Francfort : les empreintes de réseau jusqu’à la fin de leur fenêtre d’une heure, celles d’adresse au plus tard 15&nbsp;minutes après la fin du jour (heure de Paris). Ce traitement repose sur notre intérêt légitime à protéger le service.
