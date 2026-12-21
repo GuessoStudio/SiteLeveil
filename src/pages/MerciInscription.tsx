@@ -38,7 +38,9 @@ const MerciInscription = () => {
           regardez dans vos courriers indésirables.
         </p>
 
-        {/* CTA Guide BDNF */}
+        {/* Lien direct vers le guide : utile si l'e-mail tarde ou n'arrive pas
+            (contact déjà inscrit, désabonné ou filtre anti-spam). Aucune donnée
+            demandée, aucun abonnement. */}
         <div className="bg-white dark:bg-neutral-800 rounded-2xl p-6 shadow-lg mb-6 text-left border border-indigo-100 dark:border-neutral-700">
           <div className="flex items-start gap-4">
             <div className="w-10 h-10 bg-indigo-100 dark:bg-indigo-900/40 rounded-full flex items-center justify-center flex-shrink-0">
@@ -46,18 +48,19 @@ const MerciInscription = () => {
             </div>
             <div>
               <h2 className="font-semibold text-neutral-900 dark:text-white mb-1">
-                En attendant, découvrez le guide BDNF
+                Votre guide « Le deuxième regard »
               </h2>
               <p className="text-sm text-neutral-500 dark:text-neutral-400 mb-3">
-                Comment soutenir naturellement votre BDNF, le facteur de croissance neuronal, avec 7 habitudes étudiées par la recherche.
+                Si l'e-mail n'arrive pas, vous pouvez télécharger le guide directement (PDF, 133 pages).
               </p>
-              <Link
-                to="/blog/bdnf-augmenter-naturellement-neurosciences/"
+              <a
+                href="/Downloads/le-deuxieme-regard-leveil-mental.pdf"
+                download
                 className="inline-flex items-center gap-2 text-indigo-600 dark:text-indigo-400 font-medium text-sm hover:underline"
               >
-                Lire l'article complet
+                Télécharger le guide
                 <ArrowRight className="w-4 h-4" />
-              </Link>
+              </a>
             </div>
           </div>
         </div>
