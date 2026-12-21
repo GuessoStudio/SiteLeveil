@@ -44,7 +44,6 @@ export const routes: RouteRecord[] = [
       { path: 'methodologie', lazy: lazyPage(() => import('./pages/Methodologie')) },
 
       // Outils & landing pages
-      { path: 'stress-zero', lazy: lazyPage(() => import('./pages/StressZeroLanding')) },
       { path: 'calculateur-sommeil', lazy: lazyPage(() => import('./pages/SleepCalculator')) },
       { path: 'hydromind/privacy-policy', lazy: lazyPage(() => import('./pages/HydroMindPrivacy')) },
       { path: 'hydromind/delete-account', lazy: lazyPage(() => import('./pages/HydroMindDeleteAccount')) },
