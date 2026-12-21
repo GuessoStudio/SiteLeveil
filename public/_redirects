@@ -14,9 +14,12 @@
 # liens mènent au formulaire d'inscription.
 /resources/21-declencheurs-mentaux-pour-reussir.pdf  /#newsletter  301!
 
-# Ancienne page « stress-zero », retirée le 21 décembre 2026.
-/stress-zero    /   301!
-/stress-zero/*  /   301!
+# Ancienne page « stress-zero » (livre retiré), supprimée le 21 décembre 2026.
+# Redirigée vers l'article le plus proche (stress chronique) plutôt que vers
+# l'accueil, que Google traite souvent comme une page introuvable (soft 404).
+# Search Console, 13 sept. au 12 déc. 2026 : 0 clic, 21 impressions.
+/stress-zero    /blog/cortisol-stress-chronique-cerveau-memoire/   301!
+/stress-zero/*  /blog/cortisol-stress-chronique-cerveau-memoire/   301!
 
 # ─── Routes applicatives non pré-rendues — fallback SPA en 200 ───────────────
 # Ces routes sont volontairement exclues du pré-rendu SSG
