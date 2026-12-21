@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { CheckCircle, Loader2 } from 'lucide-react'
+import { emailValide, MESSAGE_EMAIL_INVALIDE, normaliserEmail, normaliserPrenom } from '../lib/inscription'
 
 type Status = 'idle' | 'loading' | 'success' | 'error'
 
@@ -12,6 +13,9 @@ type Status = 'idle' | 'loading' | 'success' | 'error'
  * conditionner l'accès à un contenu à l'abonnement à une newsletter. Le guide est
  * envoyé par e-mail ; la newsletter n'est demandée que si la case, non cochée par
  * défaut, est cochée (voir netlify/functions/subscribe.ts). Le prénom est facultatif.
+ * Les règles de saisie sont celles du serveur (src/lib/inscription.ts) : une
+ * adresse invalide est signalée avant tout envoi ; un prénom invalide est ignoré
+ * sans bloquer l'inscription.
  */
 export default function GuideSignupForm({ idp }: { idp: string }) {
   const [email, setEmail]   = useState('')
@@ -21,29 +25,42 @@ export default function GuideSignupForm({ idp }: { idp: string }) {
   const [erreur, setErreur] = useState('')
   // Double opt-in actif côté serveur : l'envoi attend le clic de confirmation.
   const [confirmation, setConfirmation] = useState(false)
+  // Prénom non retenu (caractères non admis) : l'inscription a eu lieu sans lui.
+  const [prenomIgnore, setPrenomIgnore] = useState(false)
+  const [emailEnErreur, setEmailEnErreur] = useState(false)
   // Champ piège invisible : un humain le laisse vide, un robot le remplit.
   const [site, setSite] = useState('')
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    setStatus('loading')
     setErreur('')
+    const adresse = normaliserEmail(email)
+    if (!emailValide(adresse)) {
+      setEmailEnErreur(true)
+      setErreur(MESSAGE_EMAIL_INVALIDE)
+      setStatus('error')
+      return
+    }
+    setEmailEnErreur(false)
+    setStatus('loading')
 
     try {
       const res = await fetch('/.netlify/functions/subscribe', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, prenom, newsletter, site }),
+        body: JSON.stringify({ email: adresse, prenom: normaliserPrenom(prenom), newsletter, site }),
       })
 
       if (!res.ok) {
         // Messages génériques rédigés par la fonction, jamais ceux de Brevo.
         const data = await res.json().catch(() => ({}))
         setErreur(typeof data?.error === 'string' ? data.error : '')
+        setEmailEnErreur(data?.champ === 'email')
         throw new Error()
       }
       const data = await res.json().catch(() => ({}))
       setConfirmation(data?.confirmation === true)
+      setPrenomIgnore(data?.prenomIgnore === true)
       setStatus('success')
     } catch {
       setStatus('error')
@@ -69,6 +86,12 @@ export default function GuideSignupForm({ idp }: { idp: string }) {
               ? 'Dernière étape : cliquez sur le lien de confirmation que nous venons de vous envoyer par e-mail. Votre guide suivra.'
               : 'Votre guide arrive par e-mail dans quelques instants.'}
           </p>
+          {prenomIgnore && (
+            <p className="text-sm text-neutral-500 dark:text-neutral-400 mb-3">
+              Votre prénom contenait des caractères non pris en charge : il n'a pas
+              été enregistré. Cela ne change rien à l'envoi du guide.
+            </p>
+          )}
           {/* Le domaine emet depuis peu : sans reputation etablie, le premier
               message atterrit parfois en indesirables. Le dire evite un inscrit
               qui croit avoir ete oublie, et le « non indesirable » ameliore la
@@ -106,7 +129,9 @@ export default function GuideSignupForm({ idp }: { idp: string }) {
               autoComplete="email"
               placeholder="votre@email.com"
               value={email}
-              onChange={e => setEmail(e.target.value)}
+              onChange={e => { setEmail(e.target.value); setEmailEnErreur(false) }}
+              aria-invalid={emailEnErreur || undefined}
+              aria-describedby={emailEnErreur ? `${idp}-erreur` : undefined}
               className={champ}
             />
           </div>
@@ -156,7 +181,7 @@ export default function GuideSignupForm({ idp }: { idp: string }) {
           </div>
 
           {status === 'error' && (
-            <p role="alert" className="text-sm text-red-500 dark:text-red-400">
+            <p id={`${idp}-erreur`} role="alert" className="text-sm text-red-500 dark:text-red-400">
               {erreur || 'Une erreur est survenue, réessayez.'}
             </p>
           )}
