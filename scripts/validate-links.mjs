@@ -33,7 +33,6 @@ const ROUTES = [
   "contact",
   "legal",
   "methodologie",
-  "stress-zero",
   "calculateur-sommeil",
   "test-personnalite-big-five",
   "merci-inscription",

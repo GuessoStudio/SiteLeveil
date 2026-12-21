@@ -10,7 +10,7 @@ import { extname, join, relative, resolve } from 'node:path'
 
 const dist = resolve(process.argv[2] || 'dist')
 // Fichiers servis comme code ou données. Les .md (notes de modèle publiées
-// dans public/stress-zero/) ne sont pas exécutés par les navigateurs.
+// dans les fichiers README) ne sont pas exécutés par les navigateurs.
 const extensions = new Set(['.html', '.js', '.mjs', '.css', '.json', '.xml', '.txt', '.webmanifest', '.svg'])
 const motifs = [/G-X04TK20VY6/, /googletagmanager\.com/, /google-analytics\.com/, /\bgtag\s*\(/]
 
