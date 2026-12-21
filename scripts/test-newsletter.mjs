@@ -7,6 +7,7 @@ import { createServer } from 'vite'
 const loader = await createServer({ configFile: false, optimizeDeps: { noDiscovery: true, include: [] }, server: { middlewareMode: true, hmr: false } })
 after(() => loader.close())
 const { creerGestionnaire, reseauDe } = await loader.ssrLoadModule('/netlify/functions/subscribe.ts')
+const { emailValide, normaliserEmail, prenomRetenu, MESSAGE_EMAIL_INVALIDE, MESSAGE_EMAIL_REFUSE } = await loader.ssrLoadModule('/src/lib/inscription.ts')
 
 const ENV = { BREVO_API_KEY: 'cle-fictive-de-test', BREVO_LIST_ID: '6', BREVO_GUIDE_LIST_ID: '9' }
 const HOST = 'leveilmental.fr'
@@ -66,23 +67,93 @@ test('Méthode, format, taille et origine sont contrôlés avant tout appel', as
   assert.equal(appels.length, 0)
 })
 
-test('Prénom et e-mail invalides sont refusés sans appel à Brevo', async () => {
+test('E-mail invalide ou prénom d\'un autre type : refus sans appel à Brevo, message explicite', async () => {
   const { appels, fetchImpl } = brevoSimule()
   const h = creerGestionnaire({ fetchImpl, env: ENV })
-  for (const corps of [
-    { email: 'sans-arobase', prenom: 'Camille' },
-    { email: 'a@b', prenom: 'Camille' },
-    { email: 'lecteur@example.org', prenom: 'Visitez https://spam.test' },
-    { email: 'lecteur@example.org', prenom: 'Robot42' },
-    { email: 'lecteur@example.org', prenom: 'a'.repeat(51) },
-    { email: ['lecteur@example.org'], prenom: 'Camille' },
-    { email: 'lecteur@example.org', prenom: 42 },
-  ]) {
-    const r = await h(requete(corps))
-    assert.equal(r.statusCode, 400, JSON.stringify(corps))
+  for (const email of ['sans-arobase', 'a@b', ['lecteur@example.org'], 'lecteur@exämple.fr', 'lecteur@example,org', 'lecteur@example.org.', 'lecteur@example.c', '', 'a'.repeat(250) + '@example.org']) {
+    for (const newsletter of [true, false]) {
+      const r = await h(requete({ email, prenom: 'Camille', newsletter }))
+      assert.equal(r.statusCode, 400, JSON.stringify(email))
+      assert.deepEqual(JSON.parse(r.body), { error: MESSAGE_EMAIL_INVALIDE, champ: 'email' })
+    }
+  }
+  for (const prenom of [42, ['Camille'], { a: 1 }, true]) {
+    const r = await h(requete({ email: VALIDE.email, prenom }))
+    assert.equal(r.statusCode, 400, JSON.stringify(prenom))
+    assert.deepEqual(JSON.parse(r.body), { error: 'Requête invalide' })
   }
   assert.equal(appels.length, 0)
-  assert.equal((await h(requete({ email: 'lecteur@example.org', prenom: "Marie-Ève D'Arc", newsletter: true }))).statusCode, 200)
+})
+
+test('Prénoms légitimes : apostrophes, traits d\'union et espaces normalisés, avec ou sans newsletter', async () => {
+  const cas = [
+    ["Marie-Ève D'Arc", "Marie-Ève D'Arc"],
+    ['N\u2019Diaye', "N'Diaye"],
+    ['O\u2018Brien', "O'Brien"],
+    ['Jean\u2010Pierre', 'Jean-Pierre'],
+    ['Anne\u2013Sophie', 'Anne-Sophie'],
+    ['  Zoé   Élise  ', 'Zoé Élise'],
+    ['Zoe\u0301', 'Zoé'],
+    ['Søren', 'Søren'], ['Łukasz', 'Łukasz'], ['Ἀλέξανδρος', 'Ἀλέξανδρος'],
+    ['Владимир', 'Владимир'], ['محمد', 'محمد'], ['美咲', '美咲'], ['J.-B.', 'J.-B.'],
+    ['Ma\u00A0rie', 'Ma rie'], ['Ca\u200Bmille', 'Camille'],
+  ]
+  for (const newsletter of [true, false]) {
+    const { appels, fetchImpl } = brevoSimule(201)
+    const h = creerGestionnaire({ fetchImpl, env: ENV })
+    for (const [saisie] of cas) {
+      const r = await h(requete({ email: VALIDE.email, prenom: saisie, newsletter }, { ip: '198.51.' + appels.length + '.1' }))
+      assert.equal(r.statusCode, 200, saisie)
+      assert.deepEqual(JSON.parse(r.body), { success: true }, saisie)
+    }
+    assert.deepEqual(appels.map(a => a.corps.attributes?.PRENOM), cas.map(([, attendu]) => attendu))
+    for (const appel of appels) assert.deepEqual(appel.corps.listIds, [newsletter ? 6 : 9])
+  }
+})
+
+test('Prénom invalide : ignoré, inscription maintenue, rien de la saisie transmis ni journalisé', async () => {
+  const invalides = ['Robot42', 'Visitez https://spam.test', '<script>alert(1)</script>', 'Camille 😀', 'Anne_Sophie', 'Jean (test)', '1Marie', "'Camille", 'a'.repeat(51), 'Bob\u0000', 'Robert); DROP TABLE contacts;--']
+  for (const newsletter of [true, false]) {
+    const { appels, fetchImpl } = brevoSimule(201)
+    const h = creerGestionnaire({ fetchImpl, env: ENV })
+    const { lignes } = await avecJournal(async () => {
+      for (const prenom of invalides) {
+        const r = await h(requete({ email: VALIDE.email, prenom, newsletter }, { ip: '198.51.' + appels.length + '.1' }))
+        assert.equal(r.statusCode, 200, prenom)
+        assert.deepEqual(JSON.parse(r.body), { success: true, prenomIgnore: true }, prenom)
+      }
+    })
+    assert.equal(appels.length, invalides.length)
+    for (const appel of appels) assert.deepEqual(appel.corps, { email: VALIDE.email, listIds: [newsletter ? 6 : 9], updateEnabled: true })
+    assert.deepEqual(lignes, [])
+  }
+})
+
+test('Adresse normalisée avant envoi : espaces et caractères invisibles de bord retirés', async () => {
+  const { appels, fetchImpl } = brevoSimule(201)
+  const h = creerGestionnaire({ fetchImpl, env: ENV })
+  assert.equal((await h(requete({ email: '  \uFEFFlecteur@example.org\u200B ', newsletter: false }))).statusCode, 200)
+  assert.equal(appels[0].corps.email, 'lecteur@example.org')
+})
+
+test('Refus 400 de Brevo : message sur l\'adresse, jamais la réponse de Brevo', async () => {
+  const { fetchImpl } = brevoSimule(400, { code: 'invalid_parameter', message: 'email is not valid' })
+  const { resultat, lignes } = await avecJournal(() => creerGestionnaire({ fetchImpl, env: ENV })(requete(VALIDE)))
+  assert.equal(resultat.statusCode, 400)
+  assert.deepEqual(JSON.parse(resultat.body), { error: MESSAGE_EMAIL_REFUSE, champ: 'email' })
+  assert.deepEqual(lignes, ['subscribe : Brevo a répondu 400'])
+})
+
+test('Règles partagées : le formulaire et le serveur utilisent le même module', async () => {
+  const fs = await import('node:fs')
+  const formulaire = fs.readFileSync('src/components/GuideSignupForm.tsx', 'utf8')
+  const serveur = fs.readFileSync('netlify/functions/subscribe.ts', 'utf8')
+  assert.match(formulaire, /from '\.\.\/lib\/inscription'/)
+  assert.match(serveur, /from '\.\.\/\.\.\/src\/lib\/inscription'/)
+  assert.doesNotMatch(serveur, /const (EMAIL|PRENOM) = /)
+  assert.equal(emailValide(normaliserEmail(' Lecteur@Example.ORG ')), true)
+  assert.equal(prenomRetenu('N\u2019Diaye'), "N'Diaye")
+  assert.equal(prenomRetenu('Robot42'), '')
 })
 
 test('Prénom facultatif : absent ou vide, il n\'est pas transmis à Brevo', async () => {

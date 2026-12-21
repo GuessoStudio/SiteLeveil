@@ -1,12 +1,15 @@
 import type { Handler, HandlerEvent } from '@netlify/functions'
 import { createHash, createHmac, randomBytes } from 'node:crypto'
 import { isIPv4, isIPv6 } from 'node:net'
+import { emailValide, MESSAGE_EMAIL_INVALIDE, MESSAGE_EMAIL_REFUSE, normaliserEmail, prenomRetenu } from '../../src/lib/inscription'
 
 // Inscription à la newsletter (formulaire de la page d'accueil) via l'API Brevo.
 //
 // Protections :
 // - POST JSON de 2 Ko au plus, envoyé depuis le site lui-même (Origin) ;
-// - prénom et e-mail validés, champ piège (« site ») pour les robots ;
+// - e-mail validé (règles partagées avec le formulaire : src/lib/inscription.ts),
+//   prénom facultatif normalisé et ignoré s'il reste invalide, champ piège
+//   (« site ») pour les robots ;
 // - limite de débit PERSISTANTE dans Supabase (migration
 //   supabase/migrations/20261215162644_newsletter_limite_debit.sql) : 5 essais
 //   par réseau et par heure, 2 par adresse et par jour, 50 pour tout le site et
@@ -43,14 +46,13 @@ import { isIPv4, isIPv6 } from 'node:net'
 // Une demande « guide seul » d'un contact déjà inscrit n'ajoute que la liste du
 // guide : elle ne retire ni n'ajoute la newsletter, et n'envoie jamais
 // `emailBlacklisted` (un ancien désabonné n'est jamais réabonné par ce biais).
-// Le prénom est facultatif : absent, il n'est pas transmis à Brevo.
+// Le prénom est facultatif : absent ou invalide, il n'est pas transmis à Brevo et
+// l'inscription continue ; la réponse le signale alors (`prenomIgnore: true`).
 
 const MAX_BODY = 2048
 const WINDOW_MS = 10 * 60 * 1000
 const MAX_PAR_VISITEUR = 5
 const MAX_PAR_INSTANCE = 20
-const EMAIL = /^[^\s@<>()[\]\\,;:"]{1,64}@[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)*\.[a-z]{2,24}$/i
-const PRENOM = /^[\p{L}\p{M}][\p{L}\p{M}' .-]{0,49}$/u
 const SUPABASE_URL = /^https:\/\/[a-z0-9]+\.supabase\.co$/
 const HEX64 = /^[0-9a-f]{64}$/i
 
@@ -189,12 +191,15 @@ export function creerGestionnaire({ fetchImpl = globalThis.fetch, env = process.
     // Champ piège rempli : on répond comme un succès sans rien transmettre.
     if (typeof donnees.site === 'string' && donnees.site !== '') return reponse(200, { success: true })
 
-    const email = typeof donnees.email === 'string' ? donnees.email.trim() : ''
-    const prenom = typeof donnees.prenom === 'string' ? donnees.prenom.trim().replace(/\s+/g, ' ') : ''
-    const prenomInvalide = (donnees.prenom !== undefined && typeof donnees.prenom !== 'string') || (prenom !== '' && !PRENOM.test(prenom))
-    if (email.length > 254 || !EMAIL.test(email) || prenomInvalide) {
-      return reponse(400, { error: 'Vérifiez votre prénom et votre adresse e-mail.' })
+    // Prénom d'un autre type qu'une chaîne : requête forgée, refusée.
+    if (donnees.prenom !== undefined && donnees.prenom !== null && typeof donnees.prenom !== 'string') {
+      return reponse(400, { error: 'Requête invalide' })
     }
+    const email = typeof donnees.email === 'string' ? normaliserEmail(donnees.email) : ''
+    if (!emailValide(email)) return reponse(400, { error: MESSAGE_EMAIL_INVALIDE, champ: 'email' })
+    const saisiePrenom = typeof donnees.prenom === 'string' ? donnees.prenom : ''
+    const prenom = prenomRetenu(saisiePrenom)
+    const prenomIgnore = prenom === '' && saisiePrenom.trim() !== ''
     const newsletter = donnees.newsletter === true
 
     const reseau = reseauDe(entete(event, 'x-nf-client-connection-ip') || 'inconnue')
@@ -247,9 +252,16 @@ export function creerGestionnaire({ fetchImpl = globalThis.fetch, env = process.
         body: JSON.stringify(corps),
         signal: AbortSignal.timeout(8000),
       })
-      if (res.ok) return reponse(200, doiTemplate ? { success: true, confirmation: true } : { success: true })
+      if (res.ok) {
+        return reponse(200, {
+          success: true,
+          ...(doiTemplate ? { confirmation: true } : {}),
+          ...(prenomIgnore ? { prenomIgnore: true } : {}),
+        })
+      }
       console.error('subscribe : Brevo a répondu', res.status)
-      if (res.status === 400) return reponse(400, { error: 'Vérifiez votre prénom et votre adresse e-mail.' })
+      // Le prénom transmis est déjà validé : un refus 400 de Brevo porte sur l'adresse.
+      if (res.status === 400) return reponse(400, { error: MESSAGE_EMAIL_REFUSE, champ: 'email' })
       return reponse(502, { error: 'Inscription momentanément indisponible.' })
     } catch (err) {
       console.error('subscribe : échec de l\'appel à Brevo', err instanceof Error ? err.name : 'erreur inconnue')
