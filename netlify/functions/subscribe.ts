@@ -145,6 +145,25 @@ function limiteurPersistant(env: Env, fetchImpl: typeof fetch) {
   }
 }
 
+// Codes d'erreur Brevo admis dans les journaux ; le message, qui peut contenir
+// l'adresse saisie, n'est jamais journalisé ni relayé.
+const CODES_BREVO = ['invalid_parameter', 'missing_parameter', 'out_of_range', 'duplicate_parameter', 'document_not_found', 'method_not_allowed']
+
+/**
+ * Motif d'un refus 400 de Brevo. Ce statut couvre aussi une liste, un modèle ou
+ * un attribut incorrect : l'adresse n'est mise en cause que si Brevo la désigne
+ * explicitement. Dans le doute, l'erreur est traitée comme une panne.
+ */
+async function motifRefus(res: Response): Promise<{ code: string; adresse: boolean }> {
+  const corps = (await res.json().catch(() => null)) as { code?: unknown; message?: unknown } | null
+  const code = typeof corps?.code === 'string' && CODES_BREVO.includes(corps.code) ? corps.code : 'code_inconnu'
+  const message = typeof corps?.message === 'string' ? corps.message : ''
+  const adresse = code === 'invalid_parameter' &&
+    (/\binvalid e-?mail(?: address)?\b/i.test(message) || /\be-?mail(?: address)? is (?:not valid|invalid)\b/i.test(message)) &&
+    !/template|sender|list|attribute|redirect/i.test(message.replace(/\S+@\S+/g, ''))
+  return { code, adresse }
+}
+
 export function creerGestionnaire({ fetchImpl = globalThis.fetch, env = process.env, now = Date.now }: Options = {}): Handler {
   const sel = randomBytes(16)
   const compteurs = new Map<string, { debut: number; n: number }>()
@@ -259,9 +278,9 @@ export function creerGestionnaire({ fetchImpl = globalThis.fetch, env = process.
           ...(prenomIgnore ? { prenomIgnore: true } : {}),
         })
       }
-      console.error('subscribe : Brevo a répondu', res.status)
-      // Le prénom transmis est déjà validé : un refus 400 de Brevo porte sur l'adresse.
-      if (res.status === 400) return reponse(400, { error: MESSAGE_EMAIL_REFUSE, champ: 'email' })
+      const { code, adresse } = res.status === 400 ? await motifRefus(res) : { code: '', adresse: false }
+      console.error('subscribe : Brevo a répondu', res.status, ...(code ? [code] : []))
+      if (adresse) return reponse(400, { error: MESSAGE_EMAIL_REFUSE, champ: 'email' })
       return reponse(502, { error: 'Inscription momentanément indisponible.' })
     } catch (err) {
       console.error('subscribe : échec de l\'appel à Brevo', err instanceof Error ? err.name : 'erreur inconnue')
