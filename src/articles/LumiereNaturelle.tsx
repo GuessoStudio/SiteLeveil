@@ -220,7 +220,7 @@ export default function LumiereNaturelle() {
             <span>{meta.readingTime} de lecture</span>
             <span className="hidden sm:inline text-neutral-400" aria-hidden>•</span>
             <time dateTime={meta.datePublished}>
-              {new Date(meta.datePublished).toLocaleDateString("fr-FR", { 
+              {new Date(meta.datePublished).toLocaleDateString("fr-FR", { timeZone: "UTC", 
                 day: "numeric", 
                 month: "long", 
                 year: "numeric" 

@@ -6,6 +6,7 @@ import SEO from '../components/SEO'
 import Fuse from 'fuse.js'
 import { useNeuroJournal } from '../hooks/useNeuroJournal'
 import { useInView } from '../hooks/useIntersectionObserver'
+import { useHydrated } from '../hooks/useHydrated'
 import { articles } from '../data/blog-articles'
 
 const Blog = () => {
@@ -26,10 +27,9 @@ const Blog = () => {
   const [searchParams, setSearchParams] = useSearchParams()
   const [searchQuery, setSearchQuery] = useState("")
 
-  // Initialiser activeFilter depuis l'URL ou "Tous" par défaut
-  const [activeFilter, setActiveFilter] = useState(() => {
-    return searchParams.get('category') || "Tous"
-  })
+  // Filtre lu dans l'URL. Le HTML pré-rendu ne la connaît pas : il affiche "Tous".
+  const hydrated = useHydrated()
+  const activeFilter = (hydrated && searchParams.get('category')) || "Tous"
 
   const getCategoryColors = (category: string) => {
     switch (category) {
@@ -63,7 +63,6 @@ const Blog = () => {
 
   // Synchroniser l'URL quand le filtre change
   const updateFilter = (category: string) => {
-    setActiveFilter(category)
     if (category === "Tous") {
       searchParams.delete('category')
     } else {

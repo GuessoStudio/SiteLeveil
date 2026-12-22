@@ -241,7 +241,7 @@ export default function RejetSocial() {
                         </div>
                         <span className="hidden sm:inline">•</span>
                         <time dateTime={meta.datePublished}>
-                            Publié le {new Date(meta.datePublished).toLocaleDateString('fr-FR', {
+                            Publié le {new Date(meta.datePublished).toLocaleDateString('fr-FR', { timeZone: 'UTC',
                                 year: 'numeric',
                                 month: 'long',
                                 day: 'numeric'
@@ -251,7 +251,7 @@ export default function RejetSocial() {
                             <>
                                 <span className="hidden sm:inline">•</span>
                                 <time dateTime={meta.dateModified} className="text-rose-600 dark:text-rose-400">
-                                    Maj le {new Date(meta.dateModified).toLocaleDateString('fr-FR', {
+                                    Maj le {new Date(meta.dateModified).toLocaleDateString('fr-FR', { timeZone: 'UTC',
                                         year: 'numeric',
                                         month: 'long',
                                         day: 'numeric'

@@ -1,5 +1,11 @@
 // src/content/index.ts
-import { lazy, type ComponentType, type LazyExoticComponent } from "react";
+import { lazy as reactLazy, type ComponentType, type LazyExoticComponent } from "react";
+
+type Importer = () => Promise<{ default: ComponentType }>;
+type LazyArticle = LazyExoticComponent<ComponentType> & { load: Importer };
+
+// React.lazy, en gardant l'import accessible pour preloadArticle.
+const lazy = (load: Importer): LazyArticle => Object.assign(reactLazy(load), { load });
 
 // ⚠️ Les chemins et les noms doivent correspondre EXACTEMENT aux fichiers.
 //
@@ -11,7 +17,7 @@ import { lazy, type ComponentType, type LazyExoticComponent } from "react";
 // Le pré-rendu SSG reste complet : vite-react-ssg rend via renderToPipeableStream
 // + onAllReady, qui attend la résolution de toutes les frontières Suspense avant
 // d'émettre le HTML. Le HTML pré-rendu contient donc l'article entier (SEO intact).
-export const articlesBySlug: Record<string, LazyExoticComponent<ComponentType>> = {
+export const articlesBySlug: Record<string, LazyArticle> = {
   "neuro-dopamine-routine": lazy(() => import("../articles/NeuroDopamineRoutine")),
   "surmonter-rejet-social": lazy(() => import("../pages/Blog/RejetSocial")),
   "confiance-en-soi-durable": lazy(() => import("../articles/ConfianceEnSoi")),
@@ -50,3 +56,22 @@ export const articlesBySlug: Record<string, LazyExoticComponent<ComponentType>> 
   "pensee-critique-developper": lazy(() => import("../articles/PenseeCritique")),
   "guide-communication-interpersonnelle": lazy(() => import("../articles/GuideCommunicationInterpersonnelle")),
 };
+
+/**
+ * Articles chargés avant le rendu (voir routes.tsx) : tous au pré-rendu, celui de la page
+ * d'arrivée dans le navigateur. Article.tsx les affiche sans <Suspense>, donc React les
+ * hydrate avec le reste de la page. Avec <Suspense>, un changement de thème pendant
+ * l'hydratation effaçait l'article pour le refaire (erreur 421).
+ */
+export const loadedArticles: Record<string, ComponentType> = {};
+
+export async function preloadArticle(slug: string) {
+  const article = articlesBySlug[slug];
+  if (!article) return;
+  try {
+    loadedArticles[slug] = (await article.load()).default;
+  } catch (error) {
+    if (import.meta.env.SSR) throw error;
+    // Navigateur, module indisponible : la page garde le chargement à la demande.
+  }
+}

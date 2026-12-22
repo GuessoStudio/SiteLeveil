@@ -21,6 +21,24 @@ const lazyPage = (
   importer: () => Promise<{ default: ComponentType }>,
 ) => async () => ({ Component: (await importer()).default })
 
+// Charge l'article avec la page : tous au pré-rendu, celui de l'adresse dans le navigateur
+// (vite-react-ssg attend ce chargement avant d'hydrater). Voir content/index.ts.
+// Garder les import() hors de lazyArticle : au build, vite-react-ssg cherche les import()
+// dans le texte de la fonction `lazy` et boucle sur ceux-ci (« Maximum call stack »).
+const loadArticlePage = lazyPage(() => import('./pages/Article'))
+const loadContent = () => import('./content/index')
+
+const lazyArticle = async () => {
+  const slugs = import.meta.env.SSR
+    ? articles.map(a => a.slug)
+    : /^\/blog\/([^/]+)\/?$/.exec(window.location.pathname)?.slice(1) ?? []
+  const [page] = await Promise.all([
+    loadArticlePage(),
+    slugs.length && loadContent().then(({ preloadArticle }) => Promise.all(slugs.map(preloadArticle))),
+  ])
+  return page
+}
+
 export const routes: RouteRecord[] = [
   {
     // App est le layout racine : fournit Header, Footer et tous les providers.
@@ -33,7 +51,7 @@ export const routes: RouteRecord[] = [
       { path: 'blog', lazy: lazyPage(() => import('./pages/Blog')) },
       {
         path: 'blog/:slug',
-        lazy: lazyPage(() => import('./pages/Article')),
+        lazy: lazyArticle,
         // getStaticPaths indique à vite-react-ssg les URLs concrètes à pré-rendre
         getStaticPaths: () => articles.map(a => `/blog/${a.slug}`),
       },

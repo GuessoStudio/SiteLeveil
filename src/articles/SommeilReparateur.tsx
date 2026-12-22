@@ -285,7 +285,7 @@ export default function SommeilReparateur() {
             <span>{meta.readingTime} de lecture</span>
             <span className="hidden sm:inline text-neutral-400" aria-hidden>•</span>
             <time dateTime={meta.datePublished}>
-              {new Date(meta.datePublished).toLocaleDateString("fr-FR", {
+              {new Date(meta.datePublished).toLocaleDateString("fr-FR", { timeZone: "UTC",
                 day: "2-digit",
                 month: "long",
                 year: "numeric"
@@ -293,7 +293,7 @@ export default function SommeilReparateur() {
             </time>
             <span className="hidden sm:inline text-neutral-400" aria-hidden>•</span>
             <time dateTime={meta.dateModified} className="text-xs">
-              Mis à jour le {new Date(meta.dateModified).toLocaleDateString("fr-FR")}
+              Mis à jour le {new Date(meta.dateModified).toLocaleDateString("fr-FR", { timeZone: "UTC" })}
             </time>
             <span className="hidden sm:inline text-neutral-400" aria-hidden>•</span>
             <div className="flex flex-wrap gap-1">
@@ -952,7 +952,7 @@ export default function SommeilReparateur() {
                   <strong className="text-neutral-900 dark:text-neutral-100">Méthodologie scientifique :</strong> Chaque affirmation factuelle dans cet article est sourcée à partir d'études publiées dans des revues académiques à comité de lecture (PubMed, Web of Science, PsycInfo). Les sources primaires sont systématiquement vérifiées, contextualisées et citées avec leurs références complètes. Nous privilégions les méta-analyses et les études à large échantillon sur les études isolées.
                 </p>
                 <p className="text-xs text-neutral-600 dark:text-neutral-400 italic">
-                  Dernière révision scientifique de cet article : {new Date(meta.dateModified).toLocaleDateString("fr-FR", { day: "2-digit", month: "long", year: "numeric" })}
+                  Dernière révision scientifique de cet article : {new Date(meta.dateModified).toLocaleDateString("fr-FR", { timeZone: "UTC", day: "2-digit", month: "long", year: "numeric" })}
                 </p>
               </div>
               <Link

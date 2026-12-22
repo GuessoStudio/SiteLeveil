@@ -2,7 +2,7 @@
 import React, { useEffect, Suspense } from "react";
 import ReactDOM from "react-dom";
 import { useParams, Link } from "react-router-dom";
-import { articlesBySlug } from "../content/index";
+import { articlesBySlug, loadedArticles } from "../content/index";
 import { useNeuroJournal } from "../hooks/useNeuroJournal";
 import { Heart } from "lucide-react";
 import { ReadingProgressBar } from "../components/ui/animations/ReadingProgressBar";
@@ -10,8 +10,8 @@ import ArticleConfiance from "../components/ArticleConfiance";
 
 export default function Article() {
   const { slug } = useParams();
-  // Safe access to articlesBySlug
-  const Component = slug && (articlesBySlug as any)[slug] ? (articlesBySlug as any)[slug] : null;
+  const LoadedArticle = slug ? loadedArticles[slug] : undefined;
+  const LazyArticle = slug ? articlesBySlug[slug] : undefined;
 
   const { saveReadingProgress, readingProgress, toggleFavorite, isFavorite } = useNeuroJournal();
 
@@ -75,7 +75,7 @@ export default function Article() {
   }, [slug]); // Depend on slug ONLY to re-run on page change (hook functions are stable context usually, preventing infinite loop carefully)
 
 
-  if (!Component) {
+  if (!LazyArticle) {
     return (
       <main className="container mx-auto px-4 py-12">
         <p className="mb-6">Article introuvable.</p>
@@ -89,13 +89,14 @@ export default function Article() {
   return (
     <>
       <ReadingProgressBar />
-      {/* Suspense : l'article est chargé en chunk dynamique (code-splitting).
-          En SSG, onAllReady attend la résolution → HTML pré-rendu complet.
-          Le fallback ne s'affiche qu'au tout premier chargement client si le
-          chunk n'est pas encore en cache (SW précache tous les .js). */}
-      <Suspense fallback={<div className="container mx-auto px-4 py-12 min-h-screen" aria-busy="true" />}>
-        <Component />
-      </Suspense>
+      {/* Page d'arrivée : article déjà chargé, sans Suspense (voir content/index.ts).
+          Navigation interne : chunk chargé à la demande ; le fallback s'affiche s'il
+          n'est pas encore en cache. */}
+      {LoadedArticle ? <LoadedArticle /> : (
+        <Suspense fallback={<div className="container mx-auto px-4 py-12 min-h-screen" aria-busy="true" />}>
+          <LazyArticle />
+        </Suspense>
+      )}
       {/* Auteur, méthode et avertissement santé : communs aux 37 articles (R08). */}
       <ArticleConfiance slug={slug as string} />
       {/* Guard SSR : createPortal requiert document.body (browser uniquement) */}

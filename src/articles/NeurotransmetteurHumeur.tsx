@@ -280,7 +280,7 @@ export default function NeurotransmetteurHumeur() {
             <span>{meta.readingTime} de lecture</span>
             <span className="hidden sm:inline text-neutral-400" aria-hidden>•</span>
             <time dateTime={meta.datePublished}>
-              {new Date(meta.datePublished).toLocaleDateString("fr-FR", { day: "2-digit", month: "long", year: "numeric" })}
+              {new Date(meta.datePublished).toLocaleDateString("fr-FR", { timeZone: "UTC", day: "2-digit", month: "long", year: "numeric" })}
             </time>
             <span className="hidden sm:inline text-neutral-400" aria-hidden>•</span>
             <div className="flex gap-1 flex-wrap">
