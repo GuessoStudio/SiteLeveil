@@ -26,15 +26,21 @@ const TIRETS = /[\u2010\u2011\u2012\u2013\u2014\u2015]/g
 // Caractères invisibles parfois collés avec une saisie : espace de largeur
 // nulle, jointures, marque d'ordre des octets.
 const INVISIBLES = /[\u200B-\u200D\u2060\uFEFF]/g
+const BORDS = /^[\s\u200B-\u200D\u2060\uFEFF]+|[\s\u200B-\u200D\u2060\uFEFF]+$/g
 
-/** Adresse e-mail nettoyée des espaces et caractères invisibles de bord. */
+/**
+ * Adresse e-mail débarrassée des seuls espaces et caractères invisibles placés
+ * au début ou à la fin. Rien d'autre n'est modifié (ni casse, ni accents, ni
+ * apostrophes) : corriger une adresse en silence enverrait le guide à quelqu'un
+ * d'autre. Un caractère invisible à l'intérieur rend l'adresse invalide.
+ */
 export function normaliserEmail(valeur: string): string {
-  return valeur.normalize('NFC').replace(INVISIBLES, '').trim()
+  return valeur.replace(BORDS, '')
 }
 
 /** Vrai si l'adresse, déjà normalisée, est acceptable. */
 export function emailValide(email: string): boolean {
-  return email.length <= EMAIL_MAX && EMAIL.test(email)
+  return email.length <= EMAIL_MAX && email.search(INVISIBLES) === -1 && EMAIL.test(email)
 }
 
 /** Prénom normalisé : apostrophes et tirets typographiques, espaces multiples. */

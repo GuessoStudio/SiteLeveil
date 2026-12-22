@@ -70,7 +70,7 @@ test('Méthode, format, taille et origine sont contrôlés avant tout appel', as
 test('E-mail invalide ou prénom d\'un autre type : refus sans appel à Brevo, message explicite', async () => {
   const { appels, fetchImpl } = brevoSimule()
   const h = creerGestionnaire({ fetchImpl, env: ENV })
-  for (const email of ['sans-arobase', 'a@b', ['lecteur@example.org'], 'lecteur@exämple.fr', 'lecteur@example,org', 'lecteur@example.org.', 'lecteur@example.c', '', 'a'.repeat(250) + '@example.org']) {
+  for (const email of ['sans-arobase', 'a@b', ['lecteur@example.org'], 'lecteur@exämple.fr', 'lecteur@example,org', 'lecteur@example.org.', 'lecteur@example.c', 'lec\u200Bteur@example.org', 'lec\u200Dteur@example.org', '', 'a'.repeat(250) + '@example.org']) {
     for (const newsletter of [true, false]) {
       const r = await h(requete({ email, prenom: 'Camille', newsletter }))
       assert.equal(r.statusCode, 400, JSON.stringify(email))
@@ -136,12 +136,39 @@ test('Adresse normalisée avant envoi : espaces et caractères invisibles de bor
   assert.equal(appels[0].corps.email, 'lecteur@example.org')
 })
 
-test('Refus 400 de Brevo : message sur l\'adresse, jamais la réponse de Brevo', async () => {
-  const { fetchImpl } = brevoSimule(400, { code: 'invalid_parameter', message: 'email is not valid' })
-  const { resultat, lignes } = await avecJournal(() => creerGestionnaire({ fetchImpl, env: ENV })(requete(VALIDE)))
-  assert.equal(resultat.statusCode, 400)
-  assert.deepEqual(JSON.parse(resultat.body), { error: MESSAGE_EMAIL_REFUSE, champ: 'email' })
-  assert.deepEqual(lignes, ['subscribe : Brevo a répondu 400'])
+test('Adresse légitime : transmise telle que saisie, au caractère près', async () => {
+  const { appels, fetchImpl } = brevoSimule(201)
+  const h = creerGestionnaire({ fetchImpl, env: ENV })
+  const adresses = ['Jean.Dupont+Guide@Example.org', "o'brien@example.org", 'o\u2019brien@example.org', 'zoe\u0301@example.org', 'a_b-c@sous.example.org']
+  for (const [i, email] of adresses.entries()) assert.equal((await h(requete({ email }, { ip: '198.51.' + i + '.1' }))).statusCode, 200)
+  assert.deepEqual(appels.map(a => a.corps.email), adresses)
+})
+
+test('Refus 400 de Brevo : l\'adresse n\'est mise en cause que si Brevo la désigne', async () => {
+  const appel = async (corps, options = {}) => {
+    const { fetchImpl } = brevoSimule(400, corps)
+    const { resultat, lignes } = await avecJournal(() => creerGestionnaire({ fetchImpl, env: ENV, ...options })(requete(VALIDE)))
+    return { statut: resultat.statusCode, corps: JSON.parse(resultat.body), lignes }
+  }
+  for (const message of ['Invalid email address', 'email is not valid in request body', `Invalid email address: ${VALIDE.email}`]) {
+    const r = await appel({ code: 'invalid_parameter', message })
+    assert.equal(r.statut, 400, message)
+    assert.deepEqual(r.corps, { error: MESSAGE_EMAIL_REFUSE, champ: 'email' })
+    assert.deepEqual(r.lignes, ['subscribe : Brevo a répondu 400 invalid_parameter'])
+  }
+  for (const corps of [
+    { code: 'invalid_parameter', message: 'List ID does not exist' },
+    { code: 'invalid_parameter', message: 'Invalid email template id' },
+    { code: 'invalid_parameter', message: 'Invalid attribute PRENOM' },
+    { code: 'missing_parameter', message: 'email is missing' },
+    { code: 'duplicate_parameter', message: 'Contact already exist' },
+    { code: VALIDE.email, message: VALIDE.email }, {}, null,
+  ]) {
+    const r = await appel(corps)
+    assert.equal(r.statut, 502, JSON.stringify(corps))
+    assert.deepEqual(r.corps, { error: 'Inscription momentanément indisponible.' })
+    assert.doesNotMatch(r.lignes.join(), /@/)
+  }
 })
 
 test('Règles partagées : le formulaire et le serveur utilisent le même module', async () => {
