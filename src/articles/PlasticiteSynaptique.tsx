@@ -566,9 +566,9 @@ export default function PlasticiteSynaptique() {
             </a>{" "}
             ont identifié le mécanisme moléculaire précis : l'exercice active la voie PGC-1α → FNDC5 → BDNF dans l'hippocampe. Chez l'humain, Ferris et al. (2007, <em>Medicine & Science in Sports & Exercise</em>) montrent que l'intensité de l'effort est déterminante : sur un protocole de 30 minutes, aucune hausse du BDNF sanguin n'apparaît en dessous du seuil aérobie, alors qu'un effort légèrement au-dessus de ce seuil produit une hausse de 13 %, et un effort maximal jusqu'à 30 %. L'intensité compte donc au moins autant que la durée. Notre article sur les{" "}
             <Link to="/blog/bdnf-augmenter-naturellement-neurosciences/" className="text-indigo-600 hover:text-indigo-800 dark:text-indigo-400 dark:hover:text-indigo-200">
-              8 méthodes scientifiques pour augmenter le BDNF
+              8 pistes pour augmenter le BDNF
             </Link>{" "}
-            détaille tous les protocoles disponibles.
+            les classe selon la solidité des preuves chez l'humain.
           </p>
 
           <h3>2. Le sommeil profond — la phase de consolidation de la L-LTP</h3>

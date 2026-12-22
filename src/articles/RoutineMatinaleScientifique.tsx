@@ -398,7 +398,7 @@ export default function RoutineMatinaleScientifique() {
             L'exercice aérobie déclenche la sécrétion de <strong>BDNF</strong> (Brain-Derived Neurotrophic Factor, ou facteur neurotrophique dérivé du cerveau). C'est une protéine qui agit comme un engrais pour les neurones : elle renforce les connexions entre cellules nerveuses, notamment dans le cortex préfrontal, la zone du cerveau qui contrôle l'attention, la prise de décision et la régulation émotionnelle.
           </p>
           <p>
-            Cet effet cognitif dure plusieurs heures après l'effort. Pour comprendre les 8 façons d'augmenter naturellement le BDNF, l'article sur <Link to="/blog/bdnf-augmenter-naturellement-neurosciences/" className="text-amber-600 dark:text-amber-400 underline underline-offset-2">le BDNF et la neurogenèse</Link> détaille les protocoles validés.
+            Cet effet cognitif dure plusieurs heures après l'effort. Pour savoir ce qui augmente vraiment le BDNF chez l'humain, l'article sur <Link to="/blog/bdnf-augmenter-naturellement-neurosciences/" className="text-amber-600 dark:text-amber-400 underline underline-offset-2">le BDNF et son rôle dans le cerveau</Link> classe huit pistes selon leurs preuves.
           </p>
           <p>
             Bonne nouvelle : l'effet ne nécessite pas une séance intense. 10 à 20 minutes de marche rapide, de vélo ou de yoga dynamique suffisent à déclencher une sécrétion mesurable de BDNF. L'intensité modérée est aussi efficace que l'intensité élevée pour cet effet cognitif spécifique.

@@ -527,7 +527,7 @@ export default function CortisolStressChronique() {
           </p>
 
           <p>
-            Le mécanisme passe notamment par l'augmentation du BDNF — le facteur neurotrophique dérivé du cerveau qui protège et nourrit les neurones hippocampiques. Nous détaillons ce mécanisme dans notre article sur <Link to="/blog/bdnf-augmenter-naturellement-neurosciences/">les 8 méthodes pour augmenter le BDNF naturellement</Link>. Le BDNF est en quelque chose comme l'engrais de tes neurones : plus il est élevé, plus l'hippocampe résiste aux effets du cortisol chronique.
+            Le mécanisme passe notamment par l'augmentation du BDNF — le facteur neurotrophique dérivé du cerveau qui protège et nourrit les neurones hippocampiques. Nous détaillons ce mécanisme dans notre article sur <Link to="/blog/bdnf-augmenter-naturellement-neurosciences/">le BDNF et ce qui l'augmente vraiment</Link>. Le BDNF est en quelque chose comme l'engrais de tes neurones : plus il est élevé, plus l'hippocampe résiste aux effets du cortisol chronique.
           </p>
 
           <p>
@@ -615,7 +615,7 @@ export default function CortisolStressChronique() {
           </p>
 
           <p>
-            Si tu veux comprendre comment le BDNF — la protéine qui protège les neurones hippocampiques contre le cortisol — peut être augmenté naturellement, notre analyse des <Link to="/blog/bdnf-augmenter-naturellement-neurosciences/">8 méthodes validées pour augmenter le BDNF</Link> présente les données humaines disponibles avec les tailles d'effet précises.
+            Si tu veux comprendre comment le BDNF — la protéine qui protège les neurones hippocampiques contre le cortisol — peut être augmenté naturellement, notre analyse de <Link to="/blog/bdnf-augmenter-naturellement-neurosciences/">8 pistes pour augmenter le BDNF</Link> présente les données humaines disponibles et leurs limites.
           </p>
 
           {/* Sources scientifiques */}
