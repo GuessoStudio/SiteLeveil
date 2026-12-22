@@ -20,6 +20,7 @@ export const SLUGS_SANTE = new Set<string>([
   "axe-intestin-cerveau-microbiote-humeur",
   "regulation-emotionnelle-techniques-psychologie",
   "bdnf-augmenter-naturellement-neurosciences",
+  "systeme-limbique-cerveau-emotionnel",
 ]);
 
 export default function ArticleConfiance({ slug }: { slug: string }) {
