@@ -542,7 +542,7 @@ export default function ConfianceEnSoi() {
           <h3>Dépendance à la validation externe</h3>
 
           <p>
-            Edward Deci a montré dans ses travaux sur la motivation que la dépendance aux récompenses et à l'approbation externe peut paradoxalement réduire la confiance intrinsèque et la motivation authentique. L'objectif du développement de la confiance n'est pas d'obtenir l'approbation constante des autres, mais de développer une validation interne basée sur vos propres standards et valeurs alignés.
+            Edward Deci a montré dans ses travaux sur la motivation que la dépendance aux récompenses et à l'approbation externe peut paradoxalement réduire la confiance intrinsèque et la motivation authentique. L'objectif du développement de la confiance n'est pas d'obtenir l'approbation constante des autres, mais de développer une validation interne basée sur vos propres standards et valeurs alignés. Le besoin d'être accepté est d'ailleurs l'un des deux grands ressorts du <Link to="/blog/influence-sociale-conformisme/" className="text-emerald-600 dark:text-emerald-400 hover:underline font-medium">conformisme</Link>.
           </p>
 
           <h2 id="plan">Plan d'Action Scientifiquement Structuré (8 Semaines)</h2>
