@@ -242,7 +242,7 @@ const NeuroDopamineRoutine = () => {
             <span>{meta.readingTime} de lecture</span>
             <span className="hidden sm:inline text-neutral-400" aria-hidden>•</span>
             <time dateTime={meta.dateModified}>
-              Mis à jour le {new Date(meta.dateModified).toLocaleDateString("fr-FR", {
+              Mis à jour le {new Date(meta.dateModified).toLocaleDateString("fr-FR", { timeZone: "UTC",
                 day: "2-digit",
                 month: "long",
                 year: "numeric"

@@ -1,6 +1,7 @@
 import { analyticsLocal, analyticsProduction } from '../lib/siteAnalytics/client'
 import { Link, useLocation } from 'react-router-dom'
 import SEO from '../components/SEO'
+import { useHydrated } from '../hooks/useHydrated'
 import { Shield, Eye, Cookie, FileText } from 'lucide-react'
 
 // Identité légale du responsable du traitement (RGPD, art. 13) : lue au build
@@ -10,7 +11,9 @@ import { Shield, Eye, Cookie, FileText } from 'lucide-react'
 const RESPONSABLE_TRAITEMENT = String(import.meta.env.VITE_RESPONSABLE_TRAITEMENT ?? '').trim()
 
 const Legal = () => {
-  const { hash } = useLocation()
+  const location = useLocation()
+  // Le HTML pré-rendu ne connaît pas l'ancre : il affiche toujours les mentions légales.
+  const hash = useHydrated() ? location.hash : ''
   const activeSection = hash === '#privacy' || hash === '#cookies' ? hash.slice(1) : 'mentions'
 
   const sections = [

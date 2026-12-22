@@ -219,7 +219,7 @@ export default function AttentionFragmenteeArticle() {
             <span>{meta.readingTime} de lecture</span>
             <span className="hidden sm:inline text-neutral-400" aria-hidden>•</span>
             <time dateTime={meta.datePublished}>
-              {new Date(meta.datePublished).toLocaleDateString("fr-FR", { 
+              {new Date(meta.datePublished).toLocaleDateString("fr-FR", { timeZone: "UTC", 
                 day: "2-digit", 
                 month: "2-digit", 
                 year: "numeric" 

@@ -168,7 +168,7 @@ function StandardCard({ article, isFavorite = false, onFavoriteToggle }: {
                 Guesso
               </span>
               <time dateTime={article.date}>
-                {new Date(article.date).toLocaleDateString('fr-FR', {
+                {new Date(article.date).toLocaleDateString('fr-FR', { timeZone: 'UTC',
                   day: 'numeric',
                   month: 'long',
                   year: 'numeric',

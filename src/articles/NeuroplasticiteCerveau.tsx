@@ -247,7 +247,7 @@ export default function NeuroplasticiteCerveau() {
             <span>{meta.readingTime} de lecture</span>
             <span className="hidden sm:inline text-neutral-400" aria-hidden>•</span>
             <time dateTime={meta.datePublished}>
-              {new Date(meta.datePublished).toLocaleDateString("fr-FR", {
+              {new Date(meta.datePublished).toLocaleDateString("fr-FR", { timeZone: "UTC",
                 day: "2-digit",
                 month: "long",
                 year: "numeric"
@@ -255,7 +255,7 @@ export default function NeuroplasticiteCerveau() {
             </time>
             <span className="hidden sm:inline text-neutral-400" aria-hidden>•</span>
             <time dateTime={meta.dateModified} className="text-xs">
-              Mis à jour le {new Date(meta.dateModified).toLocaleDateString("fr-FR")}
+              Mis à jour le {new Date(meta.dateModified).toLocaleDateString("fr-FR", { timeZone: "UTC" })}
             </time>
             <span className="hidden sm:inline text-neutral-400" aria-hidden>•</span>
             <div className="flex flex-wrap gap-1">
@@ -710,7 +710,7 @@ export default function NeuroplasticiteCerveau() {
                   <strong className="text-neutral-900 dark:text-neutral-100">Méthodologie scientifique :</strong> Chaque affirmation factuelle dans cet article est sourcée à partir d'études scientifiques publiées dans des revues à comité de lecture (PubMed, APA PsycNet, Nature Neuroscience, etc.). Les sources sont systématiquement vérifiées, contextualisées et citées avec leur référence complète.
                 </p>
                 <p className="text-xs text-neutral-600 dark:text-neutral-400 italic">
-                  Dernière révision scientifique de cet article : {new Date(meta.dateModified).toLocaleDateString("fr-FR", { day: "2-digit", month: "long", year: "numeric" })}
+                  Dernière révision scientifique de cet article : {new Date(meta.dateModified).toLocaleDateString("fr-FR", { timeZone: "UTC", day: "2-digit", month: "long", year: "numeric" })}
                 </p>
               </div>
               <Link

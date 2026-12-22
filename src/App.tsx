@@ -9,11 +9,20 @@ import Header from './components/Header'
 import Footer from './components/Footer'
 import ScrollToTop from './components/ScrollToTop'
 import { useLenis } from './hooks/useLenis'
+import { useHydrated } from './hooks/useHydrated'
 import { lazy, Suspense } from 'react'
 
 const SiteAnalytics = analyticsEnabled
   ? lazy(() => import('./components/SiteAnalytics'))
   : null
+
+// Montée après l'hydratation : une frontière Suspense encore en attente de son module
+// serait refaite par React au premier changement de thème (erreur 421).
+function ConsentAndAnalytics() {
+  const hydrated = useHydrated()
+  if (!SiteAnalytics || !hydrated) return null
+  return <Suspense fallback={null}><SiteAnalytics /></Suspense>
+}
 
 // App est le layout racine. ViteReactSSG (vite-react-ssg) injecte le router
 // en amont — pas besoin de BrowserRouter ici.
@@ -34,7 +43,7 @@ function App() {
               </PageTransition>
             </main>
             <Footer />
-            {SiteAnalytics && <Suspense fallback={null}><SiteAnalytics /></Suspense>}
+            <ConsentAndAnalytics />
           </div>
         </NotificationProvider>
       </ReadingProvider>
