@@ -248,7 +248,7 @@ export default function BiaisCognitifs() {
 
         {/* Signal fraîcheur */}
         <div className="text-xs text-neutral-500 dark:text-neutral-500 mt-2 mb-6">
-          Version {meta.version}, {meta.verifiedDate} | 39 sources vérifiées, 1920-2025
+          Version {meta.version}, {meta.verifiedDate} | 41 sources vérifiées, 1920-2026
         </div>
 
         {/* QUICK ANSWER BLOCK */}
@@ -354,7 +354,7 @@ export default function BiaisCognitifs() {
 
           <h3 id="ancrage" className="scroll-mt-24">2. Le biais d'ancrage</h3>
           <p>
-            Tversky et Kahneman font tourner une roue truquée qui s'arrête sur 10 ou sur 65. Ils demandent ensuite quel pourcentage de pays africains siège à l'ONU. Après le 10, l'estimation médiane est de 25 % ; après le 65, elle est de 45 %. Un nombre sans aucun rapport a déplacé le jugement.
+            Tversky et Kahneman font tourner une roue de loterie devant les participants : elle donne 10 à un groupe, 65 à un autre. Ils demandent ensuite quel pourcentage de pays africains siège à l'ONU. Après le 10, l'estimation médiane est de 25 % ; après le 65, elle est de 45 %. Un nombre sans aucun rapport a déplacé le jugement.
           </p>
           <p>
             <strong>Exemple :</strong> le prix barré en période de soldes, ou le premier chiffre lancé dans une négociation. <strong>Pour le contrer :</strong> note ta propre estimation avant de regarder celle des autres.
@@ -381,7 +381,7 @@ export default function BiaisCognitifs() {
             Perdre 50 euros pèse en général plus lourd que gagner 50 euros. Kahneman et Tversky en font une pièce centrale de leur théorie des perspectives, en 1979. Une méta-analyse de 2024, menée sur 607 estimations, donne un ordre de grandeur : une perte compte en moyenne environ deux fois plus qu'un gain équivalent. C'est une moyenne, qui varie selon les études.
           </p>
           <p>
-            <strong>Exemple :</strong> garder un placement qui baisse pour ne pas « acter » la perte. À ne pas confondre avec les <strong>coûts irrécupérables</strong>, qui poussent à continuer parce qu'on a déjà payé (Arkes et Blumer, 1985), sujet de <a href="https://www.youtube.com/shorts/u--GeLcVnSM" className="text-violet-600 dark:text-violet-400 underline underline-offset-2" target="_blank" rel="noopener noreferrer">cette vidéo de 27 secondes</a>. <strong>Pour le contrer :</strong> demande-toi si tu ferais ce choix aujourd'hui, en partant de zéro.
+            <strong>Exemple :</strong> garder un placement qui baisse pour ne pas « acter » la perte. À ne pas confondre avec les <strong>coûts irrécupérables</strong>, qui poussent à continuer parce qu'on a déjà payé (Arkes et Blumer, 1985), sujet de <a href="https://www.youtube.com/shorts/u--GeLcVnSM" className="text-violet-600 dark:text-violet-400 underline underline-offset-2" target="_blank" rel="noopener noreferrer">cette vidéo de 27 secondes</a>. Cet effet existe en moyenne, mais il varie beaucoup selon les situations. Une synthèse de 98 résultats le juge modéré (Roth, 2015). Une étude menée auprès de 1 806 personnes ne trouve qu'environ une minute de jeu en plus quand l'entrée coûte 2 dollars de plus, et pas d'effet global dans un second essai, sur YouTube (Beknazar-Yuzbashev, 2026). <strong>Pour le contrer :</strong> demande-toi si tu ferais ce choix aujourd'hui, en partant de zéro.
           </p>
           <div className="not-prose my-6 bg-indigo-50 dark:bg-indigo-950/30 p-5 rounded-lg border border-indigo-200 dark:border-indigo-800">
             <div className="flex items-start gap-4">
@@ -650,97 +650,103 @@ export default function BiaisCognitifs() {
               [8] Arkes HR, Blumer C. The psychology of sunk cost. <em>Organizational Behavior and Human Decision Processes</em>. 1985;35:124-140. DOI : <a href="https://doi.org/10.1016/0749-5978(85)90049-4" className="underline" target="_blank" rel="noopener noreferrer">10.1016/0749-5978(85)90049-4</a>
             </li>
             <li>
-              [9] Tversky A, Kahneman D. The framing of decisions and the psychology of choice. <em>Science</em>. 1981;211:453-458. DOI : <a href="https://doi.org/10.1126/science.7455683" className="underline" target="_blank" rel="noopener noreferrer">10.1126/science.7455683</a>
+              [9] Roth S, Robbert T, Straus L. On the sunk-cost effect in economic decision-making: a meta-analytic review. <em>Business Research</em>. 2015;8:99-138. DOI : <a href="https://doi.org/10.1007/s40685-014-0014-8" className="underline" target="_blank" rel="noopener noreferrer">10.1007/s40685-014-0014-8</a>
             </li>
             <li>
-              [10] Levin IP, Gaeth GJ. How consumers are affected by the framing of attribute information before and after consuming the product. <em>Journal of Consumer Research</em>. 1988;15:374-378. DOI : <a href="https://doi.org/10.1086/209174" className="underline" target="_blank" rel="noopener noreferrer">10.1086/209174</a>
+              [10] Beknazar-Yuzbashev G, Ichiba S, Stalinski M. To the depths of the sunk cost: experiments revisiting the elusive effect. <em>Journal of Economic Behavior &amp; Organization</em>. 2026;241:107352. DOI : <a href="https://doi.org/10.1016/j.jebo.2025.107352" className="underline" target="_blank" rel="noopener noreferrer">10.1016/j.jebo.2025.107352</a>
             </li>
             <li>
-              [11] Fischhoff B, Slovic P, Lichtenstein S. Knowing with certainty: the appropriateness of extreme confidence. <em>Journal of Experimental Psychology: Human Perception and Performance</em>. 1977;3:552-564. DOI : <a href="https://doi.org/10.1037/0096-1523.3.4.552" className="underline" target="_blank" rel="noopener noreferrer">10.1037/0096-1523.3.4.552</a>
+              [11] Tversky A, Kahneman D. The framing of decisions and the psychology of choice. <em>Science</em>. 1981;211:453-458. DOI : <a href="https://doi.org/10.1126/science.7455683" className="underline" target="_blank" rel="noopener noreferrer">10.1126/science.7455683</a>
             </li>
             <li>
-              [12] Moore DA, Healy PJ. The trouble with overconfidence. <em>Psychological Review</em>. 2008;115:502-517. DOI : <a href="https://doi.org/10.1037/0033-295X.115.2.502" className="underline" target="_blank" rel="noopener noreferrer">10.1037/0033-295X.115.2.502</a>
+              [12] Levin IP, Gaeth GJ. How consumers are affected by the framing of attribute information before and after consuming the product. <em>Journal of Consumer Research</em>. 1988;15:374-378. DOI : <a href="https://doi.org/10.1086/209174" className="underline" target="_blank" rel="noopener noreferrer">10.1086/209174</a>
             </li>
             <li>
-              [13] Thorndike EL. A constant error in psychological ratings. <em>Journal of Applied Psychology</em>. 1920;4:25-29. DOI : <a href="https://doi.org/10.1037/h0071663" className="underline" target="_blank" rel="noopener noreferrer">10.1037/h0071663</a>
+              [13] Fischhoff B, Slovic P, Lichtenstein S. Knowing with certainty: the appropriateness of extreme confidence. <em>Journal of Experimental Psychology: Human Perception and Performance</em>. 1977;3:552-564. DOI : <a href="https://doi.org/10.1037/0096-1523.3.4.552" className="underline" target="_blank" rel="noopener noreferrer">10.1037/0096-1523.3.4.552</a>
             </li>
             <li>
-              [14] Mangel M, Samaniego FJ. Abraham Wald's work on aircraft survivability. <em>Journal of the American Statistical Association</em>. 1984;79:259-267. DOI : <a href="https://doi.org/10.1080/01621459.1984.10478038" className="underline" target="_blank" rel="noopener noreferrer">10.1080/01621459.1984.10478038</a>
+              [14] Moore DA, Healy PJ. The trouble with overconfidence. <em>Psychological Review</em>. 2008;115:502-517. DOI : <a href="https://doi.org/10.1037/0033-295X.115.2.502" className="underline" target="_blank" rel="noopener noreferrer">10.1037/0033-295X.115.2.502</a>
             </li>
             <li>
-              [15] Fischhoff B. Hindsight is not equal to foresight: the effect of outcome knowledge on judgment under uncertainty. 1975. Réédité dans <em>Quality and Safety in Health Care</em>. 2003;12:304-311. DOI : <a href="https://doi.org/10.1136/qhc.12.4.304" className="underline" target="_blank" rel="noopener noreferrer">10.1136/qhc.12.4.304</a>
+              [15] Thorndike EL. A constant error in psychological ratings. <em>Journal of Applied Psychology</em>. 1920;4:25-29. DOI : <a href="https://doi.org/10.1037/h0071663" className="underline" target="_blank" rel="noopener noreferrer">10.1037/h0071663</a>
             </li>
             <li>
-              [16] Roese NJ, Vohs KD. Hindsight bias. <em>Perspectives on Psychological Science</em>. 2012;7:411-426. DOI : <a href="https://doi.org/10.1177/1745691612454303" className="underline" target="_blank" rel="noopener noreferrer">10.1177/1745691612454303</a>
+              [16] Mangel M, Samaniego FJ. Abraham Wald's work on aircraft survivability. <em>Journal of the American Statistical Association</em>. 1984;79:259-267. DOI : <a href="https://doi.org/10.1080/01621459.1984.10478038" className="underline" target="_blank" rel="noopener noreferrer">10.1080/01621459.1984.10478038</a>
             </li>
             <li>
-              [17] Kruger J, Dunning D. Unskilled and unaware of it. <em>Journal of Personality and Social Psychology</em>. 1999;77:1121-1134. DOI : <a href="https://doi.org/10.1037/0022-3514.77.6.1121" className="underline" target="_blank" rel="noopener noreferrer">10.1037/0022-3514.77.6.1121</a>
+              [17] Fischhoff B. Hindsight is not equal to foresight: the effect of outcome knowledge on judgment under uncertainty. 1975. Réédité dans <em>Quality and Safety in Health Care</em>. 2003;12:304-311. DOI : <a href="https://doi.org/10.1136/qhc.12.4.304" className="underline" target="_blank" rel="noopener noreferrer">10.1136/qhc.12.4.304</a>
             </li>
             <li>
-              [18] Gignac GE, Zajenkowski M. The Dunning-Kruger effect is (mostly) a statistical artefact. <em>Intelligence</em>. 2020;80:101449. DOI : <a href="https://doi.org/10.1016/j.intell.2020.101449" className="underline" target="_blank" rel="noopener noreferrer">10.1016/j.intell.2020.101449</a>
+              [18] Roese NJ, Vohs KD. Hindsight bias. <em>Perspectives on Psychological Science</em>. 2012;7:411-426. DOI : <a href="https://doi.org/10.1177/1745691612454303" className="underline" target="_blank" rel="noopener noreferrer">10.1177/1745691612454303</a>
             </li>
             <li>
-              [19] Jansen RA, Rafferty AN, Griffiths TL. A rational model of the Dunning-Kruger effect supports insensitivity to evidence in low performers. <em>Nature Human Behaviour</em>. 2021;5:756-763. DOI : <a href="https://doi.org/10.1038/s41562-021-01057-0" className="underline" target="_blank" rel="noopener noreferrer">10.1038/s41562-021-01057-0</a>
+              [19] Kruger J, Dunning D. Unskilled and unaware of it. <em>Journal of Personality and Social Psychology</em>. 1999;77:1121-1134. DOI : <a href="https://doi.org/10.1037/0022-3514.77.6.1121" className="underline" target="_blank" rel="noopener noreferrer">10.1037/0022-3514.77.6.1121</a>
             </li>
             <li>
-              [20] Weinstein ND. Unrealistic optimism about future life events. <em>Journal of Personality and Social Psychology</em>. 1980;39:806-820. DOI : <a href="https://doi.org/10.1037/0022-3514.39.5.806" className="underline" target="_blank" rel="noopener noreferrer">10.1037/0022-3514.39.5.806</a>
+              [20] Gignac GE, Zajenkowski M. The Dunning-Kruger effect is (mostly) a statistical artefact. <em>Intelligence</em>. 2020;80:101449. DOI : <a href="https://doi.org/10.1016/j.intell.2020.101449" className="underline" target="_blank" rel="noopener noreferrer">10.1016/j.intell.2020.101449</a>
             </li>
             <li>
-              [21] Harris AJL, Hahn U. Unrealistic optimism about future life events: a cautionary note. <em>Psychological Review</em>. 2011;118:135-154. DOI : <a href="https://doi.org/10.1037/a0020997" className="underline" target="_blank" rel="noopener noreferrer">10.1037/a0020997</a>
+              [21] Jansen RA, Rafferty AN, Griffiths TL. A rational model of the Dunning-Kruger effect supports insensitivity to evidence in low performers. <em>Nature Human Behaviour</em>. 2021;5:756-763. DOI : <a href="https://doi.org/10.1038/s41562-021-01057-0" className="underline" target="_blank" rel="noopener noreferrer">10.1038/s41562-021-01057-0</a>
             </li>
             <li>
-              [22] Omer H, Alon N. The continuity principle: a unified approach to disaster and trauma. <em>American Journal of Community Psychology</em>. 1994;22:273-287. DOI : <a href="https://doi.org/10.1007/BF02506866" className="underline" target="_blank" rel="noopener noreferrer">10.1007/BF02506866</a>
+              [22] Weinstein ND. Unrealistic optimism about future life events. <em>Journal of Personality and Social Psychology</em>. 1980;39:806-820. DOI : <a href="https://doi.org/10.1037/0022-3514.39.5.806" className="underline" target="_blank" rel="noopener noreferrer">10.1037/0022-3514.39.5.806</a>
             </li>
             <li>
-              [23] Gigerenzer G, Gaissmaier W. Heuristic decision making. <em>Annual Review of Psychology</em>. 2011;62:451-482. DOI : <a href="https://doi.org/10.1146/annurev-psych-120709-145346" className="underline" target="_blank" rel="noopener noreferrer">10.1146/annurev-psych-120709-145346</a>
+              [23] Harris AJL, Hahn U. Unrealistic optimism about future life events: a cautionary note. <em>Psychological Review</em>. 2011;118:135-154. DOI : <a href="https://doi.org/10.1037/a0020997" className="underline" target="_blank" rel="noopener noreferrer">10.1037/a0020997</a>
             </li>
             <li>
-              [24] Melnikoff DE, Bargh JA. The mythical number two. <em>Trends in Cognitive Sciences</em>. 2018;22:280-293. DOI : <a href="https://doi.org/10.1016/j.tics.2018.02.001" className="underline" target="_blank" rel="noopener noreferrer">10.1016/j.tics.2018.02.001</a>
+              [24] Omer H, Alon N. The continuity principle: a unified approach to disaster and trauma. <em>American Journal of Community Psychology</em>. 1994;22:273-287. DOI : <a href="https://doi.org/10.1007/BF02506866" className="underline" target="_blank" rel="noopener noreferrer">10.1007/BF02506866</a>
             </li>
             <li>
-              [25] De Martino B, Kumaran D, Seymour B, Dolan RJ. Frames, biases, and rational decision-making in the human brain. <em>Science</em>. 2006;313:684-687. DOI : <a href="https://doi.org/10.1126/science.1128356" className="underline" target="_blank" rel="noopener noreferrer">10.1126/science.1128356</a>
+              [25] Gigerenzer G, Gaissmaier W. Heuristic decision making. <em>Annual Review of Psychology</em>. 2011;62:451-482. DOI : <a href="https://doi.org/10.1146/annurev-psych-120709-145346" className="underline" target="_blank" rel="noopener noreferrer">10.1146/annurev-psych-120709-145346</a>
             </li>
             <li>
-              [26] Li R et al. Reason's enemy is not emotion: engagement of cognitive control networks explains biases in gain/loss framing. <em>Journal of Neuroscience</em>. 2017;37:3588-3598. DOI : <a href="https://doi.org/10.1523/JNEUROSCI.3486-16.2017" className="underline" target="_blank" rel="noopener noreferrer">10.1523/JNEUROSCI.3486-16.2017</a>
+              [26] Melnikoff DE, Bargh JA. The mythical number two. <em>Trends in Cognitive Sciences</em>. 2018;22:280-293. DOI : <a href="https://doi.org/10.1016/j.tics.2018.02.001" className="underline" target="_blank" rel="noopener noreferrer">10.1016/j.tics.2018.02.001</a>
             </li>
             <li>
-              [27] Palminteri S, Lebreton M. The computational roots of positivity and confirmation biases in reinforcement learning. <em>Trends in Cognitive Sciences</em>. 2022;26:607-621. DOI : <a href="https://doi.org/10.1016/j.tics.2022.04.005" className="underline" target="_blank" rel="noopener noreferrer">10.1016/j.tics.2022.04.005</a>
+              [27] De Martino B, Kumaran D, Seymour B, Dolan RJ. Frames, biases, and rational decision-making in the human brain. <em>Science</em>. 2006;313:684-687. DOI : <a href="https://doi.org/10.1126/science.1128356" className="underline" target="_blank" rel="noopener noreferrer">10.1126/science.1128356</a>
             </li>
             <li>
-              [28] Samuelson W, Zeckhauser R. Status quo bias in decision making. <em>Journal of Risk and Uncertainty</em>. 1988;1:7-59. DOI : <a href="https://doi.org/10.1007/BF00055564" className="underline" target="_blank" rel="noopener noreferrer">10.1007/BF00055564</a>
+              [28] Li R et al. Reason's enemy is not emotion: engagement of cognitive control networks explains biases in gain/loss framing. <em>Journal of Neuroscience</em>. 2017;37:3588-3598. DOI : <a href="https://doi.org/10.1523/JNEUROSCI.3486-16.2017" className="underline" target="_blank" rel="noopener noreferrer">10.1523/JNEUROSCI.3486-16.2017</a>
             </li>
             <li>
-              [29] Ross L, Greene D, House P. The false consensus effect. <em>Journal of Experimental Social Psychology</em>. 1977;13:279-301. DOI : <a href="https://doi.org/10.1016/0022-1031(77)90049-X" className="underline" target="_blank" rel="noopener noreferrer">10.1016/0022-1031(77)90049-X</a>
+              [29] Palminteri S, Lebreton M. The computational roots of positivity and confirmation biases in reinforcement learning. <em>Trends in Cognitive Sciences</em>. 2022;26:607-621. DOI : <a href="https://doi.org/10.1016/j.tics.2022.04.005" className="underline" target="_blank" rel="noopener noreferrer">10.1016/j.tics.2022.04.005</a>
             </li>
             <li>
-              [30] Zajonc RB. Attitudinal effects of mere exposure. <em>Journal of Personality and Social Psychology</em>. 1968;9:1-27. DOI : <a href="https://doi.org/10.1037/h0025848" className="underline" target="_blank" rel="noopener noreferrer">10.1037/h0025848</a>
+              [30] Samuelson W, Zeckhauser R. Status quo bias in decision making. <em>Journal of Risk and Uncertainty</em>. 1988;1:7-59. DOI : <a href="https://doi.org/10.1007/BF00055564" className="underline" target="_blank" rel="noopener noreferrer">10.1007/BF00055564</a>
             </li>
             <li>
-              [31] Montoya RM et al. A re-examination of the mere exposure effect. <em>Psychological Bulletin</em>. 2017;143:459-498. DOI : <a href="https://doi.org/10.1037/bul0000085" className="underline" target="_blank" rel="noopener noreferrer">10.1037/bul0000085</a>
+              [31] Ross L, Greene D, House P. The false consensus effect. <em>Journal of Experimental Social Psychology</em>. 1977;13:279-301. DOI : <a href="https://doi.org/10.1016/0022-1031(77)90049-X" className="underline" target="_blank" rel="noopener noreferrer">10.1016/0022-1031(77)90049-X</a>
             </li>
             <li>
-              [32] Hasher L, Goldstein D, Toppino T. Frequency and the conference of referential validity. <em>Journal of Verbal Learning and Verbal Behavior</em>. 1977;16:107-112. DOI : <a href="https://doi.org/10.1016/S0022-5371(77)80012-1" className="underline" target="_blank" rel="noopener noreferrer">10.1016/S0022-5371(77)80012-1</a>
+              [32] Zajonc RB. Attitudinal effects of mere exposure. <em>Journal of Personality and Social Psychology</em>. 1968;9:1-27. DOI : <a href="https://doi.org/10.1037/h0025848" className="underline" target="_blank" rel="noopener noreferrer">10.1037/h0025848</a>
             </li>
             <li>
-              [33] Greenwald AG, Banaji MR. Implicit social cognition: attitudes, self-esteem, and stereotypes. <em>Psychological Review</em>. 1995;102:4-27. DOI : <a href="https://doi.org/10.1037/0033-295X.102.1.4" className="underline" target="_blank" rel="noopener noreferrer">10.1037/0033-295X.102.1.4</a>
+              [33] Montoya RM et al. A re-examination of the mere exposure effect. <em>Psychological Bulletin</em>. 2017;143:459-498. DOI : <a href="https://doi.org/10.1037/bul0000085" className="underline" target="_blank" rel="noopener noreferrer">10.1037/bul0000085</a>
             </li>
             <li>
-              [34] Forscher PS et al. A meta-analysis of procedures to change implicit measures. <em>Journal of Personality and Social Psychology</em>. 2019;117:522-559. DOI : <a href="https://doi.org/10.1037/pspa0000160" className="underline" target="_blank" rel="noopener noreferrer">10.1037/pspa0000160</a>
+              [34] Hasher L, Goldstein D, Toppino T. Frequency and the conference of referential validity. <em>Journal of Verbal Learning and Verbal Behavior</em>. 1977;16:107-112. DOI : <a href="https://doi.org/10.1016/S0022-5371(77)80012-1" className="underline" target="_blank" rel="noopener noreferrer">10.1016/S0022-5371(77)80012-1</a>
             </li>
             <li>
-              [35] Pronin E, Lin DY, Ross L. The bias blind spot: perceptions of bias in self versus others. <em>Personality and Social Psychology Bulletin</em>. 2002;28:369-381. DOI : <a href="https://doi.org/10.1177/0146167202286008" className="underline" target="_blank" rel="noopener noreferrer">10.1177/0146167202286008</a>
+              [35] Greenwald AG, Banaji MR. Implicit social cognition: attitudes, self-esteem, and stereotypes. <em>Psychological Review</em>. 1995;102:4-27. DOI : <a href="https://doi.org/10.1037/0033-295X.102.1.4" className="underline" target="_blank" rel="noopener noreferrer">10.1037/0033-295X.102.1.4</a>
             </li>
             <li>
-              [36] Berthet V. The impact of cognitive biases on professionals' decision-making: a review of four occupational areas. <em>Frontiers in Psychology</em>. 2022;12:802439. DOI : <a href="https://doi.org/10.3389/fpsyg.2021.802439" className="underline" target="_blank" rel="noopener noreferrer">10.3389/fpsyg.2021.802439</a>
+              [36] Forscher PS et al. A meta-analysis of procedures to change implicit measures. <em>Journal of Personality and Social Psychology</em>. 2019;117:522-559. DOI : <a href="https://doi.org/10.1037/pspa0000160" className="underline" target="_blank" rel="noopener noreferrer">10.1037/pspa0000160</a>
             </li>
             <li>
-              [37] Swaryandini G et al. Systematic review and meta-analysis of educational approaches to reduce cognitive biases among students. <em>Nature Human Behaviour</em>. 2025;9:2510-2538. DOI : <a href="https://doi.org/10.1038/s41562-025-02253-y" className="underline" target="_blank" rel="noopener noreferrer">10.1038/s41562-025-02253-y</a>
+              [37] Pronin E, Lin DY, Ross L. The bias blind spot: perceptions of bias in self versus others. <em>Personality and Social Psychology Bulletin</em>. 2002;28:369-381. DOI : <a href="https://doi.org/10.1177/0146167202286008" className="underline" target="_blank" rel="noopener noreferrer">10.1177/0146167202286008</a>
             </li>
             <li>
-              [38] Sellier AL, Scopelliti I, Morewedge CK. Debiasing training improves decision making in the field. <em>Psychological Science</em>. 2019;30:1371-1379. DOI : <a href="https://doi.org/10.1177/0956797619861429" className="underline" target="_blank" rel="noopener noreferrer">10.1177/0956797619861429</a>
+              [38] Berthet V. The impact of cognitive biases on professionals' decision-making: a review of four occupational areas. <em>Frontiers in Psychology</em>. 2022;12:802439. DOI : <a href="https://doi.org/10.3389/fpsyg.2021.802439" className="underline" target="_blank" rel="noopener noreferrer">10.3389/fpsyg.2021.802439</a>
             </li>
             <li>
-              [39] Lord CG, Lepper MR, Preston E. Considering the opposite: a corrective strategy for social judgment. <em>Journal of Personality and Social Psychology</em>. 1984;47:1231-1243. DOI : <a href="https://doi.org/10.1037/0022-3514.47.6.1231" className="underline" target="_blank" rel="noopener noreferrer">10.1037/0022-3514.47.6.1231</a>
+              [39] Swaryandini G et al. Systematic review and meta-analysis of educational approaches to reduce cognitive biases among students. <em>Nature Human Behaviour</em>. 2025;9:2510-2538. DOI : <a href="https://doi.org/10.1038/s41562-025-02253-y" className="underline" target="_blank" rel="noopener noreferrer">10.1038/s41562-025-02253-y</a>
+            </li>
+            <li>
+              [40] Sellier AL, Scopelliti I, Morewedge CK. Debiasing training improves decision making in the field. <em>Psychological Science</em>. 2019;30:1371-1379. DOI : <a href="https://doi.org/10.1177/0956797619861429" className="underline" target="_blank" rel="noopener noreferrer">10.1177/0956797619861429</a>
+            </li>
+            <li>
+              [41] Lord CG, Lepper MR, Preston E. Considering the opposite: a corrective strategy for social judgment. <em>Journal of Personality and Social Psychology</em>. 1984;47:1231-1243. DOI : <a href="https://doi.org/10.1037/0022-3514.47.6.1231" className="underline" target="_blank" rel="noopener noreferrer">10.1037/0022-3514.47.6.1231</a>
             </li>
           </ol>
 
