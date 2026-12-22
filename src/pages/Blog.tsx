@@ -8,6 +8,7 @@ import { useNeuroJournal } from '../hooks/useNeuroJournal'
 import { useInView } from '../hooks/useIntersectionObserver'
 import { useHydrated } from '../hooks/useHydrated'
 import { articles } from '../data/blog-articles'
+import { blogCategories, categoryFromParam } from '../lib/blogCategories'
 
 const Blog = () => {
   const navigate = useNavigate()
@@ -29,7 +30,7 @@ const Blog = () => {
 
   // Filtre lu dans l'URL. Le HTML pré-rendu ne la connaît pas : il affiche "Tous".
   const hydrated = useHydrated()
-  const activeFilter = (hydrated && searchParams.get('category')) || "Tous"
+  const activeFilter = categoryFromParam(hydrated ? searchParams.get('category') : null)
 
   const getCategoryColors = (category: string) => {
     switch (category) {
@@ -73,8 +74,6 @@ const Blog = () => {
 
   // Articles avec tous vos articles récents
   // Imported from ../data/blog-articles.ts
-
-  const categories = ["Tous", "Psychologie", "Neurosciences", "Développement Personnel", "Relations Humaines"]
 
   // Filtrage des articles basé sur la catégorie et la recherche
   const filteredArticles = useMemo(() => {
@@ -163,7 +162,7 @@ const Blog = () => {
 
           {/* Categories - MAINTENANT FONCTIONNELS AVEC URL SYNC */}
           <div className="flex flex-wrap gap-2 justify-center">
-            {categories.map((category) => {
+            {blogCategories.map((category) => {
               const colors = getCategoryColors(category);
               return (
                 <button
