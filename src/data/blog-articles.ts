@@ -370,8 +370,8 @@ export const articles: ArticleData[] = [
     },
     {
         id: 34,
-        title: "Influence sociale et conformisme : Asch, Milgram et la pression sociale",
-        excerpt: "Influence sociale et conformisme : ce que révèlent Asch et Milgram, pourquoi on cède à la pression sociale du groupe et ce que fait vraiment le cerveau.",
+        title: "Conformisme : définition, expérience de Asch et influence sociale",
+        excerpt: "Conformisme : définition simple, vrais chiffres de l'expérience de Asch, différence avec l'obéissance de Milgram et 5 leviers pour résister au groupe.",
         category: "Relations Humaines",
         readTime: 13,
         date: "2026-07-10",

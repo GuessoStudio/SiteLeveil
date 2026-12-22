@@ -375,7 +375,7 @@ export default function SyndromeImposteur() {
           <h3>Impact sur ta carrière et ton estime de soi</h3>
           
           <p>
-            Les conséquences professionnelles sont tangibles : moins de candidatures à des postes ambitieux, négociations salariales timides, autocensure en réunion. Le syndrome de l'imposteur devient un <strong>plafond de verre invisible</strong> qui limite ta croissance de carrière.
+            Les conséquences professionnelles sont tangibles : moins de candidatures à des postes ambitieux, négociations salariales timides, autocensure en réunion. Le syndrome de l'imposteur devient un <strong>plafond de verre invisible</strong> qui limite ta croissance de carrière. Se taire en réunion quand tout le monde semble d'accord relève aussi d'un mécanisme bien étudié : le <Link to="/blog/influence-sociale-conformisme/" className="text-green-600 dark:text-green-400 hover:underline font-medium">conformisme</Link>.
           </p>
 
           {/* Placement optimal de l'infographie */}
