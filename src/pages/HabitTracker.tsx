@@ -639,7 +639,7 @@ const HabitTracker = () => {
               <div>
                 <h3 className="text-xl font-semibold mb-4 text-indigo-600 dark:text-indigo-400">1. Visualiser vos progrès</h3>
                 <p className="text-neutral-600 dark:text-neutral-300">
-                  La recherche en psychologie comportementale montre que le simple fait de suivre une activitéaugmente les chances de la maintenir. Notre <strong>Habit Tracker gratuit</strong> vous donne une vue immédiate sur votre constance ("Seinfeld Strategy").
+                  La recherche en psychologie comportementale montre que le simple fait de suivre une activité augmente les chances de la maintenir. Notre <strong>Habit Tracker gratuit</strong> vous donne une vue immédiate sur votre constance ("Seinfeld Strategy").
                 </p>
               </div>
 
