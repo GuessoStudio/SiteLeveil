@@ -107,7 +107,7 @@ export default function SystemeLimbique() {
     keywords: meta.tags.join(", "),
     inLanguage: "fr-FR",
     articleSection: meta.category,
-    wordCount: 2800
+    wordCount: 3000
   };
 
   const schemaBreadcrumb = {
@@ -227,7 +227,7 @@ export default function SystemeLimbique() {
           <div className="not-prose my-8 bg-emerald-50 dark:bg-emerald-950/30 p-6 rounded-lg border-l-4 border-emerald-500">
             <p className="text-xs font-bold text-emerald-700 dark:text-emerald-400 uppercase tracking-wide mb-2">Réponse rapide</p>
             <p className="text-emerald-800 dark:text-emerald-200 text-sm leading-relaxed">
-              <strong>En bref :</strong> Le système limbique, aussi appelé cerveau limbique, est un ensemble de structures profondes du cerveau qui participent aux émotions, à la mémoire et à la motivation. Il comprend notamment l'amygdale, l'hippocampe, l'hypothalamus et le cortex cingulaire. Ce n'est pas un « centre des émotions » isolé : il travaille en permanence avec le reste du cerveau.
+              <strong>En bref :</strong> Le système limbique, aussi appelé cerveau limbique, est le nom donné depuis 1952 à un ensemble de structures profondes du cerveau qui participent aux émotions, à la mémoire et à la motivation : notamment l'amygdale, l'hippocampe, l'hypothalamus et le cortex cingulaire. Ce n'est pas un « centre des émotions » : les neurosciences actuelles y voient plutôt plusieurs réseaux, reliés au reste du cerveau.
             </p>
             <p className="text-emerald-700 dark:text-emerald-300 text-xs mt-2">
               <strong>Sources :</strong> Catani et al., <em>Neuroscience &amp; Biobehavioral Reviews</em>, 2013 ; Rolls, <em>Cortex</em>, 2015 ; Lindquist et al., <em>Behavioral and Brain Sciences</em>, 2012.
@@ -255,7 +255,7 @@ export default function SystemeLimbique() {
           <h3>Système limbique, cerveau limbique, lobe limbique : quelle différence ?</h3>
 
           <ul>
-            <li><strong>Système limbique</strong> et <strong>cerveau limbique</strong> désignent la même chose. Le second terme est plus courant dans le langage de tous les jours.</li>
+            <li><strong>Système limbique</strong> et <strong>cerveau limbique</strong> sont souvent employés l'un pour l'autre. Le second renvoie parfois à la théorie des trois cerveaux, aujourd'hui abandonnée.</li>
             <li><strong>Lobe limbique</strong> est plus précis : il désigne la partie corticale, visible sur la face interne du cerveau, sans les noyaux profonds.</li>
             <li><strong>Cerveau émotionnel</strong> est une image. Elle est parlante, mais trompeuse, car ces régions ne servent pas qu'aux émotions.</li>
           </ul>
@@ -322,7 +322,7 @@ export default function SystemeLimbique() {
           </p>
 
           <p>
-            Le débat n'est pas clos : une autre méta-analyse, publiée en 2010 par Katherine Vytal et Stephan Hamann, distingue des profils d'activation différents selon les émotions. Les deux camps s'accordent toutefois sur un point : ce sont des <em>ensembles</em> de régions qui s'activent, pas un bouton unique.
+            Le débat n'est pas clos : une autre méta-analyse, publiée en 2010 par Katherine Vytal et Stephan Hamann, distingue des profils d'activation différents selon les émotions. Mais, là encore, il s'agit de profils répartis dans le cerveau, pas d'un « bouton » unique par émotion.
           </p>
 
           <h3>L'amygdale est-elle le centre de la peur ?</h3>
@@ -389,6 +389,38 @@ export default function SystemeLimbique() {
             D'autres, comme Catani, préfèrent mettre le modèle à jour plutôt que l'abandonner. En pratique, « système limbique » reste un raccourci commode, à condition de se rappeler qu'il désigne plusieurs réseaux.
           </p>
 
+          <h3>Modèle historique et connaissances actuelles</h3>
+
+          <div className="not-prose my-6 overflow-x-auto">
+            <table className="w-full text-sm text-left border-collapse">
+              <caption className="sr-only">Le système limbique : ce que proposait le modèle historique et ce que l'on sait aujourd'hui</caption>
+              <thead>
+                <tr className="border-b border-neutral-300 dark:border-neutral-700 text-neutral-900 dark:text-neutral-100">
+                  <th scope="col" className="py-2 pr-3 font-semibold">Modèle historique</th>
+                  <th scope="col" className="py-2 font-semibold">Ce que l'on sait aujourd'hui</th>
+                </tr>
+              </thead>
+              <tbody className="text-neutral-700 dark:text-neutral-300">
+                <tr className="border-b border-neutral-200 dark:border-neutral-800 align-top">
+                  <td className="py-2 pr-3">Un seul système produit les émotions (MacLean, 1952)</td>
+                  <td className="py-2">Plusieurs réseaux se recouvrent, et l'un d'eux sert surtout à la mémoire (Catani, 2013 ; Rolls, 2015)</td>
+                </tr>
+                <tr className="border-b border-neutral-200 dark:border-neutral-800 align-top">
+                  <td className="py-2 pr-3">L'hippocampe est au cœur du circuit des émotions (Papez, 1937)</td>
+                  <td className="py-2">L'hippocampe sert d'abord à la mémoire des événements et à l'orientation dans l'espace</td>
+                </tr>
+                <tr className="border-b border-neutral-200 dark:border-neutral-800 align-top">
+                  <td className="py-2 pr-3">Les émotions ont leur siège dans une région à part</td>
+                  <td className="py-2">Elles mobilisent aussi le cortex ; leur organisation exacte reste débattue (Lindquist, 2012 ; Vytal, 2010)</td>
+                </tr>
+                <tr className="border-b border-neutral-200 dark:border-neutral-800 align-top">
+                  <td className="py-2 pr-3">Un cerveau émotionnel s'est ajouté à un cerveau de reptile</td>
+                  <td className="py-2">Les vertébrés partagent les mêmes grandes régions, transformées par l'évolution (Cesario, 2020)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
           <h3>D'où vient le mythe du « cerveau reptilien » ?</h3>
 
           <p>
@@ -406,7 +438,7 @@ export default function SystemeLimbique() {
           </p>
 
           <p>
-            À court terme, cette réponse protège. C'est sa répétition qui use l'organisme, ce que Bruce McEwen (Rockefeller University, États-Unis) appelle la <strong>charge allostatique</strong>. Un stress prolongé peut remodeler l'hippocampe, l'amygdale et le cortex préfrontal. L'essentiel de ces preuves vient de l'animal (McEwen, 2007 ; Arnsten, 2009). Le stress ne reste pas non plus cantonné à la tête : le cerveau et le système digestif s'influencent dans les deux sens, comme l'explique notre article sur l'<Link to="/blog/axe-intestin-cerveau-microbiote-humeur/" className="text-indigo-600 dark:text-indigo-400 hover:underline">axe intestin-cerveau</Link>.
+            À court terme, cette réponse protège. C'est sa répétition qui use l'organisme, ce que Bruce McEwen (Rockefeller University, États-Unis) appelait la <strong>charge allostatique</strong>. Un stress prolongé peut remodeler l'hippocampe, l'amygdale et le cortex préfrontal. L'essentiel de ces preuves vient de l'animal (McEwen, 2007 ; Arnsten, 2009). Le stress ne reste pas non plus cantonné à la tête : le cerveau et le système digestif s'influencent dans les deux sens, comme l'explique notre article sur l'<Link to="/blog/axe-intestin-cerveau-microbiote-humeur/" className="text-indigo-600 dark:text-indigo-400 hover:underline">axe intestin-cerveau</Link>.
           </p>
 
           <h3>Le stress rétrécit-il l'hippocampe ?</h3>
@@ -460,7 +492,7 @@ export default function SystemeLimbique() {
           <h3>Que se passe-t-il dans la dépression et le trouble bipolaire ?</h3>
 
           <p>
-            En moyenne, les études d'imagerie trouvent des différences dans ces réseaux. Dans la dépression, qu'elle soit unipolaire ou bipolaire, une méta-analyse de 33 études relève une activité plus forte de l'insula et plus faible de zones préfrontales pendant la régulation des émotions (Wu, 2024). Dans le trouble bipolaire, une autre observe une amygdale et un hippocampe plus actifs face à des stimuli émotionnels (Mesbah, 2023 : 20 études sur ce point, 324 patients).
+            En moyenne, les études d'imagerie trouvent des différences dans ces réseaux. Une méta-analyse de 33 études, qui regroupe dépression et trouble bipolaire, relève une activité plus forte de l'insula et plus faible de zones préfrontales pendant la régulation des émotions (Wu, 2024). Une autre, consacrée au trouble bipolaire, observe une amygdale et un hippocampe plus actifs face à des stimuli émotionnels, mais seulement chez les personnes stabilisées, en dehors des épisodes (Mesbah, 2023 : 20 études sur ce point, 324 patients).
           </p>
 
           <p>
@@ -524,7 +556,7 @@ export default function SystemeLimbique() {
               </li>
               <li className="flex items-start gap-2">
                 <span className="text-indigo-500 font-bold mt-0.5" aria-hidden>→</span>
-                <span>La théorie des trois cerveaux empilés (reptilien, limbique, néocortex) est abandonnée.</span>
+                <span>Le « système limbique » est un concept historique : on parle aujourd'hui de plusieurs réseaux. La théorie des trois cerveaux empilés, elle, est abandonnée.</span>
               </li>
               <li className="flex items-start gap-2">
                 <span className="text-indigo-500 font-bold mt-0.5" aria-hidden>→</span>
