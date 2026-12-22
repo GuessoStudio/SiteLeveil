@@ -2,7 +2,7 @@
 // Article optimisé SEO 2026 avec schemas JSON-LD complets
 // Optimisé pour : Featured Snippets, Rich Results, E-E-A-T, GEO
 // Auteur : Guesso | L'Éveil Mental
-// Dernière mise à jour : 5 août 2026 (13e biais, items étoffés, institutions)
+// Dernière mise à jour : 22 décembre 2026 (sources vérifiées, tableau, biais de normalité)
 
 import { useState } from "react";
 import { Link } from "react-router-dom";
@@ -13,12 +13,12 @@ import EmailCaptureModal from "../components/EmailCaptureModal";
 
 const meta = {
   slug: "biais-cognitifs-liste-psychologie",
-  title: "Biais cognitif : définition, liste des 13 plus courants et comment les contrer",
-  description: "Biais cognitif : définition, les 13 plus courants avec leur origine expérimentale (Kahneman, Tversky, Wason) et les stratégies validées pour les réduire.",
+  title: "Biais cognitif : définition, liste et 13 exemples concrets",
+  description: "Biais cognitif : définition simple, tableau de 13 exemples (confirmation, ancrage, disponibilité, normalité), limites des études et moyens de les réduire.",
   cover: "/images/articles/biais-cognitifs-liste-psychologie-cover",
   datePublished: "2026-06-22T08:00:00+01:00",
-  dateModified: "2026-08-05T11:00:00+02:00",
-  tags: ["biais cognitifs", "biais de confirmation", "heuristiques", "Système 1 Système 2", "Kahneman", "psychologie cognitive", "prise de décision", "débiaisage"],
+  dateModified: "2026-12-22T08:00:00+01:00",
+  tags: ["biais cognitifs", "biais de confirmation", "heuristiques", "biais de disponibilité", "biais de normalité", "Kahneman", "prise de décision"],
   author: {
     "@type": "Person",
     "name": "Guesso",
@@ -26,45 +26,63 @@ const meta = {
   },
   category: "Psychologie",
   readingTime: "15 min",
-  version: "2.0",
-  verifiedDate: "Août 2026"
+  version: "3.0",
+  verifiedDate: "Décembre 2026"
 };
 
 // ==================== FAQ DATA ====================
 
 const faqData = [
   {
-    question: "Qu'est-ce qu'un biais cognitif ?",
-    answer: "Un biais cognitif est une erreur systématique de jugement, produite par les raccourcis mentaux que le cerveau utilise pour décider vite. Ce n'est pas une erreur aléatoire ni un manque d'intelligence : c'est une déformation prévisible et répétée du raisonnement, partagée par tous les humains, même les experts."
+    question: "C'est quoi un biais cognitif ?",
+    answer: "Un biais cognitif est un écart régulier et prévisible entre notre jugement et ce que donnerait un raisonnement fondé sur la logique ou les probabilités. Il vient souvent d'un raccourci mental utile, appliqué dans une situation où il fonctionne mal. Ce n'est ni une erreur au hasard, ni un manque d'intelligence."
   },
   {
     question: "Quels sont les principaux biais cognitifs ?",
-    answer: "Les plus courants sont le biais de confirmation, l'ancrage, les heuristiques de disponibilité et de représentativité, l'aversion à la perte, l'effet de cadrage, l'excès de confiance, l'effet de halo, le biais des survivants, le biais rétrospectif, l'effet Dunning-Kruger, le biais d'optimisme et la dissonance cognitive. La plupart découlent du même mécanisme rapide."
+    answer: "Parmi les plus étudiés figurent le biais de confirmation, l'ancrage, la disponibilité, la représentativité, l'aversion à la perte, le cadrage, l'excès de confiance, l'effet de halo, le biais du survivant, le biais rétrospectif, l'effet Dunning-Kruger, le biais d'optimisme et le biais de normalité. Il n'existe pas de classement officiel."
+  },
+  {
+    question: "Quel est un exemple de biais cognitif dans la vie quotidienne ?",
+    answer: "Un prix barré en est un bon exemple. Un pull affiché à 120 euros, puis soldé à 70, paraît une bonne affaire, même si tu ne l'aurais jamais acheté 70 euros sans l'étiquette d'origine. Le premier chiffre sert de repère à ton jugement : c'est l'effet d'ancrage, décrit par Tversky et Kahneman en 1974."
   },
   {
     question: "Quelle est la différence entre un biais cognitif et une distorsion cognitive ?",
-    answer: "Un biais cognitif est une erreur de raisonnement partagée par tout le monde, étudiée en psychologie de la décision. Une distorsion cognitive est une pensée déformée à connotation clinique, étudiée en thérapie cognitive (dépression, anxiété). Les deux se ressemblent, mais relèvent de champs et d'usages différents."
+    answer: "Un biais cognitif est une tendance générale du jugement, étudiée en psychologie de la décision. Une distorsion cognitive est un terme de thérapie cognitive : il désigne une façon de penser qui entretient la souffrance, par exemple tout voir en noir ou blanc. Les deux notions se recoupent parfois, mais elles n'ont pas le même usage."
   },
   {
-    question: "Pourquoi notre cerveau produit-il des biais cognitifs ?",
-    answer: "Parce que penser coûte de l'énergie. Le cerveau privilégie des raccourcis, appelés heuristiques, qui donnent une réponse rapide et souvent correcte. Ces raccourcis sont efficaces au quotidien, mais ils produisent des erreurs prévisibles dans certaines situations, surtout face à l'incertitude ou aux probabilités."
+    question: "Quelle est la différence entre un biais cognitif et un biais inconscient ?",
+    answer: "Le biais inconscient, ou implicite, désigne surtout l'influence de stéréotypes sur notre jugement sans que nous en ayons conscience. Un biais cognitif est une notion plus large : il concerne toutes les erreurs régulières de jugement, y compris sur des nombres, des risques ou des souvenirs, sans lien avec un groupe social."
   },
   {
-    question: "Qu'est-ce que le biais de confirmation ?",
-    answer: "Le biais de confirmation est la tendance à chercher, retenir et interpréter les informations qui confirment ce qu'on croit déjà, en ignorant celles qui le contredisent. Décrit par Peter Wason en 1960, c'est l'un des biais les plus puissants : il renforce nos opinions et nous rend aveugles aux preuves contraires."
+    question: "Qu'est-ce que le biais de normalité ?",
+    answer: "Le biais de normalité est la tendance à sous-estimer la probabilité ou l'ampleur d'une catastrophe, parce que l'on s'attend à ce que tout continue comme d'habitude. Il est surtout décrit dans la gestion des crises : une alarme retentit, et chacun attend de voir si les autres bougent avant de sortir."
+  },
+  {
+    question: "Quel biais fait aimer ce que l'on voit ou entend souvent ?",
+    answer: "C'est l'effet de simple exposition, décrit par Robert Zajonc en 1968 : la répétition suffit souvent à rendre un visage, un mot ou une image plus agréable. L'effet a une limite. Une méta-analyse de 2017 montre qu'après de nombreuses répétitions, l'appréciation finit par redescendre, surtout pour les images."
   },
   {
     question: "Peut-on se débarrasser de ses biais cognitifs ?",
-    answer: "On ne les supprime pas, mais on peut les réduire. Une méta-analyse de 2025 (Nature Human Behaviour) sur près de 11 000 participants montre qu'une formation au débiaisage produit une amélioration réelle mais modeste. Connaître un biais ne suffit pas : il faut des stratégies concrètes appliquées au moment de décider."
-  },
-  {
-    question: "Quelle est la différence entre le Système 1 et le Système 2 ?",
-    answer: "Concept popularisé par Daniel Kahneman, le Système 1 est le mode de pensée rapide, automatique et intuitif, source de la plupart des biais. Le Système 2 est le mode lent, analytique et coûteux en effort. Les biais surgissent quand le Système 1 répond sans que le Système 2 vérifie."
-  },
-  {
-    question: "Quel est le biais cognitif le plus courant ?",
-    answer: "Le biais de confirmation est souvent considéré comme le plus répandu et le plus influent, car il agit dans presque toutes nos décisions et opinions. L'ancrage et l'heuristique de disponibilité sont également omniprésents. Ces trois biais touchent aussi bien la vie quotidienne que les décisions d'experts."
+    answer: "Pas complètement, mais on peut en réduire certains. Une méta-analyse de 2025 trouve un effet faible mais réel des formations sur les tâches entraînées. Son effet sur les décisions de tous les jours reste à démontrer. Chercher activement ce qui pourrait nous donner tort fait partie des méthodes testées avec succès."
   }
+];
+
+// ==================== TABLEAU DES BIAIS ====================
+
+const biais = [
+  { id: "confirmation", nom: "Biais de confirmation", definition: "Chercher et retenir ce qui va dans le sens de ce que l'on croit déjà", exemple: "Ne remarquer que les retards d'un collègue jugé peu fiable", origine: "Wason, 1960" },
+  { id: "ancrage", nom: "Biais d'ancrage", definition: "Se laisser guider par le premier chiffre vu, même sans rapport", exemple: "Trouver un prix bas parce qu'un prix barré l'accompagne", origine: "Tversky et Kahneman, 1974" },
+  { id: "disponibilite", nom: "Biais de disponibilité", definition: "Juger fréquent ce qui vient facilement à l'esprit", exemple: "Craindre l'avion après un reportage sur un accident", origine: "Tversky et Kahneman, 1973" },
+  { id: "representativite", nom: "Biais de représentativité", definition: "Juger probable ce qui ressemble au portrait type", exemple: "Croire qu'une personne discrète est forcément bibliothécaire", origine: "Tversky et Kahneman, 1974" },
+  { id: "aversion-perte", nom: "Aversion à la perte", definition: "Donner plus de poids à une perte qu'à un gain de même montant", exemple: "Refuser de vendre un placement qui baisse", origine: "Kahneman et Tversky, 1979" },
+  { id: "cadrage", nom: "Effet de cadrage", definition: "Changer d'avis selon la façon dont l'information est présentée", exemple: "Préférer « 75 % maigre » à « 25 % de matière grasse »", origine: "Tversky et Kahneman, 1981" },
+  { id: "exces-confiance", nom: "Excès de confiance", definition: "Être plus sûr de soi que ses résultats ne le justifient", exemple: "Annoncer deux heures pour une tâche qui en prend six", origine: "Fischhoff et ses collègues, 1977" },
+  { id: "halo", nom: "Effet de halo", definition: "Laisser une impression générale colorer tous les jugements", exemple: "Croire compétente une personne parce qu'elle est à l'aise à l'oral", origine: "Thorndike, 1920" },
+  { id: "survivant", nom: "Biais du survivant", definition: "Ne regarder que les cas qui ont réussi", exemple: "Copier la routine des entrepreneurs célèbres", origine: "Wald, 1943" },
+  { id: "retrospectif", nom: "Biais rétrospectif", definition: "Croire après coup que l'on savait déjà", exemple: "« J'étais sûr qu'ils allaient perdre »", origine: "Fischhoff, 1975" },
+  { id: "dunning-kruger", nom: "Effet Dunning-Kruger", definition: "Mal évaluer son niveau quand on débute", exemple: "Se croire au-dessus de la moyenne après une heure de pratique", origine: "Kruger et Dunning, 1999" },
+  { id: "optimisme", nom: "Biais d'optimisme", definition: "Se croire moins exposé que les autres aux malheurs", exemple: "« Ça n'arrive qu'aux autres »", origine: "Weinstein, 1980" },
+  { id: "normalite", nom: "Biais de normalité", definition: "Sous-estimer une catastrophe parce que tout va bien d'habitude", exemple: "Finir son repas alors que l'alarme incendie sonne", origine: "Omer et Alon, 1994" }
 ];
 
 // ==================== COMPOSANT ====================
@@ -136,13 +154,13 @@ export default function BiaisCognitifs() {
     about: {
       "@type": "DefinedTerm",
       name: "Biais cognitif",
-      description: "Erreur systématique et prévisible de jugement produite par les heuristiques du traitement rapide (Système 1), formalisée par les travaux de Tversky et Kahneman"
+      description: "Écart régulier et prévisible du jugement par rapport à la logique ou aux probabilités, souvent lié à l'usage de raccourcis mentaux (heuristiques)"
     },
     mainEntityOfPage: { "@type": "WebPage", "@id": url },
     keywords: meta.tags.join(", "),
     inLanguage: "fr-FR",
     articleSection: meta.category,
-    wordCount: 3800
+    wordCount: 3600
   };
 
   const schemaBreadcrumb = {
@@ -160,24 +178,15 @@ export default function BiaisCognitifs() {
   const schemaItemList = {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    name: "Les 13 biais cognitifs les plus courants",
-    description: "Liste des 13 biais cognitifs les plus répandus avec leur origine expérimentale et leur mécanisme",
-    numberOfItems: 13,
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Biais de confirmation", description: "Tendance à privilégier les informations qui confirment ses croyances (Peter Wason, 1960)." },
-      { "@type": "ListItem", position: 2, name: "Ancrage", description: "Une première valeur arbitraire influence de façon disproportionnée l'estimation finale (Tversky & Kahneman, 1974)." },
-      { "@type": "ListItem", position: 3, name: "Heuristique de disponibilité", description: "Estimer la fréquence d'un événement par la facilité avec laquelle des exemples viennent à l'esprit (Tversky & Kahneman, 1974)." },
-      { "@type": "ListItem", position: 4, name: "Heuristique de représentativité", description: "Juger une probabilité par la ressemblance à un prototype, en ignorant les taux de base (Tversky & Kahneman, 1974)." },
-      { "@type": "ListItem", position: 5, name: "Aversion à la perte", description: "Une perte fait plus mal qu'un gain équivalent ne fait plaisir (Kahneman & Tversky, 1979)." },
-      { "@type": "ListItem", position: 6, name: "Effet de cadrage", description: "La façon de présenter une option, en gains ou en pertes, change la décision (Tversky & Kahneman, 1981)." },
-      { "@type": "ListItem", position: 7, name: "Excès de confiance", description: "Surestimer la justesse de ses propres jugements (Fischhoff, Slovic & Lichtenstein, 1977)." },
-      { "@type": "ListItem", position: 8, name: "Effet de halo", description: "Une impression globale positive déteint sur le jugement de traits précis (Edward Thorndike, 1920)." },
-      { "@type": "ListItem", position: 9, name: "Biais des survivants", description: "Ne regarder que les cas qui ont réussi en ignorant ceux qui ont échoué (Abraham Wald, 1943)." },
-      { "@type": "ListItem", position: 10, name: "Biais rétrospectif", description: "Croire après coup qu'on avait prévu un événement (Baruch Fischhoff, 1975)." },
-      { "@type": "ListItem", position: 11, name: "Effet Dunning-Kruger", description: "Les moins compétents surestiment leur niveau, faute de pouvoir mesurer leur incompétence (Dunning & Kruger, 1999)." },
-      { "@type": "ListItem", position: 12, name: "Biais d'optimisme", description: "Se croire moins exposé que les autres aux événements négatifs (Neil Weinstein, 1980)." },
-      { "@type": "ListItem", position: 13, name: "Dissonance cognitive", description: "Ajuster ses croyances plutôt que son comportement quand les deux se contredisent (Leon Festinger, 1957)." }
-    ]
+    name: "13 exemples de biais cognitifs",
+    description: "Treize biais cognitifs parmi les plus étudiés, avec leur définition et leur origine",
+    numberOfItems: biais.length,
+    itemListElement: biais.map((b, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: b.nom,
+      description: `${b.definition} (${b.origine}).`
+    }))
   };
 
   const schemaFAQ = {
@@ -234,38 +243,23 @@ export default function BiaisCognitifs() {
 
         {/* H1 */}
         <h1 className="text-3xl md:text-4xl font-black text-neutral-900 dark:text-neutral-100 leading-tight mb-3">
-          Biais cognitif : définition, liste des 13 plus courants et comment les contrer
+          {meta.title}
         </h1>
 
         {/* Signal fraîcheur */}
         <div className="text-xs text-neutral-500 dark:text-neutral-500 mt-2 mb-6">
-          Version {meta.version} — {meta.verifiedDate} | Sources vérifiées 1974-2025
+          Version {meta.version}, {meta.verifiedDate} | 39 sources vérifiées, 1920-2025
         </div>
 
         {/* QUICK ANSWER BLOCK */}
         <div className="not-prose my-8 bg-emerald-50 dark:bg-emerald-950/30 p-6 rounded-lg border-l-4 border-emerald-500">
           <p className="text-xs font-bold text-emerald-700 dark:text-emerald-400 uppercase tracking-wide mb-2">Réponse rapide</p>
           <p className="text-emerald-800 dark:text-emerald-200 text-sm leading-relaxed">
-            <strong>En bref :</strong> Un biais cognitif est une erreur systématique et prévisible de jugement, produite par les raccourcis mentaux du cerveau (les heuristiques). Les 13 plus courants, du biais de confirmation à la dissonance cognitive, découlent presque tous du même mécanisme rapide décrit par Kahneman. On ne les supprime pas, mais on peut les réduire.
+            <strong>En bref :</strong> Un biais cognitif est un écart régulier et prévisible de notre jugement par rapport à la logique ou aux probabilités. Il vient souvent d'un raccourci mental, utile la plupart du temps, qui se trompe dans certaines situations. Exemples : le biais de confirmation, l'ancrage ou le biais de disponibilité. On ne les supprime pas, mais on peut en réduire certains.
           </p>
           <p className="text-emerald-700 dark:text-emerald-300 text-xs mt-2">
-            <strong>Sources :</strong> Tversky &amp; Kahneman, <em>Science</em>, 1974 ; De Martino et al., <em>Science</em>, 2006 ; Swaryandini et al., <em>Nature Human Behaviour</em>, 2025.
+            <strong>Sources :</strong> Tversky et Kahneman, <em>Science</em>, 1974 ; Gigerenzer et Gaissmaier, <em>Annual Review of Psychology</em>, 2011 ; Swaryandini et al., <em>Nature Human Behaviour</em>, 2025.
           </p>
-        </div>
-
-        {/* StatBlock 1 — teal */}
-        <div className="not-prose my-6 bg-teal-50 dark:bg-teal-950/30 p-5 rounded-lg border border-teal-200 dark:border-teal-800">
-          <div className="flex items-start gap-4">
-            <div className="text-3xl font-black text-teal-600 dark:text-teal-400 leading-none">3<br/>raccourcis</div>
-            <div className="min-w-0 [overflow-wrap:anywhere]">
-              <p className="text-sm font-semibold text-teal-900 dark:text-teal-100">
-                Trois raccourcis mentaux (représentativité, disponibilité et ancrage) suffisent à produire des erreurs de jugement systématiques et prévisibles face à l'incertitude. La conclusion clé de l'article fondateur n'est pas que les gens « raisonnent mal », mais qu'ils utilisent des raccourcis stables qui biaisent leurs estimations de façon reproductible.
-              </p>
-              <p className="text-xs text-teal-600 dark:text-teal-400 mt-1">
-                Tversky A. &amp; Kahneman D., <em>Judgment under Uncertainty: Heuristics and Biases</em>, <em>Science</em>, vol. 185(4157), 1974 (DOI : 10.1126/science.185.4157.1124)
-              </p>
-            </div>
-          </div>
         </div>
 
         {/* Image de couverture */}
@@ -284,276 +278,281 @@ export default function BiaisCognitifs() {
         <div className="prose prose-neutral dark:prose-invert max-w-none">
 
           <p>
-            Tu te crois rationnel. Tu pèses le pour et le contre, tu décides en fonction des faits. Et pourtant, ton cerveau te trompe en permanence, de façon prévisible, sans que tu t'en rendes compte.
+            Tu compares deux prix, tu te fais un avis sur quelqu'un, tu estimes un risque. À chaque fois, ton cerveau prend des raccourcis. Ils t'aident presque toujours, et te trompent parfois, toujours de la même façon. Ces erreurs régulières portent un nom : les <strong>biais cognitifs</strong>.
           </p>
           <p>
-            Ce ne sont pas des erreurs d'inattention. Ce sont des <strong>biais cognitifs</strong> : des déformations systématiques du jugement, partagées par tous les humains, y compris les experts. Il en existe plus de deux cents répertoriés. La plupart des listes en ligne les alignent côte à côte comme s'ils étaient indépendants. Ils ne le sont pas.
-          </p>
-          <p>
-            Cet article fait ce qu'aucune liste française ne fait : donner pour chacun des 13 biais les plus courants son origine expérimentale précise (qui l'a découvert, quand), expliquer le mécanisme cérébral commun qui les produit, et montrer, preuves à l'appui, qu'on peut les réduire.
+            Cet article donne une définition simple, un tableau de 13 exemples, l'expérience qui se cache derrière chacun, et ce que la recherche discute encore. Car certains biais célèbres sont moins solides qu'on ne le dit.
           </p>
 
-          {/* H2 — Définition */}
-          <h2>Qu'est-ce qu'un biais cognitif ?</h2>
+          <h2 id="definition">Qu'est-ce qu'un biais cognitif ? Définition</h2>
           <p>
-            Un biais cognitif est une erreur systématique de jugement, produite par les raccourcis que le cerveau utilise pour décider vite. Le mot important est « systématique » : ce n'est pas une erreur au hasard, c'est une déformation prévisible, qui se répète dans les mêmes conditions chez presque tout le monde.
-          </p>
-
-          <h3>Définition et Système 1 / Système 2</h3>
-          <p>
-            Pour comprendre les biais, il faut connaître une distinction popularisée par le psychologue <strong>Daniel Kahneman</strong>, prix Nobel d'économie. Notre pensée fonctionne sur deux modes.
+            <strong>Un biais cognitif est un écart régulier et prévisible entre notre jugement et ce que donnerait un raisonnement fondé sur la logique, les probabilités ou les faits.</strong> Le mot important est « régulier ». Se tromper une fois au hasard n'est pas un biais. Se tromper dans le même sens, dans la même situation, comme beaucoup d'autres personnes, en est un.
           </p>
           <p>
-            Le <strong>Système 1</strong> est rapide, automatique, intuitif. C'est lui qui te fait freiner d'urgence ou reconnaître un visage sans effort. Le <strong>Système 2</strong> est lent, analytique, coûteux en énergie. C'est lui qui calcule 17 × 24 ou relit un contrat. Les biais cognitifs naissent presque tous du Système 1 : il répond vite, et le Système 2, paresseux, ne vérifie pas. C'est pourquoi un biais n'est pas un signe de bêtise : c'est le prix de la rapidité.
+            La notion s'est imposée avec les travaux d'Amos Tversky et Daniel Kahneman. En 1974, les deux psychologues, alors à l'université hébraïque de Jérusalem (Israël), décrivent trois raccourcis de jugement et les erreurs qu'ils entraînent. Kahneman recevra le prix d'économie de la Banque de Suède en mémoire d'Alfred Nobel en 2002.
           </p>
-          <p>
-            Attention à ne pas confondre. Un biais cognitif (erreur de raisonnement partagée par tous) n'est pas une distorsion cognitive au sens clinique (pensée déformée étudiée en thérapie, comme dans la dépression). Ce sont deux notions voisines mais distinctes. Pour les pensées déformées à répétition, l'article sur <Link to="/blog/regulation-emotionnelle-techniques-psychologie/" className="text-violet-600 dark:text-violet-400 underline underline-offset-2">la régulation émotionnelle et la réévaluation cognitive</Link> couvre le versant clinique.
-          </p>
-
-          <h3>Pourquoi le cerveau en produit : les heuristiques, des raccourcis utiles</h3>
-          <p>
-            Pourquoi un cerveau évolué garderait-il des mécanismes qui produisent des erreurs ? Parce que, la plupart du temps, ces raccourcis fonctionnent.
-          </p>
-          <p>
-            Une <strong>heuristique</strong> est une règle mentale approximative qui donne une réponse rapide et souvent correcte. Estimer la dangerosité d'un quartier à son apparence, juger une personne à sa poignée de main : ces raccourcis nous ont permis de survivre dans un monde où décider vite valait mieux que décider parfaitement. Le biais, c'est le revers : quand le raccourci s'applique à une situation où il ne marche plus, il produit une erreur prévisible. Heuristique et biais sont les deux faces d'une même pièce.
-          </p>
-
-          {/* H2 — Cerveau */}
-          <h2>Que se passe-t-il dans le cerveau lors d'un biais ?</h2>
-          <p>
-            Les biais ne sont pas qu'une affaire de logique : ils ont une signature dans le cerveau, où l'émotion et l'analyse se disputent la décision.
-          </p>
-
-          <h3>Amygdale et cortex préfrontal, l'émotion contre l'analyse</h3>
-          <p>
-            En 2006, Benedetto De Martino et son équipe (University College London) ont scanné le cerveau de participants confrontés à l'<strong>effet de cadrage</strong> : la même option, présentée comme un gain ou comme une perte, change la décision. Leur découverte est devenue une référence.
-          </p>
-
-          {/* StatBlock 2 — indigo */}
-          <div className="not-prose my-6 bg-indigo-50 dark:bg-indigo-950/30 p-5 rounded-lg border border-indigo-200 dark:border-indigo-800">
+          <div className="not-prose my-6 bg-teal-50 dark:bg-teal-950/30 p-5 rounded-lg border border-teal-200 dark:border-teal-800">
             <div className="flex items-start gap-4">
-              <div className="text-3xl font-black text-indigo-600 dark:text-indigo-400 leading-none">Émotion<br/>vs raison</div>
+              <div className="text-3xl font-black text-teal-600 dark:text-teal-400 leading-none">3</div>
               <div className="min-w-0 [overflow-wrap:anywhere]">
-                <p className="text-sm font-semibold text-indigo-900 dark:text-indigo-100">
-                  Quand les participants suivaient l'effet de cadrage (donc le biais), l'activité de l'amygdale, le centre des émotions, était plus forte. À l'inverse, les personnes qui résistaient au biais montraient plus d'activité dans le cortex préfrontal, le centre de l'analyse. Le biais n'est pas qu'une idée abstraite : il a une signature cérébrale, où l'émotion prend le pas sur le raisonnement.
+                <p className="text-sm font-semibold text-teal-900 dark:text-teal-100">
+                  raccourcis mentaux décrits en 1974 : la représentativité, la disponibilité et l'ancrage. Leurs auteurs les jugent « très économiques » et généralement efficaces, tout en montrant qu'ils conduisent à des erreurs prévisibles.
                 </p>
-                <p className="text-xs text-indigo-600 dark:text-indigo-400 mt-1">
-                  De Martino B., Kumaran D., Seymour B., Dolan R.J., University College London, <em>Science</em>, vol. 313(5787), 2006 (DOI : 10.1126/science.1128356)
+                <p className="text-xs text-teal-600 dark:text-teal-400 mt-1">
+                  Tversky et Kahneman, <em>Science</em>, 1974
                 </p>
               </div>
             </div>
           </div>
 
-          <p>
-            C'est aussi pourquoi le stress et l'anxiété renforcent les biais : ils amplifient le poids de l'amygdale dans la décision. Pour comprendre cette structure, l'article sur <Link to="/blog/systeme-limbique-cerveau-emotionnel/" className="text-violet-600 dark:text-violet-400 underline underline-offset-2">le système limbique et le cerveau émotionnel</Link> détaille son rôle. Nos jugements ne sont pas seulement déformés de l'intérieur : la présence d'un groupe pèse aussi lourd, comme le montre le mécanisme du <Link to="/blog/influence-sociale-conformisme/" className="text-violet-600 dark:text-violet-400 underline underline-offset-2">conformisme et de l'influence sociale</Link>.
-          </p>
-
-          <h3>Les biais touchent même l'apprentissage le plus simple</h3>
-          <p>
-            On pourrait croire que les biais ne concernent que les décisions complexes. C'est faux, et c'est récent.
-          </p>
-          <p>
-            Dans une synthèse de 2022, les chercheurs Stefano Palminteri et Maël Lebreton ont réuni des résultats montrant que des biais comme l'optimisme et la confirmation apparaissent dès l'apprentissage par essai-erreur le plus élémentaire, et qu'on les retrouve aussi bien chez l'humain que chez l'animal. Autrement dit, certains biais ne sont pas des défauts de raisonnement « de haut niveau » : ils sont gravés dans la façon même dont le cerveau apprend. Voilà pourquoi ils sont si difficiles à éliminer.
-          </p>
-
-          {/* H2 — Les 13 biais */}
-          <h2>Quels sont les 13 biais cognitifs les plus courants ?</h2>
-          <p>
-            Voici les 13 biais les plus répandus. Pour chacun : d'où il vient et sur quelle expérience il repose, ce qu'il produit concrètement dans la vie quotidienne, et comment le repérer chez soi. Ils sont classés du plus universel au plus spécifique.
-          </p>
-
-          <h3>1. Le biais de confirmation (Wason, 1960)</h3>
-          <p>
-            C'est la tendance à chercher et à retenir ce qui confirme nos croyances, tout en écartant ce qui les contredit. Le psychologue Peter Wason (University College London, Royaume-Uni) l'a mis en évidence en 1960 avec une expérience restée célèbre. Il présentait la suite 2, 4, 6 et demandait de deviner la règle. Presque tous les participants testaient uniquement des suites validant leur hypothèse. Très peu essayaient de la contredire, alors que c'était le seul moyen de trouver la bonne réponse.
-          </p>
-
-          <p>
-            Au quotidien, ça donne ceci : vous pensez qu'un collègue est désorganisé, et vous ne remarquez plus que ses oublis. Ses réussites passent inaperçues ou sont mises sur le compte de la chance. Le biais se nourrit tout seul. Pour le contrer, inversez la question : au lieu de chercher ce qui vous donne raison, cherchez délibérément ce qui pourrait vous donner tort.
-          </p>
-
-
-          <h3>2. L'ancrage (Tversky et Kahneman, 1974)</h3>
-          <p>
-            Une première valeur, même absurde, influence toutes nos estimations suivantes. Amos Tversky et Daniel Kahneman (Hebrew University of Jerusalem, Israël) l'ont démontré en 1974 dans une expérience troublante. Ils faisaient tourner une roue truquée devant les participants, puis leur demandaient d'estimer le pourcentage de pays africains membres de l'ONU. Ceux qui avaient vu un grand nombre donnaient des estimations bien plus élevées. Un chiffre tiré au hasard, sans rapport avec la question, suffisait à déplacer leur jugement.
-          </p>
-
-          <p>
-            Vous le vivez à chaque solde : un article affiché à 200 euros puis barré à 120 paraît une bonne affaire, même si l'objet en vaut 80. Le 200 sert d'ancre, et tout se juge par rapport à lui. Même chose en négociation salariale, où le premier chiffre énoncé cadre toute la discussion. Pour le contrer, fixez votre propre référence avant d'entrer dans l'échange, et notez-la par écrit.
-          </p>
-
-
-          <h3>3. L'heuristique de disponibilité (Tversky et Kahneman, 1974)</h3>
-          <p>
-            Nous estimons la fréquence d'un événement à la facilité avec laquelle des exemples nous viennent en tête. Plus un souvenir est accessible, plus l'événement paraît probable. Tversky et Kahneman ont montré que ce raccourci trompe systématiquement, parce que la mémoire ne classe pas les faits selon leur fréquence réelle, mais selon leur charge émotionnelle et leur récence.
-          </p>
-
-          <p>
-            D'où ce phénomène bien connu : après un reportage sur un crash aérien, on surestime le danger de l'avion, alors qu'il reste bien plus sûr que la voiture. Les accidents de la route tuent infiniment plus, mais ils ne font pas la une. Même mécanisme quand un fait divers vous fait surestimer la criminalité de votre quartier. Pour le contrer, cherchez les chiffres réels avant de vous fier à l'exemple qui vous a marqué.
-          </p>
-
-
-          <h3>4. L'heuristique de représentativité (Tversky et Kahneman, 1974)</h3>
-          <p>
-            Nous jugeons la probabilité d'une chose à sa ressemblance avec un portrait-type, en oubliant les statistiques de base. Le cerveau compare au stéréotype et néglige les nombres. Tversky et Kahneman l'ont illustré avec un cas devenu classique en psychologie : la description d'un homme timide, ordonné et attaché au détail.
-          </p>
-
-          <p>
-            Demandez si cet homme est plutôt bibliothécaire ou agriculteur : la majorité répond bibliothécaire, parce que la description colle au stéréotype. Or les agriculteurs sont bien plus nombreux dans la population. Même en collant mal au portrait, ils restent statistiquement plus probables. C'est le même mécanisme qui fait juger un candidat sur son allure plutôt que sur son parcours. Pour le contrer, posez-vous d'abord la question du nombre, avant même de regarder le portrait.
-          </p>
-
-
-          <h3>5. L'aversion à la perte (Kahneman et Tversky, 1979)</h3>
-          <p>
-            Perdre 50 euros fait plus mal que gagner 50 euros ne fait plaisir. L'écart est net : la douleur d'une perte pèse environ deux fois plus lourd que le plaisir d'un gain équivalent. Daniel Kahneman (Princeton University, États-Unis) et Amos Tversky (Stanford University, États-Unis) en ont fait le cœur de leur théorie des perspectives, publiée en 1979. Ces travaux ont valu à Kahneman le prix Nobel d'économie en 2002.
-          </p>
-
-          <p>
-            Concrètement, c'est ce qui vous fait garder une action qui chute, pour ne pas acter la perte. Ou conserver un abonnement dont vous ne vous servez plus, parce que vous avez déjà payé. Ou rester dans un projet qui échoue, au motif que vous y avez consacré deux ans. Pour le contrer, raisonnez sur la situation présente : si vous découvriez cette option aujourd'hui, sans aucun historique, la choisiriez-vous ?
-          </p>
-
-
-          <h3>6. L'effet de cadrage (Tversky et Kahneman, 1981)</h3>
-          <p>
-            La façon de présenter une information change la décision, même quand le contenu est rigoureusement identique. Formuler en gains ou en pertes suffit à inverser un choix. Tversky et Kahneman l'ont démontré en 1981 avec un problème de santé publique : selon que le même programme était décrit en vies sauvées ou en vies perdues, les participants basculaient d'une option à l'autre.
-          </p>
-
-          <p>
-            Vous le croisez chaque semaine au supermarché : un yaourt « 90 % sans matière grasse » se vend mieux que le même « 10 % de matière grasse ». Un traitement « efficace dans 70 % des cas » rassure davantage qu'un traitement qui « échoue dans 30 % des cas ». Pour le contrer, reformulez l'information dans l'autre sens avant de trancher. Si votre décision change, c'est le cadrage qui décidait à votre place.
-          </p>
-
-
-          <h3>7. L'excès de confiance (Fischhoff, Slovic et Lichtenstein, 1977)</h3>
-          <p>
-            Nous surestimons la justesse de nos jugements et la précision de nos connaissances. Baruch Fischhoff (Carnegie Mellon University, États-Unis) et Paul Slovic (University of Oregon, États-Unis) l'ont mesuré en 1977 en demandant aux participants d'évaluer leur propre certitude. Quand ces derniers se déclaraient sûrs à 100 %, ils se trompaient encore dans une proportion notable des cas.
-          </p>
-
-          <p>
-            Le plus troublant est que l'expertise ne protège pas. Elle aggrave souvent le phénomène, parce que le spécialiste a de bonnes raisons de se croire fiable. Vous le voyez chez le professionnel qui tranche en trente secondes, et chez vous quand vous estimez qu'une tâche prendra deux heures alors qu'elle en prendra six. Pour le contrer, ne demandez pas « suis-je sûr ? » mais « sur quoi repose exactement ma certitude ? ».
-          </p>
-
-
-          <h3>8. L'effet de halo (Thorndike, 1920)</h3>
-          <p>
-            Une impression d'ensemble déteint sur le jugement de traits précis et pourtant indépendants. Le psychologue Edward Thorndike (Columbia University, États-Unis) l'a décrit en 1920 en observant des officiers qui notaient leurs soldats. Ceux qu'ils trouvaient beaux ou bien bâtis étaient aussi jugés plus intelligents, plus loyaux et plus compétents, sans aucune raison objective de l'être.
-          </p>
-
-          <p>
-            Un siècle plus tard, le mécanisme est intact. On prête plus de compétence à une personne séduisante, plus d'honnêteté à qui parle avec assurance, plus de sérieux à un document bien mis en page. En entretien d'embauche, une poignée de main ferme peut colorer l'évaluation entière. Pour le contrer, évaluez chaque critère séparément et par écrit, avant de vous faire une opinion globale. L'ordre compte : l'impression d'ensemble contamine les détails, jamais l'inverse.
-          </p>
-
-
-          <h3>9. Le biais des survivants (Wald, 1943)</h3>
-          <p>
-            Nous ne regardons que les cas ayant franchi une sélection, en oubliant ceux qui ont disparu. Le statisticien Abraham Wald (Columbia University, États-Unis) l'a illustré en 1943, pendant la Seconde Guerre mondiale. L'armée américaine voulait blinder les zones les plus criblées d'impacts sur les bombardiers revenus. Wald démontra l'inverse : il fallait blinder les zones intactes. Les avions touchés à ces endroits-là n'étaient jamais rentrés.
-          </p>
-
-          <p>
-            C'est sans doute le biais le plus coûteux dans la vie professionnelle. On étudie les start-ups qui ont réussi pour en tirer des recettes, en ignorant les milliers qui ont appliqué les mêmes recettes et ont échoué. On lit les biographies de milliardaires ayant quitté l'université, jamais celles de ceux qui sont partis sans rien construire. Pour le contrer, demandez-vous systématiquement qui manque à l'échantillon.
-          </p>
-
-
-          <h3>10. Le biais rétrospectif (Fischhoff, 1975)</h3>
-          <p>
-            Une fois le résultat connu, il paraît évident, et l'on croit sincèrement l'avoir toujours su. Baruch Fischhoff (Carnegie Mellon University, États-Unis) l'a démontré en 1975 : interrogés après un événement, les participants se souvenaient d'avoir annoncé des probabilités bien plus élevées qu'ils ne l'avaient réellement fait avant.
-          </p>
-
-          <p>
-            Le score d'un match paraît logique une fois connu, alors qu'il était incertain la veille. Une crise économique semble annoncée dès qu'elle est passée. Ce biais est toxique pour une raison précise : il vous empêche d'apprendre de vos erreurs. Si vous croyez avoir su, vous ne cherchez pas ce qui vous a échappé. Pour le contrer, notez vos prédictions par écrit, avec leur date, avant de connaître l'issue. Relisez-les ensuite sans les arranger.
-          </p>
-
-
-          <h3>11. L'effet Dunning-Kruger (Dunning et Kruger, 1999)</h3>
-          <p>
-            Les personnes les moins compétentes dans un domaine surestiment leur niveau, parce qu'il leur manque justement les compétences permettant d'évaluer leur incompétence. David Dunning et Justin Kruger (Cornell University, États-Unis) l'ont établi en 1999 : les participants situés dans le quart inférieur d'un test se croyaient au-dessus de la moyenne.
-          </p>
-
-          <p>
-            À l'inverse, les plus compétents se sous-estiment, parce qu'ils mesurent l'étendue de ce qu'ils ignorent. Vous le reconnaîtrez chez le débutant catégorique après une heure de lecture, et chez l'expert qui multiplie les nuances. C'est le miroir du <Link to="/blog/syndrome-imposteur-solutions/" className="text-violet-600 dark:text-violet-400 underline underline-offset-2">syndrome de l'imposteur</Link>. Une précision honnête : l'ampleur réelle de cet effet est débattue, une partie du phénomène s'expliquant par des artefacts statistiques. Pour le contrer, cherchez le retour de plus compétents que vous.
-          </p>
-
-
-          <h3>12. Le biais d'optimisme (Weinstein, 1980)</h3>
-          <p>
-            Nous nous croyons moins exposés que les autres aux événements négatifs, et plus susceptibles de vivre les positifs. Neil Weinstein (Rutgers University, États-Unis) l'a mesuré en 1980 : la majorité des étudiants interrogés estimaient courir moins de risques que leurs camarades de divorcer, de tomber malades ou d'être licenciés. Statistiquement impossible, puisqu'ils ne peuvent pas tous être en dessous de la moyenne.
-          </p>
-
-          <p>
-            C'est ce qui fait dire que les retards de chantier n'arrivent qu'aux autres, ou sous-estimer de moitié le temps nécessaire à un projet. Ce biais a une utilité réelle : il soutient la motivation et protège du découragement. Il devient dangereux dès qu'il s'agit de planifier ou d'évaluer un risque. Pour le contrer, appuyez vos prévisions sur des cas comparables documentés, jamais sur votre ressenti du moment.
-          </p>
-
-          <h3>13. La dissonance cognitive (Festinger, 1957)</h3>
-          <p>
-            C'est l'inconfort ressenti quand nos actes contredisent nos convictions. Pour faire cesser cette tension, le cerveau ne change presque jamais le comportement : il ajuste la croyance. Leon Festinger (Stanford University, États-Unis) a formalisé cette théorie en 1957, après avoir observé un groupe annonçant la fin du monde. Quand la date prévue passa sans catastrophe, ses membres ne renoncèrent pas : ils conclurent que leur foi avait sauvé la planète.
-          </p>
-
-          <p>
-            Le mécanisme opère en permanence à petite échelle, au point de mériter <Link to="/blog/dissonance-cognitive-definition-exemples/" className="text-violet-600 dark:text-violet-400 underline underline-offset-2">son propre article détaillé</Link>. Un fumeur informé des risques se persuade qu'il fume moins que les autres. Quelqu'un qui vient d'acheter une voiture chère lui découvre soudain toutes les qualités. Plus l'engagement a coûté cher, plus la justification est vigoureuse. Pour le contrer, méfiez-vous des raisons qui apparaissent après la décision et jamais avant. Ce sont rarement des raisons : ce sont des réparations.
-          </p>
-
-
-          {/* H2 — Réduire */}
-          <h2>Peut-on réduire ses biais cognitifs ?</h2>
-          <p>
-            Bonne nouvelle et mauvaise nouvelle. Connaître un biais ne suffit pas à s'en protéger, mais des stratégies concrètes fonctionnent.
-          </p>
-
-          <h3>Pourquoi ils résistent, même à l'expertise</h3>
-          <p>
-            Les biais ne disparaissent pas avec le diplôme. Médecins, juges, investisseurs : tous y sont soumis, parfois davantage à cause de leur excès de confiance. La raison est mécanique : le biais vient du Système 1, automatique, qui agit avant que le Système 2 ait le temps de réfléchir. C'est aussi ce qui rend la <Link to="/blog/procrastination-cerveau-agir-neurosciences/" className="text-violet-600 dark:text-violet-400 underline underline-offset-2">prise de décision difficile face à une tâche complexe</Link> : le cerveau préfère la réponse facile et immédiate.
-          </p>
-
-          <h3>La bonne nouvelle : ils sont réductibles</h3>
-
-          {/* StatBlock 3 — indigo */}
-          <div className="not-prose my-6 bg-indigo-50 dark:bg-indigo-950/30 p-5 rounded-lg border border-indigo-200 dark:border-indigo-800">
-            <div className="flex items-start gap-4">
-              <div className="text-3xl font-black text-indigo-600 dark:text-indigo-400 leading-none">10&nbsp;941<br/>sujets</div>
-              <div className="min-w-0 [overflow-wrap:anywhere]">
-                <p className="text-sm font-semibold text-indigo-900 dark:text-indigo-100">
-                  Une méta-analyse de 2025 portant sur 41 études et 10 941 participants montre qu'une formation au débiaisage réduit réellement la probabilité de commettre un biais. L'effet est statistiquement solide, mais modeste, et mesuré surtout en contexte éducatif : son transfert aux décisions du quotidien reste à confirmer. La formation aide, sans rendre personne parfaitement rationnel.
-                </p>
-                <p className="text-xs text-indigo-600 dark:text-indigo-400 mt-1">
-                  Swaryandini G. et al., <em>Systematic review and meta-analysis of educational approaches to reduce cognitive biases</em>, <em>Nature Human Behaviour</em>, 2025 (DOI : 10.1038/s41562-025-02253-y)
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <h3>4 stratégies de débiaisage validées</h3>
-          <p>
-            Voici quatre leviers concrets, dérivés de la recherche, pour limiter l'emprise des biais sur tes décisions importantes.
-          </p>
+          <h3>Biais, heuristique, distorsion, biais de perception : quelles différences ?</h3>
           <ul>
-            <li><strong>Cherche la preuve contraire :</strong> avant de trancher, demande-toi activement « qu'est-ce qui me donnerait tort ? ». C'est l'antidote direct au biais de confirmation.</li>
-            <li><strong>Ralentis et active le Système 2 :</strong> pour les décisions qui comptent, impose-toi un délai. Le biais vit dans la réponse rapide ; l'analyse le désamorce.</li>
-            <li><strong>Reformule l'option :</strong> présente le choix dans l'autre sens (gain et perte) pour neutraliser l'effet de cadrage.</li>
-            <li><strong>Reviens aux chiffres réels :</strong> contre la disponibilité et la représentativité, cherche les fréquences de base plutôt que l'exemple marquant.</li>
+            <li><strong>Une heuristique</strong> est le raccourci lui-même. Le <strong>biais</strong> est l'erreur régulière qu'il peut produire.</li>
+            <li><strong>Une distorsion cognitive</strong> est un terme de thérapie : une façon de penser qui entretient la souffrance. L'article sur <Link to="/blog/regulation-emotionnelle-techniques-psychologie/" className="text-violet-600 dark:text-violet-400 underline underline-offset-2">la régulation émotionnelle</Link> explique comment on peut la travailler.</li>
+            <li><strong>Un biais de perception</strong> n'est pas un biais précis. L'expression désigne, selon les cas, une illusion des sens ou une façon partielle de voir une situation.</li>
+            <li><strong>Un biais inconscient</strong>, ou implicite, renvoie surtout à l'influence des stéréotypes. On y revient <a href="#autres-biais" className="text-violet-600 dark:text-violet-400 underline underline-offset-2">plus bas</a>.</li>
           </ul>
 
-          {/* Encadré protocole pratique */}
-          <div className="not-prose my-6 bg-violet-50 dark:bg-violet-950/30 p-5 rounded-lg border-l-4 border-violet-500">
-            <p className="text-xs font-bold text-violet-700 dark:text-violet-400 uppercase tracking-wide mb-3">Le réflexe anti-biais en 4 questions</p>
-            <ol className="space-y-2 text-sm text-violet-900 dark:text-violet-100 list-decimal list-inside">
-              <li><strong>Qu'est-ce qui me donnerait tort ?</strong> (biais de confirmation)</li>
-              <li><strong>Sur quoi repose vraiment ma certitude ?</strong> (excès de confiance)</li>
-              <li><strong>Et si je formulais le choix dans l'autre sens ?</strong> (cadrage)</li>
-              <li><strong>Quels sont les chiffres réels, pas l'exemple qui me marque ?</strong> (disponibilité)</li>
-            </ol>
-          </div>
-
+          <h2 id="tableau">Quels sont les 13 biais cognitifs les plus connus ?</h2>
           <p>
-            Ces réflexes ne servent pas qu'à déjouer les biais : ils forment le socle de la <Link to="/blog/pensee-critique-developper/" className="text-violet-600 dark:text-violet-400 underline underline-offset-2">pensée critique</Link>, l'art d'évaluer une information avant d'y croire.
+            Il n'existe pas de liste officielle : les inventaires varient, et beaucoup de biais se recoupent. Voici 13 exemples parmi les plus étudiés ou les plus recherchés. Clique sur un nom pour aller à l'explication.
           </p>
 
-          {/* H2 — À retenir */}
+          <div className="not-prose my-6 overflow-x-auto">
+            <table className="w-full min-w-[36rem] text-sm text-left border-collapse">
+              <caption className="sr-only">Liste de 13 biais cognitifs avec leur définition, un exemple et leur origine</caption>
+              <thead>
+                <tr className="border-b border-neutral-300 dark:border-neutral-700 text-neutral-900 dark:text-neutral-100">
+                  <th scope="col" className="py-2 pr-3 font-semibold">Biais</th>
+                  <th scope="col" className="py-2 pr-3 font-semibold">Définition</th>
+                  <th scope="col" className="py-2 pr-3 font-semibold">Exemple</th>
+                  <th scope="col" className="py-2 font-semibold">Origine</th>
+                </tr>
+              </thead>
+              <tbody className="text-neutral-700 dark:text-neutral-300">
+                {biais.map(b => (
+                  <tr key={b.id} className="border-b border-neutral-200 dark:border-neutral-800 align-top">
+                    <th scope="row" className="py-2 pr-3 font-medium"><a href={`#${b.id}`} className="text-violet-600 dark:text-violet-400 underline underline-offset-2">{b.nom}</a></th>
+                    <td className="py-2 pr-3">{b.definition}</td>
+                    <td className="py-2 pr-3">{b.exemple}</td>
+                    <td className="py-2">{b.origine}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <h2 id="exemples">Comment ces 13 biais se manifestent-ils ? Expériences et exemples</h2>
+
+          <h3 id="confirmation" className="scroll-mt-24">1. Le biais de confirmation</h3>
+          <p>
+            Peter Wason (University College London, Royaume-Uni) présente à 29 étudiants la suite 2, 4, 6 et leur demande de trouver la règle qui la produit. La plupart proposent des suites qui confirment leur première idée, au lieu d'en essayer une qui pourrait la démentir. Seuls 6 sur 29 trouvent la bonne règle du premier coup : « trois nombres croissants ».
+          </p>
+          <p>
+            L'expression a pris depuis un sens plus large : chercher, interpréter et retenir ce qui nous donne raison (Nickerson, 1998). <strong>Exemple :</strong> tu juges un collègue peu fiable, et tu ne vois plus que ses retards. <strong>Pour le contrer :</strong> demande-toi quel fait te ferait changer d'avis, puis cherche-le.
+          </p>
+
+          <h3 id="ancrage" className="scroll-mt-24">2. Le biais d'ancrage</h3>
+          <p>
+            Tversky et Kahneman font tourner une roue truquée qui s'arrête sur 10 ou sur 65. Ils demandent ensuite quel pourcentage de pays africains siège à l'ONU. Après le 10, l'estimation médiane est de 25 % ; après le 65, elle est de 45 %. Un nombre sans aucun rapport a déplacé le jugement.
+          </p>
+          <p>
+            <strong>Exemple :</strong> le prix barré en période de soldes, ou le premier chiffre lancé dans une négociation. <strong>Pour le contrer :</strong> note ta propre estimation avant de regarder celle des autres.
+          </p>
+
+          <h3 id="disponibilite" className="scroll-mt-24">3. Le biais de disponibilité</h3>
+          <p>
+            Nous jugeons plus fréquent ce dont les exemples viennent facilement à l'esprit. Le raccourci est logique, puisque les choses fréquentes sont souvent plus faciles à se rappeler. Mais les événements marquants le sont aussi. En 1978, l'équipe de Sarah Lichtenstein a montré que nous surestimons les causes de décès rares et sous-estimons les plus courantes.
+          </p>
+          <p>
+            <strong>Exemple :</strong> après un reportage sur un accident d'avion, prendre la voiture paraît plus sûr, alors que c'est l'inverse par kilomètre parcouru. <strong>Pour le contrer :</strong> cherche un chiffre avant de te fier à l'image qui t'a marqué.
+          </p>
+
+          <h3 id="representativite" className="scroll-mt-24">4. Le biais de représentativité</h3>
+          <p>
+            Nous estimons une probabilité d'après la ressemblance avec un portrait type, en oubliant les effectifs. Tversky et Kahneman décrivent un homme timide, ordonné et attaché aux détails. Est-il plutôt bibliothécaire ou agriculteur ? Le portrait évoque un bibliothécaire, mais il faut aussi compter combien de personnes exercent chaque métier.
+          </p>
+          <p>
+            <strong>Exemple :</strong> croire qu'après cinq fois pile, face « doit » tomber. C'est l'erreur du joueur, que nous racontons aussi <a href="https://www.youtube.com/shorts/0oOpEQIAcfg" className="text-violet-600 dark:text-violet-400 underline underline-offset-2" target="_blank" rel="noopener noreferrer">en vidéo courte</a>. <strong>Pour le contrer :</strong> demande-toi d'abord combien de cas existent, avant de regarder s'ils se ressemblent.
+          </p>
+
+          <h3 id="aversion-perte" className="scroll-mt-24">5. L'aversion à la perte</h3>
+          <p>
+            Perdre 50 euros pèse en général plus lourd que gagner 50 euros. Kahneman et Tversky en font une pièce centrale de leur théorie des perspectives, en 1979. Une méta-analyse de 2024, menée sur 607 estimations, donne un ordre de grandeur : une perte compte en moyenne environ deux fois plus qu'un gain équivalent. C'est une moyenne, qui varie selon les études.
+          </p>
+          <p>
+            <strong>Exemple :</strong> garder un placement qui baisse pour ne pas « acter » la perte. À ne pas confondre avec les <strong>coûts irrécupérables</strong>, qui poussent à continuer parce qu'on a déjà payé (Arkes et Blumer, 1985), sujet de <a href="https://www.youtube.com/shorts/u--GeLcVnSM" className="text-violet-600 dark:text-violet-400 underline underline-offset-2" target="_blank" rel="noopener noreferrer">cette vidéo de 27 secondes</a>. <strong>Pour le contrer :</strong> demande-toi si tu ferais ce choix aujourd'hui, en partant de zéro.
+          </p>
+          <div className="not-prose my-6 bg-indigo-50 dark:bg-indigo-950/30 p-5 rounded-lg border border-indigo-200 dark:border-indigo-800">
+            <div className="flex items-start gap-4">
+              <div className="text-3xl font-black text-indigo-600 dark:text-indigo-400 leading-none">1,96</div>
+              <div className="min-w-0 [overflow-wrap:anywhere]">
+                <p className="text-sm font-semibold text-indigo-900 dark:text-indigo-100">
+                  fois : le poids moyen d'une perte par rapport à un gain équivalent, d'après 607 estimations tirées de 150 articles. L'intervalle probable va de 1,82 à 2,10.
+                </p>
+                <p className="text-xs text-indigo-600 dark:text-indigo-400 mt-1">
+                  Brown, Imai, Vieider et Camerer, <em>Journal of Economic Literature</em>, 2024
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <h3 id="cadrage" className="scroll-mt-24">6. L'effet de cadrage</h3>
+          <p>
+            La même information, présentée autrement, change la décision. Tversky et Kahneman imaginent une maladie qui menace 600 personnes. Quand le programme le plus sûr est décrit en vies sauvées, 72 % des participants le choisissent. Quand le même programme est décrit en nombre de morts, ils ne sont plus que 22 %.
+          </p>
+          <p>
+            <strong>Exemple :</strong> une viande étiquetée « 75 % maigre » est mieux notée que la même « à 25 % de matière grasse ». L'écart diminue une fois qu'on l'a goûtée (Levin et Gaeth, 1988). <strong>Pour le contrer :</strong> reformule l'information dans l'autre sens avant de décider.
+          </p>
+
+          <h3 id="exces-confiance" className="scroll-mt-24">7. L'excès de confiance</h3>
+          <p>
+            Baruch Fischhoff, Paul Slovic et Sarah Lichtenstein posent des questions de culture générale et demandent aux participants à quel point ils sont sûrs de leur réponse. Même quand ils se disent certains, ils se trompent trop souvent.
+          </p>
+          <p>
+            Le tableau est nuancé : sur une tâche difficile, on surestime son résultat mais on peut se croire moins bon que les autres (Moore et Healy, 2008). <strong>Exemple :</strong> annoncer deux heures pour un travail qui en prendra six. <strong>Pour le contrer :</strong> regarde combien de temps la même tâche t'a pris la dernière fois.
+          </p>
+
+          <h3 id="halo" className="scroll-mt-24">8. L'effet de halo</h3>
+          <p>
+            En 1920, Edward Thorndike (Columbia University, États-Unis) étudie des officiers qui notent leurs subordonnés sur le physique, l'intelligence, l'aptitude à commander et le caractère. Les notes se ressemblent trop d'une qualité à l'autre : l'impression générale semble déteindre sur chaque critère.
+          </p>
+          <p>
+            <strong>Exemple :</strong> juger compétente une personne parce qu'elle parle avec aisance. <strong>Pour le contrer :</strong> note chaque critère séparément, avant de donner un avis global.
+          </p>
+
+          <h3 id="survivant" className="scroll-mt-24">9. Le biais du survivant</h3>
+          <p>
+            Pendant la Seconde Guerre mondiale, le statisticien Abraham Wald (Columbia University, États-Unis) cherche à estimer la vulnérabilité des avions à partir de ceux qui sont rentrés. Le piège : les appareils touchés aux endroits les plus fragiles ne sont pas là pour être examinés. Les zones intactes des survivants peuvent donc être les plus dangereuses.
+          </p>
+          <p>
+            Nous racontons ce raisonnement dans <a href="https://www.youtube.com/shorts/K1dq5J7sx-g" className="text-violet-600 dark:text-violet-400 underline underline-offset-2" target="_blank" rel="noopener noreferrer">« Où faut-il blinder cet avion ? »</a>, en 32 secondes. <strong>Exemple :</strong> copier la routine de personnes célèbres, sans voir toutes celles qui ont fait pareil sans réussir. <strong>Pour le contrer :</strong> demande-toi qui manque dans l'échantillon.
+          </p>
+
+          <h3 id="retrospectif" className="scroll-mt-24">10. Le biais rétrospectif</h3>
+          <p>
+            Une fois le résultat connu, il paraît évident. En 1975, Baruch Fischhoff montre que les participants informés de l'issue d'un événement la jugent plus probable, et surestiment ce qu'ils auraient deviné sans cette information. La plupart ne s'en rendent pas compte.
+          </p>
+          <p>
+            Ce biais gêne l'apprentissage : si tu crois avoir toujours su, tu ne cherches pas ce qui t'a échappé (Roese et Vohs, 2012). <strong>Exemple :</strong> « j'étais sûr qu'ils allaient perdre ». <strong>Pour le contrer :</strong> écris tes prévisions avant de connaître la fin.
+          </p>
+
+          <h3 id="dunning-kruger" className="scroll-mt-24">11. L'effet Dunning-Kruger</h3>
+          <p>
+            En 1999, Justin Kruger et David Dunning (Cornell University, États-Unis) testent des étudiants en logique, en grammaire et en humour. Ceux du quart le moins performant se situent en moyenne au 12<sup>e</sup> rang sur 100, mais s'imaginent au 62<sup>e</sup>. Ils se croient un peu au-dessus de la moyenne, pas géniaux.
+          </p>
+          <p>
+            L'explication est débattue. Une étude de 2020 attribue l'essentiel de l'effet à un artefact statistique ; une autre, menée en 2021 auprès d'environ 4 000 personnes par expérience, soutient que les moins performants repèrent bien moins leurs erreurs. <strong>Exemple :</strong> donner des conseils après une heure de pratique. Le <Link to="/blog/syndrome-imposteur-solutions/" className="text-violet-600 dark:text-violet-400 underline underline-offset-2">syndrome de l’imposteur</Link> décrit le doute inverse. <strong>Pour le contrer :</strong> demande un retour à quelqu'un de plus expérimenté.
+          </p>
+
+          <h3 id="optimisme" className="scroll-mt-24">12. Le biais d'optimisme</h3>
+          <p>
+            Neil Weinstein (Rutgers University, États-Unis) interroge 258 étudiants sur 42 événements. En moyenne, ils pensent avoir plus de chances que leurs camarades de vivre les événements heureux, et moins de risques de vivre les malheureux.
+          </p>
+          <p>
+            Là encore, prudence : en 2011, Adam Harris et Ulrike Hahn ont montré qu'une partie de ce résultat peut venir de la façon de poser les questions. <strong>Exemple :</strong> « ça n'arrive qu'aux autres ». <strong>Pour le contrer :</strong> pars de ce qui est arrivé dans des cas comparables.
+          </p>
+
+          <h3 id="normalite" className="scroll-mt-24">13. Le biais de normalité</h3>
+          <p>
+            C'est la tendance à sous-estimer la probabilité ou l'ampleur d'une catastrophe, parce que l'on s'attend à ce que la vie continue normalement. Haim Omer et Nahman Alon le décrivent en 1994, à propos de la gestion des désastres. Ils signalent aussi l'erreur opposée : sous-estimer la capacité des victimes à faire face.
+          </p>
+          <p>
+            <strong>Exemple :</strong> l'alarme incendie sonne, et chacun continue son repas en attendant que quelqu'un d'autre bouge. Le regard du groupe renforce alors l'inaction, comme le montre <Link to="/blog/influence-sociale-conformisme/" className="text-violet-600 dark:text-violet-400 underline underline-offset-2">la recherche sur le conformisme</Link>. <strong>Pour le contrer :</strong> décide à l'avance du signal qui te fera partir.
+          </p>
+
+          <h2 id="autres-biais">Quels autres biais faut-il connaître ?</h2>
+          <ul>
+            <li><strong>Biais de statu quo :</strong> préférer ne rien changer, par exemple garder un contrat par défaut (Samuelson et Zeckhauser, 1988).</li>
+            <li><strong>Effet de faux consensus</strong>, parfois appelé biais de projection : croire que les autres pensent comme nous (Ross, 1977).</li>
+            <li><strong>Effet de simple exposition :</strong> aimer davantage ce que l'on voit ou entend souvent (Zajonc, 1968). L'effet s'inverse après de nombreuses répétitions, surtout pour les images (Montoya, 2017).</li>
+            <li><strong>Effet de vérité illusoire :</strong> croire plus facilement une phrase parce qu'on l'a déjà lue (Hasher, 1977).</li>
+            <li><strong>Biais inconscients ou implicites :</strong> juger sous l'influence d'un stéréotype sans le vouloir (Greenwald et Banaji, 1995). Exemple : accorder plus d'autorité à une voix grave en réunion. Une méta-analyse de 492 études montre qu'on peut modifier un peu les scores à ces tests, mais que cela change très peu les comportements (Forscher, 2019).</li>
+          </ul>
+          <p>
+            La <strong>dissonance cognitive</strong> figure souvent dans ces listes. Ce n'est pourtant pas un biais, mais un inconfort ressenti quand nos actes contredisent nos idées. Elle a <Link to="/blog/dissonance-cognitive-definition-exemples/" className="text-violet-600 dark:text-violet-400 underline underline-offset-2">son propre article, avec des exemples</Link>.
+          </p>
+
+          <h2 id="cerveau">Pourquoi notre cerveau produit-il des biais ?</h2>
+          <p>
+            Parce qu'il doit décider vite, avec peu d'informations. Un raccourci qui ignore une partie des données fait gagner du temps, et ce n'est pas toujours au détriment de la qualité. Gerd Gigerenzer (Institut Max-Planck pour le développement humain, Allemagne) a montré que des règles simples donnent parfois de meilleurs résultats que des calculs complexes, quand la situation est incertaine.
+          </p>
+
+          <h3>Système 1 et Système 2 : une image utile, mais simplifiée</h3>
+          <p>
+            Kahneman a popularisé l'idée de deux modes de pensée : le <strong>Système 1</strong>, rapide et automatique, et le <strong>Système 2</strong>, lent et réfléchi. Les biais naîtraient quand le second ne corrige pas le premier. L'image aide à comprendre, mais il ne faut pas y chercher deux zones du cerveau. En 2018, David Melnikoff et John Bargh ont même qualifié cette séparation de mythe commode, faute de preuves que nos pensées se rangent en deux types.
+          </p>
+
+          <h3>Émotion contre raison : ce que montre l'imagerie</h3>
+          <p>
+            En 2006, l'équipe de Benedetto De Martino (University College London, Royaume-Uni) observe que l'effet de cadrage s'accompagne d'une activité plus forte de l'amygdale, une région impliquée dans les émotions. L'étude est devenue la preuve classique que l'émotion prend le pas sur la raison.
+          </p>
+          <div className="not-prose my-6 bg-indigo-50 dark:bg-indigo-950/30 p-5 rounded-lg border border-indigo-200 dark:border-indigo-800">
+            <div className="flex items-start gap-4">
+              <div className="text-3xl font-black text-indigo-600 dark:text-indigo-400 leading-none">143</div>
+              <div className="min-w-0 [overflow-wrap:anywhere]">
+                <p className="text-sm font-semibold text-indigo-900 dark:text-indigo-100">
+                  participants dans une étude de 2017 qui conteste cette lecture. Quand ils suivent le cadrage, leur cerveau ressemble surtout à un cerveau peu engagé dans la tâche, pas à un cerveau submergé par l'émotion.
+                </p>
+                <p className="text-xs text-indigo-600 dark:text-indigo-400 mt-1">
+                  Li et al., <em>Journal of Neuroscience</em>, 2017
+                </p>
+              </div>
+            </div>
+          </div>
+          <p>
+            Un biais serait donc parfois une affaire de faible effort mental, plus que de combat intérieur. L'article sur <Link to="/blog/systeme-limbique-cerveau-emotionnel/" className="text-violet-600 dark:text-violet-400 underline underline-offset-2">le système limbique</Link> explique pourquoi l'opposition entre cerveau émotionnel et cerveau rationnel est trompeuse. D'autres travaux trouvent une forme de biais de confirmation jusque dans l'apprentissage par essais et erreurs, chez l'humain et chez l'animal (Palminteri et Lebreton, 2022).
+          </p>
+
+          <h2 id="reduire">Comment réduire ses biais cognitifs ?</h2>
+          <p>
+            D'abord en acceptant qu'on en a. Nous repérons bien mieux les biais des autres que les nôtres, même après avoir lu leur description : c'est la <strong>tache aveugle des biais</strong> (Pronin, 2002). Les professionnels n'y échappent pas. Vincent Berthet (université de Lorraine, France) a passé en revue la gestion, la finance, la médecine et le droit : une douzaine de biais y influencent les décisions, l'excès de confiance en tête.
+          </p>
+
+          <h3>Ce que valent les formations</h3>
+          <div className="not-prose my-6 bg-violet-50 dark:bg-violet-950/30 p-5 rounded-lg border border-violet-200 dark:border-violet-800">
+            <div className="flex items-start gap-4">
+              <div className="text-3xl font-black text-violet-600 dark:text-violet-400 leading-none">0,26</div>
+              <div className="min-w-0 [overflow-wrap:anywhere]">
+                <p className="text-sm font-semibold text-violet-900 dark:text-violet-100">
+                  taille de l'effet moyen des formations contre les biais, d'après 41 études : un progrès réel, mais faible. Le risque d'erreur des études est élevé ou mal connu, et l'effet hors de la salle de classe reste incertain.
+                </p>
+                <p className="text-xs text-violet-600 dark:text-violet-400 mt-1">
+                  Swaryandini et al., <em>Nature Human Behaviour</em>, 2025 (revue de 54 essais et 10 941 participants)
+                </p>
+              </div>
+            </div>
+          </div>
+          <p>
+            Un résultat est encourageant. En 2019, Anne-Laure Sellier et ses collègues ont formé des étudiants, puis leur ont soumis plus tard un cas d'entreprise sans leur dire qu'il s'agissait d'un test. Les étudiants formés étaient 19 % moins susceptibles de choisir la mauvaise solution, celle qui confirmait l'hypothèse de départ.
+          </p>
+
+          <h3>Quatre réflexes à essayer</h3>
+          <p>
+            Le premier est le mieux étayé : demander aux gens d'envisager l'inverse corrige davantage leur jugement que de leur demander d'être impartiaux (Lord, 1984). Les trois autres découlent des biais décrits plus haut ; leur effet au quotidien est moins établi.
+          </p>
+          <div className="not-prose my-6 bg-violet-50 dark:bg-violet-950/30 p-5 rounded-lg border-l-4 border-violet-500">
+            <p className="text-xs font-bold text-violet-700 dark:text-violet-400 uppercase tracking-wide mb-3">Quatre questions avant une décision importante</p>
+            <ol className="space-y-2 text-sm text-violet-900 dark:text-violet-100 list-decimal list-inside">
+              <li><strong>Qu'est-ce qui me donnerait tort ?</strong> (confirmation)</li>
+              <li><strong>Sur quoi repose vraiment ma certitude ?</strong> (excès de confiance)</li>
+              <li><strong>Et si je formulais le choix dans l'autre sens ?</strong> (cadrage)</li>
+              <li><strong>Quels sont les chiffres, au-delà de l'exemple qui me marque ?</strong> (disponibilité)</li>
+            </ol>
+          </div>
+          <p>
+            Ces questions sont aussi un bon point de départ pour <Link to="/blog/pensee-critique-developper/" className="text-violet-600 dark:text-violet-400 underline underline-offset-2">développer sa pensée critique</Link>. Et si tu veux observer ces mécanismes sur toi-même, notre guide gratuit <Link to="/#newsletter" className="text-violet-600 dark:text-violet-400 underline underline-offset-2">« Le deuxième regard »</Link> propose douze expériences de psychologie à lire et à essayer.
+          </p>
+
+          {/* À retenir */}
           <h2>À retenir</h2>
           <div className="not-prose my-6 bg-neutral-50 dark:bg-neutral-900 p-6 rounded-lg border border-neutral-200 dark:border-neutral-700">
-            <ul className="space-y-2 text-sm text-neutral-800 dark:text-neutral-200">
-              <li>✅ <strong>Définition :</strong> un biais cognitif est une erreur de jugement systématique et prévisible, produite par les raccourcis mentaux (heuristiques), pas par un manque d'intelligence.</li>
-              <li>✅ <strong>Le mécanisme commun :</strong> la plupart des biais viennent du Système 1, rapide et automatique, que le Système 2 analytique ne corrige pas (Kahneman).</li>
-              <li>✅ <strong>Une signature cérébrale :</strong> l'amygdale (émotion) pousse au biais, le cortex préfrontal (analyse) y résiste (De Martino, 2006).</li>
-              <li>🔑 <strong>Les 12 plus courants :</strong> confirmation, ancrage, disponibilité, représentativité, aversion à la perte, cadrage, excès de confiance, halo, survivants, rétrospectif, Dunning-Kruger, optimisme.</li>
-              <li>🔑 <strong>On peut les réduire :</strong> la formation au débiaisage a un effet réel mais modeste (méta-analyse 2025, près de 11 000 sujets). Le réflexe clé : chercher ce qui pourrait te donner tort.</li>
+            <ul className="space-y-2 text-sm text-neutral-800 dark:text-neutral-200 list-disc list-inside">
+              <li><strong>Définition :</strong> un biais cognitif est une erreur de jugement régulière et prévisible, pas un manque d'intelligence.</li>
+              <li><strong>Origine :</strong> il vient souvent d'un raccourci mental utile, employé dans une situation où il fonctionne mal.</li>
+              <li><strong>Exemples :</strong> confirmation, ancrage, disponibilité, cadrage, survivant, normalité.</li>
+              <li><strong>Prudence :</strong> l'effet Dunning-Kruger, le biais d'optimisme et l'opposition entre émotion et raison sont discutés par les chercheurs.</li>
+              <li><strong>Pour les réduire :</strong> les formations ont un effet faible mais réel. Le meilleur réflexe est de chercher ce qui pourrait te donner tort.</li>
             </ul>
           </div>
 
@@ -571,9 +570,9 @@ export default function BiaisCognitifs() {
           {/* CTA Lead Magnet */}
           <div className="not-prose my-10 bg-violet-50 dark:bg-violet-950/30 p-6 rounded-xl border border-violet-200 dark:border-violet-800 text-center">
             <p className="text-xs font-bold text-violet-600 dark:text-violet-400 uppercase tracking-wide mb-2">Ressource gratuite</p>
-            <p className="text-lg font-bold text-violet-900 dark:text-violet-100 mb-2">Fiche des 13 biais cognitifs + le réflexe anti-biais</p>
+            <p className="text-lg font-bold text-violet-900 dark:text-violet-100 mb-2">Fiche : 12 biais cognitifs et le réflexe anti-biais</p>
             <p className="text-sm text-violet-700 dark:text-violet-300 mb-4">
-              Une fiche A4 à imprimer : les 13 biais avec leur définition et leur origine, plus les 4 questions du réflexe anti-biais à se poser avant toute décision importante. Téléchargement libre, sans inscription. Vous pourrez aussi recevoir le guide « Le deuxième regard » par email.
+              Une page à imprimer : 12 des 13 biais de cet article, plus les 4 questions à se poser avant une décision importante. Téléchargement libre, sans inscription. Vous pourrez aussi recevoir le guide « Le deuxième regard » par email.
             </p>
             <button
               type="button"
@@ -587,11 +586,11 @@ export default function BiaisCognitifs() {
           <EmailCaptureModal
             isOpen={leadModalOpen}
             onClose={() => setLeadModalOpen(false)}
-            resourceTitle="Fiche des 13 biais cognitifs"
+            resourceTitle="Fiche des 12 biais cognitifs"
             resourceFile="/Downloads/biais-cognitifs-liste-psychologie-guide.pdf"
           />
 
-          {/* Bloc articles connexes — cluster "biais cognitifs et jugement" */}
+          {/* Articles connexes */}
           <div className="not-prose my-12 p-6 bg-gradient-to-br from-neutral-50 to-neutral-100 dark:from-neutral-800 dark:to-neutral-900 rounded-xl border border-neutral-200 dark:border-neutral-700">
             <h3 className="text-lg font-semibold mb-3 text-neutral-900 dark:text-neutral-100">
               Continuer sur le raisonnement et le jugement
@@ -602,47 +601,146 @@ export default function BiaisCognitifs() {
             <ul className="space-y-2 text-sm">
               <li>
                 <Link to="/blog/pensee-critique-developper/" className="text-violet-600 dark:text-violet-400 hover:underline font-medium">Développer sa pensée critique</Link>
-                <span className="text-neutral-500 dark:text-neutral-400"> — la discipline qui permet de repérer ses propres raccourcis avant qu'ils ne décident à votre place.</span>
+                <span className="text-neutral-500 dark:text-neutral-400"> : évaluer une information avant d'y croire.</span>
               </li>
               <li>
                 <Link to="/blog/influence-sociale-conformisme/" className="text-violet-600 dark:text-violet-400 hover:underline font-medium">Influence sociale et conformisme</Link>
-                <span className="text-neutral-500 dark:text-neutral-400"> — quand le biais ne vient plus de vous, mais du groupe qui vous entoure.</span>
+                <span className="text-neutral-500 dark:text-neutral-400"> : quand l'erreur ne vient plus de toi, mais du groupe.</span>
               </li>
               <li>
                 <Link to="/blog/syndrome-imposteur-solutions/" className="text-violet-600 dark:text-violet-400 hover:underline font-medium">Le syndrome de l'imposteur</Link>
-                <span className="text-neutral-500 dark:text-neutral-400"> — le miroir de l'effet Dunning-Kruger : douter d'autant plus qu'on est compétent.</span>
+                <span className="text-neutral-500 dark:text-neutral-400"> : douter de soi malgré ses réussites.</span>
               </li>
               <li>
                 <Link to="/blog/mindset-de-croissance-psychologie-dweck/" className="text-violet-600 dark:text-violet-400 hover:underline font-medium">L'état d'esprit de croissance</Link>
-                <span className="text-neutral-500 dark:text-neutral-400"> — comment une croyance sur soi oriente la lecture de chaque échec.</span>
+                <span className="text-neutral-500 dark:text-neutral-400"> : comment une croyance sur soi change la lecture d'un échec.</span>
               </li>
               <li>
                 <Link to="/blog/rumination-mentale-pensees-obsessionnelles/" className="text-violet-600 dark:text-violet-400 hover:underline font-medium">La rumination mentale</Link>
-                <span className="text-neutral-500 dark:text-neutral-400"> — ce que devient le biais de confirmation quand il tourne en boucle sur soi-même.</span>
+                <span className="text-neutral-500 dark:text-neutral-400"> : pourquoi certaines pensées tournent en boucle.</span>
               </li>
             </ul>
           </div>
 
           {/* Sources scientifiques */}
           <h2>Sources scientifiques</h2>
-          <ol className="text-sm space-y-2 text-neutral-600 dark:text-neutral-400">
+          <ol className="text-sm space-y-2 text-neutral-600 dark:text-neutral-400 [overflow-wrap:anywhere]">
             <li>
-              [1] Tversky A. &amp; Kahneman D. — <em>Judgment under Uncertainty: Heuristics and Biases</em> — <em>Science</em>, vol. 185(4157), 1974 — DOI : <a href="https://doi.org/10.1126/science.185.4157.1124" className="underline" target="_blank" rel="noopener noreferrer">10.1126/science.185.4157.1124</a>
+              [1] Wason PC. On the failure to eliminate hypotheses in a conceptual task. <em>Quarterly Journal of Experimental Psychology</em>. 1960;12:129-140. DOI : <a href="https://doi.org/10.1080/17470216008416717" className="underline" target="_blank" rel="noopener noreferrer">10.1080/17470216008416717</a>
             </li>
             <li>
-              [2] De Martino B., Kumaran D., Seymour B., Dolan R.J. — <em>Frames, Biases, and Rational Decision-Making in the Human Brain</em> — University College London — <em>Science</em>, vol. 313(5787), 2006 — DOI : <a href="https://doi.org/10.1126/science.1128356" className="underline" target="_blank" rel="noopener noreferrer">10.1126/science.1128356</a>
+              [2] Nickerson RS. Confirmation bias: a ubiquitous phenomenon in many guises. <em>Review of General Psychology</em>. 1998;2:175-220. DOI : <a href="https://doi.org/10.1037/1089-2680.2.2.175" className="underline" target="_blank" rel="noopener noreferrer">10.1037/1089-2680.2.2.175</a>
             </li>
             <li>
-              [3] Swaryandini G. et al. — <em>Systematic review and meta-analysis of educational approaches to reduce cognitive biases among students</em> — <em>Nature Human Behaviour</em>, 2025 — DOI : <a href="https://doi.org/10.1038/s41562-025-02253-y" className="underline" target="_blank" rel="noopener noreferrer">10.1038/s41562-025-02253-y</a>
+              [3] Tversky A, Kahneman D. Judgment under uncertainty: heuristics and biases. <em>Science</em>. 1974;185:1124-1131. DOI : <a href="https://doi.org/10.1126/science.185.4157.1124" className="underline" target="_blank" rel="noopener noreferrer">10.1126/science.185.4157.1124</a>
             </li>
             <li>
-              [4] Palminteri S. &amp; Lebreton M. — <em>The computational roots of positivity and confirmation biases in reinforcement learning</em> — <em>Trends in Cognitive Sciences</em>, vol. 26(7), 2022 — DOI : <a href="https://doi.org/10.1016/j.tics.2022.04.005" className="underline" target="_blank" rel="noopener noreferrer">10.1016/j.tics.2022.04.005</a>
+              [4] Tversky A, Kahneman D. Availability: a heuristic for judging frequency and probability. <em>Cognitive Psychology</em>. 1973;5:207-232. DOI : <a href="https://doi.org/10.1016/0010-0285(73)90033-9" className="underline" target="_blank" rel="noopener noreferrer">10.1016/0010-0285(73)90033-9</a>
             </li>
             <li>
-              [5] Kahneman D. &amp; Tversky A. — <em>Prospect Theory: An Analysis of Decision under Risk</em> — <em>Econometrica</em>, vol. 47(2), 1979 — DOI : <a href="https://doi.org/10.2307/1914185" className="underline" target="_blank" rel="noopener noreferrer">10.2307/1914185</a>
+              [5] Lichtenstein S et al. Judged frequency of lethal events. <em>Journal of Experimental Psychology: Human Learning and Memory</em>. 1978;4:551-578. DOI : <a href="https://doi.org/10.1037/0278-7393.4.6.551" className="underline" target="_blank" rel="noopener noreferrer">10.1037/0278-7393.4.6.551</a>
             </li>
             <li>
-              [6] Festinger L. — <em>A Theory of Cognitive Dissonance</em> — Stanford University Press, 1957.
+              [6] Kahneman D, Tversky A. Prospect theory: an analysis of decision under risk. <em>Econometrica</em>. 1979;47:263-291. DOI : <a href="https://doi.org/10.2307/1914185" className="underline" target="_blank" rel="noopener noreferrer">10.2307/1914185</a>
+            </li>
+            <li>
+              [7] Brown AL, Imai T, Vieider FM, Camerer CF. Meta-analysis of empirical estimates of loss aversion. <em>Journal of Economic Literature</em>. 2024;62:485-516. DOI : <a href="https://doi.org/10.1257/jel.20221698" className="underline" target="_blank" rel="noopener noreferrer">10.1257/jel.20221698</a>
+            </li>
+            <li>
+              [8] Arkes HR, Blumer C. The psychology of sunk cost. <em>Organizational Behavior and Human Decision Processes</em>. 1985;35:124-140. DOI : <a href="https://doi.org/10.1016/0749-5978(85)90049-4" className="underline" target="_blank" rel="noopener noreferrer">10.1016/0749-5978(85)90049-4</a>
+            </li>
+            <li>
+              [9] Tversky A, Kahneman D. The framing of decisions and the psychology of choice. <em>Science</em>. 1981;211:453-458. DOI : <a href="https://doi.org/10.1126/science.7455683" className="underline" target="_blank" rel="noopener noreferrer">10.1126/science.7455683</a>
+            </li>
+            <li>
+              [10] Levin IP, Gaeth GJ. How consumers are affected by the framing of attribute information before and after consuming the product. <em>Journal of Consumer Research</em>. 1988;15:374-378. DOI : <a href="https://doi.org/10.1086/209174" className="underline" target="_blank" rel="noopener noreferrer">10.1086/209174</a>
+            </li>
+            <li>
+              [11] Fischhoff B, Slovic P, Lichtenstein S. Knowing with certainty: the appropriateness of extreme confidence. <em>Journal of Experimental Psychology: Human Perception and Performance</em>. 1977;3:552-564. DOI : <a href="https://doi.org/10.1037/0096-1523.3.4.552" className="underline" target="_blank" rel="noopener noreferrer">10.1037/0096-1523.3.4.552</a>
+            </li>
+            <li>
+              [12] Moore DA, Healy PJ. The trouble with overconfidence. <em>Psychological Review</em>. 2008;115:502-517. DOI : <a href="https://doi.org/10.1037/0033-295X.115.2.502" className="underline" target="_blank" rel="noopener noreferrer">10.1037/0033-295X.115.2.502</a>
+            </li>
+            <li>
+              [13] Thorndike EL. A constant error in psychological ratings. <em>Journal of Applied Psychology</em>. 1920;4:25-29. DOI : <a href="https://doi.org/10.1037/h0071663" className="underline" target="_blank" rel="noopener noreferrer">10.1037/h0071663</a>
+            </li>
+            <li>
+              [14] Mangel M, Samaniego FJ. Abraham Wald's work on aircraft survivability. <em>Journal of the American Statistical Association</em>. 1984;79:259-267. DOI : <a href="https://doi.org/10.1080/01621459.1984.10478038" className="underline" target="_blank" rel="noopener noreferrer">10.1080/01621459.1984.10478038</a>
+            </li>
+            <li>
+              [15] Fischhoff B. Hindsight is not equal to foresight: the effect of outcome knowledge on judgment under uncertainty. 1975. Réédité dans <em>Quality and Safety in Health Care</em>. 2003;12:304-311. DOI : <a href="https://doi.org/10.1136/qhc.12.4.304" className="underline" target="_blank" rel="noopener noreferrer">10.1136/qhc.12.4.304</a>
+            </li>
+            <li>
+              [16] Roese NJ, Vohs KD. Hindsight bias. <em>Perspectives on Psychological Science</em>. 2012;7:411-426. DOI : <a href="https://doi.org/10.1177/1745691612454303" className="underline" target="_blank" rel="noopener noreferrer">10.1177/1745691612454303</a>
+            </li>
+            <li>
+              [17] Kruger J, Dunning D. Unskilled and unaware of it. <em>Journal of Personality and Social Psychology</em>. 1999;77:1121-1134. DOI : <a href="https://doi.org/10.1037/0022-3514.77.6.1121" className="underline" target="_blank" rel="noopener noreferrer">10.1037/0022-3514.77.6.1121</a>
+            </li>
+            <li>
+              [18] Gignac GE, Zajenkowski M. The Dunning-Kruger effect is (mostly) a statistical artefact. <em>Intelligence</em>. 2020;80:101449. DOI : <a href="https://doi.org/10.1016/j.intell.2020.101449" className="underline" target="_blank" rel="noopener noreferrer">10.1016/j.intell.2020.101449</a>
+            </li>
+            <li>
+              [19] Jansen RA, Rafferty AN, Griffiths TL. A rational model of the Dunning-Kruger effect supports insensitivity to evidence in low performers. <em>Nature Human Behaviour</em>. 2021;5:756-763. DOI : <a href="https://doi.org/10.1038/s41562-021-01057-0" className="underline" target="_blank" rel="noopener noreferrer">10.1038/s41562-021-01057-0</a>
+            </li>
+            <li>
+              [20] Weinstein ND. Unrealistic optimism about future life events. <em>Journal of Personality and Social Psychology</em>. 1980;39:806-820. DOI : <a href="https://doi.org/10.1037/0022-3514.39.5.806" className="underline" target="_blank" rel="noopener noreferrer">10.1037/0022-3514.39.5.806</a>
+            </li>
+            <li>
+              [21] Harris AJL, Hahn U. Unrealistic optimism about future life events: a cautionary note. <em>Psychological Review</em>. 2011;118:135-154. DOI : <a href="https://doi.org/10.1037/a0020997" className="underline" target="_blank" rel="noopener noreferrer">10.1037/a0020997</a>
+            </li>
+            <li>
+              [22] Omer H, Alon N. The continuity principle: a unified approach to disaster and trauma. <em>American Journal of Community Psychology</em>. 1994;22:273-287. DOI : <a href="https://doi.org/10.1007/BF02506866" className="underline" target="_blank" rel="noopener noreferrer">10.1007/BF02506866</a>
+            </li>
+            <li>
+              [23] Gigerenzer G, Gaissmaier W. Heuristic decision making. <em>Annual Review of Psychology</em>. 2011;62:451-482. DOI : <a href="https://doi.org/10.1146/annurev-psych-120709-145346" className="underline" target="_blank" rel="noopener noreferrer">10.1146/annurev-psych-120709-145346</a>
+            </li>
+            <li>
+              [24] Melnikoff DE, Bargh JA. The mythical number two. <em>Trends in Cognitive Sciences</em>. 2018;22:280-293. DOI : <a href="https://doi.org/10.1016/j.tics.2018.02.001" className="underline" target="_blank" rel="noopener noreferrer">10.1016/j.tics.2018.02.001</a>
+            </li>
+            <li>
+              [25] De Martino B, Kumaran D, Seymour B, Dolan RJ. Frames, biases, and rational decision-making in the human brain. <em>Science</em>. 2006;313:684-687. DOI : <a href="https://doi.org/10.1126/science.1128356" className="underline" target="_blank" rel="noopener noreferrer">10.1126/science.1128356</a>
+            </li>
+            <li>
+              [26] Li R et al. Reason's enemy is not emotion: engagement of cognitive control networks explains biases in gain/loss framing. <em>Journal of Neuroscience</em>. 2017;37:3588-3598. DOI : <a href="https://doi.org/10.1523/JNEUROSCI.3486-16.2017" className="underline" target="_blank" rel="noopener noreferrer">10.1523/JNEUROSCI.3486-16.2017</a>
+            </li>
+            <li>
+              [27] Palminteri S, Lebreton M. The computational roots of positivity and confirmation biases in reinforcement learning. <em>Trends in Cognitive Sciences</em>. 2022;26:607-621. DOI : <a href="https://doi.org/10.1016/j.tics.2022.04.005" className="underline" target="_blank" rel="noopener noreferrer">10.1016/j.tics.2022.04.005</a>
+            </li>
+            <li>
+              [28] Samuelson W, Zeckhauser R. Status quo bias in decision making. <em>Journal of Risk and Uncertainty</em>. 1988;1:7-59. DOI : <a href="https://doi.org/10.1007/BF00055564" className="underline" target="_blank" rel="noopener noreferrer">10.1007/BF00055564</a>
+            </li>
+            <li>
+              [29] Ross L, Greene D, House P. The false consensus effect. <em>Journal of Experimental Social Psychology</em>. 1977;13:279-301. DOI : <a href="https://doi.org/10.1016/0022-1031(77)90049-X" className="underline" target="_blank" rel="noopener noreferrer">10.1016/0022-1031(77)90049-X</a>
+            </li>
+            <li>
+              [30] Zajonc RB. Attitudinal effects of mere exposure. <em>Journal of Personality and Social Psychology</em>. 1968;9:1-27. DOI : <a href="https://doi.org/10.1037/h0025848" className="underline" target="_blank" rel="noopener noreferrer">10.1037/h0025848</a>
+            </li>
+            <li>
+              [31] Montoya RM et al. A re-examination of the mere exposure effect. <em>Psychological Bulletin</em>. 2017;143:459-498. DOI : <a href="https://doi.org/10.1037/bul0000085" className="underline" target="_blank" rel="noopener noreferrer">10.1037/bul0000085</a>
+            </li>
+            <li>
+              [32] Hasher L, Goldstein D, Toppino T. Frequency and the conference of referential validity. <em>Journal of Verbal Learning and Verbal Behavior</em>. 1977;16:107-112. DOI : <a href="https://doi.org/10.1016/S0022-5371(77)80012-1" className="underline" target="_blank" rel="noopener noreferrer">10.1016/S0022-5371(77)80012-1</a>
+            </li>
+            <li>
+              [33] Greenwald AG, Banaji MR. Implicit social cognition: attitudes, self-esteem, and stereotypes. <em>Psychological Review</em>. 1995;102:4-27. DOI : <a href="https://doi.org/10.1037/0033-295X.102.1.4" className="underline" target="_blank" rel="noopener noreferrer">10.1037/0033-295X.102.1.4</a>
+            </li>
+            <li>
+              [34] Forscher PS et al. A meta-analysis of procedures to change implicit measures. <em>Journal of Personality and Social Psychology</em>. 2019;117:522-559. DOI : <a href="https://doi.org/10.1037/pspa0000160" className="underline" target="_blank" rel="noopener noreferrer">10.1037/pspa0000160</a>
+            </li>
+            <li>
+              [35] Pronin E, Lin DY, Ross L. The bias blind spot: perceptions of bias in self versus others. <em>Personality and Social Psychology Bulletin</em>. 2002;28:369-381. DOI : <a href="https://doi.org/10.1177/0146167202286008" className="underline" target="_blank" rel="noopener noreferrer">10.1177/0146167202286008</a>
+            </li>
+            <li>
+              [36] Berthet V. The impact of cognitive biases on professionals' decision-making: a review of four occupational areas. <em>Frontiers in Psychology</em>. 2022;12:802439. DOI : <a href="https://doi.org/10.3389/fpsyg.2021.802439" className="underline" target="_blank" rel="noopener noreferrer">10.3389/fpsyg.2021.802439</a>
+            </li>
+            <li>
+              [37] Swaryandini G et al. Systematic review and meta-analysis of educational approaches to reduce cognitive biases among students. <em>Nature Human Behaviour</em>. 2025;9:2510-2538. DOI : <a href="https://doi.org/10.1038/s41562-025-02253-y" className="underline" target="_blank" rel="noopener noreferrer">10.1038/s41562-025-02253-y</a>
+            </li>
+            <li>
+              [38] Sellier AL, Scopelliti I, Morewedge CK. Debiasing training improves decision making in the field. <em>Psychological Science</em>. 2019;30:1371-1379. DOI : <a href="https://doi.org/10.1177/0956797619861429" className="underline" target="_blank" rel="noopener noreferrer">10.1177/0956797619861429</a>
+            </li>
+            <li>
+              [39] Lord CG, Lepper MR, Preston E. Considering the opposite: a corrective strategy for social judgment. <em>Journal of Personality and Social Psychology</em>. 1984;47:1231-1243. DOI : <a href="https://doi.org/10.1037/0022-3514.47.6.1231" className="underline" target="_blank" rel="noopener noreferrer">10.1037/0022-3514.47.6.1231</a>
             </li>
           </ol>
 
