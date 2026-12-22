@@ -9,7 +9,7 @@
     "prebuild": "npm run validate:links && npm run validate:llms && npm run validate:assets && npm run validate:placeholders && npm run validate:inbound && npm run sitemap && npm run images",
     "dev": "vite",
     "analytics:local": "node scripts/analytics-local.mjs",
-    "build": "tsc && vite-react-ssg build && node scripts/optimize-html.mjs && node scripts/verifier-absence-ga4.mjs",
+    "build": "tsc && node scripts/build-ssg.mjs build && node scripts/optimize-html.mjs && node scripts/verifier-absence-ga4.mjs && node scripts/verifier-encodage.mjs",
     "preview": "vite preview",
     "new-post": "node scripts/new-post.js",
     "build-content": "node scripts/build-content.js",
