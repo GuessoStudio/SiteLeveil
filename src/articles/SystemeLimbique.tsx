@@ -1,8 +1,8 @@
-﻿// src/articles/SystemeLimbique.tsx
+// src/articles/SystemeLimbique.tsx
 // Article optimisé SEO 2026 avec schemas JSON-LD complets
 // Optimisé pour : Featured Snippets, Rich Results, E-E-A-T, GEO
 // Auteur : Guesso | L'Éveil Mental
-// Dernière mise à jour : 13 avril 2026
+// Dernière mise à jour : 22 décembre 2026
 
 import { Link } from "react-router-dom";
 import SEO from "../components/SEO";
@@ -11,57 +11,57 @@ import SEO from "../components/SEO";
 
 const meta = {
   slug: "systeme-limbique-cerveau-emotionnel",
-  title: "Système Limbique : Comment Votre Cerveau Émotionnel Contrôle Vos Décisions",
-  description: "Le système limbique gouverne émotions, mémoire et décisions. 5 structures clés, mécanismes amygdale–PFC et 4 méthodes validées pour moduler votre cerveau émotionnel.",
+  title: "Système limbique : définition, rôle et émotions",
+  description: "Système limbique, ou cerveau limbique : définition simple, composition, rôle dans les émotions et la mémoire, effets du stress, et ce que la science conteste.",
   cover: "/images/articles/systeme-limbique-cerveau-emotionnel-cover",
   datePublished: "2026-04-12T08:00:00+01:00",
-  dateModified: "2026-04-13T08:00:00+01:00",
-  tags: ["système limbique", "amygdale", "neurosciences", "régulation émotionnelle", "cerveau", "cortex préfrontal"],
+  dateModified: "2026-12-22T08:00:00+01:00",
+  tags: ["système limbique", "cerveau limbique", "émotions", "amygdale", "hippocampe", "neurosciences"],
   author: {
     "@type": "Person",
     "name": "Guesso",
     "url": "https://leveilmental.fr/a-propos/"
   },
   category: "Neurosciences",
-  readingTime: "13 min",
-  version: "1.0",
-  verifiedDate: "Avril 2026"
+  readingTime: "11 min",
+  version: "2.0",
+  verifiedDate: "Décembre 2026"
 };
 
 // ==================== FAQ DATA ====================
 
 const faqData = [
   {
-    question: "Qu'est-ce que le système limbique et quelles sont ses structures principales ?",
-    answer: "Le système limbique est un réseau de zones cérébrales qui gèrent tes émotions, ta mémoire et ta motivation. Il comprend cinq structures : l'amygdale (qui détecte la peur), l'hippocampe (qui forme les souvenirs), l'hypothalamus (qui régule les hormones de stress), le thalamus (qui relaie les informations vers le reste du cerveau) et le cortex cingulaire antérieur (qui fait le lien entre émotions et pensées). Toutes ces zones travaillent ensemble en permanence."
+    question: "C'est quoi le système limbique ?",
+    answer: "Le système limbique est un ensemble de structures situées au centre et sur la face interne du cerveau, dont l'amygdale, l'hippocampe et le cortex cingulaire. Il participe aux émotions, à la mémoire et à la motivation. Le terme reste pratique, mais plusieurs chercheurs estiment qu'il réunit en réalité plusieurs réseaux distincts."
   },
   {
-    question: "Comment l'amygdale déclenche-t-elle une réponse émotionnelle en quelques millisecondes ?",
-    answer: "L'amygdale — la zone d'alarme du cerveau — reçoit les signaux par deux voies simultanées, décrites par Joseph LeDoux (New York University). La voie rapide (40 à 140 ms chez l'humain, mesures MEG/EEG) envoie un signal brut depuis le thalamus, sans passer par la réflexion consciente. La voie lente (150 à 300 ms) ajoute le contexte. Résultat : ton cœur s'emballe et tes muscles se contractent avant même que tu aies compris ce qui se passe."
+    question: "Quelles sont les parties du système limbique ?",
+    answer: "Les structures les plus souvent citées sont l'amygdale, l'hippocampe, l'hypothalamus, le cortex cingulaire et certains noyaux du thalamus. Selon les auteurs, on y ajoute le cortex orbitofrontal, l'insula ou le noyau accumbens. Il n'existe pas de liste officielle : la composition dépend du modèle anatomique retenu."
   },
   {
-    question: "Quelle est la différence entre générer une émotion et la réguler ?",
-    answer: "Générer une émotion, c'est la partie automatique : l'amygdale détecte un signal et déclenche une réaction physique (cœur rapide, souffle court). Réguler une émotion, c'est la partie consciente : le cortex préfrontal — la zone de la réflexion — envoie un signal calmant vers l'amygdale. C'est la différence entre sursauter (automatique) et décider de respirer pour se calmer (conscient). La méta-analyse de Berboth & Morawetz (NeuroImage, 2021) a confirmé ces deux circuits distincts."
+    question: "L'hypothalamus fait-il partie du système limbique ?",
+    answer: "Oui, dans la plupart des descriptions. L'hypothalamus figure déjà dans le circuit des émotions proposé par James Papez en 1937. Il relie l'activité du cerveau aux réactions du corps : rythme cardiaque, température, faim et hormones du stress. Certains modèles le placent plutôt parmi les régions étroitement connectées au système limbique."
   },
   {
-    question: "Pourquoi le modèle du 'cerveau reptilien' est-il aujourd'hui réfuté ?",
-    answer: "Le modèle du 'cerveau triunique' — l'idée de trois cerveaux empilés (reptilien, mammifère, humain) — était une simplification populaire des années 1960. Les neurosciences modernes ont montré que ce n'est pas exact. Lisa Feldman Barrett (Northeastern University) et Suzana Herculano-Houzel (Vanderbilt University) ont prouvé que toutes les zones du cerveau évoluent ensemble et sont interconnectées dès le départ. Il n'existe pas de 'réaction reptilienne' séparée de la pensée."
+    question: "Quelle partie du cerveau gère les émotions ?",
+    answer: "Aucune zone ne gère à elle seule les émotions. Une synthèse de 2012 menée par Kristen Lindquist montre qu'elles mobilisent un ensemble de régions en interaction : amygdale, insula, cortex cingulaire, cortex préfrontal. Ces régions servent aussi à d'autres fonctions. L'amygdale compte dans la peur, mais elle n'est pas le siège des émotions."
   },
   {
-    question: "Comment le stress chronique endommage-t-il le système limbique ?",
-    answer: "Quand tu es stressé sur une longue période, ton cerveau libère trop de cortisol — l'hormone du stress. Ce cortisol en excès rétrécit l'hippocampe (la zone de la mémoire) de 5 à 8%, selon les études d'imagerie cérébrale (Sheline et al., PNAS, 1996 ; Bremner et al., Am J Psychiatry, 1995). En même temps, il rend l'amygdale plus réactive, comme une alarme incendie trop sensible. Résultat : tu mémorises moins bien et tu réagis plus fort aux petites contrariétés."
+    question: "Où se trouve le système limbique dans le cerveau ?",
+    answer: "Il se situe en profondeur, sur la face interne des deux hémisphères, autour du corps calleux et du haut du tronc cérébral. L'amygdale et l'hippocampe se trouvent dans la partie interne des lobes temporaux, à peu près à hauteur des oreilles. Son nom vient du latin limbus, qui signifie bordure."
   },
   {
-    question: "La méditation modifie-t-elle structurellement le volume de l'amygdale ?",
-    answer: "Oui. Sara Lazar (Harvard Medical School, 2005) a documenté une épaisseur corticale accrue chez les méditants expérimentés. Plus spécifiquement, l'étude de Hölzel et al. (Social Cognitive and Affective Neuroscience, 2011) a montré qu'après 8 semaines de méditation quotidienne, la densité de l'amygdale diminue de façon mesurable en IRM. Moins de matière grise dans l'amygdale signifie des réactions de stress moins intenses — confirmé par une baisse du stress ressenti par les participants."
+    question: "Avons-nous vraiment trois cerveaux : reptilien, limbique et néocortex ?",
+    answer: "Non. Cette théorie de Paul MacLean, dite du cerveau triunique, est abandonnée par les spécialistes de l'évolution du cerveau. Les vertébrés partagent les mêmes grandes régions cérébrales, qui se sont transformées au fil de l'évolution. Aucune couche émotionnelle ne s'est ajoutée sur un cerveau de reptile (Cesario, 2020)."
   },
   {
-    question: "Qu'est-ce que le recadrage cognitif et comment agit-il sur l'amygdale ?",
-    answer: "Le recadrage cognitif, c'est changer la façon dont tu interprètes une situation pour en modifier l'impact émotionnel. Au lieu de penser 'cet email agressif prouve que mon patron me déteste', tu penses 'il est peut-être très stressé aujourd'hui'. En IRM, cette stratégie active le cortex préfrontal ventrolatéral gauche — la zone de contrôle — qui envoie un signal calmant vers l'amygdale. La méta-analyse de Berboth & Morawetz (NeuroImage, 2021) confirme ce mécanisme sur 15 études."
+    question: "Quel est l'impact du stress sur le cerveau limbique ?",
+    answer: "Un stress ponctuel mobilise l'amygdale, l'hypothalamus et l'hippocampe pour adapter le corps. Un stress prolongé peut remodeler l'hippocampe, l'amygdale et le cortex préfrontal, un phénomène surtout démontré chez l'animal. Chez l'humain, les différences de volume observées sont faibles, et leur cause reste discutée."
   },
   {
-    question: "Quel lien existe-t-il entre système limbique et maladies psychiatriques ?",
-    answer: "Dans la dépression et le trouble bipolaire, l'amygdale est trop active et le cortex préfrontal trop peu actif — l'inverse de l'équilibre souhaité. La méta-analyse de Wu, Li & Wang (Journal of Psychiatry and Neuroscience, 2024) sur 929 patients l'a mesuré en IRM : cette hyperactivité limbique est présente même en dehors des crises. C'est pourquoi les thérapies ciblent ce déséquilibre en continu, pas seulement pendant les épisodes."
+    question: "Comment calmer son système limbique ?",
+    answer: "On ne peut pas éteindre une zone du cerveau, mais on peut agir sur ses réactions. Réinterpréter la situation diminue l'activité de l'amygdale dans les études d'imagerie. La respiration lente et l'activité physique régulière aident aussi à faire face au stress. Si l'anxiété s'installe, l'avis d'un professionnel de santé reste préférable."
   }
 ];
 
@@ -100,14 +100,14 @@ export default function SystemeLimbique() {
     },
     about: {
       "@type": "DefinedTerm",
-      "name": "Système Limbique et Régulation Émotionnelle",
-      "description": "Mécanismes neurobiologiques du cerveau émotionnel et stratégies de modulation amygdale–cortex préfrontal"
+      "name": "Système limbique",
+      "description": "Ensemble de structures cérébrales, dont l'amygdale, l'hippocampe et le cortex cingulaire, associées aux émotions, à la mémoire et à la motivation"
     },
     mainEntityOfPage: { "@type": "WebPage", "@id": url },
     keywords: meta.tags.join(", "),
     inLanguage: "fr-FR",
     articleSection: meta.category,
-    wordCount: 3200
+    wordCount: 2800
   };
 
   const schemaBreadcrumb = {
@@ -185,7 +185,7 @@ export default function SystemeLimbique() {
 
           {/* Signal fraîcheur */}
           <div className="text-xs text-neutral-500 dark:text-neutral-500 mt-2 mb-6">
-            Version {meta.version} — {meta.verifiedDate} | Sources vérifiées Avril 2026
+            Version {meta.version}, {meta.verifiedDate} | 32 sources vérifiées, 1937-2024
           </div>
 
           {/* Métadonnées */}
@@ -211,7 +211,7 @@ export default function SystemeLimbique() {
           <div className="rounded-xl overflow-hidden shadow-lg">
             <img
               src={`${meta.cover}.webp`}
-              alt="Illustration du système limbique cerveau émotionnel montrant l'amygdale, l'hippocampe et les connexions avec le cortex préfrontal"
+              alt="Illustration artistique du système limbique : un cerveau transparent vu de profil, avec les structures profondes éclairées en jaune et en violet au centre"
               width={1200}
               height={630}
               className="w-full h-auto rounded-2xl"
@@ -223,292 +223,316 @@ export default function SystemeLimbique() {
 
         <div className="mt-10">
 
-          {/* QUICK ANSWER BLOCK — dans les 200 premiers mots */}
+          {/* QUICK ANSWER BLOCK : dans les 200 premiers mots */}
           <div className="not-prose my-8 bg-emerald-50 dark:bg-emerald-950/30 p-6 rounded-lg border-l-4 border-emerald-500">
             <p className="text-xs font-bold text-emerald-700 dark:text-emerald-400 uppercase tracking-wide mb-2">Réponse rapide</p>
             <p className="text-emerald-800 dark:text-emerald-200 text-sm leading-relaxed">
-              <strong>En bref :</strong> Le système limbique est le réseau cérébral qui génère et gère tes émotions. Il comprend l'amygdale (ton système d'alarme), l'hippocampe (ta mémoire), l'hypothalamus (tes hormones de stress) et le cortex cingulaire (le lien entre émotions et pensées). La régulation émotionnelle repose sur la connexion entre l'amygdale et le cortex préfrontal — un circuit que la méditation, l'exercice et le recadrage cognitif renforcent durablement.
+              <strong>En bref :</strong> Le système limbique, aussi appelé cerveau limbique, est un ensemble de structures profondes du cerveau qui participent aux émotions, à la mémoire et à la motivation. Il comprend notamment l'amygdale, l'hippocampe, l'hypothalamus et le cortex cingulaire. Ce n'est pas un « centre des émotions » isolé : il travaille en permanence avec le reste du cerveau.
             </p>
             <p className="text-emerald-700 dark:text-emerald-300 text-xs mt-2">
-              <strong>Sources :</strong> LeDoux, Annual Review of Neuroscience, 2000 ; Berboth & Morawetz, NeuroImage, 2021 ; Wu et al., J Psychiatry Neurosci, 2024.
+              <strong>Sources :</strong> Catani et al., <em>Neuroscience &amp; Biobehavioral Reviews</em>, 2013 ; Rolls, <em>Cortex</em>, 2015 ; Lindquist et al., <em>Behavioral and Brain Sciences</em>, 2012.
             </p>
           </div>
 
-          {/* Introduction */}
-          <p className="lead">
-            Tu as déjà claqué une porte en colère avant d'avoir eu le temps de réfléchir ? Ou sursauté à un bruit fort avant même de savoir ce qui t'avait fait peur ? Ce n'est pas un manque de contrôle. C'est ton système limbique — le réseau de zones cérébrales qui gère tes émotions — qui a agi avant ta partie consciente.
+          <p>
+            Tu as déjà sursauté à un bruit avant même de savoir d'où il venait ? Ou retrouvé, grâce à une odeur, un souvenir vieux de vingt ans ? On attribue souvent ces réactions au <strong>système limbique</strong>, le fameux « cerveau émotionnel ».
           </p>
 
           <p>
-            Ce réseau filtre chacune de tes décisions. Il décide en une fraction de seconde si une situation est dangereuse ou sûre. Il grave certains souvenirs plus profondément que d'autres. Et surtout, il peut être entraîné et modifié — même à l'âge adulte.
+            L'idée est utile, mais elle est souvent simplifiée à l'excès. Cet article explique ce qu'est le système limbique, de quoi il se compose, quel est son rôle dans les émotions, et pourquoi une partie des neuroscientifiques aimerait se passer du terme.
+          </p>
+
+          <h2 id="definition-systeme-limbique">Qu'est-ce que le système limbique ? Définition</h2>
+
+          <p>
+            <strong>Le système limbique est un ensemble de structures cérébrales, situées en profondeur et sur la face interne des hémisphères, qui participent aux émotions, à la mémoire et à la motivation.</strong> Son nom vient du latin <em>limbus</em>, « bordure » : ces régions forment une sorte d'anneau autour du centre du cerveau.
           </p>
 
           <p>
-            Dans cet article, tu vas comprendre comment fonctionne ce système, pourquoi certaines réactions t'échappent, et quelles pratiques ont été validées par la recherche pour reprendre le contrôle.
+            Le concept s'est construit en trois temps. Au XIX<sup>e</sup> siècle, le médecin français Paul Broca décrit un « grand lobe limbique ». En 1937, l'anatomiste américain James Papez propose un circuit cérébral des émotions. En 1952, Paul MacLean, alors à l'université Yale, popularise l'expression « système limbique ».
           </p>
 
-          {/* Section 1 : Définition */}
-          <h2 id="definition-systeme-limbique">Qu'est-ce que le système limbique ? Définition et structures clés</h2>
+          <h3>Système limbique, cerveau limbique, lobe limbique : quelle différence ?</h3>
+
+          <ul>
+            <li><strong>Système limbique</strong> et <strong>cerveau limbique</strong> désignent la même chose. Le second terme est plus courant dans le langage de tous les jours.</li>
+            <li><strong>Lobe limbique</strong> est plus précis : il désigne la partie corticale, visible sur la face interne du cerveau, sans les noyaux profonds.</li>
+            <li><strong>Cerveau émotionnel</strong> est une image. Elle est parlante, mais trompeuse, car ces régions ne servent pas qu'aux émotions.</li>
+          </ul>
+
+          <h2 id="composition-systeme-limbique">Quelle est la composition du système limbique ?</h2>
 
           <p>
-            Le terme "système limbique" a été introduit par Paul MacLean (National Institute of Mental Health, États-Unis) en 1952. Il désignait un ensemble de zones situées à la bordure du cerveau — du latin <em>limbus</em>, "bordure" — impliquées dans les émotions, la mémoire et la régulation du corps.
+            Il n'existe pas de liste officielle : la composition varie d'un auteur à l'autre. Voici les structures les plus souvent citées, avec leur rôle principal.
+          </p>
+
+          <div className="not-prose my-6 overflow-x-auto">
+            <table className="w-full text-sm text-left border-collapse">
+              <caption className="sr-only">Structures du système limbique, avec leur emplacement et leur rôle principal</caption>
+              <thead>
+                <tr className="border-b border-neutral-300 dark:border-neutral-700 text-neutral-900 dark:text-neutral-100">
+                  <th scope="col" className="py-2 pr-3 font-semibold">Structure</th>
+                  <th scope="col" className="py-2 pr-3 font-semibold">Où ?</th>
+                  <th scope="col" className="py-2 font-semibold">Rôle principal</th>
+                </tr>
+              </thead>
+              <tbody className="text-neutral-700 dark:text-neutral-300">
+                <tr className="border-b border-neutral-200 dark:border-neutral-800 align-top">
+                  <th scope="row" className="py-2 pr-3 font-medium">Amygdale</th>
+                  <td className="py-2 pr-3">Dans le lobe temporal, en avant de l'hippocampe</td>
+                  <td className="py-2">Repère ce qui est important ou menaçant, participe à la peur et aux souvenirs émotionnels</td>
+                </tr>
+                <tr className="border-b border-neutral-200 dark:border-neutral-800 align-top">
+                  <th scope="row" className="py-2 pr-3 font-medium">Hippocampe</th>
+                  <td className="py-2 pr-3">Dans la partie interne du lobe temporal</td>
+                  <td className="py-2">Forme les nouveaux souvenirs et aide à se repérer dans l'espace</td>
+                </tr>
+                <tr className="border-b border-neutral-200 dark:border-neutral-800 align-top">
+                  <th scope="row" className="py-2 pr-3 font-medium">Hypothalamus</th>
+                  <td className="py-2 pr-3">À la base du cerveau, au-dessus de l'hypophyse</td>
+                  <td className="py-2">Relie le cerveau au corps : hormones, rythme cardiaque, faim, température</td>
+                </tr>
+                <tr className="border-b border-neutral-200 dark:border-neutral-800 align-top">
+                  <th scope="row" className="py-2 pr-3 font-medium">Cortex cingulaire</th>
+                  <td className="py-2 pr-3">Au-dessus du corps calleux</td>
+                  <td className="py-2">Participe aux émotions, à l'attention et au choix des actions</td>
+                </tr>
+                <tr className="border-b border-neutral-200 dark:border-neutral-800 align-top">
+                  <th scope="row" className="py-2 pr-3 font-medium">Noyaux antérieurs du thalamus</th>
+                  <td className="py-2 pr-3">Au centre du cerveau</td>
+                  <td className="py-2">Relaient l'information entre l'hippocampe et le cortex cingulaire</td>
+                </tr>
+                <tr className="border-b border-neutral-200 dark:border-neutral-800 align-top">
+                  <th scope="row" className="py-2 pr-3 font-medium">Selon les auteurs : cortex orbitofrontal, insula, noyau accumbens</th>
+                  <td className="py-2 pr-3">Avant du cerveau et régions profondes</td>
+                  <td className="py-2">Valeur des récompenses, perception de l'état du corps, motivation</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>
+            L'amygdale et l'hippocampe existent en double, un exemplaire dans chaque hémisphère. En 2013, Marco Catani (King's College London, Royaume-Uni) et ses collègues ont proposé de répartir l'ensemble en <strong>trois réseaux</strong> qui se recouvrent en partie : un pour la mémoire et l'orientation, un pour relier sensations, émotions et comportement, et un pour les souvenirs personnels et la pensée tournée vers soi.
+          </p>
+
+          <h2 id="comment-systeme-limbique-genere-emotions">Quel est le rôle du système limbique dans les émotions ?</h2>
+
+          <p>
+            Le système limbique contribue aux émotions, mais il ne les produit pas seul. En 2012, l'équipe de Kristen Lindquist a rassemblé les études d'imagerie disponibles et n'a trouvé que peu d'éléments en faveur d'une zone propre à chaque émotion. La peur, la joie ou la colère mobilisent plutôt un ensemble de régions qui servent aussi à autre chose.
           </p>
 
           <p>
-            Aujourd'hui, les neurosciences préfèrent parler de "réseau limbique". Ce mot reflète mieux la réalité : ce n'est pas une zone unique, mais un ensemble de structures qui communiquent en permanence entre elles et avec le reste du cerveau.
+            Le débat n'est pas clos : une autre méta-analyse, publiée en 2010 par Katherine Vytal et Stephan Hamann, distingue des profils d'activation différents selon les émotions. Les deux camps s'accordent toutefois sur un point : ce sont des <em>ensembles</em> de régions qui s'activent, pas un bouton unique.
           </p>
 
-          <h3>Les 5 structures principales du système limbique</h3>
+          <h3>L'amygdale est-elle le centre de la peur ?</h3>
 
           <p>
-            <strong>L'amygdale</strong> — une petite zone en forme d'amande, nichée au centre du cerveau — est ton système d'alarme interne. Elle détecte les menaces et déclenche une réaction de survie avant que tu aies le temps de réfléchir. C'est elle qui te fait sursauter quand quelqu'un te tape sur l'épaule par surprise. Joseph LeDoux (New York University) a montré qu'elle opère via deux parties : l'une évalue la menace, l'autre déclenche la réponse physique.
-          </p>
-
-          <p>
-            <strong>L'hippocampe</strong> — une structure allongée également présente des deux côtés du cerveau — est ta zone de formation des souvenirs. Sans lui, tu ne pourrais pas te souvenir de ce que tu as fait hier. Il est particulièrement vulnérable au stress prolongé : son volume peut rétrécir de 5 à 8% en cas de stress chronique ou de dépression récurrente (Sheline et al., PNAS, 1996 ; Bremner et al., Am J Psychiatry, 1995).
+            Pas tout à fait. Une patiente connue sous les initiales S.M. a perdu ses deux amygdales. Face à des serpents, dans une maison hantée ou devant des films effrayants, elle n'a montré aucune peur, alors qu'elle ressentait bien les autres émotions (Feinstein, 2011).
           </p>
 
           <p>
-            <strong>L'hypothalamus</strong> — une zone grande comme un pois chiché — pilote tes hormones de stress. C'est lui qui ordonne la libération du cortisol et de l'adrénaline quand tu perçois un danger. <strong>Le thalamus</strong> joue le rôle d'aiguilleur : il reçoit toutes les informations de tes sens et les dirige vers les bonnes zones du cerveau. Enfin, <strong>le cortex cingulaire antérieur</strong> — la zone du milieu du cerveau — fait le lien entre ce que tu ressens et ce que tu penses.
+            On pourrait en conclure que l'amygdale fabrique la peur. Mais deux ans plus tard, la même équipe a obtenu un résultat inattendu.
           </p>
 
-          <h3>Pourquoi le modèle du "cerveau reptilien" est-il dépassé ?</h3>
-
-          <p>
-            Tu as peut-être entendu parler du "cerveau reptilien" — l'idée que nous aurions trois cerveaux empilés : un cerveau primitif hérité des reptiles, un cerveau émotionnel hérité des mammifères, et un néocortex humain. C'est une image simple. Mais elle est fausse.
-          </p>
-
-          <p>
-            Lisa Feldman Barrett (Northeastern University, Boston) et Suzana Herculano-Houzel (Vanderbilt University) ont démontré que le cerveau n'évolue pas par couches successives. Toutes les structures cérébrales évoluent ensemble et sont interconnectées dès le départ. Il n'existe pas de "réaction reptilienne" isolée de ta pensée consciente — les deux travaillent toujours ensemble.
-          </p>
-
-          {/* StatBlock 1 */}
           <div className="not-prose my-6 bg-indigo-50 dark:bg-indigo-950/30 p-5 rounded-lg border border-indigo-200 dark:border-indigo-800">
             <div className="flex items-start gap-4">
-              <div className="text-3xl font-black text-indigo-600 dark:text-indigo-400 leading-none">929</div>
+              <div className="text-3xl font-black text-indigo-600 dark:text-indigo-400 leading-none">3</div>
               <div className="min-w-0 [overflow-wrap:anywhere]">
                 <p className="text-sm font-semibold text-indigo-900 dark:text-indigo-100">
-                  patients dépressifs et bipolaires présentent une hyperactivité de l'insula limbique et une hypoactivité préfrontale pendant la régulation émotionnelle (méta-analyse fMRI, 33 études)
+                  patients dont les deux amygdales sont lésées ont ressenti de la peur, et même fait une attaque de panique, en inhalant de l'air enrichi à 35 % de CO₂. L'amygdale n'est donc pas indispensable à la peur, surtout quand le danger vient de l'intérieur du corps.
                 </p>
                 <p className="text-xs text-indigo-600 dark:text-indigo-400 mt-1">
-                  Wu, Li & Wang, Journal of Psychiatry and Neuroscience, Oct. 2024 — DOI : 10.1503/jpn.240046
+                  Feinstein et al., <em>Nature Neuroscience</em>, 2013
                 </p>
               </div>
             </div>
           </div>
 
-          {/* Section 2 : Génération émotions */}
-          <h2 id="comment-systeme-limbique-genere-emotions">Comment le système limbique génère-t-il les émotions ?</h2>
-
           <p>
-            Quand tu ressens une émotion, ce n'est pas une seule zone du cerveau qui s'active. C'est un échange rapide entre plusieurs structures : l'amygdale, le thalamus, l'hypothalamus et le cortex. Deux circuits travaillent en parallèle pour produire cette réponse — et c'est leur vitesse différente qui explique pourquoi tu réagis souvent avant de réfléchir.
+            Joseph LeDoux (New York University, États-Unis), dont les travaux ont rendu l'amygdale célèbre, invite lui-même à distinguer deux choses : les circuits qui <strong>détectent la menace</strong> et préparent le corps, et ceux qui produisent la <strong>sensation consciente</strong> d'avoir peur (LeDoux et Pine, 2016). Cette distinction éclaire aussi <Link to="/blog/anxiete-mecanismes-neurologiques-solutions-scientifiques/" className="text-indigo-600 dark:text-indigo-400 hover:underline">les mécanismes de l'anxiété</Link>.
           </p>
 
-          <h3>La voie courte et la voie longue de l'amygdale</h3>
+          <h3>Pourquoi réagit-on avant de réfléchir ?</h3>
 
           <p>
-            Imagine deux routes entre une alarme et le chef des pompiers. La route courte est une autoroute directe : rapide, mais elle ne transporte que peu d'informations. La route longue passe par la ville : plus lente, mais elle apporte tout le contexte.
+            Chez l'animal, LeDoux a décrit deux trajets vers l'amygdale : l'un, court et imprécis, passe directement par le thalamus ; l'autre, plus long et plus détaillé, passe par le cortex. Chez l'humain, des enregistrements réalisés à l'intérieur du cerveau ont montré une réponse de l'amygdale dès <strong>74 millisecondes</strong> devant des visages apeurés, avant celle du cortex visuel (Méndez-Bértolo, 2016).
           </p>
 
           <p>
-            C'est exactement ce qui se passe dans ton cerveau. Quand tu perçois une menace — un bruit soudain, un visage hostile, un message agressif — deux signaux partent en même temps. La <strong>voie courte</strong> relie le thalamus directement à l'amygdale en 40 à 140 millisecondes chez l'humain (mesures MEG/EEG). Elle déclenche une réaction physique immédiate — cœur qui s'emballe, muscles tendus — avant que tu aies conscience de quoi que ce soit.
+            L'existence d'une « voie rapide » reste pourtant discutée. Luiz Pessoa et Ralph Adolphs soutiennent que le cortex joue un rôle bien plus important qu'on ne le dit, et que plusieurs trajets fonctionnent en parallèle. L'image de l'alarme qui se déclenche avant la réflexion est donc utile, à condition de ne pas la prendre au pied de la lettre.
+          </p>
+
+          <h3>Quel rôle joue-t-il dans la mémoire ?</h3>
+
+          <p>
+            En 1957, William Scoville et Brenda Milner décrivent notamment un patient opéré des deux côtés de la partie interne des lobes temporaux, hippocampe compris. Il ne parvient presque plus à former de nouveaux souvenirs. L'hippocampe est depuis reconnu comme une pièce centrale de la mémoire des événements.
           </p>
 
           <p>
-            La <strong>voie longue</strong> passe par le cortex et prend 150 à 300 millisecondes. Elle apporte les informations complètes : le contexte, le sens, l'histoire. C'est elle qui te permet de réaliser "ah, c'était juste un chat qui a renversé un vase". C'est pourquoi tu sursautes avant de comprendre — puis tu te détends quand ton cortex analyse la situation.
+            L'amygdale, elle, semble renforcer le souvenir de ce qui nous a émus : un patient dont les deux amygdales étaient lésées ne bénéficiait pas de ce « bonus » émotionnel (Cahill, 1995). C'est une piste pour comprendre pourquoi on se rappelle mieux un premier baiser qu'un mardi ordinaire. Au niveau des neurones, l'apprentissage repose sur la <Link to="/blog/plasticite-synaptique-apprentissage-cerveau/" className="text-indigo-600 dark:text-indigo-400 hover:underline">plasticité synaptique</Link>.
           </p>
 
-          <h3>Le rôle de l'axe HPA et la cascade du stress</h3>
+          <h3>Le système limbique décide-t-il à notre place ?</h3>
 
           <p>
-            Quand l'amygdale détecte une menace, elle active l'hypothalamus. L'hypothalamus — qui fonctionne comme un chef d'orchestre hormonal — déclenche alors une chaîne de réactions qu'on appelle l'axe HPA (hypothalamo-hypophyso-surrénalien).
+            Non, mais les émotions pèsent sur nos choix. Dans une expérience célèbre de jeu de cartes, des patients atteints d'une lésion du cortex préfrontal continuaient à faire de mauvais choix, même après avoir compris quelle était la bonne stratégie (Bechara, 1997). L'interprétation de cette étude est débattue : en 2004, Tiago Maia et James McClelland ont montré que les participants en savaient plus sur le jeu qu'on ne le croyait. Dire que le système limbique « contrôle » nos décisions va donc trop loin.
           </p>
 
-          <p>
-            Concrètement : l'hypothalamus envoie un signal à l'hypophyse (une glande au bas du cerveau), qui envoie à son tour un signal aux glandes surrénales (situées au-dessus des reins). Ces glandes libèrent alors le <strong>cortisol</strong> — l'hormone du stress. Ce processus prend 15 à 30 minutes. Bien plus lent que la décharge d'adrénaline initiale — mais ses effets durent bien plus longtemps. Ce cortisol n'agit pas que sur le cerveau : il perturbe aussi la paroi et la flore de l'intestin, un lien décrit dans l'article sur l'<Link to="/blog/axe-intestin-cerveau-microbiote-humeur/" className="text-indigo-600 dark:text-indigo-400 hover:underline">axe intestin-cerveau</Link>.
-          </p>
+          <h2 id="concept-systeme-limbique-critique">Le cerveau limbique existe-t-il vraiment ?</h2>
 
           <p>
-            Bruce McEwen (Rockefeller University) a introduit le concept de <em>charge allostatique</em> — c'est-à-dire le coût biologique cumulatif que fait peser un stress chronique sur le corps et le cerveau. Imagine une facture d'électricité : chaque activation du système de stress ajoute un montant. Si la facture ne descend jamais à zéro, le cerveau finit par s'abîmer — hippocampe qui rétrécit, amygdale qui s'emballe, connexions préfrontales qui s'affaiblissent.
-          </p>
-
-          <h3>Générer vs réguler une émotion : deux mécanismes bien distincts</h3>
-
-          <p>
-            Beaucoup de gens croient que "ressentir" et "gérer" une émotion, c'est le même processus. En réalité, ce sont deux circuits différents dans le cerveau.
+            Les structures existent, bien sûr. C'est leur regroupement en un seul « système » qui pose problème. Pour Edmund Rolls (Oxford Centre for Computational Neuroscience, Royaume-Uni), l'idée d'un système limbique unique est dépassée : l'amygdale et le cortex orbitofrontal servent surtout aux émotions, l'hippocampe et ses connexions surtout à la mémoire, et les deux ensembles fonctionnent de façon largement indépendante.
           </p>
 
           <p>
-            <strong>Générer une émotion</strong>, c'est automatique : l'amygdale détecte un signal et déclenche une réaction physique. Tu n'as rien demandé — ça se passe tout seul. <strong>Réguler une émotion</strong>, c'est conscient : le cortex préfrontal — la zone de la réflexion, juste derrière ton front — envoie un signal calmant vers l'amygdale pour modérer la réaction. Ces deux processus se déroulent à des vitesses différentes et peuvent être travaillés séparément.
+            D'autres, comme Catani, préfèrent mettre le modèle à jour plutôt que l'abandonner. En pratique, « système limbique » reste un raccourci commode, à condition de se rappeler qu'il désigne plusieurs réseaux.
           </p>
 
-          {/* Section 3 : Régulation */}
-          <h2 id="cortex-prefrontal-regulation-amygdale">Comment le cortex préfrontal régule-t-il l'amygdale ?</h2>
+          <h3>D'où vient le mythe du « cerveau reptilien » ?</h3>
 
           <p>
-            La régulation émotionnelle est l'un des domaines les plus étudiés en neurosciences depuis 20 ans. Les chercheurs ont identifié avec précision quels circuits sont impliqués — et quelles pratiques les renforcent.
-          </p>
-
-          <h3>La connexion amygdale–cortex préfrontal pendant le recadrage cognitif</h3>
-
-          <p>
-            Sabine Berboth et Carmen Morawetz (Freie Universität Berlin) ont analysé 15 études d'imagerie cérébrale pour comprendre ce qui se passe dans le cerveau quand on régule une émotion. Leur méta-analyse, publiée dans <em>NeuroImage</em> en 2021, pointe vers un circuit précis.
+            MacLean a aussi imaginé que nous aurions trois cerveaux empilés : un cerveau reptilien pour l'instinct, un cerveau limbique pour les émotions et un néocortex pour la raison. L'image est restée célèbre, mais elle ne correspond pas à ce que l'on sait de l'évolution.
           </p>
 
           <p>
-            Ce circuit relie l'amygdale au <strong>cortex préfrontal ventrolatéral gauche</strong> — une zone spécifique de la partie rationnelle du cerveau, côté gauche, légèrement en bas. Quand cette connexion est forte, les émotions intenses sont mieux gérées. Quand elle est faible, les réactions émotionnelles débordent. C'est précisément cette connexion que la méditation, l'exercice et le recadrage cognitif renforcent.
+            Joseph Cesario, David Johnson et Heather Eisthen le résument dans le titre d'un article de 2020 : ton cerveau n'est pas un oignon avec un petit reptile à l'intérieur. Les vertébrés partagent les mêmes grandes régions cérébrales. L'évolution les a transformées, elle n'a pas ajouté des couches les unes sur les autres. Émotion et raison ne sont donc pas deux étages en guerre.
           </p>
 
-          {/* StatBlock 2 */}
+          <h2 id="stress-systeme-limbique">Quel est l'impact du stress sur le système limbique ?</h2>
+
+          <p>
+            Face à une situation menaçante, l'hypothalamus lance deux réponses. La première, nerveuse, libère de l'adrénaline en quelques secondes. La seconde, hormonale, passe par l'hypophyse et les glandes surrénales, et aboutit à la libération de <Link to="/blog/cortisol-stress-chronique-cerveau-memoire/" className="text-indigo-600 dark:text-indigo-400 hover:underline">cortisol</Link>. Toutes les contraintes n'ont pas le même effet : d'après une méta-analyse de 208 études, le cortisol monte surtout quand la situation est incontrôlable ou que l'on se sent jugé (Dickerson et Kemeny, 2004).
+          </p>
+
+          <p>
+            À court terme, cette réponse protège. C'est sa répétition qui use l'organisme, ce que Bruce McEwen (Rockefeller University, États-Unis) appelle la <strong>charge allostatique</strong>. Un stress prolongé peut remodeler l'hippocampe, l'amygdale et le cortex préfrontal. L'essentiel de ces preuves vient de l'animal (McEwen, 2007 ; Arnsten, 2009). Le stress ne reste pas non plus cantonné à la tête : le cerveau et le système digestif s'influencent dans les deux sens, comme l'explique notre article sur l'<Link to="/blog/axe-intestin-cerveau-microbiote-humeur/" className="text-indigo-600 dark:text-indigo-400 hover:underline">axe intestin-cerveau</Link>.
+          </p>
+
+          <h3>Le stress rétrécit-il l'hippocampe ?</h3>
+
+          <p>
+            C'est souvent affirmé, avec des chiffres impressionnants tirés de petites études. Les données les plus larges sont plus mesurées.
+          </p>
+
           <div className="not-prose my-6 bg-violet-50 dark:bg-violet-950/30 p-5 rounded-lg border border-violet-200 dark:border-violet-800">
             <div className="flex items-start gap-4">
-              <div className="text-3xl font-black text-violet-600 dark:text-violet-400 leading-none">15</div>
+              <div className="text-3xl font-black text-violet-600 dark:text-violet-400 leading-none">1,24&nbsp;%</div>
               <div className="min-w-0 [overflow-wrap:anywhere]">
                 <p className="text-sm font-semibold text-violet-900 dark:text-violet-100">
-                  études fMRI confirment une connectivité convergente amygdale–cortex préfrontal ventrolatéral gauche pendant le recadrage cognitif — mécanisme robuste de régulation émotionnelle
+                  de volume en moins pour l'hippocampe, en moyenne, chez 1 728 personnes ayant une dépression, comparées à 7 199 personnes sans dépression. L'écart concerne surtout les dépressions récurrentes ; il n'apparaît pas lors d'un premier épisode.
                 </p>
                 <p className="text-xs text-violet-600 dark:text-violet-400 mt-1">
-                  Berboth & Morawetz, Freie Universität Berlin, NeuroImage, 2021 — DOI : 10.1016/j.neuroimage.2021.117707
+                  Schmaal et al., consortium ENIGMA, <em>Molecular Psychiatry</em>, 2016
                 </p>
               </div>
             </div>
           </div>
 
-          <h3>Hyperactivité limbique dans la dépression et le trouble bipolaire</h3>
-
           <p>
-            La méta-analyse de Mesbah et al. publiée dans <em>JAMA Psychiatry</em> (mars 2023) a réuni 49 études d'imagerie cérébrale portant sur 999 patients bipolaires. Le résultat est frappant : l'amygdale et l'hippocampe sont en hyperactivité pendant le traitement émotionnel — <strong>même en dehors de toute crise</strong>.
+            Et une différence n'est pas une cause. Chez de vrais jumeaux dont un seul avait connu le combat, l'hippocampe plus petit associé au stress post-traumatique sévère se retrouvait aussi chez le jumeau <em>non exposé</em> (Gilbertson, 2002). Il s'agirait donc, au moins en partie, d'une vulnérabilité présente avant le traumatisme.
           </p>
 
+          <h2 id="cortex-prefrontal-regulation-amygdale">Comment le cortex préfrontal régule-t-il les émotions ?</h2>
+
           <p>
-            C'est comme si l'alarme incendie restait en état d'alerte permanent, même quand il n'y a pas de feu. Ce résultat a une implication directe : dans ces maladies, le déséquilibre limbique n'est pas juste une réaction aux crises. C'est un trait durable du cerveau. Les interventions — méditation, thérapie, exercice — doivent donc être pratiquées en continu, pas seulement pendant les épisodes difficiles.
+            Le cortex préfrontal, à l'avant du cerveau, participe à la régulation des émotions en dialoguant avec d'autres régions, dont l'amygdale. La stratégie la plus étudiée est la <strong>réinterprétation</strong> (ou recadrage cognitif) : changer la façon de voir une situation pour en changer l'effet.
           </p>
 
-          {/* StatBlock 3 */}
           <div className="not-prose my-6 bg-rose-50 dark:bg-rose-950/30 p-5 rounded-lg border border-rose-200 dark:border-rose-800">
             <div className="flex items-start gap-4">
-              <div className="text-3xl font-black text-rose-600 dark:text-rose-400 leading-none">999</div>
+              <div className="text-3xl font-black text-rose-600 dark:text-rose-400 leading-none">48</div>
               <div className="min-w-0 [overflow-wrap:anywhere]">
                 <p className="text-sm font-semibold text-rose-900 dark:text-rose-100">
-                  patients bipolaires présentent une hyperactivité amygdalienne même en euthymie — suggérant un trait limbique chronique indépendant des épisodes
+                  études d'imagerie réunies dans une méta-analyse : réinterpréter une situation active des régions du contrôle cognitif et modifie l'activité de l'amygdale, des deux côtés du cerveau.
                 </p>
                 <p className="text-xs text-rose-600 dark:text-rose-400 mt-1">
-                  Mesbah et al., JAMA Psychiatry, Mars 2023 — DOI : 10.1001/jamapsychiatry.2023.0131
+                  Buhle et al., <em>Cerebral Cortex</em>, 2014
                 </p>
               </div>
             </div>
           </div>
 
-          <h3>Pourquoi le stress chronique dégrade-t-il la régulation émotionnelle ?</h3>
+          <p>
+            Une autre méta-analyse, portant sur 15 études, montre que l'amygdale et plusieurs zones du cortex préfrontal coordonnent davantage leur activité pendant cet effort (Berboth et Morawetz, 2021). Tu trouveras la méthode pas à pas dans notre guide des <Link to="/blog/regulation-emotionnelle-techniques-psychologie/" className="text-indigo-600 dark:text-indigo-400 hover:underline">techniques de régulation émotionnelle</Link>.
+          </p>
+
+          <h3>Que se passe-t-il dans la dépression et le trouble bipolaire ?</h3>
 
           <p>
-            Le stress chronique produit deux effets opposés dans le cerveau. D'un côté, il <em>augmente</em> la réactivité de l'amygdale — elle devient plus rapide à déclencher l'alarme. De l'autre, il <em>affaiblit</em> le cortex préfrontal — qui a moins de ressources pour calmer cette alarme. Bruce McEwen a documenté ce double effet dès les années 2000.
+            En moyenne, les études d'imagerie trouvent des différences dans ces réseaux. Dans la dépression, qu'elle soit unipolaire ou bipolaire, une méta-analyse de 33 études relève une activité plus forte de l'insula et plus faible de zones préfrontales pendant la régulation des émotions (Wu, 2024). Dans le trouble bipolaire, une autre observe une amygdale et un hippocampe plus actifs face à des stimuli émotionnels (Mesbah, 2023 : 20 études sur ce point, 324 patients).
           </p>
 
           <p>
-            Résultat : l'alarme devient plus forte et le frein plus faible en même temps. C'est pourquoi les personnes en stress chronique réagissent de façon disproportionnée aux petites contrariétés, ruminent sans pouvoir s'arrêter, et ont du mal à "décrocher" mentalement d'un problème — même quand il n'est plus là.
+            Ce sont des moyennes de groupe. Elles ne permettent ni de poser un diagnostic à partir d'une image du cerveau, ni de dire que le système limbique « cause » ces troubles.
           </p>
 
-          {/* Section 4 : Méthodes */}
-          <h2 id="methodes-moduler-systeme-limbique">Les 4 méthodes validées pour moduler son système limbique</h2>
-
-          <h3>1. La méditation de pleine conscience : réduction structurelle de l'amygdale</h3>
+          <h2 id="methodes-moduler-systeme-limbique">Comment calmer son système limbique ? 4 pistes évaluées</h2>
 
           <p>
-            La méditation de pleine conscience — ou MBSR (Mindfulness-Based Stress Reduction), un protocole standardisé de 8 semaines — est la pratique la mieux documentée par l'imagerie cérébrale. Sara Lazar (Harvard Medical School, Boston) a montré en 2005 que les méditants expérimentés ont un cortex préfrontal plus épais que la moyenne — la zone de contrôle émotionnel est littéralement plus développée.
+            On ne calme pas une zone du cerveau sur commande. On peut en revanche agir sur ses réactions au stress et aux émotions. Voici ce que montrent les études, de la piste la plus directement liée à l'amygdale à la plus incertaine sur ce point.
           </p>
 
-          <p>
-            Plus spécifiquement, Hölzel et al. (Social Cognitive and Affective Neuroscience, 2011) ont mesuré ce qui se passe après 8 semaines de pratique régulière. L'amygdale réduit de volume. Moins de matière grise dans l'amygdale signifie une alarme moins sensible — et donc des réactions de stress moins intenses. Ce changement est visible en IRM et corrélé à une baisse du stress ressenti. À noter : ce résultat n'est pas retrouvé dans toutes les études, comme le détaille notre analyse des{" "}
-            <Link to="/blog/meditation-effets-cerveau/" className="text-indigo-600 dark:text-indigo-400 hover:underline">
-              effets réels de la méditation sur le cerveau mesurés par l'IRMf
-            </Link>.
-          </p>
-
-          <div className="not-prose my-6 bg-neutral-100 dark:bg-neutral-800/50 p-5 rounded-lg">
-            <p className="text-sm font-semibold text-neutral-700 dark:text-neutral-300 mb-2">Application pratique</p>
-            <ul className="text-sm text-neutral-600 dark:text-neutral-400 space-y-1 list-disc list-inside">
-              <li>Protocole MBSR : 8 semaines, 20-30 min/jour</li>
-              <li>Focus sur l'observation non-réactive des sensations corporelles (body scan)</li>
-              <li>Effets mesurables sur l'anxiété dès la 4e semaine selon les études randomisées contrôlées</li>
-              <li>Applications validées : Headspace, Insight Timer (protocoles MBSR intégrés)</li>
-            </ul>
-          </div>
-
-          <h3>2. L'exercice aérobie : BDNF et protection de l'hippocampe</h3>
+          <h3>1. Réinterpréter la situation</h3>
 
           <p>
-            L'exercice physique aérobie agit sur le cerveau par deux mécanismes complémentaires. D'abord, il augmente la production de <strong>BDNF</strong> — le facteur neurotrophique issu du cerveau, une protéine qui nourrit et protège les neurones de l'hippocampe. Ensuite, il réduit le niveau de cortisol basal dans le sang, diminuant la pression chronique sur l'amygdale.
-          </p>
-
-          <p>
-            Concrètement : une revue de Tomporowski (Acta Psychologica, 2003) a documenté des améliorations de la mémoire de travail et de l'attention pendant 2 à 3 heures après une séance d'intensité modérée. Et sur le long terme, Erickson et al. (PNAS, 2011) ont mesuré chez 120 adultes qu'après 3 mois d'entraînement régulier, le volume de l'hippocampe augmente en IRM. La zone de la mémoire grandit littéralement.
-          </p>
-
-          <h3>3. Le recadrage cognitif : la technique la plus documentée par IRM</h3>
-
-          <p>
-            Tu as déjà réinterprété une situation difficile pour te sentir mieux ? C'est du recadrage cognitif — même si tu ne lui donnais pas ce nom. Plutôt que de supprimer l'émotion (ce qui demande beaucoup d'énergie et rebondit souvent plus fort), le recadrage change l'interprétation de l'événement.
-          </p>
-
-          <p>
-            James Gross (Stanford University) a identifié cette stratégie comme l'une des plus efficaces et des moins coûteuses pour le cerveau. En IRM, le recadrage active le cortex préfrontal ventrolatéral gauche et réduit l'activité de l'amygdale — exactement le pattern documenté par Berboth & Morawetz (2021). Contrairement à la suppression émotionnelle, il ne génère pas de rebond émotionnel différé.
-          </p>
-
-          <p>
-            Le recadrage est la plus documentée, mais ce n'est pas la seule stratégie qui mobilise ce circuit. Notre{" "}
-            <Link to="/blog/regulation-emotionnelle-techniques-psychologie/" className="text-indigo-600 dark:text-indigo-400 hover:underline">
-              guide sur les 8 techniques de régulation émotionnelle classées par efficacité
-            </Link>{" "}
-            détaille comment l'affect labeling, la prise de perspective et la cohérence cardiaque agissent chacune sur ce même axe amygdale–cortex préfrontal.
+            C'est la piste la mieux documentée en imagerie. Dans une petite étude de Philippe Goldin et James Gross, menée sur 17 femmes, réinterpréter des films pénibles diminuait l'émotion négative et la réponse de l'amygdale. Cacher ses émotions, au contraire, augmentait cette réponse (Goldin, 2008).
           </p>
 
           <div className="not-prose my-6 bg-neutral-100 dark:bg-neutral-800/50 p-5 rounded-lg">
-            <p className="text-sm font-semibold text-neutral-700 dark:text-neutral-300 mb-2">Application pratique — protocole de recadrage en 3 étapes</p>
+            <p className="text-sm font-semibold text-neutral-700 dark:text-neutral-300 mb-2">En pratique, en 3 étapes</p>
             <ol className="text-sm text-neutral-600 dark:text-neutral-400 space-y-1 list-decimal list-inside">
-              <li><strong>Observer</strong> : nommer l'émotion ressentie sans la juger ("je ressens de l'anxiété")</li>
-              <li><strong>Contextualiser</strong> : identifier l'interprétation qui génère l'émotion ("je pense que cela signifie X")</li>
-              <li><strong>Recadrer</strong> : générer 2-3 interprétations alternatives plausibles du même événement</li>
+              <li><strong>Nommer</strong> l'émotion : « je ressens de l'inquiétude ».</li>
+              <li><strong>Repérer</strong> l'interprétation : « je pense que ce message sec veut dire qu'on m'en veut ».</li>
+              <li><strong>Chercher</strong> deux ou trois autres explications plausibles : fatigue, manque de temps, écriture rapide.</li>
             </ol>
           </div>
 
-          <h3>4. La cohérence cardiaque : calmer l'amygdale par la respiration</h3>
+          <h3>2. Respirer lentement</h3>
 
           <p>
-            La cohérence cardiaque consiste à respirer à un rythme précis : 6 cycles par minute, soit 5 secondes d'inspiration et 5 secondes d'expiration. Ce rythme particulier active le <strong>nerf vague</strong> — le grand câble nerveux qui relie le cerveau au cœur, aux poumons et au ventre — et envoie un signal calmant directement à l'amygdale via le système nerveux parasympathique.
+            La respiration lente augmente la variabilité du rythme cardiaque, un indice de l'activité du nerf vague (Laborde, 2022, 223 études). Avec un retour visuel sur le rythme cardiaque, une méta-analyse de 24 études trouve une nette baisse du stress et de l'anxiété déclarés, tout en demandant des essais mieux contrôlés (Goessl, 2017). Que cette respiration « calme l'amygdale » reste une hypothèse : ces deux synthèses n'évaluent pas l'activité du cerveau.
           </p>
+
+          <h3>3. Bouger régulièrement</h3>
 
           <p>
-            Gevirtz (Applied Psychophysiology and Biofeedback, 2013) a synthétisé les preuves cliniques de cette technique : la pratique régulière améliore la variabilité de la fréquence cardiaque — un indicateur de flexibilité du système nerveux — et réduit les marqueurs d'anxiété. Le protocole 3-6-5 (3 fois par jour, 6 cycles/min, 5 minutes) est la version francophone standardisée. Les effets sur l'anxiété sont mesurables en 4 à 6 semaines. Pour comprendre pourquoi ces marqueurs s'emballent, l'article sur <Link to="/blog/anxiete-mecanismes-neurologiques-solutions-scientifiques/" className="text-indigo-600 dark:text-indigo-400 hover:underline">les mécanismes neurologiques de l'anxiété et 10 solutions</Link> détaille le circuit amygdale-cortex préfrontal.
+            Dans un essai mené auprès de 120 personnes âgées, un an de marche régulière a augmenté le volume de l'hippocampe d'environ 2 %, alors qu'il diminuait dans le groupe de comparaison (Erickson, 2011). Ce résultat ne se transpose pas automatiquement aux adultes plus jeunes. Une des pistes explicatives est une protéine, le <Link to="/blog/bdnf-augmenter-naturellement-neurosciences/" className="text-indigo-600 dark:text-indigo-400 hover:underline">BDNF, dont nous détaillons le rôle et les limites</Link>.
           </p>
 
-          {/* À retenir */}
-          <h2 id="a-retenir">À retenir : système limbique et régulation émotionnelle</h2>
+          <h3>4. Méditer, sans attendre un cerveau remodelé</h3>
+
+          <p>
+            En 2010, une étude sur 26 personnes stressées a fait grand bruit : après huit semaines de méditation, plus leur stress baissait, plus la densité d'une partie de l'amygdale diminuait. Mais en 2022, l'analyse de deux essais contrôlés réunissant 218 participants n'a retrouvé <strong>aucun changement de structure</strong> du cerveau (Kral, 2022). La méditation peut aider à mieux vivre le stress ; l'idée qu'elle « réduit l'amygdale » en huit semaines n'est pas confirmée. Nous faisons le point sur <Link to="/blog/meditation-effets-cerveau/" className="text-indigo-600 dark:text-indigo-400 hover:underline">les effets de la méditation sur le cerveau</Link>.
+          </p>
+
+          <h2 id="a-retenir">À retenir sur le système limbique</h2>
 
           <div className="not-prose my-8 bg-neutral-50 dark:bg-neutral-900/50 p-6 rounded-xl border border-neutral-200 dark:border-neutral-700">
-            <h3 className="text-lg font-bold text-neutral-900 dark:text-white mb-4">
-              Résumé : ce que les neurosciences ont prouvé
-            </h3>
             <ul className="space-y-3 text-sm text-neutral-700 dark:text-neutral-300">
               <li className="flex items-start gap-2">
-                <span className="text-indigo-500 font-bold mt-0.5">→</span>
-                <span>Le système limbique n'est pas un "cerveau primitif" isolé. Il fonctionne en réseau permanent avec le cortex préfrontal — la partie rationnelle du cerveau.</span>
+                <span className="text-indigo-500 font-bold mt-0.5" aria-hidden>→</span>
+                <span>Le système limbique, ou cerveau limbique, regroupe des structures profondes liées aux émotions, à la mémoire et à la motivation.</span>
               </li>
               <li className="flex items-start gap-2">
-                <span className="text-indigo-500 font-bold mt-0.5">→</span>
-                <span>L'amygdale déclenche une alarme en 40 à 140 ms chez l'humain — avant tout traitement conscient. C'est pourquoi tu réagis avant de réfléchir (LeDoux, Annual Review of Neuroscience, 2000).</span>
+                <span className="text-indigo-500 font-bold mt-0.5" aria-hidden>→</span>
+                <span>Ses principales structures sont l'amygdale, l'hippocampe, l'hypothalamus et le cortex cingulaire. La liste varie selon les auteurs.</span>
               </li>
               <li className="flex items-start gap-2">
-                <span className="text-indigo-500 font-bold mt-0.5">→</span>
-                <span>La régulation émotionnelle repose sur la connexion entre l'amygdale et le cortex préfrontal. Ce circuit est renforcé par la méditation, le recadrage cognitif et l'exercice (Berboth & Morawetz, 2021).</span>
+                <span className="text-indigo-500 font-bold mt-0.5" aria-hidden>→</span>
+                <span>Aucune zone n'est le siège des émotions : elles naissent d'un réseau qui inclut aussi le cortex.</span>
               </li>
               <li className="flex items-start gap-2">
-                <span className="text-indigo-500 font-bold mt-0.5">→</span>
-                <span>Le stress chronique dégrade ce circuit : il rend l'amygdale plus réactive et affaiblit en même temps le cortex préfrontal (McEwen, Rockefeller University).</span>
+                <span className="text-indigo-500 font-bold mt-0.5" aria-hidden>→</span>
+                <span>La théorie des trois cerveaux empilés (reptilien, limbique, néocortex) est abandonnée.</span>
               </li>
               <li className="flex items-start gap-2">
-                <span className="text-indigo-500 font-bold mt-0.5">→</span>
-                <span>4 méthodes renforcent durablement la régulation émotionnelle : méditation MBSR, exercice aérobie, recadrage cognitif, cohérence cardiaque.</span>
+                <span className="text-indigo-500 font-bold mt-0.5" aria-hidden>→</span>
+                <span>Le stress prolongé peut remodeler ces régions, mais chez l'humain les différences de volume sont faibles et leur cause est discutée.</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <span className="text-indigo-500 font-bold mt-0.5" aria-hidden>→</span>
+                <span>Réinterpréter une situation est la stratégie dont l'effet sur l'amygdale est le mieux documenté.</span>
               </li>
             </ul>
           </div>
@@ -539,26 +563,7 @@ export default function SystemeLimbique() {
           <h2 id="aller-plus-loin">Pour approfondir</h2>
 
           <p>
-            La plasticité du réseau limbique repose en grande partie sur le BDNF — la protéine de croissance neuronale dont le rôle dans l'hippocampe et l'amygdale est aujourd'hui bien documenté. Notre article sur{" "}
-            <Link to="/blog/bdnf-augmenter-naturellement-neurosciences/" className="text-indigo-600 dark:text-indigo-400 hover:underline">
-              les 8 méthodes validées pour augmenter naturellement le BDNF
-            </Link>{" "}
-            détaille précisément les leviers biologiques qui sous-tendent les changements structurels décrits ici.
-          </p>
-
-          <p>
-            L'hyperactivité amygdalienne documentée dans la dépression et le trouble bipolaire est étroitement liée aux mécanismes de la{" "}
-            <Link to="/blog/rumination-mentale-pensees-obsessionnelles/" className="text-indigo-600 dark:text-indigo-400 hover:underline">
-              rumination mentale et des pensées obsessionnelles
-            </Link>
-            , qui entretiennent précisément cette boucle limbique en l'absence de régulation préfrontale efficace. Par ailleurs, la réorganisation synaptique que produit la méditation sur le réseau fronto-limbique s'inscrit dans les mécanismes plus larges de{" "}
-            <Link to="/blog/neuroplasticite-cerveau/" className="text-indigo-600 dark:text-indigo-400 hover:underline">
-              la neuroplasticité cérébrale adulte
-            </Link>
-            — démontrant que le cerveau émotionnel reste modifiable à tout âge. Enfin, la dégradation du cortex préfrontal par le stress chronique — et son effet sur la régulation limbique — est l'un des mécanismes neurobiologiques qui explique pourquoi{" "}
-            <Link to="/blog/procrastination-cerveau-agir-neurosciences/" className="text-indigo-600 dark:text-indigo-400 hover:underline">
-              la procrastination résiste aux approches purement volontaristes
-            </Link>.
+            Quand une émotion tourne en boucle, d'autres mécanismes entrent en jeu : nous les décrivons dans l'article sur la <Link to="/blog/rumination-mentale-pensees-obsessionnelles/" className="text-indigo-600 dark:text-indigo-400 hover:underline">rumination mentale</Link>. Pour comprendre comment le cerveau change avec l'expérience, à tout âge, lis notre dossier sur la <Link to="/blog/neuroplasticite-cerveau/" className="text-indigo-600 dark:text-indigo-400 hover:underline">neuroplasticité</Link>.
           </p>
 
           {/* CTA */}
@@ -580,48 +585,102 @@ export default function SystemeLimbique() {
           {/* Sources */}
           <h2 id="sources">Sources scientifiques</h2>
 
-          <ol className="text-sm text-neutral-600 dark:text-neutral-400 space-y-2">
+          <ol className="text-sm text-neutral-600 dark:text-neutral-400 space-y-2 [overflow-wrap:anywhere]">
             <li>
-              <strong>[1]</strong> LeDoux JE. Emotion circuits in the brain. <em>Annual Review of Neuroscience</em>. 2000;23:155-184. DOI: 10.1146/annurev.neuro.23.1.155
+              <strong>[1]</strong> Papez JW. A proposed mechanism of emotion (1937). Réédition : <em>Journal of Neuropsychiatry and Clinical Neurosciences</em>. 1995;7(1):103-112. DOI : <a href="https://doi.org/10.1176/jnp.7.1.103" className="underline" target="_blank" rel="noopener noreferrer">10.1176/jnp.7.1.103</a>
             </li>
             <li>
-              <strong>[2]</strong> Berboth S, Morawetz C. Amygdala-prefrontal connectivity during emotion regulation: A meta-analytic review of psychophysiological interaction studies. <em>NeuroImage</em>. 2021;229:117707. DOI: 10.1016/j.neuroimage.2021.117707
+              <strong>[2]</strong> MacLean PD. Some psychiatric implications of physiological studies on frontotemporal portion of limbic system (visceral brain). <em>Electroencephalography and Clinical Neurophysiology</em>. 1952;4(4):407-418. DOI : <a href="https://doi.org/10.1016/0013-4694(52)90073-4" className="underline" target="_blank" rel="noopener noreferrer">10.1016/0013-4694(52)90073-4</a>
             </li>
             <li>
-              <strong>[3]</strong> Wu Y, Li H, Wang Z. Altered neural activities during emotion regulation in depression: a meta-analysis. <em>Journal of Psychiatry and Neuroscience</em>. 2024;49(5):E334-E344. DOI: 10.1503/jpn.240046
+              <strong>[3]</strong> Catani M, Dell'Acqua F, Thiebaut de Schotten M. A revised limbic system model for memory, emotion and behaviour. <em>Neuroscience &amp; Biobehavioral Reviews</em>. 2013;37(8):1724-1737. DOI : <a href="https://doi.org/10.1016/j.neubiorev.2013.07.001" className="underline" target="_blank" rel="noopener noreferrer">10.1016/j.neubiorev.2013.07.001</a>
             </li>
             <li>
-              <strong>[4]</strong> Mesbah R et al. Association Between the Fronto-Limbic Network and Cognitive and Emotional Functioning in Individuals With Bipolar Disorder. <em>JAMA Psychiatry</em>. 2023;80(5):432-440. DOI: 10.1001/jamapsychiatry.2023.0131
+              <strong>[4]</strong> Rolls ET. Limbic systems for emotion and for memory, but no single limbic system. <em>Cortex</em>. 2015;62:119-157. DOI : <a href="https://doi.org/10.1016/j.cortex.2013.12.005" className="underline" target="_blank" rel="noopener noreferrer">10.1016/j.cortex.2013.12.005</a>
             </li>
             <li>
-              <strong>[5]</strong> McEwen BS, Stellar E. Stress and the individual: mechanisms leading to disease. <em>Archives of Internal Medicine</em>. 1993;153(18):2093-2101. DOI: 10.1001/archinte.1993.00410180039004
+              <strong>[5]</strong> Cesario J, Johnson DJ, Eisthen HL. Your brain is not an onion with a tiny reptile inside. <em>Current Directions in Psychological Science</em>. 2020;29(3):255-260. DOI : <a href="https://doi.org/10.1177/0963721420917687" className="underline" target="_blank" rel="noopener noreferrer">10.1177/0963721420917687</a>
             </li>
             <li>
-              <strong>[6]</strong> Lazar SW et al. Meditation experience is associated with increased cortical thickness. <em>NeuroReport</em>. 2005;16(17):1893-1897. DOI: 10.1097/01.wnr.0000186598.66243.19
+              <strong>[6]</strong> Lindquist KA et al. The brain basis of emotion: a meta-analytic review. <em>Behavioral and Brain Sciences</em>. 2012;35(3):121-143. DOI : <a href="https://doi.org/10.1017/S0140525X11000446" className="underline" target="_blank" rel="noopener noreferrer">10.1017/S0140525X11000446</a>
             </li>
             <li>
-              <strong>[7]</strong> Hölzel BK et al. Mindfulness practice leads to increases in regional brain gray matter density. <em>Psychiatry Research: Neuroimaging</em>. 2011;191(1):36-43. DOI: 10.1016/j.pscychresns.2010.08.006
+              <strong>[7]</strong> Vytal K, Hamann S. Neuroimaging support for discrete neural correlates of basic emotions. <em>Journal of Cognitive Neuroscience</em>. 2010;22(12):2864-2885. DOI : <a href="https://doi.org/10.1162/jocn.2009.21366" className="underline" target="_blank" rel="noopener noreferrer">10.1162/jocn.2009.21366</a>
             </li>
             <li>
-              <strong>[8]</strong> Gross JJ. Emotion regulation: current status and future prospects. <em>Psychological Inquiry</em>. 2015;26(1):1-26. DOI: 10.1080/1047840X.2014.940781
+              <strong>[8]</strong> Feinstein JS et al. The human amygdala and the induction and experience of fear. <em>Current Biology</em>. 2011;21(1):34-38. DOI : <a href="https://doi.org/10.1016/j.cub.2010.11.042" className="underline" target="_blank" rel="noopener noreferrer">10.1016/j.cub.2010.11.042</a>
             </li>
             <li>
-              <strong>[9]</strong> Tomporowski PD. Effects of acute bouts of exercise on cognition. <em>Acta Psychologica</em>. 2003;112(3):297-324. DOI: 10.1016/S0001-6918(02)00134-8
+              <strong>[9]</strong> Feinstein JS et al. Fear and panic in humans with bilateral amygdala damage. <em>Nature Neuroscience</em>. 2013;16(3):270-272. DOI : <a href="https://doi.org/10.1038/nn.3323" className="underline" target="_blank" rel="noopener noreferrer">10.1038/nn.3323</a>
             </li>
             <li>
-              <strong>[10]</strong> Erickson KI et al. Exercise training increases size of hippocampus and improves memory. <em>PNAS</em>. 2011;108(7):3017-3022. DOI: 10.1073/pnas.1015950108
+              <strong>[10]</strong> LeDoux JE. Emotion circuits in the brain. <em>Annual Review of Neuroscience</em>. 2000;23:155-184. DOI : <a href="https://doi.org/10.1146/annurev.neuro.23.1.155" className="underline" target="_blank" rel="noopener noreferrer">10.1146/annurev.neuro.23.1.155</a>
             </li>
             <li>
-              <strong>[11]</strong> Gevirtz R. The promise of heart rate variability biofeedback: evidence-based applications. <em>Biofeedback</em>. 2013;41(3):110-120. DOI: 10.5298/1081-5937-41.3.01
+              <strong>[11]</strong> LeDoux JE, Pine DS. Using neuroscience to help understand fear and anxiety: a two-system framework. <em>American Journal of Psychiatry</em>. 2016;173(11):1083-1093. DOI : <a href="https://doi.org/10.1176/appi.ajp.2016.16030353" className="underline" target="_blank" rel="noopener noreferrer">10.1176/appi.ajp.2016.16030353</a>
             </li>
             <li>
-              <strong>[12]</strong> Sheline YI et al. Hippocampal atrophy in recurrent major depression. <em>PNAS</em>. 1996;93(9):3908-3913. DOI: 10.1073/pnas.93.9.3908
+              <strong>[12]</strong> Méndez-Bértolo C et al. A fast pathway for fear in human amygdala. <em>Nature Neuroscience</em>. 2016;19(8):1041-1049. DOI : <a href="https://doi.org/10.1038/nn.4324" className="underline" target="_blank" rel="noopener noreferrer">10.1038/nn.4324</a>
             </li>
             <li>
-              <strong>[13]</strong> Bremner JD et al. MRI-based measurement of hippocampal volume in patients with combat-related posttraumatic stress disorder. <em>American Journal of Psychiatry</em>. 1995;152(7):973-981. DOI: 10.1176/ajp.152.7.973
+              <strong>[13]</strong> Pessoa L, Adolphs R. Emotion processing and the amygdala: from a 'low road' to 'many roads' of evaluating biological significance. <em>Nature Reviews Neuroscience</em>. 2010;11(11):773-783. DOI : <a href="https://doi.org/10.1038/nrn2920" className="underline" target="_blank" rel="noopener noreferrer">10.1038/nrn2920</a>
             </li>
             <li>
-              <strong>[14]</strong> Barrett LF. How Emotions Are Made: The Secret Life of the Brain. Houghton Mifflin Harcourt. 2017. ISBN: 978-0544133310
+              <strong>[14]</strong> Scoville WB, Milner B. Loss of recent memory after bilateral hippocampal lesions. <em>Journal of Neurology, Neurosurgery &amp; Psychiatry</em>. 1957;20(1):11-21. DOI : <a href="https://doi.org/10.1136/jnnp.20.1.11" className="underline" target="_blank" rel="noopener noreferrer">10.1136/jnnp.20.1.11</a>
+            </li>
+            <li>
+              <strong>[15]</strong> Cahill L et al. The amygdala and emotional memory. <em>Nature</em>. 1995;377:295-296. DOI : <a href="https://doi.org/10.1038/377295a0" className="underline" target="_blank" rel="noopener noreferrer">10.1038/377295a0</a>
+            </li>
+            <li>
+              <strong>[16]</strong> Bechara A et al. Deciding advantageously before knowing the advantageous strategy. <em>Science</em>. 1997;275(5304):1293-1295. DOI : <a href="https://doi.org/10.1126/science.275.5304.1293" className="underline" target="_blank" rel="noopener noreferrer">10.1126/science.275.5304.1293</a>
+            </li>
+            <li>
+              <strong>[17]</strong> Maia TV, McClelland JL. A reexamination of the evidence for the somatic marker hypothesis. <em>PNAS</em>. 2004;101(45):16075-16080. DOI : <a href="https://doi.org/10.1073/pnas.0406666101" className="underline" target="_blank" rel="noopener noreferrer">10.1073/pnas.0406666101</a>
+            </li>
+            <li>
+              <strong>[18]</strong> Dickerson SS, Kemeny ME. Acute stressors and cortisol responses: a theoretical integration and synthesis of laboratory research. <em>Psychological Bulletin</em>. 2004;130(3):355-391. DOI : <a href="https://doi.org/10.1037/0033-2909.130.3.355" className="underline" target="_blank" rel="noopener noreferrer">10.1037/0033-2909.130.3.355</a>
+            </li>
+            <li>
+              <strong>[19]</strong> McEwen BS. Physiology and neurobiology of stress and adaptation: central role of the brain. <em>Physiological Reviews</em>. 2007;87(3):873-904. DOI : <a href="https://doi.org/10.1152/physrev.00041.2006" className="underline" target="_blank" rel="noopener noreferrer">10.1152/physrev.00041.2006</a>
+            </li>
+            <li>
+              <strong>[20]</strong> Arnsten AFT. Stress signalling pathways that impair prefrontal cortex structure and function. <em>Nature Reviews Neuroscience</em>. 2009;10(6):410-422. DOI : <a href="https://doi.org/10.1038/nrn2648" className="underline" target="_blank" rel="noopener noreferrer">10.1038/nrn2648</a>
+            </li>
+            <li>
+              <strong>[21]</strong> Schmaal L et al. Subcortical brain alterations in major depressive disorder: findings from the ENIGMA Major Depressive Disorder working group. <em>Molecular Psychiatry</em>. 2016;21(6):806-812. DOI : <a href="https://doi.org/10.1038/mp.2015.69" className="underline" target="_blank" rel="noopener noreferrer">10.1038/mp.2015.69</a>
+            </li>
+            <li>
+              <strong>[22]</strong> Gilbertson MW et al. Smaller hippocampal volume predicts pathologic vulnerability to psychological trauma. <em>Nature Neuroscience</em>. 2002;5(11):1242-1247. DOI : <a href="https://doi.org/10.1038/nn958" className="underline" target="_blank" rel="noopener noreferrer">10.1038/nn958</a>
+            </li>
+            <li>
+              <strong>[23]</strong> Buhle JT et al. Cognitive reappraisal of emotion: a meta-analysis of human neuroimaging studies. <em>Cerebral Cortex</em>. 2014;24(11):2981-2990. DOI : <a href="https://doi.org/10.1093/cercor/bht154" className="underline" target="_blank" rel="noopener noreferrer">10.1093/cercor/bht154</a>
+            </li>
+            <li>
+              <strong>[24]</strong> Berboth S, Morawetz C. Amygdala-prefrontal connectivity during emotion regulation: a meta-analysis of psychophysiological interactions. <em>Neuropsychologia</em>. 2021;153:107767. DOI : <a href="https://doi.org/10.1016/j.neuropsychologia.2021.107767" className="underline" target="_blank" rel="noopener noreferrer">10.1016/j.neuropsychologia.2021.107767</a>
+            </li>
+            <li>
+              <strong>[25]</strong> Wu D, Li J, Wang J. Altered neural activities during emotion regulation in depression: a meta-analysis. <em>Journal of Psychiatry and Neuroscience</em>. 2024;49(5):E334-E344. DOI : <a href="https://doi.org/10.1503/jpn.240046" className="underline" target="_blank" rel="noopener noreferrer">10.1503/jpn.240046</a>
+            </li>
+            <li>
+              <strong>[26]</strong> Mesbah R et al. Association between the fronto-limbic network and cognitive and emotional functioning in individuals with bipolar disorder. <em>JAMA Psychiatry</em>. 2023;80(5):432-440. DOI : <a href="https://doi.org/10.1001/jamapsychiatry.2023.0131" className="underline" target="_blank" rel="noopener noreferrer">10.1001/jamapsychiatry.2023.0131</a>
+            </li>
+            <li>
+              <strong>[27]</strong> Goldin PR et al. The neural bases of emotion regulation: reappraisal and suppression of negative emotion. <em>Biological Psychiatry</em>. 2008;63(6):577-586. DOI : <a href="https://doi.org/10.1016/j.biopsych.2007.05.031" className="underline" target="_blank" rel="noopener noreferrer">10.1016/j.biopsych.2007.05.031</a>
+            </li>
+            <li>
+              <strong>[28]</strong> Laborde S et al. Effects of voluntary slow breathing on heart rate and heart rate variability: a systematic review and a meta-analysis. <em>Neuroscience &amp; Biobehavioral Reviews</em>. 2022;138:104711. DOI : <a href="https://doi.org/10.1016/j.neubiorev.2022.104711" className="underline" target="_blank" rel="noopener noreferrer">10.1016/j.neubiorev.2022.104711</a>
+            </li>
+            <li>
+              <strong>[29]</strong> Goessl VC, Curtiss JE, Hofmann SG. The effect of heart rate variability biofeedback training on stress and anxiety: a meta-analysis. <em>Psychological Medicine</em>. 2017;47(15):2578-2586. DOI : <a href="https://doi.org/10.1017/S0033291717001003" className="underline" target="_blank" rel="noopener noreferrer">10.1017/S0033291717001003</a>
+            </li>
+            <li>
+              <strong>[30]</strong> Erickson KI et al. Exercise training increases size of hippocampus and improves memory. <em>PNAS</em>. 2011;108(7):3017-3022. DOI : <a href="https://doi.org/10.1073/pnas.1015950108" className="underline" target="_blank" rel="noopener noreferrer">10.1073/pnas.1015950108</a>
+            </li>
+            <li>
+              <strong>[31]</strong> Hölzel BK et al. Stress reduction correlates with structural changes in the amygdala. <em>Social Cognitive and Affective Neuroscience</em>. 2010;5(1):11-17. DOI : <a href="https://doi.org/10.1093/scan/nsp034" className="underline" target="_blank" rel="noopener noreferrer">10.1093/scan/nsp034</a>
+            </li>
+            <li>
+              <strong>[32]</strong> Kral TRA et al. Absence of structural brain changes from mindfulness-based stress reduction: two combined randomized controlled trials. <em>Science Advances</em>. 2022;8(20):eabk3316. DOI : <a href="https://doi.org/10.1126/sciadv.abk3316" className="underline" target="_blank" rel="noopener noreferrer">10.1126/sciadv.abk3316</a>
             </li>
           </ol>
 

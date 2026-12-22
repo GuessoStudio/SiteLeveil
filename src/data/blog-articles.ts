@@ -139,10 +139,10 @@ export const articles: ArticleData[] = [
     },
     {
         id: 13,
-        title: "Système Limbique : Comment Votre Cerveau Émotionnel Contrôle Vos Décisions",
-        excerpt: "Le système limbique gouverne émotions, mémoire et décisions. 5 structures clés, mécanismes amygdale–PFC et 4 méthodes validées pour moduler votre cerveau émotionnel.",
+        title: "Système limbique : définition, rôle et émotions",
+        excerpt: "Système limbique, ou cerveau limbique : définition simple, composition, rôle dans les émotions et la mémoire, effets du stress, et ce que la science conteste.",
         category: "Neurosciences",
-        readTime: 13,
+        readTime: 11,
         date: "2026-04-12",
         image: "/images/articles/systeme-limbique-cerveau-emotionnel-cover",
         slug: "systeme-limbique-cerveau-emotionnel",
