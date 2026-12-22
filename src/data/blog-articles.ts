@@ -24,10 +24,10 @@ export const articles: ArticleData[] = [
     },
     {
         id: 2,
-        title: "Neuroplasticité : comment reprogrammer son cerveau après 25 ans",
-        excerpt: "Découvrez les mécanismes scientifiques de la neuroplasticité et 7 stratégies concrètes pour optimiser la plasticité de votre cerveau.",
+        title: "Neuroplasticité : définition, exemples et exercices utiles",
+        excerpt: "Ce qu'est la plasticité cérébrale, les exemples les mieux étudiés, cinq pratiques qui aident vraiment à apprendre et ce qui change avec l'âge.",
         category: "Neurosciences",
-        readTime: 12,
+        readTime: 11,
         date: "2024-01-12",
         image: "/images/articles/neuroplasticite-cover",
         slug: "neuroplasticite-cerveau"

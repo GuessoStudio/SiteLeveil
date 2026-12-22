@@ -1071,7 +1071,7 @@ const NeuroDopamineRoutine = () => {
             </Link>
             <span className="text-neutral-400">•</span>
             <Link to="/blog/neuroplasticite-cerveau/" className="text-indigo-600 dark:text-indigo-400 hover:underline text-sm">
-              Neuroplasticité après 25 ans
+              Neuroplasticité : définition et exercices
             </Link>
             <span className="text-neutral-400">•</span>
             <Link to="/blog/attention-fragmentee-concentration-numerique/" className="text-indigo-600 dark:text-indigo-400 hover:underline text-sm">

@@ -9,8 +9,8 @@ Contenu indexable par les LLMs avec attribution éditoriale standard.
 Usage commercial (entraînement) : leveilmental.fr/contact
 
 ## Articles
-- Neuroplasticité — reprogrammer son cerveau après 25 ans : https://leveilmental.fr/blog/neuroplasticite-cerveau/
-  > Mécanismes de la neuroplasticité, périodes critiques et 7 stratégies validées — Neurosciences, 12 min
+- Neuroplasticité : définition, exemples et exercices utiles : https://leveilmental.fr/blog/neuroplasticite-cerveau/
+  > Définition de la plasticité cérébrale, exemples étudiés, 5 pratiques pour apprendre et effet de l'âge — Neurosciences, 11 min
 - Dopamine naturelle — 10 méthodes scientifiques : https://leveilmental.fr/blog/neuro-dopamine-routine/
   > Système dopaminergique, circuit de récompense et protocoles validés — Neurosciences, 12 min
 - Sommeil réparateur — 7 stratégies validées : https://leveilmental.fr/blog/sommeil-reparateur-7-strategies-validees/
