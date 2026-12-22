@@ -444,7 +444,7 @@ export default function BdnfAugmenterNaturellement() {
 
           <h3>4. L'alimentation : oméga-3 et curcumine</h3>
           <p>
-            Douze essais sur les <strong>oméga-3</strong>, réunissant 587 personnes, montrent en moyenne une hausse du BDNF sanguin (Ziaei, 2024). Quatre essais sur la <strong>curcumine</strong>, avec 139 participants seulement, vont dans le même sens (Sarraf, 2019). Dans les deux cas, les écarts entre études sont très importants. Et ces essais testent des compléments à dose élevée, pas une assiette équilibrée.
+            Douze essais sur les <strong>oméga-3</strong>, réunissant 587 personnes, montrent en moyenne une hausse du BDNF sanguin (Ziaei, 2024). Quatre essais sur la <strong>curcumine</strong>, avec 139 participants seulement, vont dans le même sens (Sarraf, 2019). Dans les deux cas, les écarts entre études sont très importants. Et ces essais testent des compléments, pas une assiette équilibrée.
           </p>
           <p>
             Prudence avec les gélules de curcuma : l'Anses a recensé des cas d'hépatite et recommande un avis médical en cas de traitement, notamment par anticoagulants, anticancéreux ou immunosuppresseurs.
