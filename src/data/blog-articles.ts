@@ -128,10 +128,10 @@ export const articles: ArticleData[] = [
     },
     {
         id: 12,
-        title: "BDNF : 8 Méthodes Scientifiques pour Augmenter le Facteur Neurotrophique",
-        excerpt: "Le BDNF est la protéine clé de la neuroplasticité. Découvrez 8 méthodes validées par les neurosciences pour augmenter naturellement le BDNF et booster mémoire, humeur et apprentissage.",
+        title: "BDNF : définition, rôle dans le cerveau et comment l'augmenter",
+        excerpt: "Le BDNF, c'est quoi ? Définition, rôle de cette protéine dans le cerveau et 8 pistes pour l'augmenter, classées selon la solidité des preuves chez l'humain.",
         category: "Neurosciences",
-        readTime: 13,
+        readTime: 12,
         date: "2026-04-11",
         image: "/images/articles/bdnf-augmenter-naturellement-cover",
         slug: "bdnf-augmenter-naturellement-neurosciences",

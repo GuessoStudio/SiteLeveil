@@ -2,7 +2,7 @@
 // Article optimisé SEO 2026 avec schemas JSON-LD complets
 // Optimisé pour : Featured Snippets, Rich Results, E-E-A-T, GEO
 // Auteur : Guesso | L'Éveil Mental
-// Dernière mise à jour : 11 avril 2026
+// Dernière mise à jour : 22 décembre 2026
 
 import { useState } from "react";
 import { Link } from "react-router-dom";
@@ -13,12 +13,12 @@ import EmailCaptureModal from "../components/EmailCaptureModal";
 
 const meta = {
   slug: "bdnf-augmenter-naturellement-neurosciences",
-  title: "BDNF : 8 Méthodes Scientifiques pour Augmenter le Facteur Neurotrophique",
-  description: "Le BDNF est la protéine clé de la neuroplasticité. Découvrez 8 méthodes validées par les neurosciences pour augmenter naturellement le BDNF et booster mémoire, humeur et apprentissage.",
+  title: "BDNF : définition, rôle dans le cerveau et comment l'augmenter",
+  description: "Le BDNF, c'est quoi ? Définition, rôle de cette protéine dans le cerveau et 8 pistes pour l'augmenter, classées selon la solidité des preuves chez l'humain.",
   cover: "/images/articles/bdnf-augmenter-naturellement-cover",
   datePublished: "2026-04-11T08:00:00+01:00",
-  dateModified: "2026-04-11T08:00:00+01:00",
-  tags: ["BDNF", "neurosciences", "neuroplasticité", "mémoire", "cerveau", "neuroprotection"],
+  dateModified: "2026-12-22T08:00:00+01:00",
+  tags: ["BDNF", "protéine BDNF", "neurosciences", "cerveau", "mémoire", "activité physique"],
   author: {
     "@type": "Person",
     "name": "Guesso",
@@ -26,46 +26,50 @@ const meta = {
   },
   category: "Neurosciences",
   readingTime: "12 min",
-  version: "1.0",
-  verifiedDate: "Avril 2026"
+  version: "2.0",
+  verifiedDate: "Décembre 2026"
 };
 
 // ==================== FAQ DATA (enrichie pour featured snippets) ====================
 
 const faqData = [
   {
-    question: "Qu'est-ce que le BDNF et à quoi sert-il dans le cerveau ?",
-    answer: "Le BDNF (Brain-Derived Neurotrophic Factor) est une protéine neurotrophe produite principalement dans le cortex et l'hippocampe. Il assure la survie des neurones existants, stimule la formation de nouvelles connexions synaptiques et favorise la neurogenèse. Des niveaux élevés de BDNF sont associés à une meilleure mémoire, un apprentissage plus rapide et une protection contre la dépression et les maladies neurodégénératives."
+    question: "Le BDNF, c'est quoi ?",
+    answer: "Le BDNF (Brain-Derived Neurotrophic Factor), ou facteur neurotrophique dérivé du cerveau, est une protéine naturellement produite par l'organisme, surtout par les neurones. Elle aide les neurones à survivre et à renforcer leurs connexions, ce qui la rend importante pour l'apprentissage et la mémoire. À ne pas confondre avec BDnF, l'application de bande dessinée de la Bibliothèque nationale de France."
   },
   {
-    question: "Quel exercice physique augmente le BDNF le plus efficacement ?",
-    answer: "L'aérobie modérée à intense est le stimulant le plus puissant connu. 30 à 45 minutes de course, de vélo ou de natation à 60-70 % de la fréquence cardiaque maximale augmentent le BDNF sanguin de 200 à 300 % (Cotman, UCI). L'effet persiste plusieurs heures. Le HIIT fait aussi bien en moins de temps."
+    question: "Quel est le rôle de la protéine BDNF dans le cerveau ?",
+    answer: "Le BDNF se fixe sur un récepteur appelé TrkB et participe à la survie des neurones ainsi qu'au renforcement des synapses. Chez des souris privées du gène BDNF, ce renforcement est nettement altéré dans l'hippocampe (Korte, 1995). Chez l'humain, son rôle est surtout étudié de façon indirecte, par la génétique et les prises de sang."
   },
   {
-    question: "Le jeûne intermittent augmente-t-il vraiment le BDNF ?",
-    answer: "Oui. Mark Mattson (NIH) montre que le jeûne 16/8 ou 5:2 augmente l'expression du gène BDNF dans l'hippocampe jusqu'à 400 % chez l'animal, avec des effets réels chez l'humain. Le mécanisme passe par une cétose légère et la baisse de l'insuline. Les effets apparaissent après 2 à 4 semaines."
+    question: "Comment augmenter le BDNF naturellement ?",
+    answer: "L'activité physique est la piste la mieux établie : une méta-analyse de 29 études montre une hausse modérée après une séance. L'apprentissage, la pleine conscience et les oméga-3 donnent des résultats encourageants, mais plus fragiles. Pour le jeûne, les études se contredisent. Pour le froid, aucune hausse n'est démontrée de façon convaincante."
   },
   {
-    question: "Quels aliments augmentent le BDNF naturellement ?",
-    answer: "La curcumine est la plus étudiée : elle augmente l'expression du BDNF de 20 à 30 % chez l'humain. Les oméga-3 DHA des poissons gras conditionnent sa signalisation. Les flavonoïdes des myrtilles franchissent la barrière hémato-encéphalique et en stimulent la production. Le magnésium et le zinc sont nécessaires à sa synthèse."
+    question: "Quel sport augmente le plus le BDNF ?",
+    answer: "Aucun sport n'a fait la preuve de sa supériorité, mais l'intensité semble compter. Dans une petite étude néo-zélandaise de 2023, menée sur 12 volontaires, de courts intervalles intenses augmentaient le BDNF sanguin quatre à cinq fois plus que 90 minutes de vélo léger. Pour la santé, le meilleur choix reste l'activité que l'on pratique régulièrement."
   },
   {
-    question: "Combien de temps faut-il pour augmenter son taux de BDNF ?",
-    answer: "L'effet immédiat de l'exercice se mesure dans les 30 minutes. Élever durablement le niveau de base demande 4 à 8 semaines d'entraînement, à raison de 3 à 5 séances par semaine. Pour le jeûne ou l'alimentation, comptez 2 à 4 semaines. Combiner exercice, nutrition et sommeil accélère nettement les résultats."
+    question: "Quels aliments contiennent du BDNF ou l'augmentent ?",
+    answer: "Aucun aliment n'est connu pour apporter du BDNF utilisable par le cerveau : c'est l'organisme qui le fabrique. Des essais sur les oméga-3 et la curcumine rapportent une hausse du BDNF sanguin, avec des résultats très variables d'une étude à l'autre. Ils portent sur des compléments, pas sur une portion de poisson ou de curry."
   },
   {
-    question: "Quelle est la relation entre BDNF et dépression ?",
-    answer: "Ronald Duman (Yale) a établi le lien : les personnes dépressives ont un BDNF hippocampique inférieur de 30 à 50 %. Le stress chronique supprime l'expression du gène via le cortisol et réduit le volume de l'hippocampe. Les antidépresseurs ISRS agissent en partie en le restaurant, et l'exercice physique aussi."
+    question: "Le jeûne intermittent augmente-t-il le BDNF ?",
+    answer: "Ce n'est pas établi chez l'humain. Une revue de 16 études publiée en 2024 trouve cinq hausses, cinq baisses et six absences de changement. L'effet souvent cité vient surtout de travaux sur l'animal. Le jeûne n'est pas anodin en cas de diabète, de grossesse ou de trouble du comportement alimentaire : demandez un avis médical."
   },
   {
-    question: "Le sommeil influence-t-il la production de BDNF ?",
-    answer: "Oui, nettement. Le sommeil lent profond, stade N3, est le pic de sécrétion du BDNF. Une nuit blanche fait chuter le BDNF sérique de 30 à 40 %, et une nuit de récupération produit un rebond compensatoire. Dormir 7 à 9 heures compte donc autant que s'entraîner."
+    question: "Peut-on mesurer son taux de BDNF par une prise de sang ?",
+    answer: "Les chercheurs le font, mais le résultat individuel dit peu de chose. Une grande partie du BDNF sanguin est stockée dans les plaquettes, et le taux varie selon la saison et la méthode d'analyse. Il ne reflète qu'indirectement ce qui se passe dans le cerveau. Ce n'est pas un test de mémoire ni de dépression."
   },
   {
-    question: "La méditation augmente-t-elle le BDNF ?",
-    answer: "Oui. Une étude parue en 2019 dans Frontiers in Psychiatry mesure 25 % de BDNF sérique en plus chez des méditants pratiquant 30 minutes par jour pendant 8 semaines. Le mécanisme passe surtout par la baisse du cortisol, qui supprime le BDNF. Le yoga produit des effets voisins."
+    question: "Un BDNF bas provoque-t-il la dépression ?",
+    answer: "On ne peut pas l'affirmer. En moyenne, le BDNF sanguin est plus bas chez les personnes dépressives, mais l'écart diminue quand on corrige le biais de publication et il ne suit pas clairement la gravité des symptômes (Molendijk, 2014). C'est une association, pas une cause démontrée ni un outil de diagnostic."
   }
 ];
+
+// Guide PDF BDNF : il reprend des chiffres que la révision du 22 déc. 2026 a retirés de l'article.
+// Bouton masqué tant que le PDF n'est pas révisé. Repasser à true pour le réafficher.
+const GUIDE_PDF_DISPONIBLE = false;
 
 // ==================== COMPOSANT ====================
 
@@ -134,14 +138,14 @@ export default function BdnfAugmenterNaturellement() {
     publisher: { "@id": `${site}#organization` },
     about: {
       "@type": "DefinedTerm",
-      name: "BDNF et Neurotrophines",
-      description: "Mécanismes du Brain-Derived Neurotrophic Factor et stratégies pour augmenter naturellement la neuroplasticité"
+      name: "BDNF (facteur neurotrophique dérivé du cerveau)",
+      description: "Protéine de la famille des neurotrophines qui aide les neurones à survivre et à renforcer leurs connexions"
     },
     mainEntityOfPage: { "@type": "WebPage", "@id": url },
     keywords: meta.tags.join(", "),
     inLanguage: "fr-FR",
     articleSection: meta.category,
-    wordCount: 2900
+    wordCount: 2500
   };
 
   const schemaBreadcrumb = {
@@ -159,18 +163,18 @@ export default function BdnfAugmenterNaturellement() {
   const schemaItemList = {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    name: "8 méthodes validées pour augmenter le BDNF naturellement",
-    description: "Stratégies scientifiques pour stimuler le Brain-Derived Neurotrophic Factor et renforcer la neuroplasticité",
+    name: "8 pistes pour augmenter le BDNF, classées selon les preuves chez l'humain",
+    description: "Ce que montrent les études humaines sur chaque piste, de la plus solide à la plus fragile",
     numberOfItems: 8,
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "L'exercice aérobie", description: "30-45 min à 60-70% FC max, 3-5x/semaine : augmentation de 200-300% du BDNF (Cotman & Berchtold, UCI, 2002)" },
-      { "@type": "ListItem", position: 2, name: "Le jeûne intermittent", description: "Protocole 16/8 ou 5:2 : activation des voies SIRT1/AMPK et augmentation de BDNF (Mattson, NIH, 2012)" },
-      { "@type": "ListItem", position: 3, name: "Le sommeil profond", description: "7-9h avec cycles N3 complets : pic de synthèse de BDNF pendant le sommeil lent profond (Walker, UC Berkeley)" },
-      { "@type": "ListItem", position: 4, name: "L'exposition à la lumière naturelle matinale", description: "10-30 min dès le réveil : régulation circadienne et activation de la sérotonine favorisant le BDNF (Huang, Fudan)" },
-      { "@type": "ListItem", position: 5, name: "La méditation et la pleine conscience", description: "30 min/jour pendant 8 semaines : réduction du cortisol et augmentation de 25% du BDNF sérique (Davidson, UW-Madison)" },
-      { "@type": "ListItem", position: 6, name: "L'exposition au froid (cryostimulation)", description: "Douche froide ou immersion : libération de noradrénaline favorisant l'expression du gène BDNF (Shevchuk, VCU, 2008)" },
-      { "@type": "ListItem", position: 7, name: "Les aliments neuroprotecteurs", description: "Curcumine, oméga-3 DHA, myrtilles : activation directe du promoteur du gène BDNF (Gomez-Pinilla, UCLA)" },
-      { "@type": "ListItem", position: 8, name: "L'apprentissage actif et la nouveauté cognitive", description: "Apprentissage de compétences complexes : environnement enrichi stimulant le BDNF cortical (Diamond, UC Berkeley)" }
+      { "@type": "ListItem", position: 1, name: "Activité physique", description: "Niveau de preuve chez l'humain : solide. Hausse modérée après une séance, faible au repos." },
+      { "@type": "ListItem", position: 2, name: "Apprentissage", description: "Niveau de preuve chez l'humain : limitée. Une hausse d'environ 10 % dans un essai ; surtout des données animales." },
+      { "@type": "ListItem", position: 3, name: "Pleine conscience, yoga", description: "Niveau de preuve chez l'humain : encourageante. Hausse moyenne, études petites et disparates." },
+      { "@type": "ListItem", position: 4, name: "Oméga-3, curcumine", description: "Niveau de preuve chez l'humain : encourageante. Hausse avec des compléments, résultats très variables." },
+      { "@type": "ListItem", position: 5, name: "Sommeil", description: "Niveau de preuve chez l'humain : association. BDNF plus bas en cas d'insomnie, cause inconnue." },
+      { "@type": "ListItem", position: 6, name: "Lumière du jour", description: "Niveau de preuve chez l'humain : association. Variation selon la saison, lien faible." },
+      { "@type": "ListItem", position: 7, name: "Jeûne", description: "Niveau de preuve chez l'humain : contradictoire. 5 études en hausse, 5 en baisse, 6 sans effet." },
+      { "@type": "ListItem", position: 8, name: "Froid", description: "Niveau de preuve chez l'humain : insuffisante. Aucune hausse démontrée." }
     ]
   };
 
@@ -239,7 +243,7 @@ export default function BdnfAugmenterNaturellement() {
 
           {/* Signal fraîcheur */}
           <div className="text-xs text-neutral-500 dark:text-neutral-500 mt-2 mb-6">
-            Version {meta.version} — {meta.verifiedDate} | Sources vérifiées Avril 2026
+            Version {meta.version}, {meta.verifiedDate} | 30 sources vérifiées, 1982-2024
           </div>
 
           {/* Métadonnées */}
@@ -278,255 +282,252 @@ export default function BdnfAugmenterNaturellement() {
         {/* Contenu principal */}
         <div className="mt-10">
 
-          {/* QUICK ANSWER BLOCK — dans les 200 premiers mots */}
+          {/* QUICK ANSWER BLOCK : dans les 200 premiers mots */}
           <div className="not-prose my-8 bg-emerald-50 dark:bg-emerald-950/30 p-6 rounded-lg border-l-4 border-emerald-500">
             <p className="text-xs font-bold text-emerald-700 dark:text-emerald-400 uppercase tracking-wide mb-2">Réponse rapide</p>
             <p className="text-emerald-800 dark:text-emerald-200 text-sm leading-relaxed">
-              <strong>En bref :</strong> Le BDNF (Brain-Derived Neurotrophic Factor) est la protéine de croissance neuronale la plus importante du cerveau adulte. Pour l'augmenter naturellement : l'exercice aérobie est le stimulant le plus puissant (+200-300%), suivi du jeûne intermittent, du sommeil profond et de certains aliments comme la curcumine et les oméga-3 DHA.
+              <strong>En bref :</strong> Le BDNF (facteur neurotrophique dérivé du cerveau) est une protéine qui aide les neurones à survivre et à renforcer leurs connexions. Pour l'augmenter, l'activité physique est la piste la mieux établie chez l'humain, avec une hausse modérée. Les autres pistes, comme les oméga-3, la pleine conscience ou le jeûne, reposent sur des preuves plus fragiles ou contradictoires.
             </p>
             <p className="text-emerald-700 dark:text-emerald-300 text-xs mt-2">
-              <strong>Sources :</strong> Cotman & Berchtold, University of California Irvine, 2002 ; Mattson, NIH, 2012 ; Duman, Yale University, 2006.
+              <strong>Sources :</strong> Szuhany et al., <em>Journal of Psychiatric Research</em>, 2015 ; Alkurd et al., <em>Medicina</em>, 2024 ; Molendijk et al., <em>Molecular Psychiatry</em>, 2014.
             </p>
           </div>
 
           {/* Introduction */}
           <p className="lead">
-            Le BDNF — Brain-Derived Neurotrophic Factor — est souvent surnommé le "fertilisant du cerveau". Cette protéine neurotrophe, produite dans l'hippocampe et le cortex, détermine votre capacité à former de nouveaux souvenirs, à apprendre plus vite et à résister aux maladies neurodégénératives. Comprendre comment augmenter naturellement son BDNF, c'est comprendre les leviers biologiques directs de votre intelligence et de votre santé mentale.
+            On présente souvent le BDNF comme l'« engrais du cerveau », avec des promesses chiffrées : triplez-le en courant, quadruplez-le en jeûnant. L'image est parlante, les chiffres beaucoup moins solides. La plupart viennent d'études sur le rat ou la souris, et beaucoup ne se retrouvent pas chez l'humain.
           </p>
-
           <p>
-            Le problème : nos modes de vie modernes freinent activement la production de BDNF. La sédentarité, le stress chronique, le manque de sommeil et l'alimentation ultra-transformée jouent tous contre nous. La bonne nouvelle : les neurosciences ont identifié précisément les comportements qui l'augmentent. Certains produisent des effets visibles en quelques semaines seulement.
+            Cet article explique ce qu'est la protéine BDNF, à quoi elle sert dans le cerveau et comment on la mesure. Il passe ensuite en revue huit pistes pour l'augmenter naturellement, <strong>classées selon la solidité des preuves chez l'humain</strong>. Certaines tiennent bien. D'autres, très populaires, beaucoup moins.
           </p>
 
           {/* Section 1 : Définition */}
-          <h2 id="definition-bdnf">Qu'est-ce que le BDNF ? Définition et rôle neurobiologique</h2>
-
+          <h2 id="definition-bdnf">Le BDNF, c'est quoi ? Définition</h2>
           <p>
-            Le BDNF, pour Brain-Derived Neurotrophic Factor, est une protéine que le cerveau fabrique lui-même. Son rôle : nourrir les neurones, les aider à se développer et les maintenir en vie. On peut le voir comme un engrais naturel pour le cerveau. C'est le plus abondant de sa catégorie chez l'adulte. Il a été découvert en 1982 par Yves-Alain Barde et Hans Thoenen (Université de Bâle, Suisse), deux chercheurs qui cherchaient ce qui pousse les cellules nerveuses à grandir.
+            <strong>Le BDNF, pour <em>Brain-Derived Neurotrophic Factor</em>, est une protéine qui aide les neurones à survivre, à se développer et à renforcer leurs connexions.</strong> En français, on parle de facteur neurotrophique dérivé du cerveau. Il appartient à la famille des neurotrophines, avec le facteur de croissance nerveuse (NGF), connu avant lui.
+          </p>
+          <p>
+            Yves-Alain Barde, David Edgar et Hans Thoenen l'ont isolé en 1982 à partir de cerveaux de porc. Il leur a fallu 1,5 kg de cerveau pour obtenir environ un microgramme de protéine. Ajoutée à des neurones d'embryon de poulet, elle les maintenait en vie et faisait pousser leurs prolongements.
           </p>
 
+          <h2 id="role-cerveau">Quel est le rôle du BDNF dans le cerveau ?</h2>
           <p>
-            Pour agir, le BDNF doit se fixer sur le neurone, un peu comme une clé entre dans une serrure. Cette serrure porte un nom : le récepteur TrkB. Quand la clé tourne, elle déclenche une réaction en chaîne à l'intérieur du neurone. Cette réaction produit trois effets. Elle renforce les connexions entre neurones. Elle aide à transformer un souvenir récent en souvenir durable. Et elle empêche le neurone de mourir prématurément. C'est pour cette raison qu'un cerveau riche en BDNF apprend plus vite et oublie moins.
+            Pour agir, le BDNF se fixe sur un récepteur à la surface du neurone, appelé TrkB, un peu comme une clé dans une serrure. Ce contact déclenche dans la cellule une série de réactions qui favorisent sa survie et modifient ses connexions.
+          </p>
+
+          <h3>Il participe au renforcement des synapses</h3>
+          <p>
+            Quand deux neurones s'activent ensemble de façon répétée, leur connexion peut se renforcer durablement. Ce phénomène, la potentialisation à long terme, est considéré comme l'un des mécanismes de l'apprentissage ; l'article sur la <Link to="/blog/plasticite-synaptique-apprentissage-cerveau/" className="text-indigo-600 dark:text-indigo-400 hover:underline">plasticité synaptique</Link> le détaille. En 1995, l'équipe de Martin Korte a montré que, chez des souris privées du gène BDNF, ce renforcement était nettement altéré dans l'hippocampe, une région essentielle à la mémoire.
+          </p>
+
+          <h3>Fait-il naître de nouveaux neurones chez l'adulte ?</h3>
+          <p>
+            Chez le rongeur adulte, l'hippocampe produit de nouveaux neurones et le BDNF y contribue. Chez l'humain, la question reste ouverte. En 1998, Peter Eriksson (Suède) et Fred Gage (Salk Institute, États-Unis) en décrivent chez l'adulte. En 2018, deux études publiées à quelques semaines d'intervalle concluent à l'inverse l'une de l'autre : l'équipe de Shawn Sorrells n'en détecte plus à l'âge adulte, celle de Maura Boldrini en observe jusqu'à 79 ans. Présenter le BDNF comme une protéine qui « fabrique des neurones » va donc plus loin que les données.
+          </p>
+
+          <h3>Le gène BDNF et la variante Val66Met</h3>
+          <p>
+            Certaines personnes portent une variante du gène, appelée Val66Met. En 2003, Michael Egan (National Institute of Mental Health, États-Unis) l'associe à une mémoire des événements un peu moins bonne et à une moindre libération de BDNF dans des neurones en culture. On a aussi cru qu'elle réduisait la taille de l'hippocampe. Une méta-analyse de 2014, portant sur 5 298 personnes, n'a pas confirmé d'effet fiable. Une variante génétique n'est pas un destin.
+          </p>
+
+          <h2 id="mesurer-bdnf">Peut-on mesurer le BDNF chez l'humain ?</h2>
+          <p>
+            C'est le point que la plupart des articles oublient. Chez une personne vivante, on ne mesure pas directement le BDNF dans le cerveau : on fait une <strong>prise de sang</strong>. Or une grande partie du BDNF sanguin est stockée dans les plaquettes, les cellules de la coagulation. Chez le rat et le porc, le taux sanguin et le taux cérébral varient dans le même sens, mais le lien est partiel (Klein, 2011).
+          </p>
+          <p>
+            Conséquence pour toute la suite : quand une étude humaine annonce que « le BDNF augmente », elle parle du sang. C'est un indice, pas une photographie de votre cerveau.
+          </p>
+
+          {/* Section 2 : pistes */}
+          <h2 id="methodes-augmenter-bdnf">Comment augmenter le BDNF naturellement ? 8 pistes classées par niveau de preuve</h2>
+          <p>
+            Le tableau résume ce que montrent les études chez l'humain. Le détail suit, de la piste la plus solide à la plus fragile.
+          </p>
+
+          <div className="not-prose my-6 overflow-x-auto">
+            <table className="w-full text-sm text-left border-collapse">
+              <caption className="sr-only">Huit pistes pour augmenter le BDNF, classées selon la solidité des preuves chez l'humain</caption>
+              <thead>
+                <tr className="border-b border-neutral-300 dark:border-neutral-700 text-neutral-900 dark:text-neutral-100">
+                  <th scope="col" className="py-2 pr-3 font-semibold">Piste</th>
+                  <th scope="col" className="py-2 pr-3 font-semibold">Preuve humaine</th>
+                  <th scope="col" className="py-2 font-semibold">Ce qu'on observe</th>
+                </tr>
+              </thead>
+              <tbody className="text-neutral-700 dark:text-neutral-300">
+                <tr className="border-b border-neutral-200 dark:border-neutral-800 align-top">
+                  <th scope="row" className="py-2 pr-3 font-medium">Activité physique</th>
+                  <td className="py-2 pr-3">Solide</td>
+                  <td className="py-2">Hausse modérée après une séance, faible au repos</td>
+                </tr>
+                <tr className="border-b border-neutral-200 dark:border-neutral-800 align-top">
+                  <th scope="row" className="py-2 pr-3 font-medium">Apprentissage</th>
+                  <td className="py-2 pr-3">Limitée</td>
+                  <td className="py-2">Une hausse d'environ 10 % dans un essai ; surtout des données animales</td>
+                </tr>
+                <tr className="border-b border-neutral-200 dark:border-neutral-800 align-top">
+                  <th scope="row" className="py-2 pr-3 font-medium">Pleine conscience, yoga</th>
+                  <td className="py-2 pr-3">Encourageante</td>
+                  <td className="py-2">Hausse moyenne, études petites et disparates</td>
+                </tr>
+                <tr className="border-b border-neutral-200 dark:border-neutral-800 align-top">
+                  <th scope="row" className="py-2 pr-3 font-medium">Oméga-3, curcumine</th>
+                  <td className="py-2 pr-3">Encourageante</td>
+                  <td className="py-2">Hausse avec des compléments, résultats très variables</td>
+                </tr>
+                <tr className="border-b border-neutral-200 dark:border-neutral-800 align-top">
+                  <th scope="row" className="py-2 pr-3 font-medium">Sommeil</th>
+                  <td className="py-2 pr-3">Association</td>
+                  <td className="py-2">BDNF plus bas en cas d'insomnie, cause inconnue</td>
+                </tr>
+                <tr className="border-b border-neutral-200 dark:border-neutral-800 align-top">
+                  <th scope="row" className="py-2 pr-3 font-medium">Lumière du jour</th>
+                  <td className="py-2 pr-3">Association</td>
+                  <td className="py-2">Variation selon la saison, lien faible</td>
+                </tr>
+                <tr className="border-b border-neutral-200 dark:border-neutral-800 align-top">
+                  <th scope="row" className="py-2 pr-3 font-medium">Jeûne</th>
+                  <td className="py-2 pr-3">Contradictoire</td>
+                  <td className="py-2">5 études en hausse, 5 en baisse, 6 sans effet</td>
+                </tr>
+                <tr className="align-top">
+                  <th scope="row" className="py-2 pr-3 font-medium">Froid</th>
+                  <td className="py-2 pr-3">Insuffisante</td>
+                  <td className="py-2">Aucune hausse démontrée</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>1. L'activité physique : la piste la mieux établie</h3>
+          <p>
+            En 1995, l'équipe de Carl Cotman (University of California, Irvine, États-Unis) montre que des rats qui courent produisent davantage de BDNF dans le cerveau. Chez l'humain, une méta-analyse de Kristin Szuhany a rassemblé 29 études et 1 111 participants.
           </p>
 
           {/* StatBlock 1 */}
           <div className="not-prose my-6 bg-indigo-50 dark:bg-indigo-950/30 p-5 rounded-lg border border-indigo-200 dark:border-indigo-800">
             <div className="flex items-start gap-4">
-              <div className="text-3xl font-black text-indigo-600 dark:text-indigo-400 leading-none">67%</div>
+              <div className="text-3xl font-black text-indigo-600 dark:text-indigo-400 leading-none">29 études</div>
               <div className="min-w-0 [overflow-wrap:anywhere]">
                 <p className="text-sm font-semibold text-indigo-900 dark:text-indigo-100">
-                  des personnes atteintes de dépression majeure présentent des niveaux de BDNF significativement réduits
+                  montrent une hausse modérée du BDNF sanguin après une séance (taille d'effet de 0,46), un peu plus forte chez les personnes entraînées (0,59). Au repos, l'effet d'un entraînement régulier est faible (0,27).
                 </p>
                 <p className="text-xs text-indigo-600 dark:text-indigo-400 mt-1">
-                  Duman & Monteggia, Yale University, Biological Psychiatry, 2006
+                  Szuhany K.L. et al., <em>Journal of Psychiatric Research</em>, 2015, DOI : 10.1016/j.jpsychires.2014.10.003
                 </p>
               </div>
             </div>
           </div>
 
-          <h3>Le BDNF et la potentialisation synaptique à long terme (LTP)</h3>
-
           <p>
-            Le BDNF est au cœur d'un phénomène appelé potentialisation à long terme : quand deux neurones s'activent ensemble de façon répétée, leur connexion se renforce durablement. C'est la base biologique de l'apprentissage. Roberto Malinow (University of California, San Diego) a montré comment le BDNF accélère ce renforcement, en aidant le neurone à installer davantage de points de réception du signal. Concrètement, c'est ce qui fait qu'un morceau de piano répété devient de plus en plus facile, jusqu'à sortir sans y penser.
+            On est loin des « 200 à 300 % » souvent annoncés. L'intérêt de bouger ne se limite pourtant pas au BDNF. En 2011, Kirk Erickson (University of Pittsburgh, États-Unis) a suivi 120 personnes âgées pendant un an : chez celles qui suivaient un programme d'endurance, le volume de l'hippocampe a augmenté d'environ 2 %, alors qu'il diminuait dans l'autre groupe. Cette hausse était associée à un BDNF sanguin plus élevé, sans prouver qu'il en était la cause.
           </p>
 
+          <div className="not-prose my-6 bg-neutral-100 dark:bg-neutral-800/50 p-5 rounded-lg">
+            <p className="text-sm font-semibold text-neutral-700 dark:text-neutral-300 mb-2">En pratique</p>
+            <ul className="text-sm text-neutral-600 dark:text-neutral-400 space-y-1 list-disc list-inside">
+              <li>Aucune « dose BDNF » n'est établie. Le repère utile est celui de l'OMS pour la santé des adultes : 150 à 300 minutes d'activité modérée par semaine, ou 75 à 150 minutes d'activité soutenue.</li>
+              <li>Marche rapide, vélo, natation, course : choisissez ce que vous tiendrez dans la durée.</li>
+              <li>En cas de maladie cardiaque ou de longue interruption, demandez un avis médical avant les efforts intenses.</li>
+            </ul>
+          </div>
+
+          <h3>2. Apprendre : une piste logique, encore peu testée</h3>
           <p>
-            Sans BDNF en quantité suffisante, ce renforcement se fait mal. Environ une personne sur trois d'origine européenne porte une variante du gène BDNF (appelée Val66Met) qui en réduit l'efficacité. Michael Egan et son équipe (National Institute of Mental Health, États-Unis) l'ont documenté en 2003. Ces personnes retiennent en moyenne un peu moins bien les souvenirs du quotidien. Leur hippocampe, la zone du cerveau dédiée à la mémoire, est aussi légèrement plus petit. Une moyenne statistique n'est pas une fatalité personnelle : le mode de vie garde la main.
+            Chez le rat, un environnement stimulant et des exercices de mémoire s'accompagnent d'une plus forte activité du gène BDNF dans l'hippocampe. Chez l'humain, un essai de 2019 a réparti 146 personnes âgées entre exercice physique, entraînement cognitif, pleine conscience et groupe témoin, 35 minutes par jour pendant cinq semaines. Seul l'entraînement cognitif a fait monter le BDNF sanguin, d'environ 10 %. Le résultat est intéressant, mais statistiquement fragile et isolé. Il rappelle surtout qu'aucune piste ne fonctionne à tous les coups.
           </p>
 
-          <h3>BDNF, neurogenèse et hippocampe</h3>
-
+          <h3>3. La pleine conscience et les pratiques corps-esprit</h3>
           <p>
-            L'hippocampe est la structure qui fabrique nos souvenirs et nous permet de nous repérer dans l'espace. C'est aussi la région du cerveau qui dépend le plus du BDNF. Et c'est l'une des rares où le cerveau adulte continue de produire de nouveaux neurones. Peter Eriksson (Sahlgrenska University Hospital, Suède) et Fred Gage (Salk Institute, États-Unis) l'ont prouvé en 1998. Leur découverte a mis fin à une idée reçue tenace : celle d'un stock de neurones fixé à la naissance, qui ne ferait que diminuer. Le BDNF est le principal chef d'orchestre de cette production.
+            Une méta-analyse de 2020 (Gomutbutra, Thaïlande) a combiné huit études et 479 participants : le BDNF sanguin était plus élevé après des pratiques comme la méditation ou le yoga. Mais les études sont petites et leurs résultats varient beaucoup. L'effet est donc encourageant, pas établi.
           </p>
 
+          <h3>4. L'alimentation : oméga-3 et curcumine</h3>
           <p>
-            Conséquence directe : quand le BDNF reste bas trop longtemps, l'hippocampe rétrécit de façon mesurable. On observe ce phénomène dans la dépression, le trouble de stress post-traumatique et la maladie d'Alzheimer.
+            Douze essais sur les <strong>oméga-3</strong>, réunissant 587 personnes, montrent en moyenne une hausse du BDNF sanguin (Ziaei, 2024). Quatre essais sur la <strong>curcumine</strong>, avec 139 participants seulement, vont dans le même sens (Sarraf, 2019). Dans les deux cas, les écarts entre études sont très importants. Et ces essais testent des compléments à dose élevée, pas une assiette équilibrée.
+          </p>
+          <p>
+            Prudence avec les gélules de curcuma : l'Anses a recensé des cas d'hépatite et recommande un avis médical en cas de traitement, notamment par anticoagulants, anticancéreux ou immunosuppresseurs.
           </p>
 
-          {/* Section 2 : Causes */}
-          <h2 id="causes-baisse-bdnf">Pourquoi les niveaux de BDNF diminuent-ils ?</h2>
-
+          <h3>5. Le sommeil : un lien réel, mais complexe</h3>
           <p>
-            Avant d'aborder les stratégies d'augmentation, il est essentiel de comprendre les facteurs qui suppriment activement la production de BDNF. Plusieurs d'entre eux caractérisent précisément le mode de vie occidental contemporain.
+            Les personnes qui souffrent d'insomnie ont en moyenne un BDNF sanguin plus bas (Giese, 2013). C'est une association : on ne sait pas lequel entraîne l'autre, et le stress joue probablement dans les deux sens. Plus surprenant, une nuit écourtée peut faire <em>monter</em> le BDNF à court terme, alors qu'un manque chronique s'accompagnerait d'une baisse. Ce n'est évidemment pas une raison de moins dormir : les bénéfices du <Link to="/blog/sommeil-reparateur-7-strategies-validees/" className="text-indigo-600 dark:text-indigo-400 hover:underline">sommeil réparateur</Link> pour la mémoire et l'humeur ne dépendent pas de cette seule protéine.
           </p>
 
-          <h3>Le stress chronique et le cortisol</h3>
-
+          <h3>6. La lumière du jour : une association saisonnière</h3>
           <p>
-            Le cortisol, la principale hormone du stress, est l'ennemi direct du BDNF. Bruce McEwen (Rockefeller University, États-Unis) a montré qu'un stress prolongé fait chuter la production de BDNF dans l'hippocampe. Le cortisol agit comme un interrupteur : il vient éteindre le gène qui fabrique le BDNF. Et l'effet suit la dose. Plus le stress dure et plus il est intense, plus la chute est profonde.
+            Aux Pays-Bas, le dosage du BDNF de 2 851 personnes montre un taux qui monte au printemps et en été, puis baisse en automne et en hiver. Le lien avec le nombre d'heures d'ensoleillement existe, mais il est faible. Personne n'a démontré que s'exposer à la lumière le matin augmente le BDNF. La <Link to="/blog/lumiere-naturelle-cerveau-sommeil-sante-mentale/" className="text-indigo-600 dark:text-indigo-400 hover:underline">lumière naturelle</Link> a d'autres effets mieux connus, en particulier sur l'horloge biologique.
+          </p>
+
+          <h3>7. Le jeûne intermittent : des résultats contradictoires</h3>
+          <p>
+            C'est ici que l'écart entre la réputation et les preuves est le plus grand.
           </p>
 
           {/* StatBlock 2 */}
           <div className="not-prose my-6 bg-rose-50 dark:bg-rose-950/30 p-5 rounded-lg border border-rose-200 dark:border-rose-800">
             <div className="flex items-start gap-4">
-              <div className="text-3xl font-black text-rose-600 dark:text-rose-400 leading-none">-40%</div>
+              <div className="text-3xl font-black text-rose-600 dark:text-rose-400 leading-none">5 / 5 / 6</div>
               <div className="min-w-0 [overflow-wrap:anywhere]">
                 <p className="text-sm font-semibold text-rose-900 dark:text-rose-100">
-                  de BDNF hippocampique après 3 semaines de stress chronique modéré non traité
+                  Sur 16 études humaines consacrées au jeûne et à la restriction calorique, cinq trouvent une hausse du BDNF, cinq une baisse et six aucun changement.
                 </p>
                 <p className="text-xs text-rose-600 dark:text-rose-400 mt-1">
-                  McEwen et al., Rockefeller University, Physiological Reviews, 2007
+                  Alkurd R. et al., <em>Medicina</em>, 2024, DOI : 10.3390/medicina60010191
                 </p>
               </div>
             </div>
           </div>
 
-          <h3>La sédentarité et l'alimentation ultra-transformée</h3>
-
           <p>
-            L'inactivité physique est l'un des suppresseurs de BDNF les mieux documentés. Carl Cotman (University of California, Irvine) a établi que l'exercice physique est la variable comportementale la plus impactante sur le BDNF. À l'inverse, une vie sédentaire maintient des niveaux basaux insuffisants pour la plasticité optimale et la protection à long terme.
+            Les travaux de Mark Mattson (National Institute on Aging, États-Unis), souvent cités, portent surtout sur l'animal. En 2023, une équipe néo-zélandaise a comparé directement les deux approches chez 12 volontaires : 20 heures de jeûne n'ont rien changé au BDNF sanguin, alors que de courts efforts intenses l'ont nettement augmenté. Le jeûne est à éviter sans avis médical en cas de diabète traité, de grossesse ou d'antécédent de trouble du comportement alimentaire.
           </p>
 
+          <h3>8. Le froid : pas de preuve convaincante</h3>
           <p>
-            Dormir moins de 6 heures par nuit de façon chronique réduit le BDNF sanguin de 20 à 30 %, selon les travaux menés à l'University of Pennsylvania (États-Unis). L'alimentation ultra-transformée agit autrement. Riche en sucres raffinés et en graisses trans, elle entretient une inflammation permanente dans l'organisme et dérègle la gestion du sucre dans le sang. Or ces deux mécanismes freinent directement la production de BDNF.
+            Douches froides et bains glacés sont régulièrement présentés comme des « boosters » de BDNF. L'article le plus cité, celui de Nikolai Shevchuk (2008), est une hypothèse sur la dépression : il ne mesure pas le BDNF. Et dans un petit essai mené auprès de 20 athlètes, des séances répétées de cryothérapie ont été suivies d'une <em>baisse</em> du BDNF sanguin. En l'état, rien ne justifie de s'imposer le froid pour cette raison, d'autant que l'immersion en eau froide comporte des risques cardiaques.
           </p>
 
-          {/* Section 3 : 8 méthodes */}
-          <h2 id="methodes-augmenter-bdnf">Les 8 méthodes validées pour augmenter le BDNF naturellement</h2>
-
-          <h3>1. L'exercice aérobie : le stimulant BDNF le plus puissant</h3>
-
+          {/* Section 3 : Causes */}
+          <h2 id="causes-baisse-bdnf">Qu'est-ce qui fait baisser le BDNF ?</h2>
           <p>
-            L'exercice physique est de loin la méthode la plus efficace pour augmenter le BDNF, et la mieux documentée. L'endurance à intensité modérée arrive en tête. Carl Cotman et Nicole Berchtold (University of California, Irvine, États-Unis) ont publié en 2002 l'étude fondatrice du domaine. Trente minutes de course à 60-70 % de la fréquence cardiaque maximale suffisent à augmenter le BDNF de 200 à 300 % dans l'hippocampe. Une précision honnête s'impose. Ces chiffres viennent d'études sur rongeurs. Chez l'humain, on ne sait pas mesurer le BDNF directement dans le cerveau : les études passent par une prise de sang. Elles confirment bien une hausse, mais moins spectaculaire.
+            La réponse la plus nette vient de l'animal. En 1995, Mark Smith (National Institute of Mental Health, États-Unis) montre que, chez des rats immobilisés deux heures par jour, l'activité du gène BDNF chute dans l'hippocampe. La baisse persiste en partie chez des rats privés de glandes surrénales : l'hormone du stress ne suffit donc pas à l'expliquer. Le <Link to="/blog/cortisol-stress-chronique-cerveau-memoire/" className="text-indigo-600 dark:text-indigo-400 hover:underline">stress chronique</Link> a bien des effets sur le cerveau, mais aucun pourcentage de baisse du BDNF cérébral n'est établi chez l'humain.
           </p>
 
+          <h3>BDNF et dépression : que sait-on vraiment ?</h3>
           <p>
-            Plusieurs mécanismes agissent en même temps. L'exercice augmente le débit sanguin dans le cerveau. Les muscles libèrent aussi des messagers chimiques capables de franchir la barrière qui protège le cerveau. L'un d'eux, l'irisine, stimule directement la fabrication de BDNF dans l'hippocampe. Christiane Wrann (Harvard, États-Unis) l'a démontré en 2013 dans la revue <em>Cell Metabolism</em>.
-          </p>
-
-          <div className="not-prose my-6 bg-neutral-100 dark:bg-neutral-800/50 p-5 rounded-lg">
-            <p className="text-sm font-semibold text-neutral-700 dark:text-neutral-300 mb-2">Application pratique</p>
-            <ul className="text-sm text-neutral-600 dark:text-neutral-400 space-y-1 list-disc list-inside">
-              <li>3 à 5 sessions par semaine, 30 à 45 minutes</li>
-              <li>Intensité : 60-70% FC max (conversation possible mais essoufflement léger)</li>
-              <li>Activités : course, vélo, natation, rameur, corde à sauter</li>
-              <li>Effet mesurable sur le BDNF sérique dès la première semaine</li>
-            </ul>
-          </div>
-
-          <h3>2. Le jeûne intermittent : activation via la restriction calorique</h3>
-
-          <p>
-            Mark Mattson (National Institute on Aging, États-Unis) a consacré trente ans de recherche aux effets du jeûne sur le cerveau. Ses travaux montrent que le jeûne intermittent déclenche des mécanismes de réparation cellulaire, qui stimulent à leur tour la production de BDNF dans l'hippocampe. Quand le jeûne se prolonge un peu, le cerveau change de carburant. Il se met à brûler des corps cétoniques, fabriqués à partir des graisses. Ce carburant de secours favorise directement la production de BDNF.
-          </p>
-
-          <p>
-            Deux protocoles dominent la recherche. Le 16/8 consiste à jeûner 16 heures et à manger sur une fenêtre de 8 heures. Le 5:2 alterne 5 jours d'alimentation normale et 2 jours non consécutifs limités à 500-600 kcal. Chez l'humain, on mesure une hausse du BDNF sanguin de 30 à 50 % après 8 semaines de 16/8 régulier. Là encore, prudence. L'essentiel des preuves sur le mécanisme vient d'études animales, et les recherches humaines restent préliminaires.
-          </p>
-
-          <h3>3. Le sommeil profond : la fenêtre de synthèse du BDNF</h3>
-
-          <p>
-            Le sommeil n'est pas une simple mise en veille. C'est une phase où le cerveau travaille activement à fabriquer des protéines, dont le BDNF. Les pics de production ont lieu pendant le sommeil lent profond, la phase la plus réparatrice de la nuit. Matthew Walker (University of California, Berkeley, États-Unis) a montré que priver quelqu'un de sommeil profond fait chuter son BDNF sanguin de 30 à 40 %. Et cela reste vrai même quand la durée totale de sommeil ne change pas.
-          </p>
-
-          <p>
-            Soigner la qualité de son sommeil compte donc autant que le sport pour le BDNF. Les leviers sont simples : des horaires réguliers, une obscurité totale, une chambre entre 17 et 19 °C, ni alcool ni écrans avant le coucher.
-          </p>
-
-          <h3>4. L'exposition à la lumière naturelle</h3>
-
-          <p>
-            La lumière du matin stimule la production de BDNF, à condition qu'elle soit intense. Au-delà de 1000 lux, une intensité qu'on ne trouve qu'en extérieur, même par temps couvert. Elle agit par trois voies. Elle remet l'horloge interne à l'heure. Elle active la sérotonine, l'un des <Link to="/blog/neurotransmetteurs-humeur-cerveau/" className="text-indigo-600 dark:text-indigo-400 hover:underline">neurotransmetteurs qui contrôlent l'humeur</Link>, aux côtés de la dopamine et de la noradrénaline. Et elle régule la sécrétion de cortisol, l'hormone du stress qui bloque le BDNF. Une équipe de la Fudan University (Chine) a mesuré cette hausse en 2014 après une exposition matinale à la lumière vive.
-          </p>
-
-          <div className="not-prose my-6 bg-neutral-100 dark:bg-neutral-800/50 p-5 rounded-lg">
-            <p className="text-sm font-semibold text-neutral-700 dark:text-neutral-300 mb-2">Application pratique</p>
-            <ul className="text-sm text-neutral-600 dark:text-neutral-400 space-y-1 list-disc list-inside">
-              <li>10 à 30 minutes d'exposition à la lumière naturelle dans les 2 heures suivant le réveil</li>
-              <li>Sans lunettes de soleil pour la pleine efficacité sur l'axe lumière-mélatonine</li>
-              <li>En hiver : lampe de luminothérapie 10 000 lux, 20-30 minutes le matin</li>
-            </ul>
-          </div>
-
-          <h3>5. La méditation et la pleine conscience</h3>
-
-          <p>
-            Plusieurs études d'imagerie cérébrale confirment que la méditation régulière augmente le BDNF. Une recherche publiée dans <em>Frontiers in Psychiatry</em> en 2019 a mesuré une hausse de 25 % du BDNF sanguin chez des personnes méditant 30 minutes par jour pendant 8 semaines. Le mécanisme est double. La méditation fait baisser le cortisol, qui bloque le BDNF. Elle favorise aussi un rythme électrique particulier dans le cortex préfrontal, la zone du raisonnement, associé à des niveaux élevés de BDNF. C'est ce qu'a documenté Richard Davidson (University of Wisconsin-Madison, États-Unis), pionnier de l'étude du cerveau des méditants expérimentés.
-          </p>
-
-          <h3>6. L'exposition au froid (cryostimulation)</h3>
-
-          <p>
-            Les douches froides et les bains glacés déclenchent une réaction d'alerte dans tout le corps. Des capteurs de froid situés dans la peau provoquent la libération de noradrénaline, un messager chimique du cerveau. Or la noradrénaline stimule fortement la production de BDNF dans le cortex et l'hippocampe. Nikolai Shevchuk (Virginia Commonwealth University, États-Unis) a proposé ce mécanisme en 2008 pour expliquer les effets antidépresseurs observés après les bains froids.
+            Ronald Duman et Lisa Monteggia ont popularisé en 2006 l'idée qu'un manque de BDNF contribue à la dépression. Les données humaines invitent à la mesure.
           </p>
 
           {/* StatBlock 3 */}
           <div className="not-prose my-6 bg-sky-50 dark:bg-sky-950/30 p-5 rounded-lg border border-sky-200 dark:border-sky-800">
             <div className="flex items-start gap-4">
-              <div className="text-3xl font-black text-sky-600 dark:text-sky-400 leading-none">+300%</div>
+              <div className="text-3xl font-black text-sky-600 dark:text-sky-400 leading-none">9 484</div>
               <div className="min-w-0 [overflow-wrap:anywhere]">
                 <p className="text-sm font-semibold text-sky-900 dark:text-sky-100">
-                  de noradrénaline selon l'hypothèse de Shevchuk — une augmentation associée à la stimulation BDNF, proposée comme mécanisme antidépresseur
+                  participants réunis dans une méta-analyse : le BDNF sanguin est plus bas en moyenne en cas de dépression. L'écart passe de 0,71 à 0,47 après correction du biais de publication, et ne suit pas clairement la gravité des symptômes.
                 </p>
                 <p className="text-xs text-sky-600 dark:text-sky-400 mt-1">
-                  Shevchuk, Virginia Commonwealth University, <em>Medical Hypotheses</em>, 2008 — non soumis à peer-review classique
+                  Molendijk M.L. et al., <em>Molecular Psychiatry</em>, 2014, DOI : 10.1038/mp.2013.105
                 </p>
               </div>
             </div>
           </div>
 
-          <h3>7. Les aliments neuroprotecteurs</h3>
-
           <p>
-            Certains composés alimentaires agissent directement sur le BDNF. La curcumine, le principe actif du curcuma, est le mieux documenté. Des essais cliniques montrent une hausse de 20 à 30 % du BDNF sanguin après 8 semaines de supplémentation, à des doses de 500 à 1000 mg de curcumine biodisponible. Elle agit en actionnant directement l'interrupteur qui commande le gène du BDNF.
-          </p>
-
-          <p>
-            Les oméga-3 de type DHA, présents dans les poissons gras et les graines de chia et de lin, entrent dans la composition même de l'enveloppe des neurones. Fernando Gomez-Pinilla (University of California, Los Angeles, États-Unis) a montré à plusieurs reprises qu'en consommer davantage augmente la production de BDNF dans l'hippocampe et améliore les performances cognitives. Les pigments qui colorent les myrtilles franchissent eux aussi la barrière du cerveau, et viennent activer la serrure TrkB évoquée plus haut.
-          </p>
-
-          <h3>8. L'apprentissage actif et la nouveauté cognitive</h3>
-
-          <p>
-            Le cerveau ne produit du BDNF que face à un vrai défi. La nouveauté, l'apprentissage d'une compétence exigeante et un environnement stimulant augmentent durablement sa production. Apprendre une langue, un instrument ou un sport technique fonctionne particulièrement bien. Marian Diamond (University of California, Berkeley, États-Unis) l'a montré chez l'animal. Ceux qui grandissent dans un environnement riche développent un cortex plus épais, mieux irrigué, et bien plus de BDNF.
-          </p>
-
-          <p>
-            En pratique : éviter les activités purement répétitives et s'imposer régulièrement des apprentissages un peu au-dessus de son niveau actuel. La difficulté n'est pas un effet secondaire désagréable, c'est la condition même de la libération de BDNF.
+            Autrement dit, le BDNF n'est ni un test de dépression ni un traitement. Si vous prenez un traitement, ne le modifiez jamais pour « remonter votre BDNF ». Pour comprendre les autres messagers en jeu, voyez l'article sur les <Link to="/blog/neurotransmetteurs-humeur-cerveau/" className="text-indigo-600 dark:text-indigo-400 hover:underline">neurotransmetteurs de l'humeur</Link>.
           </p>
 
           {/* Section À retenir */}
-          <h2 id="a-retenir">À retenir : BDNF et neuroplasticité</h2>
-
+          <h2 id="a-retenir">À retenir sur le BDNF</h2>
           <div className="not-prose my-8 bg-neutral-50 dark:bg-neutral-900/50 p-6 rounded-xl border border-neutral-200 dark:border-neutral-700">
-            <h3 className="text-lg font-bold text-neutral-900 dark:text-white mb-4">
-              Résumé : 8 leviers naturels pour augmenter le BDNF
-            </h3>
-            <ul className="space-y-2 text-sm text-neutral-700 dark:text-neutral-300">
-              <li className="flex items-start gap-2">
-                <span className="text-indigo-500 font-bold mt-0.5">1.</span>
-                <span><strong>Exercice aérobie</strong> — 30-45 min, 3-5x/semaine à 60-70% FC max : +200-300% BDNF (Cotman, UCI)</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <span className="text-indigo-500 font-bold mt-0.5">2.</span>
-                <span><strong>Jeûne intermittent</strong> — protocole 16/8 ou 5:2 : activation SIRT1/AMPK → +30-50% BDNF (Mattson, NIH)</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <span className="text-indigo-500 font-bold mt-0.5">3.</span>
-                <span><strong>Sommeil profond</strong> — 7-9h avec cycles N3 complets : pic de synthèse BDNF nocturne (Walker, UC Berkeley)</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <span className="text-indigo-500 font-bold mt-0.5">4.</span>
-                <span><strong>Lumière naturelle matinale</strong> — 10-30 min dès le réveil : régulation circadienne + sérotonine → BDNF (Huang, Fudan)</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <span className="text-indigo-500 font-bold mt-0.5">5.</span>
-                <span><strong>Méditation</strong> — 30 min/jour pendant 8 semaines : -cortisol → +25% BDNF (Davidson, UW-Madison)</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <span className="text-indigo-500 font-bold mt-0.5">6.</span>
-                <span><strong>Exposition au froid</strong> — douche froide ou immersion : +noradrénaline → expression BDNF (Shevchuk, VCU)</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <span className="text-indigo-500 font-bold mt-0.5">7.</span>
-                <span><strong>Alimentation neuroprotectrice</strong> — curcumine, DHA, myrtilles : activation directe du promoteur BDNF (Gomez-Pinilla, UCLA)</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <span className="text-indigo-500 font-bold mt-0.5">8.</span>
-                <span><strong>Apprentissage actif</strong> — nouveauté et difficulté cognitive : environnement enrichi → BDNF cortical (Diamond, UC Berkeley)</span>
-              </li>
+            <ul className="space-y-2 text-sm text-neutral-700 dark:text-neutral-300 list-disc list-inside">
+              <li>Le BDNF est une protéine qui soutient la survie des neurones et le renforcement des synapses.</li>
+              <li>Chez l'humain, on le mesure dans le sang : c'est un indice indirect de ce qui se passe dans le cerveau.</li>
+              <li>L'activité physique est la piste la mieux établie, avec un effet modéré.</li>
+              <li>Pleine conscience, oméga-3 et apprentissage : encourageant. Jeûne : contradictoire. Froid : non démontré.</li>
+              <li>Bouger, dormir et apprendre restent de bonnes habitudes, quel que soit l'effet exact sur cette protéine.</li>
             </ul>
           </div>
 
@@ -554,32 +555,15 @@ export default function BdnfAugmenterNaturellement() {
 
           {/* Liens internes contextuels */}
           <h2 id="aller-plus-loin">Pour approfondir</h2>
-
           <p>
-            Le BDNF explique en grande partie pourquoi{" "}
+            Le BDNF n'est qu'une pièce du puzzle. Pour une vue d'ensemble de la façon dont le cerveau se modifie avec l'expérience, lisez l'article sur{" "}
             <Link to="/blog/neuroplasticite-cerveau/" className="text-indigo-600 dark:text-indigo-400 hover:underline">
-              la neuroplasticité cérébrale reste active tout au long de la vie
-            </Link>{" "}
-            , y compris après 25 ans, contrairement à ce qu'on croit souvent. La fabrication de nouveaux neurones, stimulée par le BDNF, dépend aussi étroitement de{" "}
-            <Link to="/blog/sommeil-reparateur-7-strategies-validees/" className="text-indigo-600 dark:text-indigo-400 hover:underline">
-              l'optimisation du sommeil réparateur
-            </Link>
-            , période pendant laquelle la synthèse de BDNF atteint son pic nocturne.
+              la neuroplasticité
+            </Link>.
           </p>
 
-          <p>
-            Sur le plan des habitudes, la sédentarité et le stress chronique sont les deux grands ennemis du BDNF. Ils vont souvent de pair avec des mécanismes de{" "}
-            <Link to="/blog/procrastination-cerveau-agir-neurosciences/" className="text-indigo-600 dark:text-indigo-400 hover:underline">
-              procrastination dont les mécanismes neuroscientifiques
-            </Link>{" "}
-            sont aujourd'hui bien documentés. Comprendre ces interactions permet d'adopter des stratégies de changement mieux ciblées. Les déficits chroniques de BDNF participent également aux mécanismes de la{" "}
-            <Link to="/blog/rumination-mentale-pensees-obsessionnelles/" className="text-indigo-600 dark:text-indigo-400 hover:underline">
-              rumination mentale et des pensées obsessionnelles
-            </Link>
-            , en fragilisant les circuits de régulation émotionnelle du cortex préfrontal.
-          </p>
-
-          {/* CTA */}
+          {/* CTA : masqué, voir GUIDE_PDF_DISPONIBLE */}
+          {GUIDE_PDF_DISPONIBLE && (<>
           <div className="not-prose my-10 bg-indigo-600 dark:bg-indigo-700 p-8 rounded-xl text-center">
             <h3 className="text-xl font-bold text-white mb-3">
               Le guide complet du BDNF
@@ -603,43 +587,101 @@ export default function BdnfAugmenterNaturellement() {
             resourceTitle="Le guide complet du BDNF"
             resourceFile="/Downloads/bdnf-guide-scientifique-leveilmental.pdf"
           />
+          </>)}
 
           {/* Sources scientifiques */}
           <h2 id="sources">Sources scientifiques</h2>
 
-          <ol className="text-sm text-neutral-600 dark:text-neutral-400 space-y-2">
+          <ol className="text-sm text-neutral-600 dark:text-neutral-400 space-y-2 [overflow-wrap:anywhere]">
             <li>
-              <strong>[1]</strong> Barde YA, Edgar D, Thoenen H. Purification of a new neurotrophic factor from mammalian brain. <em>EMBO Journal</em>. 1982;1(5):549-553.
+              <strong>[1]</strong> Barde YA, Edgar D, Thoenen H. Purification of a new neurotrophic factor from mammalian brain. <em>EMBO Journal</em>. 1982;1(5):549-553. DOI : <a href="https://doi.org/10.1002/j.1460-2075.1982.tb01207.x" className="underline" target="_blank" rel="noopener noreferrer">10.1002/j.1460-2075.1982.tb01207.x</a>
             </li>
             <li>
-              <strong>[2]</strong> Cotman CW, Berchtold NC. Exercise: a behavioral intervention to enhance brain health and plasticity. <em>Trends in Neurosciences</em>. 2002;25(6):295-301. DOI: 10.1016/S0166-2236(02)02143-4
+              <strong>[2]</strong> Korte M et al. Hippocampal long-term potentiation is impaired in mice lacking brain-derived neurotrophic factor. <em>PNAS</em>. 1995;92(19):8856-8860. DOI : <a href="https://doi.org/10.1073/pnas.92.19.8856" className="underline" target="_blank" rel="noopener noreferrer">10.1073/pnas.92.19.8856</a>
             </li>
             <li>
-              <strong>[3]</strong> Mattson MP. Energy intake and exercise as determinants of brain health and vulnerability to injury and disease. <em>Cell Metabolism</em>. 2012;16(6):706-722. DOI: 10.1016/j.cmet.2012.08.012
+              <strong>[3]</strong> Eriksson PS et al. Neurogenesis in the adult human hippocampus. <em>Nature Medicine</em>. 1998;4(11):1313-1317. DOI : <a href="https://doi.org/10.1038/3305" className="underline" target="_blank" rel="noopener noreferrer">10.1038/3305</a>
             </li>
             <li>
-              <strong>[4]</strong> Duman RS, Monteggia LM. A neurotrophic model for stress-related mood disorders. <em>Biological Psychiatry</em>. 2006;59(12):1116-1127. DOI: 10.1016/j.biopsych.2006.02.013
+              <strong>[4]</strong> Sorrells SF et al. Human hippocampal neurogenesis drops sharply in children to undetectable levels in adults. <em>Nature</em>. 2018;555:377-381. DOI : <a href="https://doi.org/10.1038/nature25975" className="underline" target="_blank" rel="noopener noreferrer">10.1038/nature25975</a>
             </li>
             <li>
-              <strong>[5]</strong> Egan MF et al. The BDNF val66met polymorphism affects activity-dependent secretion of BDNF and human memory and hippocampal function. <em>Cell</em>. 2003;112(2):257-269. DOI: 10.1016/S0092-8674(03)00035-7
+              <strong>[5]</strong> Boldrini M et al. Human hippocampal neurogenesis persists throughout aging. <em>Cell Stem Cell</em>. 2018;22(4):589-599. DOI : <a href="https://doi.org/10.1016/j.stem.2018.03.015" className="underline" target="_blank" rel="noopener noreferrer">10.1016/j.stem.2018.03.015</a>
             </li>
             <li>
-              <strong>[6]</strong> McEwen BS. Physiology and neurobiology of stress and adaptation: central role of the brain. <em>Physiological Reviews</em>. 2007;87(3):873-904. DOI: 10.1152/physrev.00041.2006
+              <strong>[6]</strong> Egan MF et al. The BDNF val66met polymorphism affects activity-dependent secretion of BDNF and human memory and hippocampal function. <em>Cell</em>. 2003;112(2):257-269. DOI : <a href="https://doi.org/10.1016/S0092-8674(03)00035-7" className="underline" target="_blank" rel="noopener noreferrer">10.1016/S0092-8674(03)00035-7</a>
             </li>
             <li>
-              <strong>[7]</strong> Wrann CD et al. Exercise induces hippocampal BDNF through a PGC-1α/FNDC5 pathway. <em>Cell Metabolism</em>. 2013;18(5):649-659. DOI: 10.1016/j.cmet.2013.09.008
+              <strong>[7]</strong> Harrisberger F et al. The association of the BDNF Val66Met polymorphism and the hippocampal volumes in healthy humans: a joint meta-analysis. <em>Neuroscience &amp; Biobehavioral Reviews</em>. 2014;42:267-278. DOI : <a href="https://doi.org/10.1016/j.neubiorev.2014.03.011" className="underline" target="_blank" rel="noopener noreferrer">10.1016/j.neubiorev.2014.03.011</a>
             </li>
             <li>
-              <strong>[8]</strong> Gomez-Pinilla F. Brain foods: the effects of nutrients on brain function. <em>Nature Reviews Neuroscience</em>. 2008;9(7):568-578. DOI: 10.1038/nrn2421
+              <strong>[8]</strong> Klein AB et al. Blood BDNF concentrations reflect brain-tissue BDNF levels across species. <em>International Journal of Neuropsychopharmacology</em>. 2011;14(3):347-353. DOI : <a href="https://doi.org/10.1017/S1461145710000738" className="underline" target="_blank" rel="noopener noreferrer">10.1017/S1461145710000738</a>
             </li>
             <li>
-              <strong>[9]</strong> Shevchuk NA. Adapted cold shower as a potential treatment for depression. <em>Medical Hypotheses</em>. 2008;70(5):995-1001. DOI: 10.1016/j.mehy.2007.04.052
+              <strong>[9]</strong> Fujimura H et al. Brain-derived neurotrophic factor is stored in human platelets and released by agonist stimulation. <em>Thrombosis and Haemostasis</em>. 2002;87(4):728-734.
             </li>
             <li>
-              <strong>[10]</strong> Eriksson PS et al. Neurogenesis in the adult human hippocampus. <em>Nature Medicine</em>. 1998;4(11):1313-1317. DOI: 10.1038/3305
+              <strong>[10]</strong> Neeper SA et al. Exercise and brain neurotrophins. <em>Nature</em>. 1995;373:109. DOI : <a href="https://doi.org/10.1038/373109a0" className="underline" target="_blank" rel="noopener noreferrer">10.1038/373109a0</a>
             </li>
             <li>
-              <strong>[11]</strong> Goel N et al. Neurocognitive consequences of sleep deprivation. <em>Seminars in Neurology</em>. 2009;29(4):320-339. University of Pennsylvania. DOI: 10.1055/s-0029-1237117
+              <strong>[11]</strong> Szuhany KL et al. A meta-analytic review of the effects of exercise on brain-derived neurotrophic factor. <em>Journal of Psychiatric Research</em>. 2015;60:56-64. DOI : <a href="https://doi.org/10.1016/j.jpsychires.2014.10.003" className="underline" target="_blank" rel="noopener noreferrer">10.1016/j.jpsychires.2014.10.003</a>
+            </li>
+            <li>
+              <strong>[12]</strong> Erickson KI et al. Exercise training increases size of hippocampus and improves memory. <em>PNAS</em>. 2011;108(7):3017-3022. DOI : <a href="https://doi.org/10.1073/pnas.1015950108" className="underline" target="_blank" rel="noopener noreferrer">10.1073/pnas.1015950108</a>
+            </li>
+            <li>
+              <strong>[13]</strong> Bull FC et al. World Health Organization 2020 guidelines on physical activity and sedentary behaviour. <em>British Journal of Sports Medicine</em>. 2020;54(24):1451-1462. DOI : <a href="https://doi.org/10.1136/bjsports-2020-102955" className="underline" target="_blank" rel="noopener noreferrer">10.1136/bjsports-2020-102955</a>
+            </li>
+            <li>
+              <strong>[14]</strong> Falkenberg T et al. Increased expression of brain-derived neurotrophic factor mRNA in rat hippocampus is associated with improved spatial memory and enriched environment. <em>Neuroscience Letters</em>. 1992;138(1):153-156. DOI : <a href="https://doi.org/10.1016/0304-3940(92)90494-R" className="underline" target="_blank" rel="noopener noreferrer">10.1016/0304-3940(92)90494-R</a>
+            </li>
+            <li>
+              <strong>[15]</strong> Ledreux A et al. Differential effects of physical exercise, cognitive training, and mindfulness practice on serum BDNF levels in healthy older adults. <em>Journal of Alzheimer's Disease</em>. 2019;71(4):1245-1261. DOI : <a href="https://doi.org/10.3233/JAD-190756" className="underline" target="_blank" rel="noopener noreferrer">10.3233/JAD-190756</a>
+            </li>
+            <li>
+              <strong>[16]</strong> Gomutbutra P et al. The effect of mindfulness-based intervention on brain-derived neurotrophic factor: a systematic review and meta-analysis. <em>Frontiers in Psychology</em>. 2020;11:2209. DOI : <a href="https://doi.org/10.3389/fpsyg.2020.02209" className="underline" target="_blank" rel="noopener noreferrer">10.3389/fpsyg.2020.02209</a>
+            </li>
+            <li>
+              <strong>[17]</strong> Ziaei S et al. A systematic review and meta-analysis of the omega-3 fatty acids effects on brain-derived neurotrophic factor (BDNF). <em>Nutritional Neuroscience</em>. 2024;27. DOI : <a href="https://doi.org/10.1080/1028415X.2023.2245996" className="underline" target="_blank" rel="noopener noreferrer">10.1080/1028415X.2023.2245996</a>
+            </li>
+            <li>
+              <strong>[18]</strong> Sarraf P et al. Short-term curcumin supplementation enhances serum brain-derived neurotrophic factor in adult men and women. <em>Nutrition Research</em>. 2019;69:1-8. DOI : <a href="https://doi.org/10.1016/j.nutres.2019.05.001" className="underline" target="_blank" rel="noopener noreferrer">10.1016/j.nutres.2019.05.001</a>
+            </li>
+            <li>
+              <strong>[19]</strong> Anses. Compléments alimentaires contenant du curcuma. <em>Vigil'Anses</em>. n° 17, juin 2022. <a href="https://vigilanses.anses.fr/sites/default/files/VigilAnsesN17_Juin2022_Curcuma_0.pdf" className="underline" target="_blank" rel="noopener noreferrer">bulletin en ligne</a>
+            </li>
+            <li>
+              <strong>[20]</strong> Giese M et al. The interplay of stress and sleep impacts BDNF level. <em>PLOS ONE</em>. 2013;8(10):e76050. DOI : <a href="https://doi.org/10.1371/journal.pone.0076050" className="underline" target="_blank" rel="noopener noreferrer">10.1371/journal.pone.0076050</a>
+            </li>
+            <li>
+              <strong>[21]</strong> Schmitt K et al. BDNF in sleep, insomnia, and sleep deprivation. <em>Annals of Medicine</em>. 2016;48(1-2):42-51. DOI : <a href="https://doi.org/10.3109/07853890.2015.1131327" className="underline" target="_blank" rel="noopener noreferrer">10.3109/07853890.2015.1131327</a>
+            </li>
+            <li>
+              <strong>[22]</strong> Molendijk ML et al. Serum BDNF concentrations show strong seasonal variation and correlations with the amount of ambient sunlight. <em>PLOS ONE</em>. 2012;7(11):e48046. DOI : <a href="https://doi.org/10.1371/journal.pone.0048046" className="underline" target="_blank" rel="noopener noreferrer">10.1371/journal.pone.0048046</a>
+            </li>
+            <li>
+              <strong>[23]</strong> Alkurd R et al. Effect of calorie restriction and intermittent fasting regimens on brain-derived neurotrophic factor levels and cognitive function in humans. <em>Medicina</em>. 2024;60(1):191. DOI : <a href="https://doi.org/10.3390/medicina60010191" className="underline" target="_blank" rel="noopener noreferrer">10.3390/medicina60010191</a>
+            </li>
+            <li>
+              <strong>[24]</strong> Gibbons TD et al. Fasting for 20 h does not affect exercise-induced increases in circulating BDNF in humans. <em>Journal of Physiology</em>. 2023;601(11):2121-2137. DOI : <a href="https://doi.org/10.1113/JP283582" className="underline" target="_blank" rel="noopener noreferrer">10.1113/JP283582</a>
+            </li>
+            <li>
+              <strong>[25]</strong> Mattson MP. Energy intake and exercise as determinants of brain health and vulnerability to injury and disease. <em>Cell Metabolism</em>. 2012;16(6):706-722. DOI : <a href="https://doi.org/10.1016/j.cmet.2012.08.012" className="underline" target="_blank" rel="noopener noreferrer">10.1016/j.cmet.2012.08.012</a>
+            </li>
+            <li>
+              <strong>[26]</strong> Shevchuk NA. Adapted cold shower as a potential treatment for depression. <em>Medical Hypotheses</em>. 2008;70(5):995-1001. DOI : <a href="https://doi.org/10.1016/j.mehy.2007.04.052" className="underline" target="_blank" rel="noopener noreferrer">10.1016/j.mehy.2007.04.052</a>
+            </li>
+            <li>
+              <strong>[27]</strong> Zembron-Lacny A et al. Multiple cryotherapy attenuates oxi-inflammatory response following skeletal muscle injury. <em>International Journal of Environmental Research and Public Health</em>. 2020;17(21):7855. DOI : <a href="https://doi.org/10.3390/ijerph17217855" className="underline" target="_blank" rel="noopener noreferrer">10.3390/ijerph17217855</a>
+            </li>
+            <li>
+              <strong>[28]</strong> Smith MA et al. Stress and glucocorticoids affect the expression of brain-derived neurotrophic factor and neurotrophin-3 mRNAs in the hippocampus. <em>Journal of Neuroscience</em>. 1995;15(3):1768-1777. DOI : <a href="https://doi.org/10.1523/JNEUROSCI.15-03-01768.1995" className="underline" target="_blank" rel="noopener noreferrer">10.1523/JNEUROSCI.15-03-01768.1995</a>
+            </li>
+            <li>
+              <strong>[29]</strong> Duman RS, Monteggia LM. A neurotrophic model for stress-related mood disorders. <em>Biological Psychiatry</em>. 2006;59(12):1116-1127. DOI : <a href="https://doi.org/10.1016/j.biopsych.2006.02.013" className="underline" target="_blank" rel="noopener noreferrer">10.1016/j.biopsych.2006.02.013</a>
+            </li>
+            <li>
+              <strong>[30]</strong> Molendijk ML et al. Serum BDNF concentrations as peripheral manifestations of depression: evidence from a systematic review and meta-analyses on 179 associations. <em>Molecular Psychiatry</em>. 2014;19(7):791-800. DOI : <a href="https://doi.org/10.1038/mp.2013.105" className="underline" target="_blank" rel="noopener noreferrer">10.1038/mp.2013.105</a>
             </li>
           </ol>
 

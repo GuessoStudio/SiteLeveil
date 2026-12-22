@@ -423,7 +423,7 @@ export default function BurnOut() {
 
           <h3>3. Réactiver le corps par l'exercice aérobie</h3>
           <p>
-            L'activité aérobie modérée (marche rapide, vélo, natation) augmente le BDNF, une protéine qui favorise la neuroplasticité et soutient la restauration des circuits préfrontaux. Inutile de viser la performance : l'objectif est de réactiver le corps en douceur, pas d'ajouter une nouvelle source de stress. 20 à 30 minutes plusieurs fois par semaine suffisent pour amorcer l'effet.
+            L'activité aérobie modérée (marche rapide, vélo, natation) augmente le <Link to="/blog/bdnf-augmenter-naturellement-neurosciences/" className="text-violet-600 dark:text-violet-400 underline underline-offset-2">BDNF</Link>, une protéine qui favorise la neuroplasticité et soutient la restauration des circuits préfrontaux. Inutile de viser la performance : l'objectif est de réactiver le corps en douceur, pas d'ajouter une nouvelle source de stress. 20 à 30 minutes plusieurs fois par semaine suffisent pour amorcer l'effet.
           </p>
 
           <h3>4. Réduire la charge cognitive</h3>
