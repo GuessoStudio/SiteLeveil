@@ -299,7 +299,7 @@ const HabitTracker = () => {
           </header>
 
           {/* Actions bar */}
-          <div className="flex justify-between items-center mb-8 gap-4">
+          <div className="flex flex-wrap justify-between items-center mb-8 gap-4">
             <button
               onClick={() => setShowAdd(!showAdd)}
               className="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg font-semibold transition-colors flex items-center gap-2"
@@ -466,7 +466,7 @@ const HabitTracker = () => {
             {/* Right side - Calendar and stats */}
             <div className="lg:col-span-2 space-y-6">
               {selected ? (
-                <div className="bg-white dark:bg-neutral-800 rounded-2xl p-6 shadow-lg">
+                <div className="bg-white dark:bg-neutral-800 rounded-2xl p-4 sm:p-6 shadow-lg">
                   <div className="flex items-center justify-between mb-6">
                     <h3 className="text-xl font-semibold flex items-center gap-3">
                       <div className="w-5 h-5 rounded-full" style={{ backgroundColor: selected.color }} />
@@ -494,10 +494,10 @@ const HabitTracker = () => {
                   </div>
 
                   {/* Week header */}
-                  <div className="grid grid-cols-8 gap-2 mb-2">
-                    <div className="text-sm font-medium text-neutral-500 dark:text-neutral-400 p-2"></div>
+                  <div className="grid grid-cols-7 sm:grid-cols-8 gap-1 sm:gap-2 mb-2">
+                    <div className="hidden sm:block text-sm font-medium text-neutral-500 dark:text-neutral-400 p-2"></div>
                     {weekDays.map(day => (
-                      <div key={day} className="text-sm font-medium text-neutral-500 dark:text-neutral-400 text-center p-2">
+                      <div key={day} className="text-sm font-medium text-neutral-500 dark:text-neutral-400 text-center py-2 sm:px-2">
                         {day}
                       </div>
                     ))}
@@ -505,8 +505,8 @@ const HabitTracker = () => {
 
                   {/* Calendar grid */}
                   <div className="space-y-2">
-                    <div className="grid grid-cols-8 gap-2">
-                      <div className="text-sm font-medium text-neutral-600 dark:text-neutral-300 flex items-center">
+                    <div className="grid grid-cols-7 sm:grid-cols-8 gap-1 sm:gap-2">
+                      <div className="hidden sm:flex text-sm font-medium text-neutral-600 dark:text-neutral-300 items-center">
                         {selected.name}
                       </div>
                       {Array.from({ length: 7 }).map((_, colIdx) => {
@@ -524,7 +524,7 @@ const HabitTracker = () => {
                             key={colIdx}
                             onClick={() => toggleCompletion(selected.id, dateKey)}
                             className={`
-                              w-8 h-8 rounded-lg border-2 transition-all duration-200 flex items-center justify-center text-sm font-semibold
+                              w-8 h-8 justify-self-center sm:justify-self-auto rounded-lg border-2 transition-all duration-200 flex items-center justify-center text-sm font-semibold
                               ${isDone
                                 ? `border-transparent text-white shadow-md`
                                 : `border-neutral-300 dark:border-neutral-600 text-neutral-600 dark:text-neutral-300 hover:border-neutral-400 dark:hover:border-neutral-500`
