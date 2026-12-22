@@ -293,8 +293,8 @@ export const articles: ArticleData[] = [
     },
     {
         id: 27,
-        title: "Biais cognitifs : la liste des 12 plus courants (et comment les contrer)",
-        excerpt: "Les 12 biais cognitifs les plus courants avec leur origine expérimentale (Kahneman, Tversky, Wason), le mécanisme Système 1 et les stratégies validées pour les réduire.",
+        title: "Biais cognitif : définition, liste et 13 exemples concrets",
+        excerpt: "Une définition simple, un tableau de 13 exemples avec l'expérience d'origine de chacun, ce que les chercheurs discutent encore et quatre réflexes pour limiter ses erreurs.",
         category: "Psychologie",
         readTime: 15,
         date: "2026-06-22",
