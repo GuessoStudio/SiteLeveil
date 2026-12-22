@@ -21,6 +21,7 @@ export const SLUGS_SANTE = new Set<string>([
   "regulation-emotionnelle-techniques-psychologie",
   "bdnf-augmenter-naturellement-neurosciences",
   "systeme-limbique-cerveau-emotionnel",
+  "neuroplasticite-cerveau",
 ]);
 
 export default function ArticleConfiance({ slug }: { slug: string }) {
