@@ -10,11 +10,6 @@
 [functions]
   directory = "netlify/functions"
 
-# Edge Functions
-[[edge_functions]]
-path = "/og"
-function = "og"
-
 # Headers
 [[headers]]
   for = "/sw.js"

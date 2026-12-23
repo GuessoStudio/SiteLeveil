@@ -66,8 +66,7 @@ for (const file of walk(SRC)) {
     ]) {
       for (const m of line.matchAll(re)) {
         const raw = m[1];
-        // Les URLs générées dynamiquement (/og?title=…) ne sont pas des fichiers.
-        if (raw.startsWith("/og?") || raw.startsWith("//")) continue;
+        if (raw.startsWith("//")) continue;
         if (resolves(raw)) continue;
         offenders.push({
           file: path.relative(ROOT, file),

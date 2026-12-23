@@ -76,7 +76,7 @@ export default function FormationHabitudes() {
   const [leadModalOpen, setLeadModalOpen] = useState(false);
   const site = import.meta.env.VITE_SITE_URL?.replace(/\/$/, "") || "https://leveilmental.fr";
   const url = `${site}/blog/${meta.slug}/`;
-  const og = `${site}/og?title=${encodeURIComponent(meta.title)}&tag=${encodeURIComponent(meta.category)}`;
+  const og = `${site}/images/og/${meta.slug}.jpg`;
   const coverImageUrl = `${site}${meta.cover}.webp`;
 
   // ==================== SCHEMAS JSON-LD ====================

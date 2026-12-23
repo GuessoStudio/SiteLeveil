@@ -68,7 +68,7 @@ export default function NeuroDopamineRoutine() {
   const coverImageUrl = `${site}${meta.cover}.webp`;
 
   // OG image custom (ton système génère auto si tu veux, mais garder custom = mieux)
-  const og = `${site}/og?title=${encodeURIComponent(meta.title)}&tag=${encodeURIComponent(meta.category)}`;
+  const og = `${site}/images/og/${meta.slug}.jpg`;
 
   // ==================== SCHEMAS JSON-LD ====================
 
