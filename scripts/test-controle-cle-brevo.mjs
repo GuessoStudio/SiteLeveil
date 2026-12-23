@@ -100,6 +100,27 @@ test('Healthchecks en panne ou adresse inconnue : une seconde tentative, erreur 
   assert.match(inconnue.texte, /non pris en compte/)
 })
 
+test('Réponses Healthchecks invalides : jamais prises pour un succès, jamais recopiées', async () => {
+  const page = `<html>erreur ${ALERTE}</html>`
+  for (const reponse of ['', 'OK (rate limited)', page, 400, 404, 429, 500, erreur('TimeoutError'), erreur('AbortError')]) {
+    for (const [statut, suffixe] of [[200, 'réussi'], [401, '/fail']]) {
+      const r = await lancer({ brevo: [statut], alerte: [reponse] })
+      assert.deepEqual([r.signaux, r.pauses], [[suffixe, suffixe], [1000]])
+      assert.match(r.texte, /non pris en compte|injoignable/)
+    }
+  }
+})
+
+test('Chaque appel a un délai limite et refuse les redirections', async () => {
+  const r = await lancer({ brevo: [503, 401], alerte: [500] })
+  const appels = [...r.appels.brevo, ...r.appels.alerte]
+  assert.equal(appels.length, 4)
+  for (const { init } of appels) {
+    assert.ok(init.signal instanceof AbortSignal)
+    assert.equal(init.redirect, 'error')
+  }
+})
+
 test('Adresse d’alerte absente ou étrangère : aucun appel, erreur consignée', async () => {
   for (const url of [undefined, '', 'https://example.org/x', 'http' + ALERTE.slice(5), ALERTE + '/fail', ALERTE.replace('hc-ping.com', 'hc-ping.com.example.org')]) {
     const r = await lancer({ env: { BREVO_API_KEY: CLE, ALERTE_BREVO_URL: url } })
