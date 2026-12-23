@@ -69,9 +69,22 @@ export default function SiteAnalytics() {
     close()
   }
 
+  // Barre courte à l'arrivée. Masquée pendant les questions du Big Five (analytics-privacy.css) :
+  // sans réponse du visiteur, aucune statistique facultative n'est envoyée.
+  if (!open) return (
+    <section className="privacy-bar" aria-label="Statistiques facultatives">
+      <p><strong>Statistiques facultatives.</strong> Pouvons-nous compter l’usage du test Big Five et la publication qui vous a conduit ici ? Jamais vos réponses. Une mesure anonyme des pages existe aussi.{' '}
+        <button type="button" className="privacy-more" onClick={() => window.dispatchEvent(new Event(openEvent))}>Personnaliser ou m’opposer</button></p>
+      <div className="privacy-actions">
+        <button type="button" onClick={() => apply({ audience: false, marketing: false })}>Refuser</button>
+        <button type="button" onClick={() => apply({ audience: true, marketing: true })}>Accepter</button>
+      </div>
+    </section>
+  )
+
   return (
     <section className="privacy-panel" ref={panel} tabIndex={-1} aria-labelledby="analytics-privacy-title"
-      onKeyDown={event => { if (event.key === 'Escape' && open) close() }}>
+      onKeyDown={event => { if (event.key === 'Escape') close() }}>
       <div className="privacy-heading">
         <span className="privacy-icon"><Shield size={20} aria-hidden="true" /></span>
         <div>
@@ -98,7 +111,7 @@ export default function SiteAnalytics() {
       </div>
       <div className="privacy-anonymous">
         <h3 className="privacy-title">Mesure d’audience anonyme</h3>
-        {open && <p>Compte, par mois, les pages lues, le défilement, le temps de lecture et les fiches téléchargées.</p>}
+        <p>Compte, par mois, les pages lues, le défilement, le temps de lecture et les fiches téléchargées.</p>
         <p role="status">{opposition === 'none'
           ? 'Active, sans cookie de suivi ni identifiant. Elle ne demande pas d’accord, mais vous pouvez vous y opposer.'
           : opposition === 'chosen' ? 'Vous vous y êtes opposé : rien n’est compté.'

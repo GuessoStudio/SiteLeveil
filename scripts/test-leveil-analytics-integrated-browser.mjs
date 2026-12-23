@@ -74,7 +74,7 @@ try {
   await vite.listen()
   await command('set', 'viewport', '1440', '1080')
   await command('open', page)
-  await wait("!!document.querySelector('.privacy-panel') && document.querySelector('.bfas-hero .bfas-primary')?.disabled === false")
+  await wait("!!document.querySelector('.privacy-bar') && document.querySelector('.bfas-hero .bfas-primary')?.disabled === false")
   if (captures) {
     await mkdir(captures, { recursive: true })
     await command('screenshot', resolve(captures, 'consentement-analytics-1-ordinateur.png'))
@@ -85,6 +85,8 @@ try {
   await evaluate("document.querySelector('.bfas-hero .bfas-primary').click(); true")
   await wait("!!document.querySelector('.bfas-options input')")
   assert.equal(calls.length, 0)
+  // La barre est masquée pendant les questions : le refus passe par le pied de page.
+  await pressNamed('Préférences de confidentialité')
   await pressNamed('Refuser les deux')
   assert.equal(calls.length, 0)
 

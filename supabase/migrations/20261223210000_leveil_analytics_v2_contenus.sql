@@ -155,6 +155,10 @@ $$;
 -- Masquage « masquage-2 », appliqué dans la base : dizaine la plus proche, comme le
 -- recommande la CNIL. De 0 à 9, toujours « < 10 » : zéro n'est pas distingué, pour
 -- qu'aucune absence ne puisse être déduite.
+-- Ces nombres sont des VUES, jamais des visiteurs : une même personne peut en produire
+-- dix. Le seuil limite les recoupements ; l'anonymat repose d'abord sur l'absence
+-- d'identifiant. Le détail de lecture d'une page n'est donc rendu qu'à partir de 30 vues,
+-- et le total des pages peu lues n'est pas publié (il réduisait trop l'incertitude).
 create function leveil_private.mask_ten(n bigint) returns jsonb
 language sql immutable set search_path = ''
 return case when coalesce(n, 0) < 10 then to_jsonb('< 10'::text)
@@ -175,15 +179,14 @@ as $$
   select jsonb_build_object(
     'month', p_month,
     'site', leveil_private.mask_ten((select sum(views)::bigint from pages)),
-    'low_audience', leveil_private.mask_ten((select sum(views)::bigint from pages where views < 10)),
     'pages', coalesce((
       select jsonb_agg(jsonb_build_object(
         'path', s.path,
         'views', leveil_private.mask_ten(s.views::bigint),
-        'engagement', (
+        'engagement', case when s.views >= 30 then (
           select jsonb_agg(jsonb_build_object('metric', b.metric, 'detail', b.detail,
                    'value', leveil_private.mask_ten(d.hits::bigint)) order by b.rank)
-            from bins b left join m d on d.path = s.path and d.metric = b.metric and d.detail = b.detail),
+            from bins b left join m d on d.path = s.path and d.metric = b.metric and d.detail = b.detail) end,
         'downloads', coalesce((
           select jsonb_agg(jsonb_build_object('detail', d.detail, 'value', leveil_private.mask_ten(d.hits::bigint)) order by d.detail)
             from m d where d.path = s.path and d.metric = 'download' and d.hits >= 10), '[]'::jsonb)
@@ -213,6 +216,7 @@ begin
   end if;
   return jsonb_build_object(
     'rules', 'masquage-2',
+    'unit', 'vues',
     'current', leveil_private.content_month(p_synthetic, p_month),
     'comparison', leveil_private.content_month(p_synthetic,
       (p_month - case when p_compare = 'previous' then interval '1 month' else interval '12 months' end)::date),

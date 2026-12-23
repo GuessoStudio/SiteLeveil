@@ -37,6 +37,8 @@ after(() => command('close'))
 test('BFAS-40 en navigateur · consentement, campagnes, retrait, indisponibilité et données envoyées', async () => {
   await command('set', 'viewport', '1440', '1080')
   await command('open', tagged)
+  await wait("!!document.querySelector('.privacy-bar')")
+  await press('.privacy-more')
   await wait("!!document.querySelector('.privacy-panel')")
   await picture('preferences-bfas40.png')
   assert.equal(await evaluate("performance.getEntriesByType('resource').filter(entry => entry.name.includes('/collect')).length"), 0)

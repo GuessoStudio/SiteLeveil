@@ -34,6 +34,14 @@
 .privacy-anonymous button { padding: .5rem .9rem; min-height: 2.65rem; border: 1px solid #8874cb; border-radius: .55rem; font-size: .84rem; font-weight: 650; }
 .privacy-notice { display: inline-block; margin-top: .65rem; font-size: .78rem; text-decoration: underline; text-underline-offset: .15em; }
 .privacy-panel :focus-visible { outline: 2px solid #9269ee; outline-offset: 3px; }
+/* Barre d'arrivée : ne couvre jamais les questions du Big Five. */
+.privacy-bar { position: fixed; z-index: 60; inset: auto 1.25rem 1.25rem auto; width: min(26rem, calc(100vw - 2.5rem)); padding: .85rem 1rem; border-radius: 1rem; background: #fff; color: #242044; border: 1px solid #e4dff4; box-shadow: 0 16px 54px #22164534; }
+.dark .privacy-bar { background: #232034; color: #f3efff; border-color: #494163; }
+.privacy-bar p { font-size: .8rem; line-height: 1.4; margin: 0 0 .6rem; }
+.privacy-more { text-decoration: underline; text-underline-offset: .15em; font-weight: 600; }
+.privacy-bar :focus-visible { outline: 2px solid #9269ee; outline-offset: 3px; }
+body:has(.bfas-quiz) .privacy-bar { display: none; }
 @media (max-width: 550px) {
+  .privacy-bar { inset: auto .5rem .5rem; width: auto; padding: .7rem .8rem; }
   .privacy-panel { inset: auto .65rem .65rem; width: auto; padding: .9rem; }
 }
