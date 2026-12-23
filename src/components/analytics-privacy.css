@@ -40,8 +40,13 @@
 .privacy-bar p { font-size: .8rem; line-height: 1.4; margin: 0 0 .6rem; }
 .privacy-more { text-decoration: underline; text-underline-offset: .15em; font-weight: 600; }
 .privacy-bar :focus-visible { outline: 2px solid #9269ee; outline-offset: 3px; }
-body:has(.bfas-quiz) .privacy-bar { display: none; }
+body:has(.bfas-quiz) .privacy-bar, .privacy-bar-inline { display: none; }
 @media (max-width: 550px) {
   .privacy-bar { inset: auto .5rem .5rem; width: auto; padding: .7rem .8rem; }
   .privacy-panel { inset: auto .65rem .65rem; width: auto; padding: .9rem; }
+}
+/* Petits téléphones, accueil du Big Five : la barre est dans la page, jamais par-dessus les boutons. */
+@media (max-width: 380px) {
+  body:has(.privacy-bar-inline) .privacy-bar:not(.privacy-bar-inline) { display: none; }
+  .privacy-bar.privacy-bar-inline { display: block; position: static; width: auto; margin-top: .75rem; box-shadow: none; }
 }
