@@ -8,6 +8,9 @@ export const pages = {
   neuroplasticite: { path: '/blog/neuroplasticite-cerveau', label: 'Neuroplasticité : comment reprogrammer son cerveau', kind: 'article' },
   ecoute: { path: '/blog/ecoute-active-technique-carl-rogers', label: 'Écoute active', kind: 'article' },
   bfas40: { path: '/test-personnalite-big-five', label: 'Big Five · BFAS-40', kind: 'test' },
+  // Pseudo-page : le formulaire du guide « Le deuxième regard » (accueil et modale des
+  // fiches). `pageForPath` ne la renvoie jamais : aucune vue de page n'est comptée sous ce nom.
+  guide: { path: '/#newsletter', label: 'Formulaire du guide', kind: 'form' },
 } as const
 
 export type Page = keyof typeof pages
@@ -19,13 +22,28 @@ export const actions = {
   png: 'Clics PNG',
   share: 'Actions de partage',
   copy: 'Liens copiés',
+  exposure: 'Formulaire vu',
+  request: 'Inscriptions demandées',
 } as const
 
 export type Action = keyof typeof actions
 export type Counts = Record<Action, number>
 
 export function emptyCounts(): Counts {
-  return { view: 0, start: 0, finish: 0, png: 0, share: 0, copy: 0 }
+  return { view: 0, start: 0, finish: 0, png: 0, share: 0, copy: 0, exposure: 0, request: 0 }
+}
+
+// Actions acceptées pour chaque type de page. Le formulaire du guide n'a pas de « vue » :
+// son affichage est compté à part (`exposure`) pour ne pas gonfler les vues de pages.
+export const pageActions = {
+  page: ['view'],
+  article: ['view'],
+  test: ['view', 'start', 'finish', 'png', 'share', 'copy'],
+  form: ['exposure', 'request'],
+} as const satisfies Record<(typeof pages)[keyof typeof pages]['kind'], readonly Action[]>
+
+export function actionAllowed(page: Page, action: Action): boolean {
+  return (pageActions[pages[page].kind] as readonly Action[]).includes(action)
 }
 
 export const sources = {
@@ -56,6 +74,12 @@ export const campaigns = {
     label: 'Série vidéo Big Five',
     channels: ['facebook', 'instagram', 'youtube', 'tiktok'],
     contents: { mbti: 'facebook', ambivert: 'facebook', 'en-boucle': 'facebook', maitrise: 'facebook', changer: 'facebook' },
+  },
+  // Vidéos qui renvoient vers le guide gratuit (utm_campaign=deuxieme-regard).
+  'deuxieme-regard': {
+    label: 'Guide « Le deuxième regard »',
+    channels: ['tiktok', 'instagram', 'youtube', 'facebook'],
+    contents: {},
   },
 } as const satisfies Record<string, { label: string; channels: readonly Source[]; contents: Record<string, Source> }>
 
@@ -96,7 +120,8 @@ export function hasKey<T extends object>(table: T, key: unknown): key is keyof T
 
 export function pageForPath(path: string): Page | undefined {
   const cleanPath = path.replace(/\/+$/, '') || '/'
-  return (Object.keys(pages) as Page[]).find(page => pages[page].path === cleanPath)
+  // Le formulaire du guide n'est pas une page : il n'est jamais renvoyé ici.
+  return (Object.keys(pages) as Page[]).find(page => pages[page].kind !== 'form' && pages[page].path === cleanPath)
 }
 
 const parisDate = new Intl.DateTimeFormat('en-CA', {

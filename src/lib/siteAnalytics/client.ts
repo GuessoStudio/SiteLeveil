@@ -7,6 +7,12 @@ export const analyticsProduction = import.meta.env.VITE_LEVEIL_ANALYTICS === '1'
 export const analyticsEnabled = analyticsLocal || analyticsProduction
 const policy = analyticsLocal ? SIMULATION_POLICY : POLICY_VERSION
 export const preferencesKey = 'leveil:analytics-preferences'
+// Date (chosenAt) du dernier choix fait avec le texte du bandeau qui mentionne le
+// formulaire du guide. Un accord plus ancien, donné sur l'ancien texte, ne couvre
+// pas cette mesure : le formulaire n'est alors pas compté (aucune autre mesure
+// n'est modifiée et aucun nouvel accord n'est réclamé).
+export const guideScopeKey = 'leveil:analytics-guide-scope'
+let guideScope: number | null = null
 const retention = 180 * 24 * 60 * 60 * 1000
 const attributionWindow = 30 * 60 * 1000
 
@@ -82,6 +88,9 @@ export function savePreferences(choices: Consent) {
   if (!analyticsEnabled) return
   const value = { ...choices, version: policy, chosenAt: Math.floor(Date.now() / 60_000) * 60_000 } as const
   const previous = receipt
+  // Avant setReceipt : les abonnés notifiés doivent déjà voir la portée à jour.
+  guideScope = value.chosenAt
+  try { window.localStorage.setItem(guideScopeKey, String(value.chosenAt)) } catch { /* Gardé en mémoire. */ }
   setReceipt(value)
   if (analyticsProduction && !analyticsLocal && (value.audience || value.marketing || previous?.audience || previous?.marketing)) void prepareProof(value)
   try { window.localStorage.setItem(preferencesKey, JSON.stringify(value)) } catch { /* Le choix reste en mémoire. */ }
@@ -94,11 +103,13 @@ export function currentConsent(): Receipt | null {
 
 let throttledUntil = 0
 
-export function sendAction(page: Page, action: Action) {
-  if (!analyticsEnabled || Date.now() < throttledUntil) return
+// Renvoie true si l'événement part vers le serveur (consentement présent), false sinon :
+// l'appelant peut ainsi réessayer plus tard au lieu de le croire compté.
+export function sendAction(page: Page, action: Action): boolean {
+  if (!analyticsEnabled || Date.now() < throttledUntil) return false
   initializePreferences()
   const choices = currentConsent()
-  if (!choices?.audience && !choices?.marketing) return
+  if (!choices?.audience && !choices?.marketing) return false
   const market = attribution && Date.now() < attribution.validUntil ? attribution.value : { source: 'unknown' as const }
   if (attribution && Date.now() >= attribution.validUntil) attribution = null
 
@@ -119,6 +130,22 @@ export function sendAction(page: Page, action: Action) {
       }
     }).catch(() => { /* Le questionnaire reste utilisable même si le serveur est indisponible. */ })
   }
+  return true
+}
+
+function guideScopeMatches(choices: Receipt) {
+  if (guideScope === choices.chosenAt) return true
+  try { return window.localStorage.getItem(guideScopeKey) === String(choices.chosenAt) } catch { return false }
+}
+
+// Mesure du formulaire du guide : seulement si l'accord en vigueur a été donné avec
+// le texte du bandeau qui la mentionne.
+export function sendGuideAction(action: 'exposure' | 'request'): boolean {
+  if (!analyticsEnabled) return false
+  initializePreferences()
+  const choices = currentConsent()
+  if (!choices || (!choices.audience && !choices.marketing) || !guideScopeMatches(choices)) return false
+  return sendAction('guide', action)
 }
 
 function post(endpoint: string, value: Receipt | EventInput, credentials: RequestCredentials) {

@@ -1,8 +1,18 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { CheckCircle, Loader2 } from 'lucide-react'
+import { sendGuideAction, subscribe } from '../lib/siteAnalytics/client'
 
 type Status = 'idle' | 'loading' | 'success' | 'error'
+
+// Mesure agrégée (L'Éveil Analytics), seulement avec le consentement du visiteur :
+// un compteur par jour, sans adresse e-mail ni identifiant. Chaque formulaire compte
+// au plus un affichage et une demande par chargement du site, même s'il est rouvert.
+// Un événement n'est marqué comme compté que s'il est réellement parti : sans
+// consentement, rien n'est envoyé ni retenu, et un accord donné ensuite permet de
+// compter le formulaire s'il est (ou redevient) visible.
+const affiches = new Set<string>()
+const demandes = new Set<string>()
 
 /**
  * Formulaire d'envoi du guide gratuit « Le deuxième regard », partagé par la
@@ -23,6 +33,33 @@ export default function GuideSignupForm({ idp }: { idp: string }) {
   const [confirmation, setConfirmation] = useState(false)
   // Champ piège invisible : un humain le laisse vide, un robot le remplit.
   const [site, setSite] = useState('')
+  const formulaire = useRef<HTMLFormElement>(null)
+
+  // « Formulaire vu » : au moins la moitié du formulaire visible, ou, pour un
+  // formulaire plus haut que l'écran, au moins la moitié de la hauteur de l'écran.
+  useEffect(() => {
+    const element = formulaire.current
+    if (!element || affiches.has(idp) || typeof IntersectionObserver === 'undefined') return
+    let visible = false
+    let arret = () => {}
+    const tenter = () => {
+      if (!visible || affiches.has(idp) || !sendGuideAction('exposure')) return
+      affiches.add(idp)
+      arret()
+    }
+    const observer = new IntersectionObserver(entries => {
+      const entree = entries[entries.length - 1]
+      const ecran = entree.rootBounds?.height ?? window.innerHeight
+      visible = entree.isIntersecting
+        && (entree.intersectionRatio >= 0.5 || entree.intersectionRect.height >= ecran * 0.5)
+      tenter()
+    }, { threshold: [0, 0.25, 0.5, 0.75, 1] })
+    // Accord donné ou retiré pendant que le formulaire est affiché.
+    const desabonner = subscribe(tenter)
+    arret = () => { observer.disconnect(); desabonner() }
+    observer.observe(element)
+    return arret
+  }, [idp])
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -45,6 +82,9 @@ export default function GuideSignupForm({ idp }: { idp: string }) {
       const data = await res.json().catch(() => ({}))
       setConfirmation(data?.confirmation === true)
       setStatus('success')
+      // « Inscription demandée » : seulement après une réponse positive du serveur.
+      // La confirmation par e-mail, elle, se lit dans Brevo.
+      if (!demandes.has(idp) && sendGuideAction('request')) demandes.add(idp)
     } catch {
       setStatus('error')
     }
@@ -93,7 +133,7 @@ export default function GuideSignupForm({ idp }: { idp: string }) {
           </p>
         </div>
       ) : (
-        <form onSubmit={handleSubmit} noValidate className="space-y-5">
+        <form ref={formulaire} onSubmit={handleSubmit} noValidate className="space-y-5">
           <div>
             <label htmlFor={`${idp}-email`} className="block text-sm font-medium text-neutral-700 dark:text-neutral-300 mb-1.5">
               Email

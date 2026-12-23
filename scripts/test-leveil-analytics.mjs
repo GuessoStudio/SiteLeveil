@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { readdirSync, readFileSync } from 'node:fs'
 import { after, test } from 'node:test'
 import { createServer } from 'vite'
 
@@ -9,7 +10,7 @@ const { createLocalStore, reportCsv, seedLocalStore } = await loader.ssrLoadModu
 const { publishedReport } = await loader.ssrLoadModule('/server/analytics-published.ts')
 const { parseFilters } = await loader.ssrLoadModule('/server/analytics-validation.ts')
 const { localAnalyticsPlugin, parseEvent } = await loader.ssrLoadModule('/server/analytics-local.ts')
-const { SIMULATION_POLICY: POLICY_VERSION, API, periodFor, dayKey } = await loader.ssrLoadModule('/src/lib/siteAnalytics/model.ts')
+const { SIMULATION_POLICY: POLICY_VERSION, API, periodFor, dayKey, pageForPath, pages, pageActions, campaigns } = await loader.ssrLoadModule('/src/lib/siteAnalytics/model.ts')
 const valid = { page: 'bfas40', action: 'start', policy: POLICY_VERSION, audience: true, marketing: null }
 const tagged = { source: 'instagram', campaign: 'big-five-lancement', content: 'reel-big-five' }
 
@@ -63,6 +64,60 @@ test('Contrat strict, aucun champ libre ni événement sur une page tierce au qu
   assert.equal(parseEvent({ ...valid, marketing: { ...tagged, url: 'https://exemple.invalid' } }, POLICY_VERSION), undefined)
   assert.equal(parseEvent({ ...valid, marketing: { ...tagged, source: 'facebook' } }, POLICY_VERSION), undefined)
   assert.equal(parseEvent({ ...valid, marketing: { campaign: 'big-five-lancement', source: 'google' } }, POLICY_VERSION), undefined)
+})
+
+test('Formulaire du guide : deux actions propres, aucune vue de page, campagne vidéo dédiée', () => {
+  const guide = { ...valid, page: 'guide' }
+  for (const action of ['exposure', 'request']) {
+    assert.deepEqual(parseEvent({ ...guide, action }, POLICY_VERSION), { ...guide, action }, action)
+  }
+  // Pas de « vue » sur le formulaire, pas d'action du formulaire ailleurs.
+  for (const action of ['view', 'start', 'finish', 'png', 'share', 'copy']) {
+    assert.equal(parseEvent({ ...guide, action }, POLICY_VERSION), undefined, action)
+  }
+  for (const page of ['home', 'blog', 'neuroplasticite', 'ecoute', 'bfas40']) {
+    for (const action of ['exposure', 'request']) {
+      assert.equal(parseEvent({ ...valid, page, action }, POLICY_VERSION), undefined, page + ' ' + action)
+    }
+  }
+  // Aucun champ libre : ni e-mail, ni prénom, ni choix de newsletter.
+  for (const extra of ['email', 'prenom', 'newsletter']) {
+    assert.equal(parseEvent({ ...guide, action: 'request', [extra]: 'fictif' }, POLICY_VERSION), undefined, extra)
+  }
+  // Le chemin du formulaire n'est jamais celui d'une page vue.
+  assert.equal(pageForPath('/'), 'home')
+  assert.equal(pageForPath(pages.guide.path), undefined)
+  // Campagne des vidéos : canal exact, sans code de contenu.
+  const video = { source: 'tiktok', campaign: 'deuxieme-regard' }
+  assert.deepEqual(readAttribution('?utm_source=tiktok&utm_campaign=deuxieme-regard', ''), video)
+  assert.deepEqual(readAttribution('?utm_source=tiktok&utm_campaign=deuxieme-regard&utm_content=moise', ''), video)
+  assert.deepEqual(parseEvent({ ...guide, action: 'request', marketing: video }, POLICY_VERSION)?.marketing, video)
+  assert.equal(parseEvent({ ...guide, action: 'request', marketing: { ...video, content: 'moise' } }, POLICY_VERSION), undefined)
+  assert.equal(parseEvent({ ...guide, action: 'request', marketing: { source: 'google', campaign: 'deuxieme-regard' } }, POLICY_VERSION), undefined)
+})
+
+test('Les affichages du formulaire ne gonflent pas les vues de pages', () => {
+  const store = createLocalStore()
+  for (const day of ['2026-12-01', '2026-12-02']) {
+    store.increment(day, 'home', 'audience', 'view', null, 40)
+    store.increment(day, 'guide', 'audience', 'exposure', null, 25)
+    store.increment(day, 'guide', 'audience', 'request', null, 6)
+  }
+  const report = store.report(new Date('2026-12-04T10:00:00Z'), { days: 7, grain: 'week', stream: 'audience' }, true)
+  assert.equal(report.totals.view, 80)
+  assert.equal(report.totals.exposure, 50)
+  assert.equal(report.totals.request, 12)
+  const guide = report.pages.find(row => row.key === 'guide')
+  assert.equal(guide?.counts.view, 0)
+})
+
+test('La dernière migration accepte exactement les pages, actions et campagnes du modèle', () => {
+  const folder = new URL('../supabase/migrations/', import.meta.url)
+  const latest = readdirSync(folder).filter(name => name.includes('leveil_analytics')).sort().at(-1)
+  const sql = readFileSync(new URL(latest, folder), 'utf8')
+  for (const page of Object.keys(pages)) assert.match(sql, new RegExp(`'${page}'`), page)
+  for (const action of new Set(Object.values(pageActions).flat())) assert.match(sql, new RegExp(`'${action}'`), action)
+  for (const campaign of Object.keys(campaigns)) assert.match(sql, new RegExp(`campaign = '${campaign}'`), campaign)
 })
 
 test('Cellules fixes avant tout regroupement, sorties séparées et CSV aligné', () => {

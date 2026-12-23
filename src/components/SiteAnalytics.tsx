@@ -73,7 +73,7 @@ export default function SiteAnalytics() {
         <legend className="sr-only">Finalités des statistiques facultatives</legend>
         <label><input type="checkbox" checked={choices.audience}
           onChange={event => setChoices({ ...choices, audience: event.currentTarget.checked })} />
-          <span><strong>Audience du site</strong><small>Mesurer les pages consultées et l’usage des questionnaires.</small></span>
+          <span><strong>Audience du site</strong><small>Mesurer les pages consultées, l’usage des questionnaires et l’affichage et l’envoi du formulaire du guide.</small></span>
         </label>
         <label><input type="checkbox" checked={choices.marketing}
           onChange={event => setChoices({ ...choices, marketing: event.currentTarget.checked })} />

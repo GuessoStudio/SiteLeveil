@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
-import { Activity, ArrowUpRight, BarChart3, Download, FileDown, Flag, Gauge, Link2, Lock, LogOut, PlayCircle, RefreshCw, Share2, Target } from 'lucide-react'
+import { Activity, ArrowUpRight, BarChart3, Download, Eye, FileDown, Flag, Gauge, Link2, Lock, LogOut, Mail, PlayCircle, RefreshCw, Share2, Target } from 'lucide-react'
 import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import { actions, API, campaigns, pages, sources, type Action, type Campaign, type Filters, type Report, type ReportRow } from '../lib/siteAnalytics/model'
 import { analyticsLocal } from '../lib/siteAnalytics/client'
@@ -253,6 +253,8 @@ export default function AnalyticsDashboard() {
             <Metric label="Clics de téléchargement PNG" icon={<FileDown size={18} />} value={counts('png')} />
             <Metric label="Actions de partage" icon={<Share2 size={18} />} value={counts('share')} />
             <Metric label="Liens copiés" icon={<Link2 size={18} />} value={counts('copy')} />
+            <Metric label="Formulaire du guide vu" icon={<Eye size={18} />} value={counts('exposure')} />
+            <Metric label="Inscriptions demandées (guide)" icon={<Mail size={18} />} value={counts('request')} />
             {marketing && <Metric label="Vues d’origine connue" icon={<Target size={18} />} value={coverage} />}
           </section>
           <section className="analytics-card analytics-chart">
@@ -286,17 +288,18 @@ export default function AnalyticsDashboard() {
             </details>
           </section>
           <div className="analytics-grid">
-            <Table title="Pages et articles" label="Page" rows={report.pages} columns={['view']} />
+            <Table title="Pages et articles" label="Page" rows={report.pages.filter(row => row.key !== 'guide')} columns={['view']} />
             <Table title="Questionnaires" label="Questionnaire" rows={report.pages.filter(row => row.key === 'bfas40')} columns={['start', 'finish', 'png', 'share', 'copy']} />
+            <Table title="Guide « Le deuxième regard »" label="Formulaire" rows={report.pages.filter(row => row.key === 'guide')} columns={['exposure', 'request']} />
             {marketing && <>
-              <Table title="Sources et réseaux" label="Origine" rows={report.sources} columns={['view', 'start', 'finish']} />
-              <Table title="Campagnes" label="Campagne" rows={report.campaigns} columns={['view', 'start', 'finish']} />
-              <Table title="Contenus" label="Code de contenu" rows={report.contents} columns={['view', 'start', 'finish']} />
+              <Table title="Sources et réseaux" label="Origine" rows={report.sources} columns={['view', 'start', 'finish', 'request']} />
+              <Table title="Campagnes" label="Campagne" rows={report.campaigns} columns={['view', 'start', 'finish', 'request']} />
+              <Table title="Contenus" label="Code de contenu" rows={report.contents} columns={['view', 'start', 'finish', 'request']} />
             </>}
           </div>
           <p className="analytics-footnote">{report.minimumGrain === 'week'
             ? 'Les graphiques, les ventilations et les totaux filtrés utilisent les périodes closes et des volumes arrondis par paliers de cinq. Les volumes les plus faibles sont regroupés ou masqués.'
-            : 'Simulation des détails sur les jours clos.'} Le rapport de complétion divise les fins par les débuts dans les groupes où les deux valeurs sont publiables. Les indicateurs comptent des événements. Un tiret indique une valeur non publiable.</p>
+            : 'Simulation des détails sur les jours clos.'} Le rapport de complétion divise les fins par les débuts dans les groupes où les deux valeurs sont publiables. Les indicateurs comptent des événements. Un tiret indique une valeur non publiable. Le guide : « Formulaire vu » compte au plus un affichage par formulaire et par chargement du site, « Inscriptions demandées » une réponse positive du serveur. Les confirmations, les téléchargements et les désabonnements se lisent dans Brevo.</p>
           {marketing && <p className="analytics-footnote">L’origine connue est calculée sur les vues publiables, avant les filtres d’acquisition. L’attribution se limite au même document, pendant 30 minutes.</p>}
         </>}
       </div>
