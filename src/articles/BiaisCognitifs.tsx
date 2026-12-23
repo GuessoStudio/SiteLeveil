@@ -572,7 +572,7 @@ export default function BiaisCognitifs() {
             <p className="text-xs font-bold text-violet-600 dark:text-violet-400 uppercase tracking-wide mb-2">Ressource gratuite</p>
             <p className="text-lg font-bold text-violet-900 dark:text-violet-100 mb-2">Fiche : 13 biais cognitifs et le réflexe anti-biais</p>
             <p className="text-sm text-violet-700 dark:text-violet-300 mb-4">
-              Une page à imprimer : 12 des 13 biais de cet article, plus les 4 questions à se poser avant une décision importante. Téléchargement libre, sans inscription. Tu pourras aussi recevoir le guide « Le deuxième regard » par email.
+              Un recto verso à imprimer : les 13 biais de cet article, une façon de contrer chacun, plus les 4 questions à se poser avant une décision importante. Téléchargement libre, sans inscription. Tu pourras aussi recevoir le guide « Le deuxième regard » par email.
             </p>
             <button
               type="button"
