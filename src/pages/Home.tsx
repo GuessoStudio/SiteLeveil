@@ -30,7 +30,7 @@ const Home = () => {
         title="L'Éveil Mental | Neurosciences et psychologie, sources à l'appui"
         description="L'Éveil Mental explique les neurosciences et la psychologie du quotidien : articles appuyés sur des études publiées, test de personnalité Big Five gratuit."
         path="/"
-        image="/images/og-default.webp"
+        image="/images/og/defaut.jpg"
       />
 
       {/* Hero — pas de fade-in, premier élément visible */}

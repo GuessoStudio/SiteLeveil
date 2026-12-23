@@ -41,26 +41,8 @@ function toAbsoluteUrl(input?: string) {
   return `${BASE_URL}${p}`;
 }
 
-// Générateur d'image OG automatique
-function generateOGImage(title: string, category?: string): string {
-  const baseUrl = "https://og-image.vercel.app";
-
-  const categoryConfig: Record<string, { bg: string; color: string }> = {
-    Psychologie: { bg: "ec4899", color: "white" },
-    Neurosciences: { bg: "3b82f6", color: "white" },
-    "Développement Personnel": { bg: "10b981", color: "white" },
-    "Relations Humaines": { bg: "8b5cf6", color: "white" },
-  };
-
-  const config = categoryConfig[category || ""] || { bg: "6366f1", color: "white" };
-
-  const encodedTitle = encodeURIComponent(title);
-  const encodedSubtitle = encodeURIComponent(
-    category ? `${category} • ${SITE_NAME}` : SITE_NAME
-  );
-
-  return `${baseUrl}/${encodedTitle}.png?theme=light&md=1&fontSize=72px&text=${encodedSubtitle}&bg=${config.bg}&color=${config.color}`;
-}
+// Image de partage des pages qui n'en fournissent pas (créée par scripts/generate-og-images.mjs)
+const DEFAULT_IMAGE = "/images/og/defaut.jpg";
 
 export default function SEO({
   title,
@@ -84,13 +66,7 @@ export default function SEO({
   // ✅ Auto-switch : si jsonLd est fourni, la page "prend la main"
   const hasCustomJsonLd = Array.isArray(jsonLd) && jsonLd.length > 0;
 
-  // OG image : utilise l'image fournie OU génère automatiquement
-  const ogImage =
-    toAbsoluteUrl(image) ||
-    generateOGImage(
-      title,
-      category || tags?.[0] || (type === "article" ? "Article" : undefined)
-    );
+  const ogImage = toAbsoluteUrl(image || DEFAULT_IMAGE);
 
   // Default schemas (filet de sécurité)
   const websiteLd = {

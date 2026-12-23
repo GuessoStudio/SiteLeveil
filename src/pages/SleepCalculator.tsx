@@ -70,7 +70,7 @@ const SleepCalculator: React.FC = () => {
                 title="Calculateur de sommeil : votre heure de coucher idéale"
                 description="Découvre ton heure de coucher optimale basée sur les cycles de sommeil de 90 min. Calcul gratuit personnalisé. Résultats instantanés."
                 path="/calculateur-sommeil/"
-                image="/images/og-default.webp"
+                image="/images/og/defaut.jpg"
                 type="website"
                 category="Neurosciences"
                 jsonLd={[

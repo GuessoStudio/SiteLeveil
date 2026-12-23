@@ -5,11 +5,11 @@
   "type": "module",
   "scripts": {
     "sitemap": "node scripts/generate-sitemap.mjs",
-    "images": "node scripts/generate-image-variants.mjs",
+    "images": "node scripts/generate-image-variants.mjs && node scripts/generate-og-images.mjs",
     "prebuild": "npm run validate:links && npm run validate:llms && npm run validate:assets && npm run validate:placeholders && npm run validate:inbound && npm run sitemap && npm run images",
     "dev": "vite",
     "analytics:local": "node scripts/analytics-local.mjs",
-    "build": "tsc && node scripts/build-ssg.mjs build && node scripts/optimize-html.mjs && node scripts/verifier-absence-ga4.mjs && node scripts/verifier-encodage.mjs",
+    "build": "tsc && node scripts/build-ssg.mjs build && node scripts/optimize-html.mjs && node scripts/verifier-absence-ga4.mjs && node scripts/verifier-encodage.mjs && node scripts/verifier-images-partage.mjs",
     "preview": "vite preview",
     "new-post": "node scripts/new-post.js",
     "build-content": "node scripts/build-content.js",
@@ -23,7 +23,6 @@
   },
   "dependencies": {
     "@netlify/functions": "^4.2.2",
-    "@vercel/og": "^0.8.5",
     "framer-motion": "^12.23.12",
     "fuse.js": "^6.6.2",
     "gsap": "^3.13.0",
