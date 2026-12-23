@@ -1,4 +1,6 @@
+import { useSyncExternalStore } from 'react'
 import { analyticsLocal, analyticsProduction } from '../lib/siteAnalytics/client'
+import { readOpposition, readServerOpposition, saveOpposition, subscribeOpposition } from '../lib/siteAnalytics/content'
 import { Link, useLocation } from 'react-router-dom'
 import SEO from '../components/SEO'
 import { useHydrated } from '../hooks/useHydrated'
@@ -12,6 +14,7 @@ const RESPONSABLE_TRAITEMENT = String(import.meta.env.VITE_RESPONSABLE_TRAITEMEN
 
 const Legal = () => {
   const location = useLocation()
+  const opposition = useSyncExternalStore(subscribeOpposition, readOpposition, readServerOpposition)
   // Le HTML pré-rendu ne connaît pas l'ancre : il affiche toujours les mentions légales.
   const hash = useHydrated() ? location.hash : ''
   const activeSection = hash === '#privacy' || hash === '#cookies' ? hash.slice(1) : 'mentions'
@@ -246,12 +249,23 @@ const Legal = () => {
 
                   {(analyticsLocal || analyticsProduction) && (
                     <section className="rounded-xl border border-indigo-200 p-4 dark:border-indigo-800" aria-labelledby="local-analytics-notice">
-                      <h3 id="local-analytics-notice" className="font-semibold">{analyticsLocal ? 'Statistiques facultatives en simulation locale' : 'Statistiques facultatives de L’Éveil'}</h3>
-                      <p>Vous pouvez accepter séparément la mesure des pages et actions du questionnaire et l’attribution des campagnes. Celle-ci associe des actions à des codes prédéfinis de source, de campagne et de contenu pendant 30 minutes dans le même document. Le questionnaire fonctionne quel que soit votre choix.</p>
-                      <p>Le navigateur mémorise vos choix, leur date et la version de l’interface pendant 180 jours au plus. Vous pouvez retirer chaque accord depuis les préférences du pied de page. Le retrait arrête les futures mesures. Les compteurs ne contiennent aucun lien permettant de retirer des actions déjà comptabilisées.</p>
+                      <h3 id="local-analytics-notice" className="font-semibold">{analyticsLocal ? 'Statistiques en simulation locale' : 'Statistiques de L’Éveil'}</h3>
+                      <h4 className="mt-3 font-semibold">1. Mesure d’audience anonyme, sans accord préalable</h4>
+                      <p>Pour connaître les contenus lus et améliorer le site, nous comptons par mois les vues de chaque page, la profondeur de défilement, le temps de lecture par tranche et les fiches PDF téléchargées. Sur les outils, dont le test Big Five, seule la vue de la page est comptée. Aucune réponse, aucun résultat, aucune adresse e-mail et aucune provenance ne sont transmis.</p>
+                      <p>Cette mesure n’utilise ni cookie de suivi ni identifiant. Elle est conçue à partir des <a href="https://www.cnil.fr/fr/cookies-solutions-pour-les-outils-de-mesure-daudience" className="underline">critères publiés par la CNIL</a> pour les mesures dispensées de consentement ; il s’agit de notre propre évaluation, pas d’une certification. Elle repose sur notre intérêt légitime à connaître la lecture du site. Les compteurs sont conservés 13 mois à Francfort chez Supabase. Les rapports ne portent que sur des périodes terminées, arrondis à la dizaine.</p>
+                      <p>Pour limiter les abus, notre serveur calcule une empreinte à clé de votre réseau, à partir d’une adresse IP tronquée. Elle est effacée après la fenêtre de dix minutes et n’est jamais reliée aux compteurs.</p>
+                      <p><strong>Vous opposer :</strong> {opposition === 'none' ? 'la mesure est active dans ce navigateur.' : opposition === 'chosen' ? 'vous vous y êtes opposé, rien n’est compté dans ce navigateur.' : 'votre navigateur demande à ne pas être suivi ou bloque le stockage, rien n’est compté.'} Votre choix est mémorisé 13 mois par un cookie dédié, et dans le stockage local tant que vous ne l’effacez pas. Il vaut pour ce navigateur et cet appareil.</p>
+                      {opposition !== 'browser' && (
+                        <button type="button" className="mt-2 rounded-lg border border-indigo-400 px-4 py-2 font-semibold" onClick={() => saveOpposition(opposition === 'none')}>
+                          {opposition === 'none' ? 'M’opposer à la mesure anonyme' : 'Ne plus m’opposer à la mesure anonyme'}
+                        </button>
+                      )}
+                      <h4 className="mt-4 font-semibold">2. Statistiques soumises à votre accord</h4>
+                      <p>Vous pouvez accepter séparément la mesure de l’usage du test Big Five, avec les visites de cinq pages, et l’attribution des campagnes. Celle-ci associe des actions à des codes prédéfinis de source, de campagne et de contenu pendant 30 minutes dans le même document. Le questionnaire fonctionne quel que soit votre choix.</p>
+                      <p>Le navigateur mémorise vos choix, leur date et la version de l’interface pendant 180 jours au plus. Vous pouvez retirer chaque accord depuis les préférences du pied de page. Refuser ces statistiques ne vaut pas opposition à la mesure anonyme, qui a son propre bouton ci-dessus. Le retrait arrête les futures mesures. Les compteurs ne contiennent aucun lien permettant de retirer des actions déjà comptabilisées.</p>
                       {analyticsLocal ? <p>Les compteurs de simulation restent en mémoire du serveur local.</p> : <>
                         <p>Après accord, un cookie signé, valable au plus dix minutes, confirme au serveur les finalités autorisées. Le collecteur reçoit des codes de page et d’action (par exemple début ou fin du test). Pour la mesure des campagnes, il reçoit aussi des codes prédéfinis d’attribution. Les réponses, scores, adresses de pages et référents complets ne lui sont jamais transmis. La mesure utilise des compteurs agrégés sans identifiant individuel de visite.</p>
-                        <p>Le consentement est la base de ces deux mesures facultatives. Netlify reçoit les requêtes. Les compteurs sont stockés à Francfort chez Supabase, selon une durée de 210 jours avec purge quotidienne. Le tableau de bord privé, protégé par une double authentification, et ses exports présentent des totaux globaux exacts pour chaque mesure, y compris pour le jour et la semaine en cours. Les ventilations par page, source ou campagne sont regroupées sur des périodes closes. Les faibles volumes y sont arrondis, regroupés ou masqués pour limiter les recoupements.</p>
+                        <p>Le consentement est la base de ces deux statistiques. Netlify reçoit les requêtes. Les compteurs sont stockés à Francfort chez Supabase, selon une durée de 210 jours avec purge quotidienne. Pour ces deux statistiques, le tableau de bord privé, protégé par une double authentification, et ses exports présentent des totaux globaux exacts pour chaque mesure, y compris pour le jour et la semaine en cours. Les ventilations par page, source ou campagne sont regroupées sur des périodes closes. Les faibles volumes y sont arrondis, regroupés ou masqués pour limiter les recoupements.</p>
                         <p>Pour protéger le service et limiter les abus, Netlify traite l’adresse IP. Notre traitement de sécurité repose sur notre intérêt légitime à protéger le site. Notre serveur en dérive une empreinte temporaire à clé, conservée séparément jusqu’à la purge qui suit l’expiration de la fenêtre de dix minutes. Les hébergeurs traitent aussi des journaux techniques et d’authentification. Certains traitements d’exploitation ou de support peuvent donner lieu à des transferts hors de l’Espace économique européen encadrés par les clauses contractuelles types. Vous pouvez demander une copie des garanties via les coordonnées de contact figurant sur cette page.</p>
                       </>}
                       <button type="button" className="mt-2 underline underline-offset-4" onClick={() => window.dispatchEvent(new Event('leveil:open-privacy'))}>Ouvrir les préférences de confidentialité</button>
@@ -341,7 +355,7 @@ const Legal = () => {
                       Stockage dans le navigateur
                     </h3>
                     <p className="text-blue-800 dark:text-blue-200">
-                      Le site utilise le stockage local pour certaines fonctions et préférences, dont le thème. Le pilote de statistiques est disponible uniquement dans la simulation locale.
+                      Le site utilise le stockage local pour certaines fonctions et préférences, dont le thème. La mesure d’audience anonyme n’y enregistre rien, sauf votre opposition si vous l’exercez ou l’état de ce choix lorsque vous enregistrez vos préférences.
                     </p>
                   </div>
 
@@ -357,7 +371,7 @@ const Legal = () => {
                           📊 Préférences de statistiques
                         </h4>
                         <p className="text-sm">
-                          Vos choix concernant la mesure d’audience facultative, leur date et la version de l’interface, pendant 180&nbsp;jours au plus.
+                          Vos accords ou refus pour les statistiques facultatives, leur date et la version de l’interface, pendant 180&nbsp;jours au plus. Votre opposition éventuelle à la mesure anonyme, dans le stockage local et dans le cookie « leveil_opposition » (13&nbsp;mois).
                         </p>
                       </div>
 
@@ -402,7 +416,7 @@ const Legal = () => {
                       Statistiques et préférences
                     </h3>
                     <p>
-                      Netlify Web Analytics est désactivé. Les préférences de confidentialité contrôlent séparément la mesure de l’audience et des campagnes lorsqu’elles sont proposées.
+                      Netlify Web Analytics est désactivé. Les préférences de confidentialité, en pied de page, permettent de vous opposer à la mesure anonyme et, séparément, d’accepter ou de refuser les statistiques soumises à votre accord.
                     </p>
                   </div>
                 </div>

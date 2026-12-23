@@ -105,7 +105,7 @@ test('BFAS-40 en navigateur · consentement, campagnes, retrait, indisponibilit�
   assert.match(JSON.stringify(await evaluate('window.analyticsProbe')), /reel-big-five/)
   assert.doesNotMatch(JSON.stringify(await evaluate('window.analyticsProbe')), /fictif|score|profile|https?:|blob:/i)
   await command('find', 'role', 'button', 'click', '--name', 'Préférences de confidentialité')
-  await command('find', 'role', 'button', 'click', '--name', 'Tout refuser')
+  await command('find', 'role', 'button', 'click', '--name', 'Refuser les deux')
   await wait("JSON.parse(localStorage.getItem('leveil:analytics-preferences')).marketing === false")
   await evaluate(`(async () => {
     const old = navigator.clipboard.writeText;
