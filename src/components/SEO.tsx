@@ -1,4 +1,6 @@
-import { Helmet } from "react-helmet-async";
+// Head de vite-react-ssg, et non Helmet importé directement : seul ce composant alimente
+// le <head> du HTML pré-rendu (le générateur embarque sa propre copie de react-helmet-async).
+import { Head } from "vite-react-ssg";
 
 type SEOProps = {
   title: string;
@@ -152,37 +154,6 @@ export default function SEO({
 
   return (
     <>
-    {/* Balises rendues hors Helmet — sérialisées correctement par vite-react-ssg.
-        react-helmet-async ne propage pas les bonnes props pendant le build SSG. */}
-    {/* ⚠️ Ne JAMAIS ajouter ici une balise que le build retire ensuite du HTML.
-        Un marqueur <meta name="ssg:title"> vivait à cet emplacement et était
-        supprimé par onPageRendered (vite.config.ts) après le rendu React. Le HTML
-        servi n'avait donc plus le 1er enfant que React attendait → « Expected server
-        HTML to contain a matching <meta> in <div> » → hydratation en échec, et la
-        racine entière repassait en rendu client sur TOUTES les pages du site.
-        Le <title> du SSG se reconstruit désormais depuis og:title, qui reste en place. */}
-    <link rel="canonical" href={url} />
-    {/* robots hors Helmet : rendu dans Helmet, la balise n'était pas sérialisée
-        au SSG, donc un noindex demandé par une page n'atteignait jamais Google. */}
-    <meta name="robots" content={noindex ? "noindex,follow" : "index,follow"} />
-    <meta property="og:site_name" content={SITE_NAME} />
-    <meta property="og:type" content={isHome ? "website" : type} />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:url" content={url} />
-    <meta property="og:image" content={ogImage} />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={`${title} - ${SITE_NAME}`} />
-    <meta property="og:locale" content="fr_FR" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:site" content={TWITTER_HANDLE} />
-    <meta name="twitter:creator" content={TWITTER_HANDLE} />
-    <meta name="twitter:title" content={title} />
-    <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={ogImage} />
-    <meta name="twitter:image:alt" content={`${title} - ${SITE_NAME}`} />
-
     {/* Schemas JSON-LD injectés directement dans le DOM pour la sérialisation SSG */}
     {hasCustomJsonLd && jsonLd!.filter(Boolean).map((obj, i) => (
       <script
@@ -211,11 +182,32 @@ export default function SEO({
       // eslint-disable-next-line react/no-danger
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleLd) }} />
     )}
-    <Helmet prioritizeSeoTags>
+    {/* Balises du <head>. Le build les écrit dans le HTML brut (data-rh="true"), puis le
+        navigateur les reprend sans doublon. Ne pas en rendre dans le <body> : les robots de
+        partage les ignorent (scripts/verifier-balises-head.mjs bloque le build).
+        Ne pas ajouter prioritizeSeoTags : le générateur n'écrit pas ces balises-là. */}
+    <Head>
       <title>{pageTitle}</title>
-      <link rel="canonical" href={url} />
       <meta name="description" content={description} />
-
+      <link rel="canonical" href={url} />
+      <meta name="robots" content={noindex ? "noindex,follow" : "index,follow"} />
+      <meta property="og:site_name" content={SITE_NAME} />
+      <meta property="og:type" content={isHome ? "website" : type} />
+      <meta property="og:title" content={title} />
+      <meta property="og:description" content={description} />
+      <meta property="og:url" content={url} />
+      <meta property="og:image" content={ogImage} />
+      <meta property="og:image:width" content="1200" />
+      <meta property="og:image:height" content="630" />
+      <meta property="og:image:alt" content={`${title} - ${SITE_NAME}`} />
+      <meta property="og:locale" content="fr_FR" />
+      <meta name="twitter:card" content="summary_large_image" />
+      <meta name="twitter:site" content={TWITTER_HANDLE} />
+      <meta name="twitter:creator" content={TWITTER_HANDLE} />
+      <meta name="twitter:title" content={title} />
+      <meta name="twitter:description" content={description} />
+      <meta name="twitter:image" content={ogImage} />
+      <meta name="twitter:image:alt" content={`${title} - ${SITE_NAME}`} />
 
       {/* Article specific */}
       {type === "article" && (
@@ -228,12 +220,7 @@ export default function SEO({
           ))}
         </>
       )}
-
-      {/* Schemas filet de sécurité rendus hors Helmet (voir plus haut) pour la sérialisation SSG */}
-
-      {/* Custom JSON-LD : rendu uniquement via dangerouslySetInnerHTML (hors Helmet)
-          pour éviter les doublons — les scripts statiques sont déjà dans le HTML SSG */}
-    </Helmet>
+    </Head>
     </>
   );
 }
