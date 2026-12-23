@@ -595,16 +595,16 @@ test('HTML pré-rendu, hydratation, sitemap et liens vers le Big Five', browserO
             return !card.innerText.includes('Nouveau') && !card.innerText.includes('scientifique') && !card.innerText.includes('5/5') && !card.querySelector('.lucide-star');
         })()`), true);
         const originalDescription = await page.evaluate(
-            `document.head.querySelector('meta[name=description]:not([data-rh])')?.content`);
+            `document.head.querySelector('meta[name=description]')?.content`);
         assert.ok(originalDescription);
         await page.evaluate(`document.querySelector('main a[href="${BIG_FIVE_PATH}"]').click()`);
         await page.wait(`location.pathname === '${BIG_FIVE_PATH}' && !!(${start}) && document.head.querySelectorAll('meta[name=description]').length === 1`);
         checkHead(await page.evaluate('document.documentElement.outerHTML'));
         await page.evaluate(`document.querySelector('footer a[href="/ressources/"]').click()`);
-        // La mise à jour des balises Helmet précède le nettoyage de l’effet React.
         await page.wait(`location.pathname === '/ressources/'
             && !!document.head.querySelector('link[rel=canonical][href$="/ressources/"]')
-            && document.head.querySelector('meta[name=description]:not([data-rh])')?.content
+            && document.head.querySelectorAll('meta[name=description]').length === 1
+            && document.head.querySelector('meta[name=description]')?.content
                 === ${JSON.stringify(originalDescription)}`);
         assert.deepEqual(page.errors, []);
     });

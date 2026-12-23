@@ -137,36 +137,21 @@ export default defineConfig(({ isSsrBuild, mode }) => ({
         return renderBigFiveHead(html, VITE_SITE_URL || undefined, version, privatePreview)
       }
 
-      // react-helmet-async ne sérialise ni <title> ni meta description pendant le build
-      // SSG (cf. SEO.tsx — toutes les balises critiques sont rendues hors Helmet). Sans
-      // ce swap, TOUTES les pages servent le title + description génériques du template
-      // index.html à Googlebot → signaux de duplication massifs sur ~50 URLs
-      // (GSC « Explorée, non indexée » + « Page en double sans URL canonique »).
-      //
-      // ⚠️ RÈGLE : ne lire ici que des balises qui RESTENT dans le HTML, jamais en
-      // retirer une. Ce hook s'exécute après le rendu React ; toute balise supprimée
-      // décale le DOM par rapport à l'arbre que React réhydrate → hydratation en échec
-      // et bascule de la racine entière en rendu client. C'est précisément ce que
-      // faisait l'ancien marqueur <meta name="ssg:title">, recopié PUIS supprimé.
-      //
-      // On reconstruit donc le <title> depuis og:title, qui reste en place. Le suffixe
-      // reproduit `pageTitle` de SEO.tsx : `${title} • ${SITE_NAME}`, sauf sur la home
-      // (prop isHome, passée uniquement par src/pages/Home.tsx — donc route '/').
-      // og:description porte déjà la description par page.
-      const SITE_NAME = "L'Éveil Mental" // doit rester synchronisé avec SEO.tsx
-      const isHome = route === '/' || route === ''
-      const ogTitleMatch = html.match(/property="og:title" content="([^"]*)"/)
-      if (ogTitleMatch) {
-        const pageTitle = isHome ? ogTitleMatch[1] : `${ogTitleMatch[1]} • ${SITE_NAME}`
-        html = html.replace(/<title>[^<]*<\/title>/, () => `<title>${pageTitle}</title>`)
+      // SEO.tsx écrit ses balises dans le <head> (data-rh="true"). Il reste à retirer le
+      // <title> et la description génériques d'index.html, qui feraient doublon, et à garder
+      // <meta charset> en tête : il doit tenir dans les 1 024 premiers octets.
+      // ⚠️ Ne modifier ici que le <head> : retirer une balise du <body> décalerait le DOM par
+      // rapport à l'arbre que React réhydrate et ferait échouer l'hydratation.
+      const fin = html.indexOf('</head>')
+      let head = html.slice(0, fin)
+      if (head.includes('<title data-rh="true">')) {
+        head = head
+          .replace(/<title>[^<]*<\/title>\s*/, '')
+          .replace(/<meta name="description" content="[^"]*"\s*\/?>\s*/, '')
       }
-      const descMatch = html.match(/property="og:description" content="([^"]*)"/)
-      if (descMatch) {
-        html = html.replace(
-          /<meta name="description" content="[^"]*"\s*\/?>/,
-          () => `<meta name="description" content="${descMatch[1]}" />`,
-        )
-      }
+      const charset = head.match(/<meta charset="[^"]*"\s*\/?>/i)?.[0]
+      if (charset) head = head.replace(charset, '').replace(/<head[^>]*>/, (debut) => debut + charset)
+      html = head + html.slice(fin)
       if (route !== '/' && route !== '') return html
       const preloads =
         '<link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/cormorant-garamond-italic.woff2">' +

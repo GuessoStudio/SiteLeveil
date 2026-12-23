@@ -3,6 +3,7 @@
 // refait la page (erreurs 418, 421, 423) et le texte disparaît un instant.
 import assert from 'node:assert/strict'
 import { readdir, readFile } from 'node:fs/promises'
+import { createRequire } from 'node:module'
 import path from 'node:path'
 import { after, test } from 'node:test'
 import { createElement } from 'react'
@@ -17,7 +18,8 @@ const vite = await createServer({
   optimizeDeps: { noDiscovery: true, include: [] }, server: { middlewareMode: true, hmr: false, ws: false },
 })
 after(() => vite.close())
-const { HelmetProvider } = await vite.ssrLoadModule('react-helmet-async')
+// SEO.tsx utilise Head de vite-react-ssg : il lui faut le fournisseur de la même copie.
+const { HelmetProvider } = createRequire(import.meta.resolve('vite-react-ssg'))('react-helmet-async')
 
 test('Un article préchargé est pré-rendu sans frontière Suspense', async () => {
   const { loadedArticles, preloadArticle } = await vite.ssrLoadModule('/src/content/index.ts')
@@ -26,7 +28,7 @@ test('Un article préchargé est pré-rendu sans frontière Suspense', async () 
   await preloadArticle(slug)
   await preloadArticle('inconnu')
   assert.deepEqual(Object.keys(loadedArticles), [slug])
-  const html = renderToString(createElement(HelmetProvider, null,
+  const html = renderToString(createElement(HelmetProvider, { context: {} },
     createElement(StaticRouter, { location: `/blog/${slug}` },
       createElement(Routes, null, createElement(Route, { path: '/blog/:slug', element: createElement(Article) })))))
   assert.match(html, /<h1/)
