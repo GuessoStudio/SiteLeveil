@@ -35,9 +35,13 @@ function readReceipt(raw: string | null): Receipt | null {
   } catch { return null }
 }
 
-/** Refus de l'audience enregistré par l'ancien bandeau, où « Tout refuser » couvrait les pages consultées. */
+/**
+ * Refus de l'audience enregistré par l'ancien bandeau, où « Tout refuser » couvrait les pages consultées.
+ * Il est honoré sans limite de durée ni de version, même si le reçu lui-même a expiré.
+ */
 export function legacyRefusal(): boolean {
-  return readReceipt(window.localStorage.getItem(preferencesKey))?.audience === false
+  const raw = window.localStorage.getItem(preferencesKey)
+  try { return !!raw && JSON.parse(raw)?.audience === false } catch { return false }
 }
 
 /** Arrivée depuis une publication ou une campagne. Lecture locale : rien n'est transmis sans accord. */

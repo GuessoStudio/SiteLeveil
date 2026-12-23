@@ -124,22 +124,24 @@ test('Anonymat : dizaine la plus proche, faibles volumes et recoupements masqué
   const last = await month(1)
   await pg.exec('delete from leveil_private.content_monthly; delete from leveil_private.content_weekly')
   await pg.query(`insert into leveil_private.content_monthly values
-    (false, $1, '/blog/a/', 'view', '', 24), (false, $1, '/blog/a/', 'scroll', '100', 1), (false, $1, '/blog/a/', 'time', 't60', 16),
+    (false, $1, '/blog/a/', 'view', '', 34), (false, $1, '/blog/a/', 'scroll', '100', 1), (false, $1, '/blog/a/', 'time', 't60', 16),
     (false, $1, '/blog/a/', 'download', 'fiche-a', 3), (false, $1, '/blog/a/', 'download', 'fiche-b', 12),
     (false, $1, '/blog/b/', 'view', '', 10), (false, $1, '/blog/c/', 'view', '', 1), (false, $1, '/blog/c/', 'time', 't600', 1)`, [last])
   const first = await report(1)
   const a = first.current.pages.find(p => p.path === '/blog/a/')
   assert.equal(first.rules, 'masquage-2')
-  assert.deepEqual(first.current.pages.map(p => [p.path, p.views]), [['/blog/a/', 20], ['/blog/b/', 10]])
-  assert.equal(first.current.site, 40)
-  assert.equal(first.current.low_audience, '< 10')
+  assert.deepEqual(first.current.pages.map(p => [p.path, p.views]), [['/blog/a/', 30], ['/blog/b/', 10]])
+  assert.equal(first.current.site, 50)
+  assert.equal(first.current.pages.find(p => p.path === '/blog/b/').engagement, null, 'Dix vues peuvent venir d\'une seule personne')
+  assert.equal(first.unit, 'vues')
+  assert.ok(!('low_audience' in first.current), 'Le total des pages peu lues n\'est pas publié')
   assert.equal(a.engagement.length, 10)
   assert.equal(a.engagement.find(e => e.detail === '100').value, '< 10')
   assert.equal(a.engagement.find(e => e.detail === '25').value, '< 10', 'Zéro n\'est pas distingué')
   assert.equal(a.engagement.find(e => e.detail === 't60').value, 20)
   assert.deepEqual(a.downloads, [{ detail: 'fiche-b', value: 10 }])
   assert.doesNotMatch(JSON.stringify(first), /blog\/c|fiche-a/)
-  const values = [first.current, first.comparison].flatMap(m => [m.site, m.low_audience, ...m.pages.flatMap(p => [p.views, ...p.engagement.map(e => e.value), ...p.downloads.map(d => d.value)])])
+  const values = [first.current, first.comparison].flatMap(m => [m.site, ...m.pages.flatMap(p => [p.views, ...(p.engagement ?? []).map(e => e.value), ...p.downloads.map(d => d.value)])])
   assert.ok(values.every(v => v === '< 10' || Number.isInteger(v) && v >= 10 && v % 10 === 0), scalars(values).join())
 
   // Une lecture de plus d'une page peu lue : aucun nombre ni nom ne la révèle.
