@@ -570,7 +570,7 @@ export default function BiaisCognitifs() {
           {/* CTA Lead Magnet */}
           <div className="not-prose my-10 bg-violet-50 dark:bg-violet-950/30 p-6 rounded-xl border border-violet-200 dark:border-violet-800 text-center">
             <p className="text-xs font-bold text-violet-600 dark:text-violet-400 uppercase tracking-wide mb-2">Ressource gratuite</p>
-            <p className="text-lg font-bold text-violet-900 dark:text-violet-100 mb-2">Fiche : 12 biais cognitifs et le réflexe anti-biais</p>
+            <p className="text-lg font-bold text-violet-900 dark:text-violet-100 mb-2">Fiche : 13 biais cognitifs et le réflexe anti-biais</p>
             <p className="text-sm text-violet-700 dark:text-violet-300 mb-4">
               Une page à imprimer : 12 des 13 biais de cet article, plus les 4 questions à se poser avant une décision importante. Téléchargement libre, sans inscription. Tu pourras aussi recevoir le guide « Le deuxième regard » par email.
             </p>
@@ -586,7 +586,7 @@ export default function BiaisCognitifs() {
           <EmailCaptureModal
             isOpen={leadModalOpen}
             onClose={() => setLeadModalOpen(false)}
-            resourceTitle="Fiche des 12 biais cognitifs"
+            resourceTitle="Fiche des 13 biais cognitifs"
             resourceFile="/Downloads/biais-cognitifs-liste-psychologie-guide.pdf"
           />
 

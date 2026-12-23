@@ -189,11 +189,11 @@ const Resources = () => {
     },
     {
       id: 27,
-      title: "Les 12 biais cognitifs + le réflexe anti-biais",
-      description: "La liste des 12 biais les plus courants avec leur origine experimentale, plus les 4 questions du réflexe anti-biais à se poser avant toute décision. Sources : Tversky & Kahneman, De Martino, Nature Human Behaviour 2025.",
+      title: "Les 13 biais cognitifs et le réflexe anti-biais",
+      description: "13 biais courants, leur origine expérimentale et une façon de contrer chacun, plus 4 questions à se poser avant de décider. Fiche recto verso à imprimer.",
       category: "Guides",
       type: "PDF",
-      pages: 1,
+      pages: 2,
       image: "/images/articles/biais-cognitifs-liste-psychologie-cover.webp",
       free: true,
       downloadUrl: "/Downloads/biais-cognitifs-liste-psychologie-guide.pdf"
