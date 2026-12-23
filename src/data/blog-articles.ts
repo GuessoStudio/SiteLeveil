@@ -404,9 +404,9 @@ export const articles: ArticleData[] = [
     {
         id: 37,
         title: "Dissonance cognitive : définition, mécanisme et exemples concrets",
-        excerpt: "Dissonance cognitive : définition claire, ce qui se passe dans la tête, 5 exemples du quotidien et les 4 façons dont le cerveau fait taire le malaise.",
+        excerpt: "Une définition simple, 5 exemples du quotidien, l'expérience de Festinger à 1 ou 20 dollars, et ce que les études récentes confirment ou remettent en cause.",
         category: "Psychologie",
-        readTime: 12,
+        readTime: 13,
         date: "2026-08-07",
         image: "/images/articles/dissonance-cognitive-definition-exemples-cover",
         slug: "dissonance-cognitive-definition-exemples",
