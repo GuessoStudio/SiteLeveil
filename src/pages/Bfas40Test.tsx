@@ -10,6 +10,7 @@ import {
 } from '../lib/bfas40'
 import { createBfasAnalytics } from '../lib/bfas40Analytics'
 import { analyticsEnabled, currentConsent, sendAction } from '../lib/siteAnalytics/client'
+import ConsentBar from '../components/ConsentBar'
 import './bfas40.css'
 
 const EXAMPLE_SCORES: DomainScores = { O: 75, C: 56.25, E: 31.25, A: 81.25, N: 37.5 }
@@ -166,6 +167,7 @@ export default function Bfas40Test() {
                     setScreen({ kind: 'results', scores: EXAMPLE_PROFILE, demo: true })
                   }}>Voir un exemple de résultat</button>
                 </div>
+                <ConsentBar inline />
                 <p className="bfas-meta">40 questions <span aria-hidden="true">·</span> Gratuit <span aria-hidden="true">·</span> Sans inscription</p>
                 <p id="bfas-session-note" className="bfas-small">Vos réponses restent en mémoire dans cet onglet. Si vous actualisez ou fermez la page, votre progression est perdue.</p>
                 <noscript><p>Activez JavaScript pour répondre au questionnaire et obtenir votre profil.</p></noscript>

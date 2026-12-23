@@ -5,8 +5,8 @@
 //   S'opposer avant de quitter la page suffit donc à ce que rien ne parte.
 // - Aucun cookie, aucun identifiant, aucune lecture d'une donnée de campagne ou de
 //   provenance. Seul le choix de s'opposer est mémorisé dans le navigateur.
-import { API } from './model'
-import { analyticsEnabled, legacyRefusal } from './client'
+import { API, type Consent } from './model'
+import { analyticsEnabled, legacyRefusal, savePreferences } from './client'
 import {
   CONTENT_POLICY, downloadName, measuredPath, oppositionCookie, scrollBucket, timeBucket, toolPaths, type ContentEvent,
 } from './contentModel'
@@ -55,6 +55,13 @@ export function saveOpposition(opposed: boolean) {
     }).catch(() => undefined)
   }
   listeners.forEach(listener => listener())
+}
+
+/** Accord ou refus des statistiques facultatives. Refuser celles-ci ne vaut pas opposition à la mesure anonyme : son état est figé. */
+export function saveConsent(choices: Consent) {
+  const opposition = readOpposition()
+  if (opposition !== 'browser') saveOpposition(opposition === 'chosen')
+  savePreferences(choices)
 }
 
 // --- Mesure -------------------------------------------------------------------

@@ -251,10 +251,10 @@ const Legal = () => {
                     <section className="rounded-xl border border-indigo-200 p-4 dark:border-indigo-800" aria-labelledby="local-analytics-notice">
                       <h3 id="local-analytics-notice" className="font-semibold">{analyticsLocal ? 'Statistiques en simulation locale' : 'Statistiques de L’Éveil'}</h3>
                       <h4 className="mt-3 font-semibold">1. Mesure d’audience anonyme, sans accord préalable</h4>
-                      <p>Pour connaître les contenus lus et améliorer le site, nous comptons par mois les vues de chaque page, la profondeur de défilement, le temps de lecture par tranche et les fiches PDF téléchargées. Sur les outils, dont le test Big Five, seule la vue de la page est comptée. Aucune réponse, aucun résultat, aucune adresse e-mail et aucune provenance ne sont transmis.</p>
+                      <p>Pour connaître les contenus lus et améliorer le site, nous pouvons compter par mois les vues de chaque page, la profondeur de défilement, le temps de lecture par tranche et les fiches PDF téléchargées. Sur les outils, dont le test Big Five, seule la vue de la page est comptée. Aucune réponse, aucun résultat, aucune adresse e-mail et aucune provenance ne sont transmis. Cette mesure peut être suspendue à tout moment : rien n’est alors enregistré.</p>
                       <p>Cette mesure n’utilise ni cookie de suivi ni identifiant. Elle est conçue à partir des <a href="https://www.cnil.fr/fr/cookies-solutions-pour-les-outils-de-mesure-daudience" className="underline">critères publiés par la CNIL</a> pour les mesures dispensées de consentement ; il s’agit de notre propre évaluation, pas d’une certification. Elle repose sur notre intérêt légitime à connaître la lecture du site. Les compteurs sont conservés 13 mois à Francfort chez Supabase. Les rapports ne portent que sur des périodes terminées, arrondis à la dizaine.</p>
                       <p>Pour limiter les abus, notre serveur calcule une empreinte à clé de votre réseau, à partir d’une adresse IP tronquée. Elle est effacée après la fenêtre de dix minutes et n’est jamais reliée aux compteurs.</p>
-                      <p><strong>Vous opposer :</strong> {opposition === 'none' ? 'la mesure est active dans ce navigateur.' : opposition === 'chosen' ? 'vous vous y êtes opposé, rien n’est compté dans ce navigateur.' : 'votre navigateur demande à ne pas être suivi ou bloque le stockage, rien n’est compté.'} Votre choix est mémorisé 13 mois par un cookie dédié, et dans le stockage local tant que vous ne l’effacez pas. Il vaut pour ce navigateur et cet appareil.</p>
+                      <p><strong>Vous opposer :</strong> {opposition === 'none' ? 'aucune opposition n’est enregistrée dans ce navigateur.' : opposition === 'chosen' ? 'vous vous y êtes opposé, rien n’est compté dans ce navigateur.' : 'votre navigateur demande à ne pas être suivi ou bloque le stockage, rien n’est compté.'} Votre choix est mémorisé 13 mois par un cookie dédié, et dans le stockage local tant que vous ne l’effacez pas. Il vaut pour ce navigateur et cet appareil.</p>
                       {opposition !== 'browser' && (
                         <button type="button" className="mt-2 rounded-lg border border-indigo-400 px-4 py-2 font-semibold" onClick={() => saveOpposition(opposition === 'none')}>
                           {opposition === 'none' ? 'M’opposer à la mesure anonyme' : 'Ne plus m’opposer à la mesure anonyme'}
@@ -426,7 +426,7 @@ const Legal = () => {
 
           {/* Last updated */}
           <div className="text-center mt-8 text-sm text-neutral-500 dark:text-neutral-400">
-            Dernière mise à jour le 21 décembre 2026
+            Dernière mise à jour le 24 décembre 2026
           </div>
         </div>
       </div>

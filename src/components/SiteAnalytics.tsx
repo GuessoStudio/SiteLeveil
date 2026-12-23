@@ -2,10 +2,11 @@ import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { Shield } from 'lucide-react'
 import {
-  arrivedFromCampaign, getReceipt, getServerReceipt, initializePreferences, markNavigation, savePreferences, sendAction, subscribe,
+  arrivedFromCampaign, getReceipt, getServerReceipt, initializePreferences, markNavigation, sendAction, subscribe,
 } from '../lib/siteAnalytics/client'
-import { readOpposition, readServerOpposition, saveOpposition, startView, subscribeOpposition } from '../lib/siteAnalytics/content'
+import { readOpposition, readServerOpposition, saveConsent, saveOpposition, startView, subscribeOpposition } from '../lib/siteAnalytics/content'
 import { pageForPath, type Consent } from '../lib/siteAnalytics/model'
+import ConsentBar from './ConsentBar'
 import './analytics-privacy.css'
 
 const openEvent = 'leveil:open-privacy'
@@ -63,24 +64,13 @@ export default function SiteAnalytics() {
   }
 
   function apply(value: Consent) {
-    // Fige l'état de la mesure anonyme : refuser ces statistiques-ci ne vaut pas opposition à celle-là.
-    if (opposition !== 'browser') saveOpposition(opposition === 'chosen')
-    savePreferences(value)
+    saveConsent(value)
     close()
   }
 
-  // Barre courte à l'arrivée. Masquée pendant les questions du Big Five (analytics-privacy.css) :
-  // sans réponse du visiteur, aucune statistique facultative n'est envoyée.
-  if (!open) return (
-    <section className="privacy-bar" aria-label="Statistiques facultatives">
-      <p><strong>Statistiques facultatives.</strong> Pouvons-nous compter l’usage du test Big Five et la publication qui vous a conduit ici ? Jamais vos réponses. Une mesure anonyme des pages existe aussi.{' '}
-        <button type="button" className="privacy-more" onClick={() => window.dispatchEvent(new Event(openEvent))}>Personnaliser ou m’opposer</button></p>
-      <div className="privacy-actions">
-        <button type="button" onClick={() => apply({ audience: false, marketing: false })}>Refuser</button>
-        <button type="button" onClick={() => apply({ audience: true, marketing: true })}>Accepter</button>
-      </div>
-    </section>
-  )
+  // Barre courte à l'arrivée, masquée pendant les questions du Big Five.
+  // Sans réponse du visiteur, aucune statistique facultative n'est envoyée.
+  if (!open) return <ConsentBar />
 
   return (
     <section className="privacy-panel" ref={panel} tabIndex={-1} aria-labelledby="analytics-privacy-title"
@@ -111,11 +101,11 @@ export default function SiteAnalytics() {
       </div>
       <div className="privacy-anonymous">
         <h3 className="privacy-title">Mesure d’audience anonyme</h3>
-        <p>Compte, par mois, les pages lues, le défilement, le temps de lecture et les fiches téléchargées.</p>
+        <p>Peut compter, par mois, les pages lues, le défilement, le temps de lecture et les fiches téléchargées.</p>
         <p role="status">{opposition === 'none'
-          ? 'Active, sans cookie de suivi ni identifiant. Elle ne demande pas d’accord, mais vous pouvez vous y opposer.'
+          ? 'Vous ne vous y êtes pas opposé. Lorsqu’elle est en service, elle fonctionne sans cookie de suivi, sans identifiant et sans accord préalable.'
           : opposition === 'chosen' ? 'Vous vous y êtes opposé : rien n’est compté.'
-            : 'Inactive : votre navigateur demande à ne pas être suivi ou bloque le stockage.'}</p>
+            : 'Votre navigateur demande à ne pas être suivi ou bloque le stockage : rien n’est compté.'}</p>
         {opposition !== 'browser' && (
           <button type="button" onClick={() => saveOpposition(opposition === 'none')}>
             {opposition === 'none' ? 'M’opposer' : 'Ne plus m’opposer'}
