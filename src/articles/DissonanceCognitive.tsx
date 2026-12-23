@@ -2,7 +2,7 @@
 // Article optimisé SEO 2026 avec schemas JSON-LD complets
 // Optimisé pour : Featured Snippets, Rich Results, E-E-A-T, GEO
 // Auteur : Guesso | L'Éveil Mental
-// Dernière mise à jour : 7 août 2026
+// Dernière mise à jour : 23 décembre 2026
 
 import { Link } from "react-router-dom";
 import SEO from "../components/SEO";
@@ -12,10 +12,10 @@ import SEO from "../components/SEO";
 const meta = {
   slug: "dissonance-cognitive-definition-exemples",
   title: "Dissonance cognitive : définition, mécanisme et exemples concrets",
-  description: "Dissonance cognitive : définition claire, ce qui se passe dans la tête, 5 exemples du quotidien et les 4 façons dont le cerveau fait taire le malaise.",
+  description: "Dissonance cognitive : définition simple, 5 exemples du quotidien, l'expérience de Festinger (1 ou 20 dollars) et ce que les études récentes remettent en cause.",
   cover: "/images/articles/dissonance-cognitive-definition-exemples-cover",
   datePublished: "2026-08-07T08:00:00+02:00",
-  dateModified: "2026-08-07T08:00:00+02:00",
+  dateModified: "2026-12-23T08:00:00+01:00",
   tags: ["dissonance cognitive", "Festinger", "biais cognitifs", "psychologie sociale", "rationalisation", "changement d'attitude"],
   author: {
     "@type": "Person",
@@ -23,9 +23,9 @@ const meta = {
     "url": "https://leveilmental.fr/a-propos/"
   },
   category: "Psychologie",
-  readingTime: "11 min",
-  version: "1.0",
-  verifiedDate: "Août 2026"
+  readingTime: "13 min",
+  version: "2.0",
+  verifiedDate: "Décembre 2026"
 };
 
 // ==================== FAQ DATA ====================
@@ -33,35 +33,39 @@ const meta = {
 const faqData = [
   {
     question: "Qu'est-ce que la dissonance cognitive ?",
-    answer: "La dissonance cognitive est le malaise ressenti quand nos actes contredisent nos convictions. Pour faire cesser cette tension, le cerveau change rarement le comportement : il ajuste la croyance. Le psychologue américain Leon Festinger a formalisé cette théorie en 1957."
+    answer: "La dissonance cognitive est l'inconfort ressenti quand deux de nos idées se contredisent, le plus souvent quand un acte s'oppose à une conviction. Selon la théorie de Leon Festinger (1957), cet inconfort nous pousse à rétablir une cohérence : changer d'acte, changer d'avis, minimiser le problème ou ajouter une justification."
   },
   {
     question: "Quel est l'exemple le plus simple de dissonance cognitive ?",
-    answer: "Le fumeur qui connaît parfaitement les risques du tabac. Deux idées s'affrontent : « fumer est dangereux » et « je fume ». Plutôt que d'arrêter, beaucoup ajustent la croyance : « je fume moins que les autres », « mon grand-père a fumé jusqu'à 90 ans », « le stress est pire que la cigarette »."
+    answer: "Le fumeur qui connaît les risques du tabac. « Fumer est dangereux » et « je fume » s'accordent mal. Dans une enquête menée dans quatre pays, les fumeurs qui n'ont pas arrêté pendant le suivi donnaient le plus de justifications. Ceux qui arrêtaient en donnaient moins, et ceux qui rechutaient en retrouvaient."
   },
   {
-    question: "Pourquoi change-t-on d'avis plutôt que de comportement ?",
-    answer: "Parce que changer un comportement coûte du temps, de l'effort et parfois de l'argent, alors que changer une pensée est souvent immédiat. L'esprit prend le chemin le moins coûteux. C'est aussi le plus discret : personne ne voit qu'on vient de réviser ses convictions, y compris soi-même."
+    question: "Pourquoi change-t-on parfois d'avis plutôt que de comportement ?",
+    answer: "L'explication classique est une question de coût. Un acte déjà accompli ne s'efface pas et une habitude est difficile à changer, alors qu'une opinion peut s'ajuster sans effort visible. Ce n'est pas une règle : certaines expériences amènent au contraire les participants à modifier leur comportement."
   },
   {
     question: "Qui a inventé la théorie de la dissonance cognitive ?",
-    answer: "Leon Festinger, psychologue américain, en 1957. Un an plus tôt, avec Henry Riecken et Stanley Schachter, il avait observé de l'intérieur un groupe annonçant la fin du monde. Quand la date est passée sans catastrophe, plusieurs membres n'ont pas renoncé : ils ont interprété l'échec comme la preuve que leur foi avait sauvé la planète."
+    answer: "Le psychologue américain Leon Festinger, dans un livre paru en 1957. Deux ans plus tard, il publie avec James Carlsmith l'expérience dite « 1 dollar ou 20 dollars ». Son étude de 1956 sur un groupe annonçant la fin du monde est aujourd'hui contestée, à partir d'archives rendues accessibles récemment."
   },
   {
-    question: "Comment reconnaître qu'on est en dissonance cognitive ?",
-    answer: "Trois signaux : un malaise diffus après une décision, des justifications qui apparaissent après coup et non avant, et une irritation disproportionnée quand quelqu'un pointe la contradiction. Si vous vous surprenez à expliquer longuement pourquoi votre choix était le bon, la question est déjà réglée ailleurs."
+    question: "La théorie de la dissonance cognitive est-elle remise en cause ?",
+    answer: "En partie. En 2024, 39 laboratoires n'ont pas retrouvé l'effet attendu du libre choix sur le changement d'opinion. En revanche, écrire contre ses idées modifiait un peu l'attitude et créait de l'inconfort. La théorie n'est donc pas réfutée, mais l'une de ses méthodes classiques est fragilisée."
+  },
+  {
+    question: "Comment reconnaître une dissonance cognitive chez soi ?",
+    answer: "Aucun test ne permet de la diagnostiquer. Quelques indices peuvent alerter : une gêne après une décision, des justifications qui n'apparaissent qu'après coup, ou de l'agacement quand quelqu'un relève la contradiction. Ces signes ont souvent d'autres causes. Ils invitent à se poser la question, pas à conclure."
   },
   {
     question: "Quelle est la différence entre dissonance cognitive et biais de confirmation ?",
-    answer: "Le biais de confirmation filtre l'information en amont : on ne voit que ce qui confirme nos idées. La dissonance cognitive agit en aval : la contradiction a été perçue, elle crée un malaise, et le cerveau réajuste ensuite les croyances pour le faire taire. L'un trie, l'autre répare."
+    answer: "Le biais de confirmation est une tendance à chercher et à retenir ce qui va dans le sens de nos idées. La dissonance cognitive est un inconfort lié à une contradiction. Les deux peuvent se combiner : pour apaiser l'inconfort, on peut chercher des informations qui donnent raison à son choix."
   },
   {
-    question: "À partir de quel âge ressent-on la dissonance cognitive ?",
-    answer: "Vers deux ans, du moins pour le comportement. Une étude sur 200 enfants de 16 à 36 mois montre que les 26-36 mois dévalorisent un jouet qu'ils viennent d'écarter, contrairement aux plus jeunes. L'étude ne dit pas s'ils ressentent un malaise conscient, et n'a trouvé aucun lien avec le développement de la conscience de soi."
+    question: "À partir de quel âge observe-t-on la dissonance cognitive ?",
+    answer: "Une étude sur 200 enfants suggère un début vers deux ans. Entre 26 et 36 mois, ils évitent un jouet qu'ils ont écarté sans le voir, ce que les plus jeunes ne font pas. Ce comportement est compatible avec la dissonance, mais il ne prouve pas que l'enfant ressente un malaise."
   },
   {
-    question: "Comment sortir d'une dissonance cognitive sans se mentir ?",
-    answer: "En nommant la contradiction au lieu de la résoudre tout de suite. Écrire la tension telle quelle, sans chercher de justification, suffit souvent à révéler laquelle des deux options compte vraiment. Ensuite, changer l'acte est plus honnête que réviser la croyance, même si c'est plus coûteux."
+    question: "Comment réduire une dissonance cognitive sans se mentir ?",
+    answer: "Commencez par nommer la contradiction : « je pense ceci, et je fais cela ». Demandez-vous ensuite si vos raisons existaient avant votre choix. Vous pouvez alors changer d'acte, réviser votre idée pour de bonnes raisons ou accepter l'écart en connaissance de cause. C'est un conseil pratique, pas un protocole testé."
   }
 ];
 
@@ -130,13 +134,13 @@ export default function DissonanceCognitive() {
     about: {
       "@type": "DefinedTerm",
       name: "Dissonance cognitive",
-      description: "Tension psychologique ressentie lorsque deux cognitions se contredisent, théorisée par Leon Festinger en 1957, et réduite par plusieurs stratégies possibles : changer le comportement, ajuster la croyance, minimiser l'enjeu ou ajouter une justification"
+      description: "Inconfort psychologique ressenti lorsque deux idées, ou un acte et une conviction, se contredisent. Théorie proposée par Leon Festinger en 1957 ; certaines expériences classiques qui l'appuient sont aujourd'hui discutées"
     },
     mainEntityOfPage: { "@type": "WebPage", "@id": url },
     keywords: meta.tags.join(", "),
     inLanguage: "fr-FR",
     articleSection: meta.category,
-    wordCount: 2800
+    wordCount: 3100
   };
 
   const schemaBreadcrumb = {
@@ -154,33 +158,33 @@ export default function DissonanceCognitive() {
   const schemaItemList = {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    name: "Les 4 stratégies de réduction de la dissonance cognitive",
-    description: "Les quatre façons dont le cerveau fait taire la tension entre les actes et les convictions, classées de la plus honnête à la plus défensive",
+    name: "Les 4 façons de réduire une dissonance cognitive",
+    description: "Quatre façons décrites par la recherche de réduire l'inconfort entre un acte et une conviction, sans ordre de fréquence",
     numberOfItems: 4,
     itemListElement: [
       {
         "@type": "ListItem",
         position: 1,
         name: "Changer le comportement",
-        description: "Aligner l'acte sur la conviction. La seule stratégie qui résout réellement la contradiction, et la plus coûteuse en effort."
+        description: "Mettre l'acte en accord avec la conviction. La contradiction disparaît, mais l'effort est souvent important."
       },
       {
         "@type": "ListItem",
         position: 2,
         name: "Ajuster la croyance",
-        description: "Réviser la conviction pour qu'elle colle à l'acte déjà commis. Rapide, peu coûteux dans la plupart des cas, et généralement invisible pour la personne elle-même."
+        description: "Réviser son opinion pour qu'elle s'accorde avec un acte déjà accompli."
       },
       {
         "@type": "ListItem",
         position: 3,
         name: "Minimiser l'enjeu",
-        description: "Réduire l'importance de la contradiction plutôt que la résoudre. La tension disparaît sans qu'aucun des deux termes ne change."
+        description: "Accorder moins d'importance à la contradiction, sans changer ni l'acte ni la conviction."
       },
       {
         "@type": "ListItem",
         position: 4,
         name: "Ajouter une justification",
-        description: "Empiler des raisons annexes qui rendent l'acte acceptable. La stratégie la plus défensive : elle protège l'image de soi sans rien régler."
+        description: "Trouver des raisons supplémentaires qui rendent l'acte plus acceptable."
       }
     ]
   };
@@ -239,38 +243,23 @@ export default function DissonanceCognitive() {
 
         {/* H1 */}
         <h1 className="text-3xl md:text-4xl font-black text-neutral-900 dark:text-neutral-100 leading-tight mb-3">
-          Dissonance cognitive : définition, mécanisme et exemples concrets
+          {meta.title}
         </h1>
 
         {/* Signal fraîcheur */}
         <div className="text-xs text-neutral-500 dark:text-neutral-500 mt-2 mb-6">
-          Version {meta.version} — {meta.verifiedDate} | Sources vérifiées 2020-2025
+          Version {meta.version}, {meta.verifiedDate} | 16 sources vérifiées, 1956-2026
         </div>
 
         {/* QUICK ANSWER BLOCK */}
         <div className="not-prose my-8 bg-emerald-50 dark:bg-emerald-950/30 p-6 rounded-lg border-l-4 border-emerald-500">
           <p className="text-xs font-bold text-emerald-700 dark:text-emerald-400 uppercase tracking-wide mb-2">Réponse rapide</p>
           <p className="text-emerald-800 dark:text-emerald-200 text-sm leading-relaxed">
-            <strong>En bref :</strong> La dissonance cognitive est le malaise ressenti quand nos actes contredisent nos convictions. Quatre issues existent pour faire taire cette tension, mais quand changer le comportement est coûteux, ajuster la croyance devient la voie la plus accessible. Et la plus discrète : on ne se surprend jamais en train de le faire.
+            <strong>En bref :</strong> La dissonance cognitive est l'inconfort ressenti quand un acte contredit une conviction, ou quand deux idées s'opposent. Selon Leon Festinger (1957), cet inconfort nous pousse à retrouver une cohérence, en changeant d'acte, d'avis ou de justification. L'idée reste utile, mais certaines expériences qui l'ont rendue célèbre sont aujourd'hui contestées.
           </p>
           <p className="text-emerald-700 dark:text-emerald-300 text-xs mt-2">
-            <strong>Sources :</strong> Festinger L., <em>A Theory of Cognitive Dissonance</em>, 1957 ; Bran &amp; Vaidis, <em>Psychologica Belgica</em>, 2020 ; Grosse Wiesmann et al., <em>Cognition</em>, 2022.
+            <strong>Sources :</strong> Festinger, <em>A Theory of Cognitive Dissonance</em>, 1957 ; Enisman et al., <em>Journal of Personality and Social Psychology</em>, 2021 ; Vaidis et al., <em>Advances in Methods and Practices in Psychological Science</em>, 2024.
           </p>
-        </div>
-
-        {/* StatBlock 1 — teal */}
-        <div className="not-prose my-6 bg-teal-50 dark:bg-teal-950/30 p-5 rounded-lg border border-teal-200 dark:border-teal-800">
-          <div className="flex items-start gap-4">
-            <div className="text-3xl font-black text-teal-600 dark:text-teal-400 leading-none">2</div>
-            <div className="min-w-0 [overflow-wrap:anywhere]">
-              <p className="text-sm font-semibold text-teal-900 dark:text-teal-100">
-                études, sur 102 puis 130 participants, montrent que la dissonance se traduit avant tout par une baisse du plaisir ressenti. En revanche, aucune différence significative n'apparaît sur les deux autres dimensions mesurées : le niveau d'activation et la dominance.
-              </p>
-              <p className="text-xs text-teal-600 dark:text-teal-400 mt-1">
-                Bran A. &amp; Vaidis D., <em>Psychologica Belgica</em>, 2020, 60(1), 86-102 — DOI : 10.5334/pb.517
-              </p>
-            </div>
-          </div>
         </div>
 
         {/* Image de couverture */}
@@ -290,259 +279,324 @@ export default function DissonanceCognitive() {
 
           {/* Intro */}
           <p>
-            Vous savez que le sucre vous fait du mal, et vous reprenez une part de gâteau. Vous vous dites écologiste, et vous prenez l'avion. Deux idées cohabitent mal dans votre tête, et ça crée un inconfort. Ce malaise porte un nom : la <strong>dissonance cognitive</strong>.
+            Vous vous dites écologiste, et vous prenez l'avion. Vous connaissez les effets du manque de sommeil, et vous regardez encore un épisode. Deux idées cohabitent mal, et cela crée un inconfort. Ce malaise porte un nom : la <strong>dissonance cognitive</strong>.
           </p>
 
           <p>
-            Vous venez d'acheter une voiture chère ? Vous lui découvrirez bientôt des qualités que vous ne lui trouviez pas la semaine dernière. Le plus intéressant n'est pas le malaise lui-même, mais ce que le cerveau fait pour le faire disparaître. Et sa solution est rarement celle qu'on imagine.
+            Cet article explique la théorie, donne cinq exemples du quotidien et décrit l'expérience qui l'a rendue célèbre. Il sépare aussi deux choses que l'on confond souvent : ce que la théorie affirme, et ce que les expériences ont réellement montré.
           </p>
 
-          {/* H2 1 */}
-          <h2>Qu'est-ce que la dissonance cognitive ?</h2>
+          <h2 id="definition">Qu'est-ce que la dissonance cognitive ?</h2>
 
           <p>
-            La dissonance cognitive est la tension ressentie quand deux de nos idées se contredisent. Le plus souvent, il s'agit d'un écart entre ce qu'on pense et ce qu'on fait. Cette tension est désagréable, et l'esprit cherche spontanément à s'en débarrasser.
+            <strong>La dissonance cognitive est l'inconfort ressenti quand deux de nos idées se contredisent.</strong> Le plus souvent, il s'agit d'un écart entre ce que l'on pense et ce que l'on fait.
           </p>
 
-          <h3>La définition de Festinger, en une phrase</h3>
+          <h3>La théorie de Festinger, en deux propositions</h3>
 
           <p>
-            Le psychologue américain Leon Festinger a formalisé cette théorie en 1957, dans un ouvrage devenu fondateur. Son idée tient en une phrase : nous ne supportons pas de nous contredire, et nous faisons tout pour rétablir la cohérence. Mais pas dans le sens qu'on croit.
-          </p>
-
-          <p>
-            Sa théorie s'appuie sur une observation restée célèbre. Avec Henry Riecken et Stanley Schachter, Festinger s'était infiltré dans un groupe qui annonçait la fin du monde pour une date précise. Il s'attendait à voir les membres abandonner leur croyance une fois la date passée. C'est l'inverse qui s'est produit chez plusieurs d'entre eux : ils ont interprété l'absence de catastrophe comme la preuve que leur foi avait sauvé la planète, et se sont mis à recruter avec une énergie nouvelle. Leur récit a été publié en 1956 sous le titre <em>When Prophecy Fails</em>. Une précision utile : il s'agit d'une observation de terrain sur un petit groupe, sans groupe témoin, et non d'une expérience contrôlée.
-          </p>
-
-          <h3>Trois choses qu'on confond souvent</h3>
-
-          <p>
-            La plupart des articles sur le sujet mélangent trois phénomènes distincts. Les séparer rend tout plus clair.
+            Le psychologue américain Leon Festinger présente cette théorie dans un livre paru en 1957. Elle tient en deux propositions. D'abord, une incohérence entre nos idées est désagréable. Ensuite, ce désagrément nous motive à la réduire, un peu comme la faim pousse à manger.
           </p>
 
           <p>
-            <strong>L'état</strong>, c'est le malaise lui-même : une gêne diffuse, difficile à nommer. <strong>Le comportement</strong>, c'est ce qu'on observe de l'extérieur : la préférence qui change après un choix. <strong>La réduction</strong>, c'est la stratégie employée pour faire cesser la tension : changer d'avis, minimiser, ou se justifier.
+            La deuxième proposition est la plus originale : pour retrouver une cohérence, on peut modifier son opinion après coup, afin qu'elle s'accorde avec ce que l'on a déjà fait.
+          </p>
+
+          <h3>Trois choses à ne pas confondre</h3>
+
+          <p>
+            <strong>L'incohérence</strong> est la contradiction elle-même, par exemple « je tiens à ma santé » et « je fume ». <strong>L'inconfort</strong> est ce que l'on ressent. <strong>La réduction</strong> est ce que l'on fait pour l'apaiser. Beaucoup d'expériences n'observent que la dernière étape, un changement d'opinion, et en déduisent les deux autres. C'est l'une des raisons pour lesquelles le sujet reste discuté.
           </p>
 
           <p>
-            Ces trois niveaux ne se mesurent pas de la même façon et ne se déclenchent pas toujours ensemble. C'est précisément pour ça que la recherche sur le sujet est plus délicate qu'il n'y paraît.
+            La dissonance cognitive n'est donc pas un biais, même si elle peut nourrir des jugements faussés. Les <Link to="/blog/biais-cognitifs-liste-psychologie/" className="text-violet-600 dark:text-violet-400 underline underline-offset-2">
+              biais cognitifs les plus courants
+            </Link>{" "}
+            sont des erreurs régulières de jugement. La dissonance est un inconfort, et une motivation à le faire cesser.
           </p>
 
-          {/* H2 2 */}
-          <h2>Que se passe-t-il dans la tête quand nos actes contredisent nos idées ?</h2>
-
-          <h3>L'inconfort, mesuré en laboratoire</h3>
+          <h2 id="experience-festinger">Comment Festinger a-t-il testé sa théorie ?</h2>
 
           <p>
-            Longtemps, on a décrit la dissonance comme un mélange de tension et d'agitation intérieure. Deux psychologues, Alexandre Bran et David Vaidis, ont voulu vérifier de quoi cet état est réellement fait. Ils ont mené deux études, l'une sur 102 personnes, l'autre sur 130, en mesurant trois dimensions : le plaisir, le niveau d'activation et la dominance, c'est-à-dire le sentiment de maîtriser la situation.
+            Deux travaux reviennent dans presque tous les cours : une expérience de laboratoire publiée en 1959 et une observation de terrain publiée en 1956. Ils n'ont pas la même valeur de preuve.
           </p>
 
-          <p>
-            Le résultat est plus précis que prévu. Les participants placés en situation de dissonance rapportent nettement <strong>moins de plaisir</strong>. En revanche, aucune différence significative n'apparaît sur les deux autres dimensions. Dans ces deux paradigmes, la dissonance ressemble donc davantage à une expérience désagréable qu'à une montée de tension. Ce constat vaut pour ces expériences précises : il ne dit pas que toute dissonance prend cette forme.
-          </p>
-
-          <h3>Pourquoi le cerveau ajuste la croyance plutôt que le comportement</h3>
+          <h3>L'expérience « 1 dollar ou 20 dollars » (1959)</h3>
 
           <p>
-            C'est le point que presque personne n'explique, et c'est pourtant le cœur du sujet.
+            Leon Festinger et James Carlsmith font réaliser à des étudiants de l'université Stanford (États-Unis) une heure de tâches monotones : remplir et vider un plateau de bobines, puis tourner des chevilles. Certains reçoivent ensuite 1 dollar, d'autres 20 dollars, pour dire à la personne suivante que c'était intéressant. Un troisième groupe ne ment pas.
           </p>
 
           <p>
-            Face à la contradiction, plusieurs issues existent. Changer l'acte, changer la pensée, minimiser l'enjeu ou ajouter une justification. Quand modifier le comportement est coûteux ou difficile, les trois autres deviennent nettement plus accessibles.
+            On demande enfin à chacun ce qu'il a pensé des tâches, sur une échelle de −5 (très ennuyeux) à +5 (très intéressant). Le groupe témoin donne −0,45 en moyenne, le groupe payé 20 dollars −0,05, et le groupe payé 1 dollar +1,35. L'interprétation des auteurs : 20 dollars suffisent à justifier le mensonge, 1 dollar non. Les moins payés auraient donc réduit la contradiction en jugeant la tâche plus agréable.
+          </p>
+
+          <div className="not-prose my-6 bg-teal-50 dark:bg-teal-950/30 p-5 rounded-lg border border-teal-200 dark:border-teal-800">
+            <div className="flex items-start gap-4">
+              <div className="text-3xl font-black text-teal-600 dark:text-teal-400 leading-none">+1,35</div>
+              <div className="min-w-0 [overflow-wrap:anywhere]">
+                <p className="text-sm font-semibold text-teal-900 dark:text-teal-100">
+                  de moyenne pour le groupe payé 1 dollar, sur une échelle de −5 à +5. Ces étudiants ne trouvent pas la tâche passionnante : ils la jugent un peu plus agréable que les deux autres groupes.
+                </p>
+                <p className="text-xs text-teal-600 dark:text-teal-400 mt-1">
+                  Festinger L. et Carlsmith J. M., université Stanford, <em>Journal of Abnormal and Social Psychology</em>, 1959, 58(2), 203-210. DOI : 10.1037/h0041593
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <p>
+            L'étude a des limites. Elle ne compte que des hommes, 20 par groupe, après l'exclusion de 11 participants sur 71. Et l'inconfort n'a pas été mesuré : il est déduit du changement d'opinion.
+          </p>
+
+          <h3>La secte qui attendait la fin du monde (1956) : un récit contesté</h3>
+
+          <p>
+            Avec Henry Riecken et Stanley Schachter, Festinger avait infiltré un petit groupe qui annonçait un déluge pour décembre 1954. Leur livre, <em>When Prophecy Fails</em>, raconte qu'après l'échec de la prophétie, des membres se sont accrochés à leur croyance et ont cherché à convaincre davantage de monde.
           </p>
 
           <p>
-            Arrêter de fumer demande des semaines d'effort. Se dire « je fume moins que les autres » demande deux secondes. Renoncer à un achat déjà payé fait perdre de l'argent. Lui trouver des qualités n'en fait perdre aucun. L'esprit se comporte ici en gestionnaire d'énergie plutôt qu'en juge de la vérité. Cela dit, réviser une croyance n'est pas toujours indolore : quand elle touche à l'identité ou au groupe d'appartenance, elle peut coûter très cher.
+            Ce récit est aujourd'hui contesté. À partir d'archives récemment ouvertes, Thomas Kelly soutient que le groupe cherchait déjà à convaincre avant l'échec, qu'il a vite abandonné ses croyances et que les observateurs ont influencé les événements. Il accuse aussi les auteurs d'avoir sciemment déformé les faits. Stéphanie Baggio et Rémy Amouroux lui ont répondu en 2026 : le livre peut contenir des erreurs et des interprétations biaisées, mais les archives ne suffisent pas, selon eux, à prouver une fraude volontaire.
           </p>
 
           <p>
-            Il y a une seconde raison, plus dérangeante. Changer un comportement se voit. Changer une croyance est invisible, y compris pour soi-même. Personne ne se surprend en train de réviser ses convictions : on a simplement l'impression d'avoir toujours pensé ainsi. C'est ce qui rend le mécanisme si difficile à repérer chez soi, et si facile à repérer chez les autres.
+            Dans tous les cas, il s'agissait d'une observation sans groupe de comparaison, faite par des chercheurs présents dans le groupe. Mieux vaut ne plus la présenter comme une preuve de la théorie.
+          </p>
+
+          <h2 id="mecanisme">Que se passe-t-il quand nos actes contredisent nos idées ?</h2>
+
+          <h3>L'inconfort, mesuré par questionnaire</h3>
+
+          <p>
+            Alexandre Bran et David Vaidis ont cherché à décrire cet état dans deux études, sur 102 puis 130 personnes. Dans la première, plus les participants se rappelaient de comportements contraires à leurs principes, moins ils rapportaient de plaisir. Dans la seconde, ceux qui écrivaient un texte opposé à leurs idées rapportaient moins de plaisir que le groupe témoin.
           </p>
 
           <p>
-            La théorie prédit aussi quelque chose de contre-intuitif : plus un engagement a coûté cher, plus la justification tend à être vigoureuse. Quelqu'un qui a consacré des années à un projet aura plus de mal à le lâcher. Attention toutefois, c'est une prédiction théorique et non un résultat mesuré par les études citées ici : l'intensité dépend beaucoup du contexte.
+            Aucune différence significative n'est apparue pour le niveau d'activation ni pour le sentiment de maîtrise. Dans ces deux situations, la dissonance ressemble donc plus à un désagrément qu'à une agitation. Ces résultats reposent sur ce que les participants déclarent ressentir.
           </p>
 
-          {/* StatBlock 2 — indigo */}
+          <h3>Pourquoi ajuste-t-on parfois la croyance plutôt que le comportement ?</h3>
+
+          <p>
+            L'explication classique est une question de coût. Un acte passé ne s'efface pas, et une habitude demande des efforts pour changer. Une opinion, elle, peut évoluer discrètement. Quand une conviction touche à l'identité ou au groupe d'appartenance, c'est l'inverse : la réviser peut coûter très cher.
+          </p>
+
+          <p>
+            Cette explication aide à comprendre, mais elle ne dit pas quelle issue une personne choisira. En 2017, une revue d'April McGrath jugeait ce point encore à approfondir et recommandait des études qui proposent plusieurs issues à la fois.
+          </p>
+
+          <h2 id="age">À partir de quel âge observe-t-on la dissonance cognitive ?</h2>
+
+          <p>
+            Peut-être vers deux ans, selon une étude menée sur 200 enfants de 16 à 36 mois par Charlotte Grosse Wiesmann (Institut Max-Planck de Leipzig, Allemagne), Victoria Southgate (Université de Copenhague, Danemark) et leurs collègues.
+          </p>
+
+          <p>
+            L'enfant choisit entre deux jouets cachés. Il ne peut donc pas avoir de préférence au départ. Ensuite, les enfants de 26 à 36 mois préfèrent le jouet choisi à un jouet neutre, et le jouet neutre à celui qu'ils ont écarté. Les plus jeunes ne montrent pas cet effet.
+          </p>
+
           <div className="not-prose my-6 bg-indigo-50 dark:bg-indigo-950/30 p-5 rounded-lg border border-indigo-200 dark:border-indigo-800">
             <div className="flex items-start gap-4">
               <div className="text-3xl font-black text-indigo-600 dark:text-indigo-400 leading-none">200</div>
               <div className="min-w-0 [overflow-wrap:anywhere]">
                 <p className="text-sm font-semibold text-indigo-900 dark:text-indigo-100">
-                  enfants de 16 à 36 mois testés dans une étude préenregistrée. Les 26-36 mois dévalorisent le jouet qu'ils viennent d'écarter, alors que les plus jeunes n'ont pas ce réflexe. La dissonance apparaît donc autour de deux ans.
+                  enfants de 16 à 36 mois. Un choix fait à l'aveugle modifie la préférence des 26-36 mois, pas celle des plus jeunes.
                 </p>
                 <p className="text-xs text-indigo-600 dark:text-indigo-400 mt-1">
-                  Grosse Wiesmann C. et al., Max Planck Institute for Human Cognitive and Brain Sciences (Leipzig) et Université de Copenhague, <em>Cognition</em>, 2022, 223, 105039 — DOI : 10.1016/j.cognition.2022.105039
+                  Grosse Wiesmann C. et al., <em>Cognition</em>, 2022, 223, 105039. DOI : 10.1016/j.cognition.2022.105039
                 </p>
               </div>
             </div>
           </div>
 
-          {/* H2 3 */}
-          <h2>À partir de quel âge ressent-on la dissonance cognitive ?</h2>
-
           <p>
-            Vers deux ans, et c'est une découverte récente.
+            Deux précautions. Le groupe des plus grands a été ajouté après l'analyse des plus jeunes, donc le résultat demande à être reproduit. Et l'étude observe une préférence, pas un malaise : elle est compatible avec la dissonance, sans prouver que l'enfant la ressente. Les auteurs n'ont pas trouvé de lien avec leurs mesures de la conscience de soi.
           </p>
 
-          <h3>L'expérience du choix aveugle chez les tout-petits</h3>
+          <h2 id="exemples">Quels sont les exemples de dissonance cognitive au quotidien ?</h2>
 
           <p>
-            Une équipe menée par Charlotte Grosse Wiesmann (Max Planck Institute de Leipzig, Allemagne) et Victoria Southgate (Université de Copenhague, Danemark) a testé 200 enfants âgés de 16 à 36 mois. Le principe est astucieux : on propose à l'enfant de choisir entre deux jouets qu'il ne voit pas. Le choix est donc totalement aveugle, sans aucune préférence possible au départ.
-          </p>
-
-          <p>
-            Ensuite, on observe. Les enfants de 26 à 36 mois préfèrent le jouet qu'ils ont choisi, et boudent celui qu'ils ont écarté au profit d'un jouet neutre. Pourtant, rien ne distinguait les deux au départ. Le simple fait d'avoir choisi a modifié leur préférence. Les plus jeunes, eux, ne montrent pas ce comportement.
-          </p>
-
-          <p>
-            Les chercheurs s'attendaient à ce que cette bascule coïncide avec le développement de la conscience de soi. Leur étude ne l'a pas confirmé : aucun lien n'a été trouvé avec les mesures du concept de soi. L'âge d'apparition est net, son explication reste ouverte.
-          </p>
-
-          <p>
-            Une précision honnête s'impose : cette étude montre un changement de préférence <em>compatible</em> avec la dissonance. Elle ne prouve pas que l'enfant ressente consciemment un malaise. Chez un enfant de deux ans, on observe le comportement, pas le vécu intérieur.
-          </p>
-
-          {/* H2 4 */}
-          <h2>Quels sont les exemples de dissonance cognitive au quotidien ?</h2>
-
-          <p>
-            Le mécanisme est fréquent, sans être automatique. Il se déclenche quand la contradiction porte sur quelque chose qui compte vraiment pour la personne. Voici cinq situations propices.
+            Voici cinq situations où une dissonance peut apparaître. Le premier exemple s'appuie sur une étude. Les autres illustrent la théorie, sans prouver que toute personne concernée ressent ce malaise.
           </p>
 
           <h3>1. Le fumeur qui connaît les risques</h3>
 
           <p>
-            C'est l'exemple classique. Deux idées s'affrontent : « fumer est dangereux » et « je fume ». Arrêter est difficile, alors la croyance se réajuste. « Je fume moins que la moyenne. » « Mon grand-père a fumé jusqu'à quatre-vingt-dix ans. » « De toute façon, la pollution est pire. » Chacune de ces phrases est une réparation, pas un raisonnement.
+            « Fumer est dangereux » et « je fume » s'accordent mal. D'où des phrases comme « je fume moins que la moyenne » ou « il faut bien mourir de quelque chose ».
           </p>
 
-          <h3>2. L'achat coûteux qu'on vient de faire</h3>
+          <p>
+            Une enquête téléphonique a suivi des fumeurs au Canada, aux États-Unis, au Royaume-Uni et en Australie, en trois vagues. Ceux qui n'ont pas arrêté pendant ce suivi donnaient le plus de justifications. Ceux qui arrêtaient en donnaient moins qu'avant, et ceux qui rechutaient en retrouvaient. Les croyances suivaient donc le comportement, comme la théorie le prévoit, même si une enquête de ce type ne démontre pas la cause.
+          </p>
+
+          <h3>2. L'achat coûteux que l'on vient de faire</h3>
 
           <p>
-            Vous hésitiez entre deux voitures. Vous en choisissez une. Dans les jours qui suivent, ses qualités vous sautent aux yeux et les défauts de l'autre deviennent évidents. Vous ne mentez pas : votre perception a réellement changé. C'est exactement ce que faisaient les enfants de deux ans avec leurs jouets.
+            Vous hésitiez entre deux voitures, vous en choisissez une. Quelques jours plus tard, ses qualités vous paraissent évidentes, et les défauts de l'autre aussi. Le choix a pu modifier un peu votre préférence, un effet retrouvé dans une synthèse de 43 études. Vous avez aussi appris à mieux connaître votre voiture : tout n'est pas de la dissonance.
           </p>
 
           <h3>3. Le décalage entre valeurs et habitudes</h3>
 
           <p>
-            Se dire écologiste et prendre l'avion. Se dire attentif à sa santé et sauter tous les repas. Ici, l'esprit fabrique des catégories d'exception : « c'était un cas particulier », « je compense ailleurs ». La conviction reste intacte, elle est simplement mise entre parenthèses pour l'occasion.
+            Se dire écologiste et prendre l'avion. Tenir à sa santé et sauter des repas. On peut alors se dire « c'était un cas particulier » ou « je compense ailleurs ». La conviction reste intacte, mais elle ne s'applique pas cette fois.
           </p>
 
-          <h3>4. La relation qu'on n'arrive pas à quitter</h3>
+          <h3>4. La relation que l'on n'arrive pas à quitter</h3>
 
           <p>
-            Plus on a investi de temps dans une relation difficile, plus on lui trouve de raisons de continuer. Ce n'est pas de l'aveuglement. C'est le coût de l'engagement qui alimente la justification, comme dans le cas du projet professionnel. Le raisonnement se met au service de la décision déjà prise.
+            Plus on a investi dans une relation, plus on peut lui trouver de raisons de continuer. La dissonance n'est qu'une explication possible. L'attachement, la peur, l'argent ou les enfants comptent aussi, et des violences ou une emprise ne se résument jamais à une contradiction à résoudre.
           </p>
 
           <h3>5. Le travail qui ne correspond plus</h3>
 
           <p>
-            « Ce n'est pas si mal. » « De toute façon, tout le monde fait un métier qu'il n'aime pas. » « J'ai la sécurité, c'est déjà beaucoup. » Ces phrases apparaissent rarement au moment du choix. Elles arrivent après, quand il faut réconcilier ce qu'on vit avec ce qu'on aurait voulu vivre.
+            « Ce n'est pas si mal. » « J'ai la sécurité, c'est déjà beaucoup. » Ces phrases peuvent être de vraies raisons. Elles deviennent suspectes si elles ne sont apparues qu'après coup, pour rendre supportable une situation que l'on n'aurait pas choisie.
+          </p>
+
+          <h2 id="reduire">Comment réduire une dissonance cognitive ?</h2>
+
+          <h3>Les 4 façons de faire baisser la tension</h3>
+
+          <p>
+            La recherche décrit plusieurs voies. En voici quatre, sans ordre de fréquence.
           </p>
 
           <p>
-            Ces cinq situations partagent un point commun avec les autres{" "}
-            <Link to="/blog/biais-cognitifs-liste-psychologie/" className="text-violet-600 dark:text-violet-400 underline underline-offset-2">
-              biais cognitifs les plus courants
-            </Link>{" "}
-            : ce sont des erreurs systématiques, prévisibles, et que l'intelligence ne protège pas.
-          </p>
-
-          {/* H2 5 */}
-          <h2>Comment réduire une dissonance cognitive ?</h2>
-
-          <h3>Les 4 stratégies du cerveau, de la plus honnête à la plus défensive</h3>
-
-          <p>
-            Face à la tension, l'esprit dispose de quatre issues. Elles ne se valent pas.
+            <strong>1. Changer le comportement.</strong> Mettre l'acte en accord avec la conviction. La contradiction disparaît, mais l'effort est souvent important.
           </p>
 
           <p>
-            <strong>1. Changer le comportement.</strong> Aligner l'acte sur la conviction. C'est la seule qui résout vraiment la contradiction, et de loin la plus coûteuse. C'est pourquoi elle arrive en dernier dans les faits, alors qu'elle devrait arriver en premier.
+            <strong>2. Ajuster la croyance.</strong> Réviser son opinion pour qu'elle s'accorde avec l'acte. C'est celle que mesurent la plupart des expériences citées ici, ce qui ne veut pas dire qu'elle est la plus fréquente dans la vie.
           </p>
 
           <p>
-            <strong>2. Ajuster la croyance.</strong> Réviser la conviction pour qu'elle colle à l'acte. Rapide et généralement peu coûteux, sauf quand la croyance touche à l'identité. C'est la voie la plus empruntée quand le comportement est difficile à changer.
+            <strong>3. Minimiser l'enjeu.</strong> « Ce n'est pas si grave. » Dans une série d'expériences publiée en 1995, les participants utilisaient souvent la première issue qu'on leur proposait, que ce soit minimiser ou changer d'avis.
           </p>
 
           <p>
-            <strong>3. Minimiser l'enjeu.</strong> « Ce n'est pas si grave. » La contradiction n'est ni résolue ni niée : elle est simplement déclassée. La tension tombe sans que rien n'ait bougé.
+            <strong>4. Ajouter une justification.</strong> Trouver d'autres raisons qui rendent l'acte acceptable. Certaines sont valables : le signe à surveiller est qu'elles n'arrivent qu'après la décision.
           </p>
 
           <p>
-            <strong>4. Ajouter une justification.</strong> Empiler les raisons annexes jusqu'à ce que l'acte paraisse acceptable. C'est la plus défensive des quatre, et la plus repérable de l'extérieur : quand quelqu'un accumule les arguments, c'est souvent qu'un seul ne suffisait pas.
-          </p>
-
-          <p>
-            Un repère utile pour s'observer soi-même : <strong>les raisons qui arrivent après la décision sont rarement des raisons</strong>. Ce sont des réparations. Développer sa{" "}
+            Une question simple aide à y voir clair : <strong>cette raison existait-elle avant mon choix ?</strong> C'est un réflexe de{" "}
             <Link to="/blog/pensee-critique-developper/" className="text-violet-600 dark:text-violet-400 underline underline-offset-2">
               pensée critique
             </Link>{" "}
-            consiste largement à repérer ce décalage chronologique chez soi.
+            plus qu'une technique validée contre la dissonance.
           </p>
 
-          <h3>Ce qui marche vraiment, et ce qui résiste</h3>
+          <h3>Peut-on utiliser la dissonance pour changer ?</h3>
 
           <p>
-            On peut utiliser la dissonance délibérément pour faire changer une attitude. Ça fonctionne, mais pas partout de la même façon.
-          </p>
-
-          <p>
-            Une équipe menée par Lauren Breithaupt a testé cette approche auprès de 156 étudiants, répartis au hasard entre une intervention et un groupe témoin. Le principe : confronter les participants à l'écart entre leurs valeurs affichées et leurs préjugés réels sur le poids. Les attitudes déclarées ont bel et bien évolué. Mais les associations automatiques, celles qui se déclenchent sans réfléchir, n'ont pas suivi.
+            Dans les études sur l'hypocrisie induite, on demande aux participants de défendre une bonne pratique, comme le préservatif, puis de se rappeler les fois où ils ne l'ont pas suivie. Une méta-analyse de 38 études, publiées ou non, trouve un effet faible à modéré sur l'intention et sur le comportement. Seules dix études mesuraient un comportement réel, avec des résultats très variables. Et les données ne permettent pas de confirmer que le malaise en est la cause.
           </p>
 
           <p>
-            La leçon est utile bien au-delà de cette étude. <strong>Il est plus facile de changer une opinion déclarée que les associations automatiques qu'on porte.</strong> Ces dernières se mesurent avec des instruments spécifiques, et elles n'ont pas bougé. À noter aussi : l'effet a été observé juste après l'intervention puis une semaine plus tard, ce qui ne dit rien de sa durée au-delà.
+            Un essai de Lauren Breithaupt et ses collègues, sur 156 étudiants, a testé une idée proche. On annonçait aux uns que leurs attitudes envers les personnes grosses contredisaient leurs valeurs, aux autres qu'elles s'y accordaient. Les attitudes déclarées se sont améliorées dans le premier groupe. Aucun écart significatif n'est apparu pour les attitudes implicites, mesurées séparément.
           </p>
 
-          {/* StatBlock 3 — indigo */}
           <div className="not-prose my-6 bg-indigo-50 dark:bg-indigo-950/30 p-5 rounded-lg border border-indigo-200 dark:border-indigo-800">
             <div className="flex items-start gap-4">
               <div className="text-3xl font-black text-indigo-600 dark:text-indigo-400 leading-none">156</div>
               <div className="min-w-0 [overflow-wrap:anywhere]">
                 <p className="text-sm font-semibold text-indigo-900 dark:text-indigo-100">
-                  étudiants répartis au hasard dans un essai contrôlé. Une intervention fondée sur la dissonance réduit les attitudes explicites déclarées, mais pas les attitudes implicites mesurées séparément. Effet constaté jusqu'à une semaine après.
+                  étudiants répartis au hasard. Leur signaler une contradiction avec leurs valeurs a réduit les attitudes négatives déclarées, sans effet détecté sur les attitudes implicites. Le suivi s'arrête à une semaine.
                 </p>
                 <p className="text-xs text-indigo-600 dark:text-indigo-400 mt-1">
-                  Breithaupt L. et al., <em>Obesity</em>, 2020, 28(10), 1853-1859 — DOI : 10.1002/oby.22909
+                  Breithaupt L. et al., <em>Obesity</em>, 2020, 28(10), 1853-1859. DOI : 10.1002/oby.22909
                 </p>
               </div>
             </div>
           </div>
 
-          {/* H2 6 — différenciateur */}
-          <h2>Que ne sait-on pas encore sur la dissonance cognitive ?</h2>
+          <h2 id="critiques">La théorie de la dissonance cognitive est-elle encore solide ?</h2>
 
           <p>
-            Un article honnête doit s'arrêter là où s'arrêtent les preuves. Sur la dissonance cognitive, trois zones d'ombre méritent d'être connues.
+            Il faut distinguer l'idée générale et les méthodes qui servent à la tester. L'idée qu'une contradiction dérange garde des appuis. Plusieurs preuves classiques, elles, sont fragiles.
+          </p>
+
+          <div className="not-prose my-6 overflow-x-auto" role="region" aria-label="Théorie et résultats sur la dissonance cognitive" tabIndex={0}>
+            <table className="w-full min-w-[560px] text-sm text-neutral-800 dark:text-neutral-200 border border-neutral-200 dark:border-neutral-700">
+              <thead className="bg-neutral-100 dark:bg-neutral-800">
+                <tr>
+                  <th scope="col" className="p-3 text-left">Ce que dit la théorie</th>
+                  <th scope="col" className="p-3 text-left">Ce que montrent les études</th>
+                  <th scope="col" className="p-3 text-left">État des preuves</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr className="border-t border-neutral-200 dark:border-neutral-700 align-top">
+                  <th scope="row" className="p-3 text-left font-semibold">Se contredire est désagréable</th>
+                  <td className="p-3">Moins de plaisir ou plus d'inconfort déclarés après un texte contraire à ses idées (Bran et Vaidis, 2020 ; Vaidis, 2024)</td>
+                  <td className="p-3">Plutôt soutenu, sur la base de déclarations</td>
+                </tr>
+                <tr className="border-t border-neutral-200 dark:border-neutral-700 align-top">
+                  <th scope="row" className="p-3 text-left font-semibold">Un choix modifie nos préférences</th>
+                  <td className="p-3">Effet faible à modéré dans 43 études corrigées d'un défaut de méthode (Enisman, 2021)</td>
+                  <td className="p-3">Soutenu, mais la dissonance n'est pas la seule explication</td>
+                </tr>
+                <tr className="border-t border-neutral-200 dark:border-neutral-700 align-top">
+                  <th scope="row" className="p-3 text-left font-semibold">On change d'avis surtout si l'on s'est senti libre d'agir (version classique de la théorie)</th>
+                  <td className="p-3">Aucune différence significative entre choix libre et consigne imposée dans 39 laboratoires (Vaidis, 2024)</td>
+                  <td className="p-3">Non confirmé</td>
+                </tr>
+                <tr className="border-t border-neutral-200 dark:border-neutral-700 align-top">
+                  <th scope="row" className="p-3 text-left font-semibold">Une croyance démentie peut se renforcer</th>
+                  <td className="p-3">Récit de 1956 mis en cause à partir d'archives (Kelly, 2026)</td>
+                  <td className="p-3">Contesté</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>La grande réplication de 2024</h3>
+
+          <p>
+            L'équipe de David Vaidis a coordonné 39 laboratoires dans 19 pays, avec 4 898 participants. Dans la plupart des cas, il s'agissait d'étudiants invités à écrire en faveur d'une hausse des frais d'inscription, une idée qu'ils n'aimaient pas. Certains s'entendaient rappeler qu'ils étaient libres de refuser, d'autres non.
+          </p>
+
+          <div className="not-prose my-6 bg-teal-50 dark:bg-teal-950/30 p-5 rounded-lg border border-teal-200 dark:border-teal-800">
+            <div className="flex items-start gap-4">
+              <div className="text-3xl font-black text-teal-600 dark:text-teal-400 leading-none">39</div>
+              <div className="min-w-0 [overflow-wrap:anywhere]">
+                <p className="text-sm font-semibold text-teal-900 dark:text-teal-100">
+                  laboratoires, et pas d'effet du libre choix sur l'opinion finale, alors que cette méthode classique en faisait une condition essentielle.
+                </p>
+                <p className="text-xs text-teal-600 dark:text-teal-400 mt-1">
+                  Vaidis D. C. et al., <em>Advances in Methods and Practices in Psychological Science</em>, 2024, 7(1). DOI : 10.1177/25152459231213375
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <p>
+            Le résultat n'est pas entièrement négatif. Écrire contre ses idées rendait l'opinion un peu plus favorable qu'écrire un texte neutre, et créait plus d'inconfort. Mais cet inconfort n'expliquait pas le changement d'opinion. Les auteurs parlent de sérieux doutes sur cette méthode, pas d'une réfutation de la théorie. Ils n'ont pas non plus reproduit l'expérience de 1959 : ils ont fait varier la liberté de choix, pas la récompense.
+          </p>
+
+          <h3>Des explications concurrentes</h3>
+
+          <p>
+            En 1967, Daryl Bem propose une explication plus simple : nous déduirions nos opinions de nos actes, comme le ferait un observateur, sans malaise. Une autre piste est l'autopersuasion : en cherchant des arguments, on finit par en trouver de bons. Ces explications prédisent souvent le même changement d'opinion. L'inconfort déclaré dans la réplication de 2024 cadre toutefois mal avec l'idée de Bem.
           </p>
 
           <p>
-            <strong>Aucun marqueur physiologique fiable n'a été identifié à ce jour.</strong> Une étude préenregistrée menée par Gavin Ploger et son équipe a mesuré la conductance de la peau et la variabilité du rythme cardiaque pour tenter de détecter la dissonance dans le corps. Les indices d'activation sont faibles, et aucune preuve de réduction n'a été trouvée par cette voie. Les auteurs concluent eux-mêmes qu'il faut reconsidérer l'usage de la physiologie sur ce sujet. Attention à la nuance : une étude ne suffit pas à conclure qu'un tel marqueur n'existe pas, elle montre qu'on ne sait pas encore le mesurer.
+            La mesure dans le corps ne tranche pas encore. Une étude préenregistrée de Gavin Ploger et ses collègues, avec la conductance de la peau et la variabilité cardiaque, ne trouve que des indices faibles d'activation et aucun indice de réduction de la dissonance.
           </p>
 
           <p>
-            <strong>D'autres explications restent possibles.</strong> Quand quelqu'un révise son opinion après un choix, la dissonance n'est pas la seule interprétation. Il peut simplement observer son propre comportement et en déduire ce qu'il préfère, sans avoir ressenti le moindre malaise. Les deux explications prédisent souvent le même résultat.
-          </p>
-
-          <p>
-            <strong>Les conditions d'étude restent artificielles.</strong> L'essentiel des travaux repose sur des tâches courtes, en laboratoire, souvent avec des étudiants. Ce qui se passe sur une décision de vie qui s'étale sur des années est beaucoup moins documenté.
-          </p>
-
-          <p>
-            Rien de tout cela n'invalide la théorie, qui reste l'une des plus solides de la psychologie sociale. Mais ça invite à se méfier des articles qui présentent la dissonance comme un mécanisme entièrement cartographié.
+            Enfin, la plupart de ces travaux portent sur des tâches courtes, souvent avec des étudiants. On en sait beaucoup moins sur les décisions qui engagent des années de vie.
           </p>
 
           {/* À retenir */}
           <h2>À retenir</h2>
           <div className="not-prose my-6 bg-neutral-50 dark:bg-neutral-900 p-6 rounded-lg border border-neutral-200 dark:border-neutral-700">
             <ul className="space-y-2 text-sm text-neutral-800 dark:text-neutral-200">
-              <li>✅ <strong>Définition :</strong> le malaise ressenti quand nos actes contredisent nos convictions, théorisé par Leon Festinger en 1957</li>
-              <li>✅ <strong>Le point clé :</strong> quand changer le comportement est coûteux, ajuster la croyance devient la voie la plus accessible, et la plus discrète pour soi-même</li>
-              <li>✅ <strong>Ce qu'on ressent :</strong> une baisse du plaisir avant tout, pas forcément une montée de tension physique (Bran &amp; Vaidis, 2020)</li>
-              <li>✅ <strong>Apparition :</strong> un comportement compatible avec la dissonance apparaît vers 2 ans, sans lien retrouvé avec la conscience de soi (200 enfants, Grosse Wiesmann et al., 2022)</li>
-              <li>⚠️ <strong>Limite :</strong> une intervention peut changer une opinion déclarée, mais pas les attitudes implicites mesurées (essai sur 156 personnes, Breithaupt et al., 2020)</li>
-              <li>🔑 <strong>Le repère pratique :</strong> les raisons qui apparaissent après la décision sont rarement des raisons, ce sont des réparations</li>
+              <li>✅ <strong>Définition :</strong> l'inconfort ressenti quand un acte ou une idée en contredit une autre, une théorie de Leon Festinger (1957)</li>
+              <li>✅ <strong>Pour en sortir :</strong> changer d'acte, changer d'avis, minimiser ou se justifier. On ne sait pas bien prédire laquelle de ces voies sera choisie</li>
+              <li>✅ <strong>Plutôt soutenu :</strong> se contredire est désagréable, et un choix modifie un peu nos préférences</li>
+              <li>⚠️ <strong>Non confirmé :</strong> le rôle décisif du libre choix, absent dans 39 laboratoires en 2024</li>
+              <li>⚠️ <strong>Contesté :</strong> le récit de la secte dont la foi se serait renforcée après l'échec de sa prophétie</li>
+              <li>🔑 <strong>La question utile :</strong> cette raison existait-elle avant mon choix ?</li>
             </ul>
           </div>
 
@@ -565,19 +619,19 @@ export default function DissonanceCognitive() {
             <ul className="space-y-2 text-sm">
               <li>
                 <Link to="/blog/biais-cognitifs-liste-psychologie/" className="text-violet-600 dark:text-violet-400 hover:underline font-medium">Les 13 biais cognitifs les plus courants</Link>
-                <span className="text-neutral-500 dark:text-neutral-400"> : l'article de référence dont la dissonance cognitive fait partie.</span>
+                <span className="text-neutral-500 dark:text-neutral-400"> : les erreurs régulières de jugement, à distinguer de la dissonance.</span>
               </li>
               <li>
                 <Link to="/blog/pensee-critique-developper/" className="text-violet-600 dark:text-violet-400 hover:underline font-medium">Développer sa pensée critique</Link>
-                <span className="text-neutral-500 dark:text-neutral-400"> : la discipline qui permet de repérer ses propres justifications après coup.</span>
+                <span className="text-neutral-500 dark:text-neutral-400"> : des méthodes pour examiner ses propres raisons.</span>
               </li>
               <li>
                 <Link to="/blog/influence-sociale-conformisme/" className="text-violet-600 dark:text-violet-400 hover:underline font-medium">Influence sociale et conformisme</Link>
-                <span className="text-neutral-500 dark:text-neutral-400"> : quand la contradiction ne vient plus de soi, mais du groupe.</span>
+                <span className="text-neutral-500 dark:text-neutral-400"> : ce que la pression du groupe change dans nos réponses.</span>
               </li>
               <li>
                 <Link to="/blog/rumination-mentale-pensees-obsessionnelles/" className="text-violet-600 dark:text-violet-400 hover:underline font-medium">La rumination mentale</Link>
-                <span className="text-neutral-500 dark:text-neutral-400"> : ce qui se passe quand la justification tourne en boucle sans jamais se refermer.</span>
+                <span className="text-neutral-500 dark:text-neutral-400"> : quand les mêmes pensées reviennent en boucle.</span>
               </li>
             </ul>
           </div>
@@ -601,22 +655,52 @@ export default function DissonanceCognitive() {
           <h2>Sources scientifiques</h2>
           <ol className="text-sm space-y-2 text-neutral-600 dark:text-neutral-400">
             <li>
-              [1] Festinger L. — <em>A Theory of Cognitive Dissonance</em> — Row, Peterson &amp; Company, Evanston, Illinois, 1957 (réédité par Stanford University Press en 1962)
+              [1] Festinger L. <em>A Theory of Cognitive Dissonance</em>. Evanston : Row, Peterson and Company ; 1957.
             </li>
             <li>
-              [2] Festinger L., Riecken H.W., Schachter S. — <em>When Prophecy Fails</em> — University of Minnesota Press, 1956
+              [2] Festinger L, Carlsmith JM. Cognitive consequences of forced compliance. <em>Journal of Abnormal and Social Psychology</em>. 1959;58(2):203-210. DOI : <a href="https://doi.org/10.1037/h0041593" className="underline" target="_blank" rel="noopener noreferrer">10.1037/h0041593</a>
             </li>
             <li>
-              [3] Bran A., Vaidis D.C. — <em>On the Characteristics of the Cognitive Dissonance State: Exploration Within the Pleasure Arousal Dominance Model</em> — <em>Psychologica Belgica</em>, 60(1), 86-102, 2020 — DOI : <a href="https://doi.org/10.5334/pb.517" className="underline" target="_blank" rel="noopener noreferrer">10.5334/pb.517</a>
+              [3] Festinger L, Riecken HW, Schachter S. <em>When Prophecy Fails</em>. Minneapolis : University of Minnesota Press ; 1956.
             </li>
             <li>
-              [4] Grosse Wiesmann C., Kampis D., Poulsen E., Schüler C., Lukowski Duplessy H., Southgate V. — <em>Cognitive dissonance from 2 years of age: Toddlers', but not infants', blind choices induce preferences</em> — <em>Cognition</em>, 223, 105039, 2022 — DOI : <a href="https://doi.org/10.1016/j.cognition.2022.105039" className="underline" target="_blank" rel="noopener noreferrer">10.1016/j.cognition.2022.105039</a>
+              [4] Kelly T. Debunking “When Prophecy Fails”. <em>Journal of the History of the Behavioral Sciences</em>. 2026;62(1):e70043 (en ligne en novembre 2025). DOI : <a href="https://doi.org/10.1002/jhbs.70043" className="underline" target="_blank" rel="noopener noreferrer">10.1002/jhbs.70043</a>
             </li>
             <li>
-              [5] Breithaupt L., Trojanowski P., Fischer S. — <em>Implicit and Explicit Anti-Fat Attitude Change Following Brief Cognitive Dissonance Intervention for Weight Stigma</em> — <em>Obesity</em>, 28(10), 1853-1859, 2020 — DOI : <a href="https://doi.org/10.1002/oby.22909" className="underline" target="_blank" rel="noopener noreferrer">10.1002/oby.22909</a>
+              [5] Baggio S, Amouroux R. When criticism fails: an answer to Kelly (2026) on debunking When Prophecy Fails. <em>Journal of the History of the Behavioral Sciences</em>. 2026;62(4):e70076. DOI : <a href="https://doi.org/10.1002/jhbs.70076" className="underline" target="_blank" rel="noopener noreferrer">10.1002/jhbs.70076</a>
             </li>
             <li>
-              [6] Ploger G.W., Dunaway J., Fournier P., Soroka S. — <em>The psychophysiological correlates of cognitive dissonance</em> — <em>Politics and the Life Sciences</em>, 40(2), 202-212, 2021 — DOI : <a href="https://doi.org/10.1017/pls.2021.15" className="underline" target="_blank" rel="noopener noreferrer">10.1017/pls.2021.15</a>
+              [6] Bran A, Vaidis DC. On the characteristics of the cognitive dissonance state: exploration within the pleasure arousal dominance model. <em>Psychologica Belgica</em>. 2020;60(1):86-102. DOI : <a href="https://doi.org/10.5334/pb.517" className="underline" target="_blank" rel="noopener noreferrer">10.5334/pb.517</a>
+            </li>
+            <li>
+              [7] McGrath A. Dealing with dissonance: a review of cognitive dissonance reduction. <em>Social and Personality Psychology Compass</em>. 2017;11(12):e12362. DOI : <a href="https://doi.org/10.1111/spc3.12362" className="underline" target="_blank" rel="noopener noreferrer">10.1111/spc3.12362</a>
+            </li>
+            <li>
+              [8] Grosse Wiesmann C et al. Cognitive dissonance from 2 years of age: toddlers', but not infants', blind choices induce preferences. <em>Cognition</em>. 2022;223:105039. DOI : <a href="https://doi.org/10.1016/j.cognition.2022.105039" className="underline" target="_blank" rel="noopener noreferrer">10.1016/j.cognition.2022.105039</a>
+            </li>
+            <li>
+              [9] Fotuhi O et al. Patterns of cognitive dissonance-reducing beliefs among smokers: a longitudinal analysis from the International Tobacco Control (ITC) Four Country Survey. <em>Tobacco Control</em>. 2013;22(1):52-58. DOI : <a href="https://doi.org/10.1136/tobaccocontrol-2011-050139" className="underline" target="_blank" rel="noopener noreferrer">10.1136/tobaccocontrol-2011-050139</a>
+            </li>
+            <li>
+              [10] Enisman M, Shpitzer H, Kleiman T. Choice changes preferences, not merely reflects them: a meta-analysis of the artifact-free free-choice paradigm. <em>Journal of Personality and Social Psychology</em>. 2021;120(1):16-29. DOI : <a href="https://doi.org/10.1037/pspa0000263" className="underline" target="_blank" rel="noopener noreferrer">10.1037/pspa0000263</a>
+            </li>
+            <li>
+              [11] Simon L, Greenberg J, Brehm J. Trivialization: the forgotten mode of dissonance reduction. <em>Journal of Personality and Social Psychology</em>. 1995;68(2):247-260. DOI : <a href="https://doi.org/10.1037/0022-3514.68.2.247" className="underline" target="_blank" rel="noopener noreferrer">10.1037/0022-3514.68.2.247</a>
+            </li>
+            <li>
+              [12] Priolo D et al. Three decades of research on induced hypocrisy: a meta-analysis. <em>Personality and Social Psychology Bulletin</em>. 2019;45(12):1681-1701. DOI : <a href="https://doi.org/10.1177/0146167219841621" className="underline" target="_blank" rel="noopener noreferrer">10.1177/0146167219841621</a>
+            </li>
+            <li>
+              [13] Breithaupt L, Trojanowski P, Fischer S. Implicit and explicit anti-fat attitude change following brief cognitive dissonance intervention for weight stigma. <em>Obesity</em>. 2020;28(10):1853-1859. DOI : <a href="https://doi.org/10.1002/oby.22909" className="underline" target="_blank" rel="noopener noreferrer">10.1002/oby.22909</a>
+            </li>
+            <li>
+              [14] Vaidis DC et al. A multilab replication of the induced-compliance paradigm of cognitive dissonance. <em>Advances in Methods and Practices in Psychological Science</em>. 2024;7(1). DOI : <a href="https://doi.org/10.1177/25152459231213375" className="underline" target="_blank" rel="noopener noreferrer">10.1177/25152459231213375</a>
+            </li>
+            <li>
+              [15] Bem DJ. Self-perception: an alternative interpretation of cognitive dissonance phenomena. <em>Psychological Review</em>. 1967;74(3):183-200. DOI : <a href="https://doi.org/10.1037/h0024835" className="underline" target="_blank" rel="noopener noreferrer">10.1037/h0024835</a>
+            </li>
+            <li>
+              [16] Ploger GW et al. The psychophysiological correlates of cognitive dissonance. <em>Politics and the Life Sciences</em>. 2021;40(2):202-212. DOI : <a href="https://doi.org/10.1017/pls.2021.15" className="underline" target="_blank" rel="noopener noreferrer">10.1017/pls.2021.15</a>
             </li>
           </ol>
 
