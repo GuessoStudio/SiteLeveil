@@ -1,4 +1,4 @@
-import { writeFileSync, readFileSync } from "fs";
+import { writeFileSync, readFileSync, readdirSync } from "fs";
 
 const base = "https://leveilmental.fr";
 // RÈGLE DES DATES (lastmod) : une date ne change que si le contenu visible
@@ -100,3 +100,14 @@ ${urls}
 
 writeFileSync("public/sitemap.xml", xml);
 console.log("sitemap.xml mis à jour");
+
+// Listes fermées de la mesure d'audience anonyme (server/analytics-content.ts) :
+// pages publiées et fiches PDF liées depuis le site. Rien à tenir à la main.
+// Le guide envoyé par e-mail est exclu : il relève des conversions.
+const sources = readdirSync("src", { recursive: true, withFileTypes: true })
+  .filter(f => f.isFile() && /\.(tsx?|jsx?)$/.test(f.name))
+  .map(f => readFileSync(`${f.parentPath ?? f.path}/${f.name}`, "utf-8")).join("\n");
+const downloads = [...new Set([...sources.matchAll(/["'`]\/(?:Downloads|resources)\/([A-Za-z0-9-]+)\.pdf/g)].map(m => m[1].toLowerCase()))]
+  .filter(nom => nom !== "le-deuxieme-regard-leveil-mental").sort();
+writeFileSync("src/lib/siteAnalytics/content-catalog.json",
+  JSON.stringify({ paths: allUrls.map(u => u.path).sort(), downloads }, null, 2) + "\n");

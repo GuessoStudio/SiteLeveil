@@ -1,6 +1,8 @@
 import { createHmac, timingSafeEqual } from 'node:crypto'
 import { isIP } from 'node:net'
+import { CONTENT_POLICY, oppositionCookie } from '../src/lib/siteAnalytics/contentModel'
 import { API, POLICY_VERSION, type Consent } from '../src/lib/siteAnalytics/model'
+import { contentNetwork, ignored, parseContent } from './analytics-content'
 import { reportCsv } from './analytics-report'
 import { publishedReport, type PublishedData } from './analytics-published'
 import { supabase, UpstreamError, type Identity, type SupabaseConfig } from './analytics-supabase'
@@ -18,6 +20,7 @@ type GatewayConfig = SupabaseConfig & {
   proofKey: string
   rateKey: string
   collect: boolean
+  content: boolean
   admin: boolean
   synthetic: boolean
 }
@@ -80,6 +83,14 @@ function allowedChoices(request: Request, key: string, now: number): Consent | u
   return { audience: flags[0] === '1', marketing: flags[1] === '1' }
 }
 
+function collected(result: unknown) {
+  if (result === 'accepted') return reply(204)
+  if (result === 'invalid') return reply(400)
+  if (result === 'quota') return reply(429, undefined, { 'Retry-After': '3600' })
+  if (result === 'limited') return reply(429, undefined, { 'Retry-After': '600' })
+  return reply(503)
+}
+
 const sessionArgs = (identity: Identity) => ({ p_user: identity.user, p_session: identity.session })
 const invalidAuth = (error: unknown) => error instanceof UpstreamError && [400, 401, 403, 404, 422].includes(error.status)
 
@@ -101,6 +112,25 @@ export function createAnalyticsGateway(config: GatewayConfig, fetcher: typeof fe
     if (request.method === 'POST' && (request.headers.get('origin') !== config.origin || url.search)) return reply(403)
     const now = clock()
     try {
+      // Opposition à la mesure anonyme : toujours disponible, même collecte coupée ou base en panne.
+      if (endpoint === '/opposition' && request.method === 'POST') {
+        const body = await smallJson(request)
+        if (!body || !onlyKeys(body, ['opposed']) || body.opposed !== true) return reply(400)
+        return reply(204, undefined, { 'Set-Cookie': oppositionCookie + '=1; Path=/; Secure; SameSite=Lax; Max-Age=' + 395 * 86_400 })
+      }
+      // Mesure anonyme des contenus (V2) : indépendante de la V1 et de l'accord du visiteur.
+      if (endpoint === '/content' && request.method === 'POST') {
+        const network = contentNetwork(clientIp)
+        if (!config.content || !network) return reply(503)
+        const body = await smallJson(request)
+        const batch = body && parseContent(body)
+        if (!batch) return reply(400)
+        if (ignored(request.headers) || readCookie(request, oppositionCookie) === '1') return reply(204)
+        return collected(await backend.rpc('leveil_collect_content', {
+          p_synthetic: config.synthetic, p_policy: CONTENT_POLICY, p_path: batch.path, p_events: batch.events,
+          p_bucket: sign(config.rateKey, 'content:' + Math.floor(now / consentLifetime) + ':' + network),
+        }).catch(() => 'off')) // Base en panne ou migration absente : comme une collecte coupée.
+      }
       if ((endpoint === '/consent' || endpoint === '/collect') && request.method === 'POST') {
         if (!config.collect || !isIP(clientIp)) return reply(503)
         const body = await smallJson(request)
@@ -128,11 +158,7 @@ export function createAnalyticsGateway(config: GatewayConfig, fetcher: typeof fe
           p_audience: event.audience, p_page: event.page, p_action: event.action,
           p_source: event.marketing?.source ?? '', p_campaign: event.marketing?.campaign ?? '', p_content: event.marketing?.content ?? '',
         })
-        if (result === 'accepted') return reply(204)
-        if (result === 'invalid') return reply(400)
-        if (result === 'quota') return reply(429, undefined, { 'Retry-After': '3600' })
-        if (result === 'limited') return reply(429, undefined, { 'Retry-After': '600' })
-        return reply(503)
+        return collected(result)
       }
 
       if (!config.admin) return reply(404)
@@ -209,6 +235,8 @@ export function productionGateway() {
   return createAnalyticsGateway({
     origin, url, publishableKey, serverKey, proofKey, rateKey, synthetic: false,
     collect: process.env.LEVEIL_ANALYTICS_COLLECT === '1',
+    // Coupure de secours, effective au déploiement suivant. La coupure immédiate est content_mode, en base.
+    content: process.env.LEVEIL_CONTENT_MEASURE !== 'off',
     admin: process.env.LEVEIL_ANALYTICS_ADMIN === '1',
   })
 }

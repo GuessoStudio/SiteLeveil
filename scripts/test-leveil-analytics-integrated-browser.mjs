@@ -85,7 +85,7 @@ try {
   await evaluate("document.querySelector('.bfas-hero .bfas-primary').click(); true")
   await wait("!!document.querySelector('.bfas-options input')")
   assert.equal(calls.length, 0)
-  await pressNamed('Tout refuser')
+  await pressNamed('Refuser les deux')
   assert.equal(calls.length, 0)
 
   await command('open', page)
@@ -123,7 +123,7 @@ try {
   assert.equal(await evaluate("performance.getEntriesByType('resource').filter(entry => /googletagmanager|google-analytics/.test(entry.name)).length"), 0)
 
   await pressNamed('Préférences de confidentialité')
-  await pressNamed('Tout refuser')
+  await pressNamed('Refuser les deux')
   await wait("JSON.parse(localStorage.getItem('leveil:analytics-preferences')).marketing === false")
   await command('open', origin + '/blog/neuroplasticite-cerveau/')
   await wait("!!document.querySelector('h1')")
