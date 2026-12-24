@@ -240,7 +240,7 @@ export default function LumiereNaturelle() {
           {/* Image de couverture */}
           <div className="relative overflow-hidden rounded-2xl shadow-lg mb-8">
             <img
-              src={meta.cover}
+              src={`${meta.cover}.webp`}
               alt="Lumière naturelle - Personne profitant des premiers rayons du soleil, symbole d'énergie et de vitalité"
               width="1600"
               height="900" 
@@ -354,6 +354,8 @@ export default function LumiereNaturelle() {
 
           <img
             src="/images/articles/horloge-circadienne-cerveau.webp"
+            width="1024"
+            height="1536"
             alt="Schéma de l'horloge circadienne - Noyau suprachiasmatique et rythmes biologiques sur 24 heures"
             className="rounded-xl shadow-lg max-w-full h-auto my-8"
             loading="lazy"
@@ -485,6 +487,8 @@ export default function LumiereNaturelle() {
 
           <img
             src="/images/articles/7-strategies-lumiere-naturelle.webp"
+            width="1024"
+            height="1536"
             alt="Infographie des 7 stratégies pour optimiser la lumière naturelle - exposition matinale chronothérapie luminothérapie éclairage intelligent"
             className="rounded-xl shadow-lg max-w-full h-auto my-8"
             loading="lazy"

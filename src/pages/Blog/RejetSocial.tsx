@@ -316,7 +316,6 @@ export default function RejetSocial() {
                 {/* ============================================ */}
                 <div className="not-prose my-12 relative overflow-hidden rounded-3xl shadow-xl transform hover:scale-[1.01] transition-transform duration-500">
                     <div className="absolute inset-0 bg-gradient-to-br from-rose-600 to-pink-700"></div>
-                    <div className="absolute inset-0 opacity-20 bg-[url('/images/noise.png')]"></div> {/* Texture noise optionnelle */}
                     <div className="relative p-8 md:p-12 text-white text-center">
                         <div className="text-2xl md:text-4xl font-bold mb-6 font-serif tracking-wide">
                             Être exclu par un ordinateur suffit à faire mal
