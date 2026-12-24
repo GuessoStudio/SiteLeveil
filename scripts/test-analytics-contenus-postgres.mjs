@@ -2,9 +2,10 @@
 import assert from 'node:assert/strict'
 import { readFile, readdir } from 'node:fs/promises'
 import { test } from 'node:test'
+import { createServer } from 'vite'
 const { PGlite } = await import(process.env.LEVEIL_ANALYTICS_POSTGRES_MODULE ?? '@electric-sql/pglite')
 
-const name = '20261223210000_leveil_analytics_v2_contenus.sql'
+const name = '20261224053042_leveil_analytics_v2_contenus.sql'
 const pg = new PGlite()
 const one = async (sql, args) => (await pg.query(sql, args)).rows[0]
 const user = '00000000-0000-0000-0000-000000000001', session = '00000000-0000-0000-0000-000000000002', weak = '00000000-0000-0000-0000-000000000005'
@@ -165,6 +166,21 @@ test('Conservation : 13 mois, 62 jours, empreintes purgées, V1 inchangée', asy
   assert.equal((await one('select count(*)::int as n from leveil_private.content_weekly where week < current_date - 420')).n, 0)
   assert.equal((await one('select count(*)::int as n from leveil_private.content_budget where day < current_date - 63')).n, 0)
   assert.equal((await one('select count(*)::int as n from leveil_private.content_rate_buckets where expires <= now()')).n, 0)
+})
+
+test('Tableau de bord : la réponse réelle de la base est lue telle quelle, avec le même masquage que la simulation', async () => {
+  const vite = await createServer({ configFile: false, optimizeDeps: { noDiscovery: true, include: [] }, server: { middlewareMode: true, hmr: false } })
+  try {
+    const { contentReport } = await vite.ssrLoadModule('/server/analytics-content-report.ts')
+    const { mask } = await vite.ssrLoadModule('/server/analytics-local-content.ts')
+    const stored = await report(1)
+    const shown = contentReport(stored, '2027-03', '2027-04-08', false)
+    assert.equal(shown.current.site, stored.current.site)
+    assert.deepEqual(shown.current.pages, stored.current.pages)
+    assert.ok(stored.current.pages.length > 0)
+    const rows = (await pg.query('select n, leveil_private.mask_ten(n) as m from generate_series(0, 300) as n')).rows
+    for (const { n, m } of rows) assert.equal(mask(Number(n)), m, String(n))
+  } finally { await vite.close() }
 })
 
 test('Retour arrière : la V1 et ses données sont exactement retrouvées', async () => {

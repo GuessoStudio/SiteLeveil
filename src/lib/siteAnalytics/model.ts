@@ -149,3 +149,7 @@ export type Report = {
   collecting: boolean
   minimumGrain?: 'week'
 }
+
+/** Taux de la V1 : volumes arrondis par paliers de cinq, donc illisibles sur une petite base, ou si les fins dépassent les débuts. */
+export const RATE_BASE = 50
+export const consentedRate = (count: number, total: number) => total >= RATE_BASE && count <= total ? count / total : undefined

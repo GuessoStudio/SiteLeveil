@@ -1,4 +1,4 @@
--- Retour arrière de 20261223210000_leveil_analytics_v2_contenus.sql.
+-- Retour arrière de 20261224053042_leveil_analytics_v2_contenus.sql.
 -- Ce fichier n'est PAS une migration : il n'est jamais appliqué automatiquement.
 -- Dans presque tous les cas, la coupure suffit et ne supprime rien :
 --   update leveil_private.settings set content_mode = 'off' where singleton;

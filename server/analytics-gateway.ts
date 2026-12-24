@@ -1,8 +1,9 @@
 import { createHmac, timingSafeEqual } from 'node:crypto'
 import { isIP } from 'node:net'
 import { CONTENT_POLICY, oppositionCookie } from '../src/lib/siteAnalytics/contentModel'
-import { API, POLICY_VERSION, type Consent } from '../src/lib/siteAnalytics/model'
+import { API, dayKey, POLICY_VERSION, type Consent } from '../src/lib/siteAnalytics/model'
 import { contentNetwork, ignored, parseContent } from './analytics-content'
+import { contentArgs, contentCsv, contentReport, requestedMonth, type StoredContent } from './analytics-content-report'
 import { reportCsv } from './analytics-report'
 import { publishedReport, type PublishedData } from './analytics-published'
 import { supabase, UpstreamError, type Identity, type SupabaseConfig } from './analytics-supabase'
@@ -198,9 +199,26 @@ export function createAnalyticsGateway(config: GatewayConfig, fetcher: typeof fe
         headers.append('Set-Cookie', cookie(pendingCookie, '', 0))
         return reply(204, undefined, headers)
       }
-      if (request.method !== 'GET' || (endpoint !== '/report' && endpoint !== '/export')) return reply(404)
+      const contents = endpoint === '/content-report' || endpoint === '/content-export'
+      if (request.method !== 'GET' || (!contents && endpoint !== '/report' && endpoint !== '/export')) return reply(404)
       const identity = await allowedIdentity(token, true)
       if (!identity) return reply(401)
+      // Mesure anonyme (V2) : rapport et export séparés de la V1, jamais additionnés.
+      if (contents) {
+        const today = dayKey(new Date(now))
+        const month = requestedMonth(url.searchParams, today)
+        if (month === undefined || (month === null && endpoint === '/content-export')) return reply(400)
+        const stored = await backend.rpc('leveil_content_report', {
+          ...sessionArgs(identity), p_synthetic: config.synthetic, ...contentArgs(month, today),
+        })
+        if (!stored) return reply(401)
+        const report = contentReport(stored as StoredContent, month, today, config.synthetic)
+        if (endpoint === '/content-report') return reply(200, report)
+        return reply(200, contentCsv(report), {
+          'Content-Type': 'text/csv; charset=utf-8',
+          'Content-Disposition': 'attachment; filename="leveil-analytics-v2-contenus-' + month + '.csv"',
+        })
+      }
       const filters = parseFilters(url.searchParams)
       if (!filters) return reply(400)
       const data = await backend.rpc('leveil_campaign_report', {
@@ -212,7 +230,7 @@ export function createAnalyticsGateway(config: GatewayConfig, fetcher: typeof fe
       if (endpoint === '/report') return reply(200, report)
       return reply(200, reportCsv(report), {
         'Content-Type': 'text/csv; charset=utf-8',
-        'Content-Disposition': 'attachment; filename="leveil-analytics.csv"',
+        'Content-Disposition': 'attachment; filename="leveil-analytics-v1-avec-accord.csv"',
       })
     } catch (error) {
       if (invalidAuth(error)) return reply(401)
