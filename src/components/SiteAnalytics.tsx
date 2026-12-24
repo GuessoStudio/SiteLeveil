@@ -68,7 +68,7 @@ export default function SiteAnalytics() {
     close()
   }
 
-  // Barre courte à l'arrivée, masquée pendant les questions du Big Five.
+  // Barre courte à l'arrivée, remplacée sous les questions du Big Five par celle de la page.
   // Sans réponse du visiteur, aucune statistique facultative n'est envoyée.
   if (!open) return <ConsentBar />
 

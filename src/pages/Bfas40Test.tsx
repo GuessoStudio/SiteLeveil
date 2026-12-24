@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type KeyboardEvent, type MouseEvent } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore, type KeyboardEvent, type MouseEvent } from 'react'
 import BigFiveSEO from '../components/BigFiveSEO'
 import Bfas40Radar from '../components/Bfas40Radar'
 import Bfas40Results from '../components/Bfas40Results'
@@ -9,7 +9,7 @@ import {
   type BfasAnswers, type BfasScores, type DomainScores,
 } from '../lib/bfas40'
 import { createBfasAnalytics } from '../lib/bfas40Analytics'
-import { analyticsEnabled, currentConsent, sendAction } from '../lib/siteAnalytics/client'
+import { analyticsEnabled, currentConsent, getReceipt, getServerReceipt, sendAction, subscribe } from '../lib/siteAnalytics/client'
 import ConsentBar from '../components/ConsentBar'
 import './bfas40.css'
 
@@ -31,6 +31,10 @@ const THEMES = {
   A: 'Coopération et attention aux autres',
   N: 'Réactions émotionnelles au quotidien',
 }
+// Réponse visible avant de passer à la suite, puis délai pendant lequel la question suivante
+// ignore les clics : ensemble, ils couvrent la durée d'un double clic (500 ms).
+const ADVANCE_DELAY = 220
+const GUARD_DELAY = 300
 type Screen =
   | { kind: 'intro' }
   | { kind: 'question'; index: number; answers: BfasAnswers }
@@ -77,6 +81,8 @@ export default function Bfas40Test() {
   const moved = useRef(false)
   const attemptStarted = useRef(false)
   const locked = useRef(true)
+  const advanceTimer = useRef<number>()
+  const receipt = useSyncExternalStore(subscribe, getReceipt, getServerReceipt)
   const questionIndex = screen.kind === 'question' ? screen.index : -1
 
   useEffect(() => {
@@ -84,12 +90,20 @@ export default function Bfas40Test() {
     setInteractive(true)
   }, [analytics])
 
+  useEffect(() => () => window.clearTimeout(advanceTimer.current), [])
+
+  // Le début est compté dès l'ouverture des questions si l'accord existe, sinon au moment
+  // où il est donné pendant le test. Sans accord, rien n'est envoyé.
+  useEffect(() => {
+    if (screen.kind === 'question' && (receipt?.audience || receipt?.marketing)) analytics.emit({ name: 'bigfive_start' })
+  }, [analytics, screen.kind, receipt])
+
   useEffect(() => {
     if (!moved.current) return
     heading.current?.focus({ preventScroll: true })
     heading.current?.closest('section')?.scrollIntoView({ block: 'start', behavior: 'instant' })
     if (questionIndex < 0) return
-    const timer = window.setTimeout(() => { locked.current = false }, 180)
+    const timer = window.setTimeout(() => { locked.current = false }, GUARD_DELAY)
     return () => window.clearTimeout(timer)
   }, [screen.kind, questionIndex])
 
@@ -103,12 +117,11 @@ export default function Bfas40Test() {
     if (attemptStarted.current) return
     attemptStarted.current = true
     analytics.newAttempt()
-    analytics.emit({ name: 'bigfive_start' })
     showQuestion(0, {})
   }
 
   function select(index: number, value: Answer) {
-    if (screen.kind !== 'question' || screen.index !== index) return
+    if (screen.kind !== 'question' || screen.index !== index || locked.current) return
     const item = ITEMS[index]
     const answers = { ...screen.answers, [item.id]: value }
     const count = answeredCount(answers)
@@ -116,10 +129,23 @@ export default function Bfas40Test() {
       analytics.emit({ name: 'bigfive_progress', milestone: count })
     }
     setScreen({ ...screen, answers })
+    return answers
   }
 
-  function advance(event: MouseEvent<HTMLButtonElement>) {
-    if (screen.kind !== 'question' || locked.current || event.detail > 1 || !screen.answers[ITEMS[screen.index].id]) return
+  // Clic ou toucher : la réponse est enregistrée, puis la question suivante s'affiche.
+  // Les flèches du clavier déclenchent un clic sans pointeur (detail 0) : elles parcourent
+  // les réponses sans avancer, et Entrée ou « Continuer » valide. La dernière question
+  // n'avance jamais seule : « Voir mes résultats » est toujours un geste explicite.
+  function choose(event: MouseEvent<HTMLLabelElement>, index: number, value: Answer) {
+    if (event.detail === 0) return
+    const answers = select(index, value)
+    if (!answers || index + 1 >= ITEMS.length) return
+    locked.current = true
+    advanceTimer.current = window.setTimeout(() => showQuestion(index + 1, answers), ADVANCE_DELAY)
+  }
+
+  function advance() {
+    if (screen.kind !== 'question' || locked.current || !screen.answers[ITEMS[screen.index].id]) return
     locked.current = true
     if (screen.index + 1 < ITEMS.length) {
       showQuestion(screen.index + 1, screen.answers)
@@ -139,14 +165,37 @@ export default function Bfas40Test() {
     showQuestion(screen.index - 1, screen.answers)
   }
 
+  function validateWithEnter(event: KeyboardEvent<HTMLFieldSetElement>) {
+    if (event.key !== 'Enter' || event.repeat || questionIndex + 1 >= ITEMS.length) return
+    event.preventDefault()
+    advance()
+  }
+
   function preventRepeat(event: KeyboardEvent<HTMLButtonElement>) {
     if (event.repeat && (event.key === 'Enter' || event.key === ' ')) event.preventDefault()
   }
 
+  function backToIntro() {
+    attemptStarted.current = false
+    moved.current = true
+    setScreen({ kind: 'intro' })
+  }
+
   const startButton = (
-    <button className="bfas-primary" type="button" disabled={!interactive} aria-describedby="bfas-session-note" onClick={start}>
+    <button className="bfas-primary" type="button" disabled={!interactive}
+      aria-describedby={screen.kind === 'intro' ? 'bfas-session-note' : undefined} onClick={start}>
       Commencer le test <span aria-hidden="true">→</span>
     </button>
+  )
+  const demoActions = (
+    <section className="bfas-paper bfas-demo-actions">
+      <h2>Découvrez votre propre profil</h2>
+      <p>Passez le test complet pour découvrir vos cinq dimensions de personnalité.</p>
+      <div className="bfas-actions">
+        {startButton}
+        <button className="bfas-secondary" type="button" onClick={backToIntro}>Retour à l’introduction</button>
+      </div>
+    </section>
   )
 
   return (
@@ -206,18 +255,22 @@ export default function Bfas40Test() {
         {screen.kind === 'question' && (() => {
           const item = ITEMS[screen.index]
           const count = answeredCount(screen.answers)
+          const last = screen.index === ITEMS.length - 1
           return (
+            <>
             <section className="bfas-paper bfas-quiz" aria-labelledby="bfas-question">
               <div className="bfas-between bfas-small">
                 <span id="bfas-position">Question {screen.index + 1} sur {ITEMS.length}</span>
                 <span>{count}/{ITEMS.length} réponses</span>
               </div>
               <progress max={ITEMS.length} value={count} aria-label="Questions auxquelles vous avez répondu" />
-              <h1 id="bfas-question" ref={heading} tabIndex={-1} aria-describedby="bfas-position">{item.text}</h1>
-              <p>Choisissez une réponse.</p>
-              <fieldset key={item.id} aria-labelledby="bfas-question" className="bfas-options">
+              <h1 key={'titre-' + item.id} id="bfas-question" ref={heading} tabIndex={-1} aria-describedby="bfas-position">{item.text}</h1>
+              <p id="bfas-hint" className={!screen.index || last ? 'bfas-hint-visible' : undefined}>{last
+                ? 'Dernière question : choisissez une réponse, puis validez pour voir vos résultats.'
+                : 'Choisissez une réponse : la question suivante s’affiche aussitôt. Au clavier, utilisez les flèches, puis Entrée.'}</p>
+              <fieldset key={'reponses-' + item.id} aria-labelledby="bfas-question" aria-describedby="bfas-hint" className="bfas-options" onKeyDown={validateWithEnter}>
                 {OPTIONS.map(({ value, label }) => (
-                  <label key={value} className="bfas-option">
+                  <label key={value} className="bfas-option" onClick={event => choose(event, screen.index, value)}>
                     <input type="radio" name="bfas-answer" value={value}
                       checked={screen.answers[item.id] === value} onChange={() => select(screen.index, value)} />
                     {label}
@@ -226,11 +279,13 @@ export default function Bfas40Test() {
               </fieldset>
               <div className="bfas-between bfas-control">
                 <button className="bfas-secondary" type="button" disabled={!screen.index} onClick={previous} onKeyDown={preventRepeat}>Précédente</button>
-                <button className="bfas-primary" type="button" disabled={!screen.answers[item.id]} onClick={advance} onKeyDown={preventRepeat}>
-                  {screen.index === ITEMS.length - 1 ? 'Voir mes résultats' : 'Continuer'} <span aria-hidden="true">→</span>
+                <button className="bfas-primary" type="button" disabled={!screen.answers[item.id]} onClick={event => { if (event.detail < 2) advance() }} onKeyDown={preventRepeat}>
+                  {last ? 'Voir mes résultats' : 'Continuer'} <span aria-hidden="true">→</span>
                 </button>
               </div>
             </section>
+            <ConsentBar inline />
+            </>
           )
         })()}
         {screen.kind === 'results' && (
@@ -238,12 +293,10 @@ export default function Bfas40Test() {
             <h1 ref={heading} tabIndex={-1}>Votre profil de personnalité.</h1>
             <p className="bfas-lead">Voici ce que vos réponses suggèrent. Explorez-les à votre rythme. Il n’existe pas de profil idéal.</p>
             {screen.demo && <p className="bfas-prompt">Profil fictif à titre d’illustration.</p>}
+            {screen.demo && demoActions}
             <p className="bfas-small bfas-score-note">Les aspects reposent sur quatre réponses chacun. Lisez-les comme des pistes, surtout l’aspect ouverture. Les seuils de lecture sont des repères éditoriaux. Ce profil ne constitue ni un diagnostic ni une comparaison avec la population. <a href="#bfas-method">Sources et limites</a></p>
-            <Bfas40Results scores={screen.scores} analytics={analytics} demo={screen.demo} onRestart={() => {
-              attemptStarted.current = false
-              moved.current = true
-              setScreen({ kind: 'intro' })
-            }} />
+            <Bfas40Results scores={screen.scores} analytics={analytics} demo={screen.demo} footer={screen.demo ? demoActions
+              : <button type="button" className="bfas-secondary bfas-restart" onClick={backToIntro}>Recommencer le test</button>} />
             <Method />
           </section>
         )}
