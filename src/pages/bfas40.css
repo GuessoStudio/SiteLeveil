@@ -103,6 +103,7 @@
 .bfas-quiz progress::-webkit-progress-value { background: var(--bf-gold); border-radius: 99px; }
 .bfas-quiz progress::-moz-progress-bar { background: var(--bf-gold); }
 .bfas-quiz h1 { font-size: clamp(2rem, 4.7vw, 3rem); line-height: 1.12; }
+.bfas-quiz > :is(h1, fieldset) { animation: bfas-fade-in 160ms ease-out both; }
 .bfas-options { display: grid; gap: .54rem; padding: 0; margin: 1.3rem 0; border: 0; min-width: 0; }
 .bfas-option {
   display: flex; align-items: center; gap: .8rem; min-height: 3.1rem; padding: .66rem .95rem;
@@ -178,6 +179,8 @@
 .bfas-copy input { color: var(--bf-ink); background: var(--bf-bg); border: 1px solid var(--bf-control); border-radius: .4rem; padding: .55rem; width: min(100%, 32rem); }
 .bfas-card-preview { display: block; width: min(100%, 18rem); height: auto; border: 1px solid var(--bf-line); border-radius: .65rem; margin-top: 1rem; }
 .bfas-restart { margin-bottom: 1rem; }
+.bfas-demo-actions { margin: 1.2rem 0; }
+.bfas-demo-actions h2 { margin-top: 0; }
 
 @media (max-width: 55rem) {
   .bfas-hero, .bfas-result-top { grid-template-columns: minmax(0, 1fr); }
@@ -193,7 +196,7 @@
   .bfas-quiz { padding: .65rem .75rem; }
   .bfas-quiz h1 { font-size: clamp(1.45rem, 6.1vw, 1.95rem); }
   .bfas-quiz progress { margin: .35rem 0 .55rem; }
-  .bfas-page .bfas-quiz > p { display: none; }
+  .bfas-page .bfas-quiz > p:not(.bfas-hint-visible) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .bfas-options { gap: .3rem; margin: .65rem 0; }
   .bfas-option { min-height: 2.75rem; padding: .35rem .65rem; gap: .6rem; line-height: 1.25; }
   .bfas-aspect-grid, .bfas-resource-grid { grid-template-columns: minmax(0, 1fr); }
@@ -205,6 +208,7 @@
   .bfas-share-test-actions > .bfas-primary { grid-column: 1 / -1; }
 }
 @media (prefers-reduced-motion: reduce) {
+  .bfas-quiz > :is(h1, fieldset) { animation: none; }
   .bfas-revealing :is(li, .bfas-dot, .bfas-outline, .bfas-area) { animation: none; }
   .bfas-revealing .bfas-outline { stroke-dasharray: none; }
   .bfas-radar[data-radar-state="waiting"] :is(li, .bfas-dot, .bfas-outline, .bfas-area) { opacity: 1; }

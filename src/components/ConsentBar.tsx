@@ -6,7 +6,8 @@ import './analytics-privacy.css'
 /**
  * Barre courte des statistiques facultatives. Superposée au bas de l'écran, sauf sur
  * l'accueil du Big Five jusqu'à 380 px de large : `inline` la place alors dans la page,
- * sous les boutons, pour ne jamais couvrir « Commencer le test » (analytics-privacy.css).
+ * sous les boutons, pour ne jamais couvrir « Commencer le test ». Pendant les questions,
+ * `inline` la garde disponible sous le questionnaire à toutes les tailles (analytics-privacy.css).
  */
 export default function ConsentBar({ inline = false }: { inline?: boolean }) {
   const receipt = useSyncExternalStore(subscribe, getReceipt, getServerReceipt)

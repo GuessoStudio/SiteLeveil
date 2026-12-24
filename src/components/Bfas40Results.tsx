@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { ASPECTS_BY_DOMAIN, DOMAINS, type Aspect } from '../data/bfas40Questions'
 import { EDITORIAL, OPPOSITE_ASPECTS } from '../data/bfas40Editorial'
@@ -31,11 +32,11 @@ function AspectCard({ scale, score }: { scale: Aspect; score: number }) {
   )
 }
 
-export default function Bfas40Results({ scores, analytics, demo, onRestart }: {
+export default function Bfas40Results({ scores, analytics, demo, footer }: {
   scores: BfasScores
   analytics: BfasAnalytics
   demo: boolean
-  onRestart: () => void
+  footer: ReactNode
 }) {
   function articleLink({ slug, title, theme }: typeof RECOMMENDATIONS[number]) {
     return (
@@ -109,7 +110,7 @@ export default function Bfas40Results({ scores, analytics, demo, onRestart }: {
           <div className="bfas-resource-grid">{RECOMMENDATIONS.slice(3).map(articleLink)}</div>
         </details>
       </section>
-      <button type="button" className="bfas-secondary bfas-restart" onClick={onRestart}>{demo ? 'Retour à l’introduction' : 'Recommencer le test'}</button>
+      {footer}
     </>
   )
 }
