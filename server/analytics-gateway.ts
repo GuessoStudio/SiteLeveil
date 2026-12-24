@@ -207,16 +207,18 @@ export function createAnalyticsGateway(config: GatewayConfig, fetcher: typeof fe
       if (contents) {
         const today = dayKey(new Date(now))
         const month = requestedMonth(url.searchParams, today)
-        if (month === undefined || (month === null && endpoint === '/content-export')) return reply(400)
+        if (month === undefined) return reply(400)
         const stored = await backend.rpc('leveil_content_report', {
           ...sessionArgs(identity), p_synthetic: config.synthetic, ...contentArgs(month, today),
         })
         if (!stored) return reply(401)
         const report = contentReport(stored as StoredContent, month, today, config.synthetic)
         if (endpoint === '/content-report') return reply(200, report)
+        // Sans mois terminé, l'export contient les semaines terminées ; sans elles, il n'y a rien à exporter.
+        if (!report.current && !report.weeks.length) return reply(400)
         return reply(200, contentCsv(report), {
           'Content-Type': 'text/csv; charset=utf-8',
-          'Content-Disposition': 'attachment; filename="leveil-analytics-v2-contenus-' + month + '.csv"',
+          'Content-Disposition': 'attachment; filename="leveil-analytics-v2-contenus-' + (month ?? 'semaines') + '.csv"',
         })
       }
       const filters = parseFilters(url.searchParams)

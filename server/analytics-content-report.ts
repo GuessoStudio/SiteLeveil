@@ -73,6 +73,10 @@ export function contentCsv(report: ContentReport) {
       for (const row of page.downloads) add(stats.month, stats.partial, page.path, 'Téléchargements', row.detail, row.value)
     }
   }
+  // Mois antérieur à la mise en service : dit explicitement, pour ne pas être lu comme un mois sans trafic.
+  if (report.current && !report.previous) {
+    rows.push([source, shiftMonth(report.current.month, -1), 'Non mesurée', 'Site entier', 'Vues', '', 'Non mesuré'])
+  }
   for (const week of report.weeks) add('Semaine du ' + week.week, week.partial, 'Site entier', 'Vues', '', week.views)
   return '\uFEFF' + rows.map(row => row.map(cell).join(';')).join('\r\n') + '\r\n'
 }

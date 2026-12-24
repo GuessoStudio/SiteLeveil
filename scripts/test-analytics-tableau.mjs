@@ -207,3 +207,85 @@ test('Débit : règles Netlify distinctes, collecte inchangée', async () => {
     assert.ok(!collect.includes(path))
   }
 })
+
+test('Semaines terminées sans mois terminé : affichées et exportées, toujours masquées', async () => {
+  const { calls, get } = setup({ now: Date.UTC(2026, 11, 28, 12), stored: { ...simulatedContent('2026-11-01', '2026-12-28'), weekly: [{ week: '2026-12-21', views: 30 }] } })
+  const report = await (await get('/content-report')).json()
+  assert.deepEqual([report.current, report.previous, report.months], [null, null, []])
+  assert.deepEqual(report.weeks, [{ week: '2026-12-21', partial: true, views: 30 }])
+  const response = await get('/content-export')
+  assert.equal(response.status, 200)
+  assert.match(response.headers.get('content-disposition'), /v2-contenus-semaines\.csv/)
+  assert.deepEqual(cells(await response.text()).slice(1).map(row => row.slice(1)),
+    [['Semaine du 2026-12-21', 'Partielle', 'Site entier', 'Vues', '', '30']])
+  assert.equal(calls.length, 2)
+  // La semaine en cours reste absente, même si la base la renvoyait.
+  const open = contentReport({ ...simulatedContent('2026-11-01', '2026-12-28'), weekly: [{ week: '2026-12-28', views: 40 }] }, null, '2026-12-28', false)
+  assert.deepEqual(open.weeks, [{ week: '2026-12-21', partial: true, views: '< 10' }])
+})
+
+test('Export V2 : le mois d\'avant la mesure est « Non mesuré », ni zéro ni « < 10 »', async () => {
+  const { get } = setup({ now: Date.UTC(2027, 0, 5, 12) })
+  const rows = cells(await (await get('/content-export?month=2026-12')).text()).filter(row => row[1] === '2026-11')
+  assert.deepEqual(rows.map(row => row.slice(2)), [['Non mesurée', 'Site entier', 'Vues', '', 'Non mesuré']])
+})
+
+const actions = Object.keys(model.actions)
+const sum = rows => Object.fromEntries(actions.map(action => [action, rows.reduce((total, row) => total + (row.counts?.[action] ?? 0), 0)]))
+
+// Lignes telles que la base les publie : blocs de la semaine ou petits volumes du mois, parfois sans page.
+function publishedRows(seed, stream) {
+  let state = seed
+  const pick = list => list[(state = (state * 48271) % 2147483647) % list.length]
+  return Array.from({ length: 40 }, () => {
+    const month = pick(['2027-02', '2027-03']), precision = pick(['week', 'week', 'week', 'month'])
+    const page = pick([...Object.keys(model.pages), null])
+    const [source, campaign, content] = stream === 'audience' ? ['', '', ''] : pick([['instagram', 'big-five-lancement', 'reel-big-five'],
+      ['instagram', 'big-five-lancement', ''], ['unknown', '', ''], ['google', '', '']])
+    const first = month + '-' + (precision === 'month' ? '01' : pick(['01', '08', '15', '22']))
+    return { page, action: page === 'bfas40' ? pick(actions) : 'view', source, campaign, content, precision, month_start: month + '-01',
+      first_day: first, after_day: precision === 'month' ? month.slice(0, 5) + '0' + (Number(month.slice(5)) + 1) + '-01' : model.shiftDay(first, 3), hits: 5 * pick([1, 2, 3, 7, 20]) }
+  })
+}
+
+test('V1 : courbe, tableaux et export ont le même total, jamais supérieur aux indicateurs', async () => {
+  const { publishedReport } = await vite.ssrLoadModule('/server/analytics-published.ts')
+  const { reportCsv } = await vite.ssrLoadModule('/server/analytics-report.ts')
+  let remainders = 0
+  for (let seed = 1; seed <= 60; seed++) for (const stream of ['audience', 'marketing']) for (const grain of ['day', 'week', 'month']) {
+    const rows = publishedRows(seed * 7919, stream)
+    const global = sum(rows.map(row => ({ counts: { [row.action]: row.hits + 3 } })))
+    const report = publishedReport({ start: '2027-02-01', end: '2027-03-31', global, rows, collecting: true }, { days: 90, grain, stream }, false)
+    const detailed = sum(report.samples)
+    const { points, monthly } = model.consentedSeries(report, grain)
+    assert.deepEqual(sum([...points, ...monthly]), detailed, 'courbe et données du graphique')
+    for (const list of ['pages', ...(stream === 'marketing' ? ['sources', 'campaigns', 'contents'] : [])]) {
+      const complete = model.withRemainder(report[list], report.samples, 'Reste')
+      assert.deepEqual(sum(complete), detailed, list)
+      remainders += complete.length - report[list].length
+    }
+    for (const action of actions) assert.ok(detailed[action] <= report.totals[action], action)
+    assert.ok(report.completion.starts <= detailed.start && report.completion.finishes <= detailed.finish)
+    const csv = cells(reportCsv(report)), total = kind => actions.map((_, index) =>
+      csv.filter(row => row[0] === kind).reduce((value, row) => value + (Number(row[6 + index]) || 0), 0))
+    for (const kind of ['Période', 'Page', ...(stream === 'marketing' ? ['Source', 'Campagne', 'Contenu'] : [])]) {
+      assert.deepEqual(total(kind), Object.values(detailed), 'export ' + kind)
+    }
+    assert.deepEqual(csv.find(row => row[0] === 'Synthèse').slice(6, 12), Object.values(report.totals).map(String))
+    assert.ok(csv.slice(1).every(row => row.slice(6, 12).every(value => row[0] === 'Synthèse' || value !== '0')), 'aucun zéro affirmé')
+  }
+  assert.ok(remainders > 100)
+})
+
+test('V1 : période non mesurée absente, volume masqué distinct de zéro, périodes coupées signalées', () => {
+  const counts = view => ({ ...model.emptyCounts(), view })
+  const report = { start: '2026-11-30', end: '2026-12-27', minimumGrain: 'week', samples: [
+    { key: '2026-12', label: '2026-12', counts: counts(10) }, { key: '2026-12-07', label: '', counts: counts(20) }, { key: '2026-12-21', label: '', counts: counts(35) }] }
+  const { points, monthly } = model.consentedSeries(report, 'day')
+  assert.deepEqual(points.map(point => [point.key, point.partial, point.counts?.view ?? null]),
+    [['2026-12-07', true, 20], ['2026-12-14', false, null], ['2026-12-21', false, 35]])
+  assert.deepEqual(monthly.map(row => row.key), ['2026-12'])
+  assert.deepEqual(model.consentedSeries({ ...report, samples: [] }, 'week').points, [])
+  assert.equal(model.measuredFrom('2026-11-30'), '2026-12-09')
+  assert.equal(model.measuredFrom('2027-01-10'), '2027-01-10')
+})

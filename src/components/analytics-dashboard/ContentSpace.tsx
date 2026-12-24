@@ -9,6 +9,7 @@ import {
   type ContentReport, type Masked, type MonthStats, type PageStats, type Share, type Variation, type WeekStats,
 } from '../../lib/siteAnalytics/contentReport'
 import { shiftDay } from '../../lib/siteAnalytics/model'
+import States from './States'
 
 const number = new Intl.NumberFormat('fr-FR')
 const show = (value: Masked) => value === '< 10' ? '< 10' : number.format(value)
@@ -55,7 +56,7 @@ function Weeks({ weeks }: { weeks: WeekStats[] }) {
   return (
     <section className="analytics-card">
       <h2>Vues du site par semaine</h2>
-      <p className="analytics-muted">Semaines terminées, du lundi au dimanche.</p>
+      <p className="analytics-muted">Semaines terminées, du lundi au dimanche. Une semaine peut chevaucher deux mois : leur somme ne redonne pas le total d’un mois.</p>
       <div className="analytics-columns" role="list" aria-label="Vues par semaine">
         <div className="analytics-scale" aria-hidden="true">
           {ticks.map(tick => <span key={tick} style={{ bottom: tick / max * 100 + '%' }}><b>{number.format(tick)}</b></span>)}
@@ -74,7 +75,7 @@ function Weeks({ weeks }: { weeks: WeekStats[] }) {
         })}
       </div>
       <p className="analytics-legend">
-        {weeks.some(week => week.partial) && <span><i data-partial /> Semaine partielle, à ne pas comparer</span>}
+        {weeks.some(week => week.partial) && <span><i data-partial /> Semaine partielle, à ne pas comparer. Avant le 24 décembre 2026 : non mesuré</span>}
         {weeks.some(week => week.views === '< 10') && <span><i data-low /> Moins de 10 vues, zéro compris</span>}
       </p>
       <details><summary>Voir les données du graphique</summary>
@@ -145,8 +146,8 @@ export default function ContentSpace({ report }: { report: ContentReport }) {
   const total = current && variation(current.site, previous?.site, current.month, previous?.month)
   return <>
     {!current && <section className="analytics-card analytics-empty">
-      <h2>Aucun mois terminé pour l’instant</h2>
-      <p>La mesure a été mise en service le 24 décembre 2026 à 13 h 41. Le mois en cours n’est jamais affiché : relu plusieurs fois, il permettrait de dater une lecture.</p>
+      <h2>{report.weeks.length ? 'Premières semaines disponibles, aucun mois terminé' : 'Aucun mois terminé pour l’instant'}</h2>
+      <p>La mesure a été mise en service le 24 décembre 2026 à 13 h 41. La semaine et le mois en cours ne sont jamais affichés : relus plusieurs fois, ils permettraient de dater une lecture.</p>
     </section>}
     {current && <section className="analytics-hero">
       <div className="analytics-card analytics-total">
@@ -163,9 +164,9 @@ export default function ContentSpace({ report }: { report: ContentReport }) {
       </div>
       <div className="analytics-card analytics-total">
         <h2>Mois précédent</h2>
-        <strong className="analytics-reference">{previous ? show(previous.site) : '—'}</strong>
+        <strong className="analytics-reference">{previous ? show(previous.site) : 'Non mesuré'}</strong>
         <p className="analytics-muted">{previous ? capital(monthName(previous.month)) + (previous.partial ? ', partiel' : ', ' + daysIn(previous.month) + ' jours')
-          : 'Rien n’a été mesuré avant le 24 décembre 2026.'}</p>
+          : 'La mesure n’existait pas avant le 24 décembre 2026. Ce n’est pas un mois sans trafic.'}</p>
       </div>
       <div className="analytics-card analytics-total">
         <h2>Pages à 10 vues ou plus</h2>
@@ -173,11 +174,11 @@ export default function ContentSpace({ report }: { report: ContentReport }) {
         <p className="analytics-muted">Les autres pages comptent dans le total, sans être nommées.</p>
       </div>
     </section>}
-    {!comparable && <Calendar />}
     {report.weeks.length > 0 && <Weeks weeks={report.weeks} />}
+    {!comparable && <Calendar />}
     {current && <section className="analytics-card">
       <div className="analytics-chart-heading">
-        <div><h2>Contenus les plus vus</h2><p className="analytics-muted">{capital(monthName(current.month))}{current.partial && ', mois partiel'}. Ouvrez une page pour voir comment elle est lue.</p></div>
+        <div><h2>Contenus les plus vus</h2><p className="analytics-muted">{capital(monthName(current.month))}{current.partial && ', mois partiel'}. Ouvrez une page pour voir comment elle est lue. La somme des pages peut différer du total : chaque nombre est arrondi, et les pages sous 10 vues ne sont pas listées.</p></div>
         <div className="analytics-kinds" role="group" aria-label="Type de contenu">
           {(Object.keys(kinds) as Kind[]).map(key => <button key={key} type="button" aria-pressed={kind === key} onClick={() => setKind(key)}>{kinds[key]}</button>)}
         </div>
@@ -210,17 +211,18 @@ export default function ContentSpace({ report }: { report: ContentReport }) {
             <th scope="col">Lue 1 min ou plus</th><th scope="col">Aux trois quarts ou plus</th></tr></thead>
             <tbody>{pages.map(page => <tr key={page.path}><th scope="row">{names[page.path] ?? page.path}</th><td>{show(page.views)}</td>
               {previous && <td>{show(earlier(page.path) ?? '< 10')}</td>}
-              <td>{rate(readOneMinute(page)) ?? '—'}</td><td>{rate(scrolledMost(page)) ?? '—'}</td></tr>)}</tbody></table>
+              <td>{rate(readOneMinute(page)) ?? 'Non affiché'}</td><td>{rate(scrolledMost(page)) ?? 'Non affiché'}</td></tr>)}</tbody></table>
         </div>
       </details>}
     </section>}
     <section className="analytics-card analytics-reading">
       <h2>Lire ces chiffres</h2>
+      <States low="< 10" lowText="Entre 0 et 9 vues, sans préciser. Les autres nombres sont arrondis à la dizaine."
+        since="le 24 décembre 2026" />
       <ul>
         <li><b>Des vues, jamais des visiteurs.</b> Une même personne peut en produire plusieurs.</li>
-        <li><b>Des minimums.</b> Brave, les bloqueurs, les oppositions et certaines fenêtres privées ne sont pas comptés.</li>
-        <li><b>Arrondis à la dizaine.</b> De 0 à 9, l’affichage est toujours « &lt; 10 ».</li>
-        <li><b>Taux et écarts à partir de {RATE_MINIMUM} vues.</b> En dessous, l’arrondi les rendrait trompeurs. Un écart plus petit que l’arrondi est noté « Stable ».</li>
+        <li><b>Statistiques non exhaustives.</b> Brave, les bloqueurs, les oppositions et certaines fenêtres privées ne sont pas comptés.</li>
+        <li><b>Taux et écarts à partir de {RATE_MINIMUM} vues.</b> En dessous, l’arrondi les rendrait trompeurs. Un écart plus petit que l’arrondi est noté « Stable ».</li>
       </ul>
     </section>
   </>

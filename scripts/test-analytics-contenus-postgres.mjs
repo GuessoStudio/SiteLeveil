@@ -178,6 +178,10 @@ test('Tableau de bord : la réponse réelle de la base est lue telle quelle, ave
     assert.equal(shown.current.site, stored.current.site)
     assert.deepEqual(shown.current.pages, stored.current.pages)
     assert.ok(stored.current.pages.length > 0)
+    // Sans mois terminé, la base renvoie quand même les semaines closes, masquées, et jamais la semaine en cours.
+    await pg.exec(`delete from leveil_private.content_weekly; insert into leveil_private.content_weekly values
+      (false, date_trunc('week', current_date)::date - 7, 34), (false, date_trunc('week', current_date)::date - 14, 4), (false, date_trunc('week', current_date)::date, 50)`)
+    assert.deepEqual((await report(1)).weekly.map(week => week.views), ['< 10', 30])
     const rows = (await pg.query('select n, leveil_private.mask_ten(n) as m from generate_series(0, 300) as n')).rows
     for (const { n, m } of rows) assert.equal(mask(Number(n)), m, String(n))
   } finally { await vite.close() }

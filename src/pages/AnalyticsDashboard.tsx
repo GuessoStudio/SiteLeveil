@@ -166,7 +166,8 @@ export default function AnalyticsDashboard() {
   const stale = loaded.url !== url
   const shown = loaded.space === space
   const contentMonth = loaded.space === 'content' ? loaded.report.current?.month : undefined
-  const exported = space === 'consent' ? '/export?' + query : contentMonth && '/content-export?month=' + contentMonth
+  const exported = space === 'consent' ? '/export?' + query : contentMonth ? '/content-export?month=' + contentMonth
+    : loaded.space === 'content' && loaded.report.weeks.length > 0 && '/content-export'
   const synthetic = loaded.report.synthetic
   return (
     <div className="analytics-workspace" data-space={space}>

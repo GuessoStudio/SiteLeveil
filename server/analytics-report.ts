@@ -1,5 +1,5 @@
 import {
-  actions, campaigns, consentedRate, dayKey, emptyCounts, pages, periodFor, shiftDay, sources,
+  actions, campaigns, consentedRate, dayKey, emptyCounts, pages, periodFor, measuredFrom, shiftDay, sources, withRemainder,
   type Action, type Attribution, type Counts, type EventInput, type Filters, type Page,
   type Report, type ReportRow, type Stream,
 } from '../src/lib/siteAnalytics/model'
@@ -15,7 +15,7 @@ export function add(totals: Counts, counts: Counts) {
 function releasedCounts(counts: Counts): Counts {
   const values = emptyCounts()
   for (const action of metricKeys) {
-    if (counts[action] >= minimum) values[action] = Math.round(counts[action] / 10) * 10
+    if (counts[action] >= minimum) values[action] = Math.floor(counts[action] / 10) * 10
   }
   return values
 }
@@ -150,27 +150,37 @@ export function seedLocalStore(now: Date) {
   return store
 }
 
+/** Une case masquée n'est pas un zéro : le volume est nul ou trop faible pour être montré. */
+const masked = 'Masqué'
+
 export function reportCsv(report: Report) {
   const rows = [
     ['Groupe', 'Libellé', 'Périmètre', 'Du', 'Au', 'Fuseau', ...Object.values(actions),
       'Rapport de complétion (%)', 'Vues d’origine connue (%)'],
   ]
   const context = [report.stream === 'marketing' ? 'Marketing consenti' : 'Audience consentie',
-    report.start, report.end, 'Europe/Paris']
+    measuredFrom(report.start), report.end, 'Europe/Paris']
   const ratio = (count: number, total: number) => {
     const value = consentedRate(count, total)
     return value === undefined ? '' : (100 * value).toFixed(0)
   }
   const summary = report.totalsExact ? 'Totaux globaux exacts' : 'Volumes filtrés publiables'
   rows.push(['Synthèse', report.synthetic ? 'Données fictives · ' + summary : summary, ...context,
-    ...metricKeys.map(action => report.totalsExact || report.totals[action] ? String(report.totals[action]) : ''),
+    ...metricKeys.map(action => report.totalsExact || report.totals[action] ? String(report.totals[action]) : masked),
     ratio(report.completion.finishes, report.completion.starts), ratio(report.coverage.known, report.coverage.total)])
   for (const [label, items] of Object.entries({
-    Période: report.samples, Page: report.pages, Source: report.sources,
-    Campagne: report.campaigns, Contenu: report.contents,
+    Période: report.samples,
+    Page: withRemainder(report.pages, report.samples, 'Non attribué à une page'),
+    ...(report.stream === 'marketing' ? {
+      Source: withRemainder(report.sources, report.samples, 'Non attribué à une source'),
+      Campagne: withRemainder(report.campaigns, report.samples, 'Sans campagne'),
+      Contenu: withRemainder(report.contents, report.samples, 'Contenu non précisé'),
+    } : {}),
   })) {
     for (const row of items) {
-      rows.push([label, row.label, ...context, ...metricKeys.map(action => row.counts[action] ? String(row.counts[action]) : ''), '', ''])
+      rows.push([label, row.label, ...context, ...metricKeys.map(action => row.counts[action] ? String(row.counts[action])
+        // Seul le questionnaire a des débuts, des fins et des partages : ailleurs, la case reste vide.
+        : label === 'Page' && row.key !== 'bfas40' && row.key !== 'remainder' && action !== 'view' ? '' : masked), '', ''])
     }
   }
   return '\uFEFF' + rows.map(row => row.map(value => '"' + value.replaceAll('"', '""') + '"').join(';')).join('\r\n') + '\r\n'
