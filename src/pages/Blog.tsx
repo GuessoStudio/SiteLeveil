@@ -195,7 +195,8 @@ const Blog = () => {
           {filteredArticles.length > 0 ? (
             filteredArticles.map((article, index) => {
               const isFav = isFavorite(article.id, 'article')
-              const view = cardViews[index]
+              // La première carte s'affiche sans attendre le JavaScript : c'est le plus grand élément visible.
+              const view = index ? cardViews[index] : undefined
               return (
                 <div
                   key={article.id}
@@ -206,6 +207,7 @@ const Blog = () => {
                   <ArticleCard
                     article={article}
                     variant="standard"
+                    priority={index === 0}
                     isFavorite={isFav}
                     onFavoriteToggle={() => toggleFavorite({
                       id: article.id,
