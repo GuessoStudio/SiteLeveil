@@ -153,3 +153,46 @@ export type Report = {
 /** Taux de la V1 : volumes arrondis par paliers de cinq, donc illisibles sur une petite base, ou si les fins dépassent les débuts. */
 export const RATE_BASE = 50
 export const consentedRate = (count: number, total: number) => total >= RATE_BASE && count <= total ? count / total : undefined
+
+/** Début de la mesure avec accord. Avant cette date : non mesuré, et non « zéro ». */
+export const CONSENT_START = '2026-12-09'
+export const measuredFrom = (start: string) => start < CONSENT_START ? CONSENT_START : start
+
+export function sumCounts(rows: readonly ReportRow[]): Counts {
+  const totals = emptyCounts()
+  for (const row of rows) for (const action of Object.keys(actions) as Action[]) totals[action] += row.counts[action]
+  return totals
+}
+
+/** Ligne « non attribué » : ce que la courbe compte sans que ce tableau puisse le rattacher. Les deux totaux restent égaux. */
+export function withRemainder(rows: ReportRow[], samples: readonly ReportRow[], label: string): ReportRow[] {
+  const all = sumCounts(samples), listed = sumCounts(rows), counts = emptyCounts()
+  for (const action of Object.keys(actions) as Action[]) counts[action] = Math.max(0, all[action] - listed[action])
+  return Object.values(counts).some(Boolean) ? [...rows, { key: 'remainder', label, counts }] : rows
+}
+
+export type SeriesPoint = { key: string; partial: boolean; counts: Counts | null }
+
+/**
+ * Périodes de la courbe, sans trou : `counts` vaut null quand le volume est masqué, jamais zéro.
+ * Les petits volumes connus au mois seulement sont rendus à part (`monthly`) : ils n'ont pas leur place entre deux semaines.
+ */
+export function consentedSeries(report: Report, grain: Grain): { points: SeriesPoint[]; monthly: ReportRow[] } {
+  const unit: Grain = grain === 'day' && report.minimumGrain === 'week' ? 'week' : grain
+  const known = new Map(report.samples.map(row => [row.key, row.counts]))
+  const monthly = unit === 'month' ? [] : report.samples.filter(row => row.key.length === 7)
+  const points: SeriesPoint[] = []
+  if (known.size === 0) return { points, monthly }
+  for (let day = measuredFrom(report.start); day <= report.end; day = shiftDay(day, 1)) {
+    const key = periodFor(day, unit)
+    if (points[points.length - 1]?.key === key) continue
+    const from = unit === 'month' ? key + '-01' : key
+    const to = unit === 'day' ? key : unit === 'week' ? shiftDay(key, 6) : shiftDay(shiftDay(from, 31).slice(0, 7) + '-01', -1)
+    const counts = known.get(key)
+    points.push({
+      key, partial: from < measuredFrom(report.start) || to > report.end || (unit !== 'day' && from <= CONSENT_START && to >= CONSENT_START),
+      counts: counts && Object.values(counts).some(Boolean) ? counts : null,
+    })
+  }
+  return { points, monthly }
+}
