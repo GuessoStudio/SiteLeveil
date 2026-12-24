@@ -210,7 +210,7 @@ export default defineConfig(({ isSsrBuild, mode }) => ({
     VitePWA({
       registerType: 'autoUpdate',
       injectRegister: 'script-defer',
-      includeAssets: ['favicon.ico', 'apple-touch-icon.png', 'mask-icon.svg'],
+      includeManifestIcons: false,
       manifest: {
         name: "L'Éveil – Psychologie & Développement Personnel",
         short_name: "L'Éveil",
@@ -231,7 +231,13 @@ export default defineConfig(({ isSsrBuild, mode }) => ({
       },
 
       workbox: {
-        globPatterns: ['**/*.{js,css,html,ico,png,svg,webp,woff2}'],
+        // Seul le socle commun à toutes les pages est téléchargé d'avance. Le reste est gardé
+        // au fil des visites (runtimeCaching). Avant décembre 2026, tout le site l'était :
+        // 368 fichiers, 18 Mio dès la première visite. Plafond contrôlé par optimize-html.mjs.
+        globPatterns: [
+          'assets/{app,vendor-react,vendor-icons}-*.{js,css}',
+          'fonts/{inter,playfair-display}-latin-variable.woff2',
+        ],
 
         navigateFallback: null,
         navigateFallbackDenylist: [
@@ -281,7 +287,33 @@ export default defineConfig(({ isSsrBuild, mode }) => ({
           {
             urlPattern: ({ request, sameOrigin }) => sameOrigin && request.destination === 'image',
             handler: 'StaleWhileRevalidate',
-            options: { cacheName: 'same-origin-images' },
+            options: {
+              cacheName: 'same-origin-images',
+              expiration: { maxEntries: 80, maxAgeSeconds: 30 * 24 * 60 * 60 },
+            },
+          },
+          // Pages : toujours la version publiée ; la copie locale ne sert que hors ligne ou
+          // si le réseau tarde. L'administration n'est jamais gardée.
+          {
+            urlPattern: ({ request, sameOrigin, url }) =>
+              sameOrigin && request.mode === 'navigate' && !url.pathname.startsWith('/admin'),
+            handler: 'NetworkFirst',
+            options: {
+              cacheName: 'pages-visitees',
+              networkTimeoutSeconds: 5,
+              cacheableResponse: { statuses: [200] },
+              expiration: { maxEntries: 30, maxAgeSeconds: 30 * 24 * 60 * 60 },
+            },
+          },
+          // Fichiers au nom unique (empreinte du contenu) et polices : jamais périmés.
+          {
+            urlPattern: ({ sameOrigin, url }) => sameOrigin && /^\/(assets|fonts)\//.test(url.pathname),
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'fichiers-du-site',
+              cacheableResponse: { statuses: [200] },
+              expiration: { maxEntries: 80, maxAgeSeconds: 90 * 24 * 60 * 60 },
+            },
           },
         ],
       },

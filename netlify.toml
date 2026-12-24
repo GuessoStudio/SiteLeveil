@@ -26,6 +26,24 @@
   [headers.values]
   Cache-Control = "public, max-age=0, s-maxage=600"
 
+# Fichiers dont le nom contient l'empreinte du contenu : gardés un an par le navigateur.
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+  Cache-Control = "public, max-age=31536000, immutable"
+
+# Noms stables : changer le nom du fichier si la police change.
+[[headers]]
+  for = "/fonts/*"
+  [headers.values]
+  Cache-Control = "public, max-age=31536000"
+
+# Noms stables, contenu parfois remplacé : un jour, puis mise à jour en arrière-plan.
+[[headers]]
+  for = "/images/*"
+  [headers.values]
+  Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"
+
 # Guide « Le deuxième regard » : envoyé par e-mail après inscription, absent de
 # la page Ressources. Hors des moteurs de recherche pour ne pas contourner l'inscription.
 [[headers]]

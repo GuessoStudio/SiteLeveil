@@ -9,6 +9,8 @@ interface ArticleCardProps {
   variant?: 'featured' | 'standard'
   isFavorite?: boolean
   onFavoriteToggle?: (article: ArticleData) => void
+  /** Première carte visible : image chargée tout de suite. */
+  priority?: boolean
 }
 
 function CategoryBadge({ category }: { category: string }) {
@@ -95,10 +97,11 @@ function FeaturedCard({ article }: { article: ArticleData }) {
   )
 }
 
-function StandardCard({ article, isFavorite = false, onFavoriteToggle }: {
+function StandardCard({ article, isFavorite = false, onFavoriteToggle, priority = false }: {
   article: ArticleData
   isFavorite?: boolean
   onFavoriteToggle?: (article: ArticleData) => void
+  priority?: boolean
 }) {
   return (
     <MagicCard gradientColor="#C9953A" gradientSize={200} className="rounded-xl h-full">
@@ -115,7 +118,7 @@ function StandardCard({ article, isFavorite = false, onFavoriteToggle }: {
             width="400"
             height="240"
             className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300"
-            loading="lazy"
+            loading={priority ? 'eager' : 'lazy'}
             decoding="async"
           />
           {article.featured && (
@@ -182,7 +185,7 @@ function StandardCard({ article, isFavorite = false, onFavoriteToggle }: {
   )
 }
 
-export function ArticleCard({ article, variant = 'standard', isFavorite, onFavoriteToggle }: ArticleCardProps) {
+export function ArticleCard({ article, variant = 'standard', isFavorite, onFavoriteToggle, priority }: ArticleCardProps) {
   if (variant === 'featured') return <FeaturedCard article={article} />
-  return <StandardCard article={article} isFavorite={isFavorite} onFavoriteToggle={onFavoriteToggle} />
+  return <StandardCard article={article} isFavorite={isFavorite} onFavoriteToggle={onFavoriteToggle} priority={priority} />
 }

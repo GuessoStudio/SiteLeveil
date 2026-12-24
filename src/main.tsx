@@ -3,6 +3,9 @@ import { routes } from './routes'
 import './index.css'
 import { LEGACY_BFAS_DRAFT_KEY, removeLegacyBfasDraft } from './lib/bfas40LegacyStorage'
 import { legacyAnalyticsDisabled } from './lib/legacyAnalyticsMode'
+import { suivreLiensApresPublication } from './lib/liensApresPublication'
+
+if (!import.meta.env.SSR) suivreLiensApresPublication()
 
 if (!import.meta.env.SSR && legacyAnalyticsDisabled) {
   removeLegacyBfasDraft()
