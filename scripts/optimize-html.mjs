@@ -1,5 +1,6 @@
 import fs from 'fs';
 import path from 'path';
+import { reglesCache } from './regles-cache.mjs';
 
 function findHtmlFiles(dir) {
   const entries = fs.readdirSync(dir, { withFileTypes: true });
@@ -101,4 +102,7 @@ if (!precache.length || poids > PLAFOND) {
   process.exit(1);
 }
 console.log(`✅ Service worker : ${precache.length} fichiers, ${Math.round(poids / 1024)} Kio téléchargés d'avance.`);
+const regles = reglesCache(distDir);
+fs.writeFileSync(path.join(distDir, '_headers'), regles.texte);
+console.log(`✅ Cache du navigateur : ${regles.nombre} fichiers, un par un.`);
 console.log('🚀 HTML Optimization complete.');
