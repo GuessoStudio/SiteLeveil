@@ -1,9 +1,12 @@
 // node --test scripts/test-chargement.mjs
 // Cache, téléchargement en arrière-plan et liens suivis après une publication.
 import assert from 'node:assert/strict'
-import { readFile } from 'node:fs/promises'
+import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import path from 'node:path'
 import { after, test } from 'node:test'
 import { createServer } from 'vite'
+import { reglesCache } from './regles-cache.mjs'
 
 const vite = await createServer({
   configFile: false, logLevel: 'error',
@@ -44,12 +47,21 @@ test('Sans clic sur un lien du site, la page n’est jamais rechargée', () => {
   assert.deepEqual(e.ouvertes, [])
 })
 
-test('Cache long réservé aux fichiers au nom unique et aux polices', async () => {
-  const toml = await readFile('netlify.toml', 'utf-8')
-  const regle = chemin => toml.match(new RegExp(`for = "${chemin.replace(/[/*.]/g, '\\$&')}"\\s+\\[headers\\.values\\]\\s+Cache-Control = "([^"]+)"`))?.[1]
-  assert.match(regle('/assets/*'), /max-age=31536000, immutable/)
-  assert.match(regle('/images/*'), /max-age=86400\b/)
-  assert.match(regle('/sw.js'), /no-cache/)
-  assert.doesNotMatch(regle('/images/*'), /immutable/)
-  assert.equal(regle('/*'), undefined)
+test('Cache long : un fichier existant à la fois, jamais un dossier entier', async () => {
+  const dist = await mkdtemp(path.join(tmpdir(), 'leveil-cache-'))
+  try {
+    for (const f of ['assets/app-abc.js', 'fonts/inter.woff2', 'images/articles/a.webp', 'sw.js', 'index.html']) {
+      await mkdir(path.dirname(path.join(dist, f)), { recursive: true })
+      await writeFile(path.join(dist, f), '')
+    }
+    const { texte, nombre } = reglesCache(dist)
+    assert.equal(nombre, 3)
+    assert.match(texte, /^\/assets\/app-abc\.js\n {2}Cache-Control: public, max-age=31536000, immutable$/m)
+    assert.match(texte, /^\/images\/articles\/a\.webp\n {2}Cache-Control: public, max-age=86400,/m)
+    assert.doesNotMatch(texte, /\*|sw\.js|index\.html/)
+  } finally {
+    await rm(dist, { recursive: true })
+  }
+  // Une règle par dossier donnerait la même durée aux erreurs 404.
+  assert.doesNotMatch(await readFile('netlify.toml', 'utf-8'), /for = "\/(assets|fonts|images)\//)
 })
