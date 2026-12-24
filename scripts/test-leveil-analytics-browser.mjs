@@ -174,6 +174,9 @@ test('Tableau privé · périodes, actualisations, filtres, export et rendu mobi
   })()`)
   await command('fill', '#analytics-secret', secret)
   await command('press', 'Enter')
+  // L'espace ouvert par défaut dépend de la date : ce parcours porte sur la V1.
+  await wait("!!document.querySelector('.analytics-spaces')")
+  await command('click', '.analytics-spaces button:last-child')
   await wait("!!document.querySelector('.analytics-metric')")
   const reportCount = "performance.getEntriesByType('resource').filter(entry => entry.name.includes('/api/leveil-analytics/report?')).length"
   const refresh = () => command('find', 'role', 'button', 'click', '--name', 'Actualiser', '--exact')

@@ -1,9 +1,11 @@
 import { createHash, randomBytes, timingSafeEqual } from 'node:crypto'
 import type { IncomingMessage, ServerResponse } from 'node:http'
 import type { Plugin } from 'vite'
-import { API, SIMULATION_POLICY } from '../src/lib/siteAnalytics/model'
+import { API, dayKey, SIMULATION_POLICY } from '../src/lib/siteAnalytics/model'
 import { isObject, onlyKeys, parseFilters, parseEvent } from './analytics-validation'
 export { parseEvent } from './analytics-validation'
+import { contentArgs, contentCsv, contentReport, requestedMonth } from './analytics-content-report'
+import { simulatedContent } from './analytics-local-content'
 import { reportCsv, seedLocalStore } from './analytics-report'
 
 const cookie = 'leveil_analytics_session'
@@ -33,7 +35,7 @@ async function readJson(request: IncomingMessage): Promise<unknown> {
   } catch { return undefined }
 }
 
-export function localAnalyticsPlugin(now = () => new Date()): Plugin {
+export function localAnalyticsPlugin(now = () => new Date(process.env.LEVEIL_ANALYTICS_NOW ?? Date.now())): Plugin {
   return {
     name: 'leveil-analytics-local',
     apply: 'serve',
@@ -113,6 +115,18 @@ export function localAnalyticsPlugin(now = () => new Date()): Plugin {
           sessions.delete(session)
           response.setHeader('Set-Cookie', cookieValue('', 0))
           return json(response, 204)
+        }
+        if (request.method === 'GET' && (path === API + '/content-report' || path === API + '/content-export')) {
+          const today = dayKey(now())
+          const month = requestedMonth(new URL(request.url ?? '/', origin).searchParams, today)
+          const exporting = path.endsWith('export')
+          if (month === undefined || (month === null && exporting)) return json(response, 400)
+          const report = contentReport(simulatedContent(contentArgs(month, today).p_month, today), month, today, true)
+          if (!exporting) return json(response, 200, report)
+          response.setHeader('Cache-Control', 'no-store')
+          response.setHeader('Content-Type', 'text/csv; charset=utf-8')
+          response.setHeader('Content-Disposition', 'attachment; filename="leveil-analytics-v2-simulation.csv"')
+          return response.end(contentCsv(report))
         }
         if (request.method !== 'GET' || (path !== API + '/report' && path !== API + '/export')) return json(response, 404)
         const filters = parseFilters(new URL(request.url ?? '/', origin).searchParams)

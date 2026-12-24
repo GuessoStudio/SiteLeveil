@@ -1,5 +1,5 @@
 import {
-  actions, campaigns, dayKey, emptyCounts, pages, periodFor, shiftDay, sources,
+  actions, campaigns, consentedRate, dayKey, emptyCounts, pages, periodFor, shiftDay, sources,
   type Action, type Attribution, type Counts, type EventInput, type Filters, type Page,
   type Report, type ReportRow, type Stream,
 } from '../src/lib/siteAnalytics/model'
@@ -157,7 +157,10 @@ export function reportCsv(report: Report) {
   ]
   const context = [report.stream === 'marketing' ? 'Marketing consenti' : 'Audience consentie',
     report.start, report.end, 'Europe/Paris']
-  const ratio = (count: number, total: number) => total ? (100 * count / total).toFixed(1).replace('.', ',') : ''
+  const ratio = (count: number, total: number) => {
+    const value = consentedRate(count, total)
+    return value === undefined ? '' : (100 * value).toFixed(0)
+  }
   const summary = report.totalsExact ? 'Totaux globaux exacts' : 'Volumes filtrés publiables'
   rows.push(['Synthèse', report.synthetic ? 'Données fictives · ' + summary : summary, ...context,
     ...metricKeys.map(action => report.totalsExact || report.totals[action] ? String(report.totals[action]) : ''),
