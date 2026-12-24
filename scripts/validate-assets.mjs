@@ -33,6 +33,14 @@ const PUBLIC = path.join(ROOT, "public");
 const IMAGE_ATTR = /\bimage\s*[=:]\s*["'](\/[^"']+)["']/g;
 const COVER_ATTR = /\bcover:\s*["'](\/[^"']+)["']/g;
 
+// Images affichées dans la page : le chemin est utilisé tel quel, sans ajout
+// d'extension. Quatre images sont restées cassées pour cette raison jusqu'en
+// décembre 2026 (articles lumière naturelle et syndrome de l'imposteur).
+const SRC_ATTR = /\bsrc=(?:\{\s*)?["'](\/[^"']+\.(?:webp|png|jpe?g|svg|avif|gif))["']/g;
+const SRC_COVER = /\bsrc=\{\s*meta\.cover\s*\}/;
+
+const existe = (urlPath) => fs.existsSync(path.join(PUBLIC, urlPath.split(/[?#]/)[0]));
+
 const IGNORED_FILE = /_BACKUP\.(tsx?|jsx?)$/;
 
 /** @returns liste de fichiers .tsx/.ts sous src/ */
@@ -58,8 +66,16 @@ function resolves(urlPath) {
 const offenders = [];
 
 for (const file of walk(SRC)) {
-  const lines = fs.readFileSync(file, "utf-8").split("\n");
+  const texte = fs.readFileSync(file, "utf-8");
+  const lines = texte.split("\n");
+  const cover = texte.match(/\bcover:\s*["'](\/[^"']+)["']/)?.[1];
   lines.forEach((line, idx) => {
+    const affichees = [...line.matchAll(SRC_ATTR)].map((m) => m[1]);
+    if (cover && SRC_COVER.test(line)) affichees.push(cover);
+    for (const raw of affichees) {
+      if (!raw.startsWith("//") && !existe(raw))
+        offenders.push({ file: path.relative(ROOT, file), line: idx + 1, raw, kind: "src" });
+    }
     for (const [re, kind] of [
       [IMAGE_ATTR, "image"],
       [COVER_ATTR, "cover"],
@@ -76,6 +92,15 @@ for (const file of walk(SRC)) {
         });
       }
     }
+  });
+}
+
+// Icônes d'installation déclarées dans le manifeste (vite.config.ts).
+const config = path.join(ROOT, "vite.config.ts");
+if (fs.existsSync(config)) {
+  fs.readFileSync(config, "utf-8").split("\n").forEach((line, idx) => {
+    const raw = line.match(/\bsrc:\s*["']([^"']+)["'],\s*sizes:/)?.[1];
+    if (raw && !existe(raw)) offenders.push({ file: "vite.config.ts", line: idx + 1, raw, kind: "icône" });
   });
 }
 

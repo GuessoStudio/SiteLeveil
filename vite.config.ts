@@ -216,6 +216,7 @@ export default defineConfig(({ isSsrBuild, mode }) => ({
         short_name: "L'Éveil",
         description:
           "Articles, outils et ressources pour votre bien-être mental, basés sur la science.",
+        lang: 'fr',
         start_url: '/',
         scope: '/',
         display: 'standalone',
@@ -225,7 +226,7 @@ export default defineConfig(({ isSsrBuild, mode }) => ({
         icons: [
           { src: 'pwa-192x192.png', sizes: '192x192', type: 'image/png' },
           { src: 'pwa-512x512.png', sizes: '512x512', type: 'image/png' },
-          { src: 'pwa-512x512.png', sizes: '512x512', type: 'image/png', purpose: 'any maskable' },
+          { src: 'pwa-maskable-512x512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
         ],
       },
 

@@ -278,7 +278,7 @@ export default function SyndromeImposteur() {
           {/* Image de couverture */}
           <div className="relative overflow-hidden rounded-2xl shadow-lg mb-8">
             <img
-              src={meta.cover}
+              src={`${meta.cover}.webp`}
               alt="Personne surmontant le syndrome de l'imposteur en retirant un masque, révélant sa vraie confiance"
               width="1600"
               height="900" 

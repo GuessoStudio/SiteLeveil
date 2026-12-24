@@ -26,7 +26,7 @@ const Contact = () => {
 
         <div className="max-w-3xl mx-auto">
           {/* Bloc Email Principal */}
-          <div className="bg-gradient-to-br from-indigo-600 to-purple-700 rounded-3xl p-8 md:p-12 text-white text-center mb-12">
+          <div className="bg-gradient-to-br from-indigo-600 to-purple-700 rounded-3xl p-6 sm:p-8 md:p-12 text-white text-center mb-12">
             <Mail className="w-16 h-16 mx-auto mb-6 opacity-90" />
             <h2 className="text-2xl md:text-3xl font-bold mb-4">
               Écrivez-moi directement
@@ -36,9 +36,9 @@ const Contact = () => {
             </p>
             <a
               href="mailto:contact@leveilmental.fr?subject=Contact depuis leveilmental.fr"
-              className="inline-flex items-center gap-3 bg-sand-50 text-indigo-600 px-8 py-4 rounded-xl font-semibold text-lg hover:bg-indigo-50 transition-all transform hover:scale-105 shadow-lg"
+              className="inline-flex items-center gap-3 bg-sand-50 text-[#4f46e5] px-4 sm:px-8 py-4 rounded-xl font-semibold text-base sm:text-lg hover:bg-indigo-50 transition-all transform hover:scale-105 shadow-lg"
             >
-              <Mail className="w-6 h-6" />
+              <Mail className="hidden min-[375px]:block w-6 h-6 shrink-0" />
               contact@leveilmental.fr
             </a>
             <p className="text-indigo-200 text-sm mt-6">
