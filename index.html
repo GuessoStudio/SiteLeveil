@@ -41,10 +41,18 @@
        Aucun appel à Google Fonts. -->
   <link rel="preload" as="font" type="font/woff2" href="/fonts/inter-latin-variable.woff2" crossorigin>
 
-  <!-- Polices Hero (Cormorant Garamond + Outfit) : self-hostées en same-origin
-       (voir @font-face dans src/index.css). Le preload des 2 variantes
-       above-the-fold est injecté sur la home uniquement par onPageRendered
-       (vite.config.ts) pour ne pas charger ces polices sur les articles. -->
+  <!-- Polices de l'accueil. Déclarées ici, une seule fois : dans une feuille de style, elles
+       arriveraient trop tard. Le texte s'affiche aussitôt avec une police de secours de même
+       encombrement (size-adjust, mesuré de 320 à 1 920 px), puis change de police sans bouger.
+       L'accueil ne précharge aucune police : l'attente retardait le premier affichage
+       (vite.config.ts, onPageRendered). « Inter Accueil » est le même fichier qu'Inter. -->
+  <style>
+    @font-face { font-family: 'Cormorant Garamond'; src: url('/fonts/cormorant-garamond-normal.woff2') format('woff2'); font-weight: 400 500; font-display: swap }
+    @font-face { font-family: 'Inter Accueil'; src: url('/fonts/inter-latin-variable.woff2') format('woff2'); font-weight: 300 700; font-display: swap }
+    @font-face { font-family: 'Cormorant Secours'; src: local('Georgia'); size-adjust: 87.8%; ascent-override: 105%; descent-override: 33%; line-gap-override: 0% }
+    @font-face { font-family: 'Inter Secours'; src: local('Arial'); font-weight: 300 500; size-adjust: 106.7%; ascent-override: 91%; descent-override: 23%; line-gap-override: 0% }
+    @font-face { font-family: 'Inter Secours'; src: local('Arial Bold'); font-weight: 600 700; size-adjust: 101.3%; ascent-override: 95%; descent-override: 24%; line-gap-override: 0% }
+  </style>
 
   <!-- La feuille de style Brevo a ete retiree le 12 aout 2026 : elle ne
        s'appliquait pas (style calcule de .sib-hide-loader-icon = block au lieu
@@ -60,9 +68,6 @@
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/manifest.webmanifest">
-
-  <!-- Preload Hero Image pour LCP -->
-  <link rel="preload" as="image" href="/brain-cerebral.svg" type="image/svg+xml" fetchpriority="high">
 
 
 

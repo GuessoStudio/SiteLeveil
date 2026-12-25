@@ -22,7 +22,7 @@ function getDateModified(filePath) {
 // temps que la modification de contenu. /blog/ prend la date de l'article
 // le plus récent (calculée plus bas).
 const staticRoutes = [
-  { path: "/",                            lastmod: "2026-12-15" }, // vague 1 SEO : titre, description, lien YouTube
+  { path: "/",                            lastmod: "2026-12-25" }, // nouvelle page d'accueil
   { path: "/blog/",                       lastmod: null },          // = dernier article modifié
   { path: "/a-propos/",                   lastmod: "2026-08-15" },
   { path: "/ressources/",                 lastmod: "2026-12-05" }, // ajout du test BFAS-40

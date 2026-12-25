@@ -73,8 +73,7 @@ const Footer = () => {
             </div>
 
             <p className="text-sand-700 dark:text-neutral-300 mb-6 leading-relaxed max-w-md hover:text-neutral-100 transition-colors duration-300">
-              Psychologie, neurosciences et développement personnel fondés sur la science.
-              Transformez votre vie grâce à des contenus rigoureusement documentés.
+              Psychologie, neurosciences et développement personnel, expliqués à partir de la recherche.
             </p>
 
             <SocialTooltip items={socialItems} className="justify-start" />

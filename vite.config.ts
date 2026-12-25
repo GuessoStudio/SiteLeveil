@@ -96,6 +96,10 @@ export default defineConfig(({ isSsrBuild, mode }) => ({
       pruneSource: false,
       inlineFonts: false,
       preloadFonts: false,
+      // La classe .dark est posée par le navigateur : beasties ne la voit pas dans le HTML.
+      allowRules: ['.dark .acc'],
+      // Garde tel quel le <style> des polices d'index.html (beasties en retirerait les @font-face).
+      reduceInlineStyles: false,
       logLevel: 'silent',
     },
     includedRoutes(paths: string[]) {
@@ -121,12 +125,6 @@ export default defineConfig(({ isSsrBuild, mode }) => ({
             !p.includes('*')
         )
     },
-    // Preload des polices du hero UNIQUEMENT sur la home. Cormorant Garamond +
-    // Outfit servent surtout sur la page d'accueil (hero + DailyQuote) ; les
-    // précharger globalement gaspillerait du transfert sur chaque article. Ici
-    // on les injecte au rendu SSG de la home seule → corrige le CLS de font-swap
-    // sans pénaliser les autres pages. Polices self-hostées (same-origin), donc
-    // le preload matche toujours le fichier réellement chargé (cf. src/index.css).
     onPageRendered(route: string, html: string) {
       const env = loadEnv(mode, process.cwd(), 'VITE_')
       const { VITE_SITE_URL, VITE_BIG_FIVE_VERSION, VITE_BFAS40_LOCAL_PREVIEW } = env
@@ -153,10 +151,9 @@ export default defineConfig(({ isSsrBuild, mode }) => ({
       if (charset) head = head.replace(charset, '').replace(/<head[^>]*>/, (debut) => debut + charset)
       html = head + html.slice(fin)
       if (route !== '/' && route !== '') return html
-      const preloads =
-        '<link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/cormorant-garamond-italic.woff2">' +
-        '<link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/outfit-variable.woff2">'
-      return html.replace('</head>', preloads + '</head>')
+      // Accueil : aucune police préchargée. Chrome attendrait leur arrivée avant d'afficher la page
+      // (2,0 s au lieu de 0,8 s sur un téléphone lent, décembre 2026).
+      return html.replace(/<link rel="preload" as="font"[^>]*>\s*/g, '')
     },
   },
   resolve: {
