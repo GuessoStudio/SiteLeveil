@@ -26,8 +26,6 @@ console.log(`🔄 Optimizing ${htmlFiles.length} HTML file(s)...`);
 // `ssgOptions.beastiesOptions`). Ce script ne s'occupe plus du CSS — il applique
 // les optimisations restantes (fetchpriority LCP + neutralisation du loader manifest).
 
-const PRECHARGE_CERVEAU = /<link rel="preload" as="image" href="\/brain-cerebral\.svg"[^>]*>\s*/;
-
 let totalOptimized = 0;
 
 for (const filePath of htmlFiles) {
@@ -53,13 +51,7 @@ for (const filePath of htmlFiles) {
       changed = true;
     }
 
-    // 3. Le cerveau n'est dessiné que sur l'accueil : inutile de le précharger ailleurs.
-    if (path.relative(distDir, filePath) !== 'index.html' && PRECHARGE_CERVEAU.test(html)) {
-      html = html.replace(PRECHARGE_CERVEAU, '');
-      changed = true;
-    }
-
-    // 4. Styles du Big Five dans la page : sinon ils n'arrivent qu'avec le JavaScript et
+    // 3. Styles du Big Five dans la page : sinon ils n'arrivent qu'avec le JavaScript et
     // toute la page se déplace (CLS de 0,57 à 0,72 mesuré en décembre 2026).
     if (path.relative(distDir, filePath) === path.join('test-personnalite-big-five', 'index.html') && html.includes('class="bfas-page"')) {
       const css = fs.readdirSync(path.join(distDir, 'assets')).filter(f => /^Bfas40Test-[\w-]+\.css$/.test(f));

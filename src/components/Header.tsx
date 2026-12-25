@@ -19,7 +19,8 @@ const Header = () => {
     { name: 'Blog', href: '/blog/' },
     { name: 'À propos', href: '/a-propos/' },
     { name: 'Ressources', href: '/ressources/' },
-    { name: 'Contact', href: '/contact/' }
+    { name: 'Contact', href: '/contact/' },
+    { name: 'Mon Espace', href: '/neuro-journal/dashboard/' }
   ]
 
   // Détection du scroll pour animer le header
@@ -126,16 +127,6 @@ const Header = () => {
                   </Link>
                 )
               })}
-
-              {/* Special Link: Mon Espace (Neuro-Journal) */}
-              <Link
-                to="/neuro-journal/dashboard/"
-                className="ml-4 px-4 py-2 rounded-full bg-indigo-600 text-white font-medium text-sm
-                             hover:bg-indigo-700 transition-all shadow-md hover:shadow-lg
-                             flex items-center gap-2 transform hover:-translate-y-0.5"
-              >
-                <span className="relative z-10">Mon Espace</span>
-              </Link>
             </nav>
 
             {/* Actions avec micro-animations */}
@@ -232,19 +223,6 @@ const Header = () => {
                     </Link>
                   )
                 })}
-
-                {/* Mobile Special Link */}
-                <Link
-                  to="/neuro-journal/dashboard/"
-                  onClick={() => setIsMenuOpen(false)}
-                  className="px-3 py-3 rounded-lg text-sm font-bold text-indigo-600 dark:text-indigo-400 
-                                 bg-indigo-50 dark:bg-indigo-900/20 hover:bg-indigo-100 dark:hover:bg-indigo-900/40
-                                 transition-all duration-300 transform active:scale-95"
-                >
-                  <span className="flex items-center gap-2">
-                    🔹 Mon Espace (Journal)
-                  </span>
-                </Link>
               </nav>
             </div>
           </div>
