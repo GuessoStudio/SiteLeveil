@@ -68,6 +68,10 @@ test('Fichiers liés présents', () => {
   }
 })
 
+test('Liens « /#newsletter » des articles : la cible existe', () => {
+  assert.equal(html.match(/id="newsletter"/g)?.length, 1)
+})
+
 test('Newsletter : case non cochée, placée avant le bouton', () => {
   const formulaire = html.match(/<form[\s\S]*?<\/form>/)[0]
   const caseNl = formulaire.match(/<input[^>]*type="checkbox"[^>]*>/)
