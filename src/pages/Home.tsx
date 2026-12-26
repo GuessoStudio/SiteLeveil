@@ -1,4 +1,5 @@
-import { Link } from 'react-router-dom'
+import { useEffect } from 'react'
+import { Link, useLocation } from 'react-router-dom'
 import SEO from '../components/SEO'
 import GuideSignupForm from '../components/GuideSignupForm'
 import QuestionsScience from '../components/accueil/QuestionsScience'
@@ -67,6 +68,16 @@ const METHODE = [
 
 const Home = () => {
   const une = fiche(A_LA_UNE)
+  const { hash, key } = useLocation()
+
+  // Liens « /#newsletter » des articles : ScrollToTop remonte en haut de page à chaque
+  // changement d'adresse ; on rejoint ensuite le formulaire. Les sections prennent d'abord leur
+  // vraie hauteur (content-visibility n'en donne qu'une estimation), sinon on arriverait à côté.
+  useEffect(() => {
+    if (hash !== '#newsletter') return
+    document.querySelectorAll<HTMLElement>('.acc>.sec').forEach(s => { s.style.contentVisibility = 'visible' })
+    document.getElementById('newsletter')?.scrollIntoView()
+  }, [hash, key])
 
   return (
     <div className="acc">
@@ -113,7 +124,7 @@ const Home = () => {
         <div className="w">
           <div className="qh">
             <h2 id="t-questions">La science en question</h2>
-            <p>Une question, ce que la recherche montre, et ce qui demande encore de la prudence.</p>
+            <p>Cinq questions, ce que la recherche montre, et ce qui demande encore de la prudence.</p>
           </div>
           <QuestionsScience />
         </div>

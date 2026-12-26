@@ -129,7 +129,7 @@
 .acc .big svg { width:100%; font:13px var(--texte); fill:var(--doux) }
 .acc .big p+p { margin-top:6px }
 /* 6. le deuxième regard */
-.acc .guide { background:var(--champ); color:var(--champ-encre) }
+.acc .guide { background:var(--champ); color:var(--champ-encre); scroll-margin-top:64px }
 .acc .guide .w { display:grid; grid-template-columns:minmax(0,330px) minmax(0,1fr); gap:0 64px; align-items:center }
 .acc .guide .cv { box-shadow:0 18px 44px #2a160066 }
 .acc .guide h2 { font-size:clamp(46px,6.4vw,84px); line-height:.92 }
